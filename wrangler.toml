@@ -1,4 +1,5 @@
-name = "apple-price-atlas"
+# Cloudflare Pages の実プロジェクト名（apple.azarin.me = "apple"）と一致させることで D1 バインディングを自動適用
+name = "apple"
 compatibility_date = "2026-12-04"
 # functions/api/* が scripts/*.mjs（node:fs / process.env を参照）を import するため
 compatibility_flags = ["nodejs_compat"]
