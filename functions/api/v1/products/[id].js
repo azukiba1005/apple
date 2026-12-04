@@ -1,0 +1,137 @@
+// Cloudflare Pages Function: /api/v1/products/:id
+// 指定モデルの32項目詳細スペック・4キャリア価格（一括/2年返却/MNP）・価格改定履歴・発売時為替データの完全JSON取得
+import {
+  authenticateV1Request,
+  buildCarrierComparisonSummary,
+  buildDetailedSpecSheet,
+  findProductInCatalog,
+  injectMoshimoEnv,
+  loadProductsDataset,
+  loadStaticRefurbishedDataset,
+  loadUsedPricesDataset,
+  transformPayloadAffiliateUrls,
+  v1JsonResponse,
+  v1OptionsResponse,
+} from '../../../../scripts/lib/api-platform.mjs';
+import { buildRawMallSearchUrls } from '../../../../scripts/lib/moshimo.mjs';
+
+export function onRequestOptions() {
+  return v1OptionsResponse();
+}
+
+export async function onRequestGet(context) {
+  const auth = await authenticateV1Request(context);
+  if (!auth.ok) return auth.response;
+
+  const { env, params } = context;
+  const rawId = decodeURIComponent(String(params?.id ?? '')).trim();
+  if (!rawId) {
+    return v1JsonResponse(
+      { error: { code: 'MISSING_PRODUCT_ID', message: '製品IDを指定してください（例: /api/v1/products/iphone-16）。' } },
+      400,
+      auth.rateHeaders,
+    );
+  }
+
+  const moshimoCfg = injectMoshimoEnv(env);
+  const [dataset, usedDataset, refurbDataset] = await Promise.all([
+    loadProductsDataset(context),
+    loadUsedPricesDataset(context),
+    loadStaticRefurbishedDataset(context),
+  ]);
+
+  const product = findProductInCatalog(dataset.products || [], rawId);
+  if (!product) {
+    return v1JsonResponse(
+      {
+        error: {
+          code: 'PRODUCT_NOT_FOUND',
+          message: `指定されたモデル '${rawId}' が見つかりませんでした。/api/v1/products で製品IDを確認してください。`,
+        },
+      },
+      404,
+      auth.rateHeaders,
+    );
+  }
+
+  const specSheet = buildDetailedSpecSheet(product);
+  const latestUsdJpy = dataset.meta?.latestUsdJpy ?? 152.8;
+  const usedItemsMap = usedDataset?.items ?? {};
+
+  const enrichedSkus = (product.skus || []).map((sku) => {
+    const usedKey = `${product.id}:${sku.storage}`;
+    const precollectedUsed = usedItemsMap[usedKey] || null;
+    const mergedUsedPricing = sku.usedPricing
+      ? {
+          ...sku.usedPricing,
+          offers:
+            Array.isArray(sku.usedPricing.offers) && sku.usedPricing.offers.length > 0
+              ? sku.usedPricing.offers
+              : precollectedUsed?.offers || [],
+        }
+      : precollectedUsed?.usedPricing || null;
+
+    const history = Array.isArray(sku.priceHistory) ? sku.priceHistory : [];
+    const launchPoint = history[0] || null;
+    const latestPoint = history.length > 0 ? history[history.length - 1] : null;
+    const mallSearchKeyword = [product.name, sku.storage !== '-' ? sku.storage : '', '中古']
+      .filter(Boolean)
+      .join(' ');
+    const mallLinks = buildRawMallSearchUrls(mallSearchKeyword);
+
+    return {
+      ...sku,
+      carrierComparison: buildCarrierComparisonSummary(sku),
+      fxAnalysis: {
+        latestUsdJpy,
+        launchDate: launchPoint?.date || product.releaseDate || null,
+        launchJpyTaxIncluded: launchPoint?.appleStorePrice ?? null,
+        launchUsdTaxExcluded: launchPoint?.usdPrice ?? null,
+        launchMarketUsdJpy: sku.marketUsdJpy ?? launchPoint?.marketUsdJpy ?? null,
+        launchImpliedAppleRate: sku.impliedAppleRate ?? launchPoint?.impliedAppleRate ?? null,
+        launchRateDiff: sku.rateDiff ?? launchPoint?.rateDiff ?? null,
+        currentJpyTaxIncluded: latestPoint?.appleStorePrice ?? null,
+        currentUsdTaxExcluded: latestPoint?.usdPrice ?? null,
+        currentFairJpyAtLatestFx: sku.currentFairJpy ?? latestPoint?.currentFairJpy ?? null,
+      },
+      usedPricing: mergedUsedPricing,
+      mallSearchLinks: mallLinks,
+    };
+  });
+
+  const matchingRefurbished = (refurbDataset?.items || []).filter(
+    (item) => item.productId === product.id,
+  );
+
+  const enrichedProduct = transformPayloadAffiliateUrls(
+    {
+      ...product,
+      specSheet,
+      skus: enrichedSkus,
+      refurbishedStock: matchingRefurbished,
+    },
+    auth.affiliateMode,
+    moshimoCfg,
+  );
+
+  return v1JsonResponse(
+    {
+      affiliateMode: auth.affiliateMode,
+      meta: {
+        schemaVersion: dataset.schemaVersion ?? 1,
+        endpoint: `/api/v1/products/${product.id}`,
+        affiliateMode: auth.affiliateMode,
+        specFieldCount: specSheet.totalSpecFields,
+        populatedSpecFieldCount: specSheet.populatedSpecFields,
+        skuCount: enrichedSkus.length,
+        refurbishedCount: matchingRefurbished.length,
+        datasetGeneratedAt: dataset.meta?.generatedAt || null,
+        latestUsdJpy,
+        latestFxDate: dataset.meta?.latestFxDate || null,
+      },
+      product: enrichedProduct,
+    },
+    200,
+    auth.rateHeaders,
+  );
+}

@@ -133,25 +133,165 @@ export function isMoshimoUrl(rawUrl) {
 }
 
 /**
- * 旧アフィリエイトURL（楽天アフィリエイト / バリューコマース / もしも）を剥がして元の商品URLを返す。
- * 剥がせない場合は入力値をそのまま返す。
+ * 旧アフィリエイトURL（楽天アフィリエイト / バリューコマース / もしも / LinkShare / A8 / AccessTrade）を
+ * 多段で剥がして元の商品・検索URLを返す。剥がせない場合は入力値をそのまま返す。
  */
 export function unwrapAffiliateUrl(rawUrl) {
   let current = decodeIfEncodedHttpUrl(rawUrl);
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 5; i++) {
     const u = safeParseUrl(current);
     if (!u) return current;
     const host = u.hostname.toLowerCase();
     let inner = null;
-    if (host === 'hb.afl.rakuten.co.jp') inner = u.searchParams.get('pc') || u.searchParams.get('m');
-    else if (host === 'ck.jp.ap.valuecommerce.com' || u.searchParams.has('vc_url')) inner = u.searchParams.get('vc_url');
-    else if (host === 'af.moshimo.com') inner = u.searchParams.get('url');
+    if (host === 'hb.afl.rakuten.co.jp' || host === 'pt.afl.rakuten.co.jp') {
+      inner = u.searchParams.get('pc') || u.searchParams.get('m') || u.searchParams.get('url');
+    } else if (
+      host === 'ck.jp.ap.valuecommerce.com' ||
+      host === 'ad.jp.ap.valuecommerce.com' ||
+      u.searchParams.has('vc_url')
+    ) {
+      inner = u.searchParams.get('vc_url');
+    } else if (host === 'af.moshimo.com') {
+      inner = u.searchParams.get('url');
+    } else if (host === 'click.linksynergy.com') {
+      inner = u.searchParams.get('murl') || u.searchParams.get('RD_PARM1');
+    } else if (host === 'px.a8.net') {
+      inner = u.searchParams.get('a8ejpredirect');
+    } else if (host === 'h.accesstrade.net') {
+      inner = u.searchParams.get('url');
+    }
     if (!inner) return current;
     const next = decodeIfEncodedHttpUrl(inner);
     if (!next || !isHttpUrl(next)) return current;
     current = next;
   }
   return current;
+}
+
+/**
+ * 外部ツールや独自アフィリエイト変換プログラムで扱いやすいよう、
+ * アフィリエイトラッパーや不要な計測・トラッキングパラメータを完全に除去した
+ * 「純粋な正規化済み直リンク（raw direct URL）」へ整形する。
+ */
+export function normalizeCleanDirectUrl(rawUrl) {
+  const unwrapped = unwrapAffiliateUrl(rawUrl);
+  const u = safeParseUrl(unwrapped);
+  if (!u || !isHttpUrl(unwrapped)) return unwrapped;
+
+  const host = u.hostname.toLowerCase();
+  u.hash = '';
+
+  // 1) 楽天市場 商品ページ: https://item.rakuten.co.jp/<shop>/<item>/
+  if (host === 'item.rakuten.co.jp') {
+    const parts = u.pathname.split('/').filter(Boolean);
+    if (parts.length >= 2) {
+      return `https://item.rakuten.co.jp/${parts[0]}/${parts[1]}/`;
+    }
+    u.search = '';
+    return u.toString();
+  }
+
+  // 2) 楽天市場 検索ページ: 検索条件のみ維持し計測パラメータを除去
+  if (host === 'search.rakuten.co.jp') {
+    const allowed = new Set(['s', 'min', 'max', 'nitem', 'f', 'p', 'sid', 'v', 'tl', 'k']);
+    const cleanParams = new URLSearchParams();
+    for (const [k, v] of u.searchParams.entries()) {
+      if (allowed.has(k) && v !== '') cleanParams.append(k, v);
+    }
+    const qs = cleanParams.toString();
+    return `https://search.rakuten.co.jp${u.pathname}${qs ? `?${qs}` : ''}`;
+  }
+
+  // 3) Yahoo!ショッピング ストア商品ページ: https://store.shopping.yahoo.co.jp/<store>/<item>.html
+  if (host === 'store.shopping.yahoo.co.jp' || host === 'paypaymall.yahoo.co.jp') {
+    return `https://store.shopping.yahoo.co.jp${u.pathname}`;
+  }
+
+  // 4) Yahoo!ショッピング 検索ページ: 検索条件のみ維持
+  if (host === 'shopping.yahoo.co.jp') {
+    const allowed = new Set(['p', 'cid', 'pf', 'pt', 'used', 'X', 'va', 've', 'b', 'n']);
+    const cleanParams = new URLSearchParams();
+    for (const [k, v] of u.searchParams.entries()) {
+      if (allowed.has(k) && v !== '') cleanParams.append(k, v);
+    }
+    const qs = cleanParams.toString();
+    return `https://shopping.yahoo.co.jp${u.pathname}${qs ? `?${qs}` : ''}`;
+  }
+
+  // 5) Amazon.co.jp 商品・検索ページ: アソシエイト tag や ref 等を完全除去
+  if (host === 'amazon.co.jp' || host.endsWith('.amazon.co.jp')) {
+    const dpMatch = u.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i);
+    if (dpMatch) {
+      return `https://www.amazon.co.jp/dp/${dpMatch[1].toUpperCase()}`;
+    }
+    if (u.pathname === '/s' || u.pathname.startsWith('/s/')) {
+      const allowed = new Set(['k', 'i', 'rh', 's']);
+      const cleanParams = new URLSearchParams();
+      for (const [k, v] of u.searchParams.entries()) {
+        if (allowed.has(k) && v !== '') cleanParams.append(k, v);
+      }
+      const qs = cleanParams.toString();
+      return `https://www.amazon.co.jp/s${qs ? `?${qs}` : ''}`;
+    }
+    const stripAmazonParams = [
+      'tag', 'linkCode', 'linkId', 'camp', 'creative', 'creativeASIN',
+      'ascsubtag', 'psc', 'qid', 'sr', 'ref', 'ref_',
+    ];
+    for (const key of [...u.searchParams.keys()]) {
+      if (stripAmazonParams.includes(key) || /^utm_/i.test(key)) {
+        u.searchParams.delete(key);
+      }
+    }
+    u.hostname = 'www.amazon.co.jp';
+    const cleanPath = u.pathname.replace(/\/ref=[^/?#]*/gi, '');
+    u.pathname = cleanPath || '/';
+    return u.toString();
+  }
+
+  // その他のECリンク: 汎用トラッキングパラメータを除去
+  for (const key of [...u.searchParams.keys()]) {
+    if (/^(utm_|fbclid$|gclid$|scid$|sc_i$|sc_e$|rafcid$|iasid$)/i.test(key)) {
+      u.searchParams.delete(key);
+    }
+  }
+  return u.toString();
+}
+
+/** アフィリエイトラッパーまたは対象3大モールのURLかどうか判定 */
+export function isTransformableCommerceUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return false;
+  const decoded = decodeIfEncodedHttpUrl(rawUrl);
+  if (!isHttpUrl(decoded)) return false;
+  const u = safeParseUrl(decoded);
+  if (!u) return false;
+  const host = u.hostname.toLowerCase();
+  if (
+    host === 'af.moshimo.com' ||
+    host === 'hb.afl.rakuten.co.jp' ||
+    host === 'pt.afl.rakuten.co.jp' ||
+    host === 'ck.jp.ap.valuecommerce.com' ||
+    host === 'ad.jp.ap.valuecommerce.com' ||
+    host === 'click.linksynergy.com' ||
+    host === 'px.a8.net' ||
+    host === 'h.accesstrade.net'
+  ) {
+    return true;
+  }
+  return detectMallPlatform(decoded) !== null;
+}
+
+/**
+ * API の affiliateMode ('default' | 'raw') に応じて単一URLを変換する
+ * - 'default': クリーン正規化後、運営者のもしもアフィリエイトURLへ変換
+ * - 'raw'    : アフィリエイトラッパーと計測パラメータを除去した純粋な直リンクを返却
+ */
+export function formatCommerceUrlByMode(rawUrl, affiliateMode = 'default', opts = {}) {
+  if (!isTransformableCommerceUrl(rawUrl)) return rawUrl;
+  const cleanDirect = normalizeCleanDirectUrl(rawUrl);
+  if (affiliateMode === 'raw') {
+    return cleanDirect;
+  }
+  return toMoshimoAffiliateUrl(cleanDirect, opts);
 }
 
 /* ----------------------------------------------------------------------------

@@ -1,6 +1,31 @@
 name = "apple-price-atlas"
-compatibility_date = "2024-11-01"
+compatibility_date = "2026-12-04"
 # functions/api/* が scripts/*.mjs（node:fs / process.env を参照）を import するため
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "dist"
 
+# ------------------------------------------------------------------------------
+# Cloudflare D1 バインディング（APIキー管理・Access許可メンバー・レート制限用）
+#
+# 初回セットアップ手順:
+#   1. npx wrangler d1 create apple-price-atlas-db
+#   2. 出力された database_id を下の database_id に設定（または Pages ダッシュボードで DB バインディング設定）
+#   3. ローカル適用: npx wrangler d1 migrations apply apple-price-atlas-db --local
+#   4. 本番適用    : npx wrangler d1 migrations apply apple-price-atlas-db --remote
+# ------------------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "apple-price-atlas-db"
+database_id = "0e98c3be-0d0e-4471-8f74-fd2307f40a55"
+migrations_dir = "migrations"
+
+# ------------------------------------------------------------------------------
+# 環境変数テンプレート（本番の機密情報 CF_API_TOKEN 等は Cloudflare Pages > Settings >
+# Environment variables (Encrypted / Secret) または `npx wrangler pages secret put` で設定してください）
+#
+# [vars]
+# OWNER_EMAIL = "owner@azarin.me"
+# CF_ACCOUNT_ID = "your_cloudflare_account_id"
+# CF_ACCESS_APP_ID = "your_access_application_id"
+# CF_ACCESS_POLICY_ID = "your_access_policy_id"
+# ------------------------------------------------------------------------------

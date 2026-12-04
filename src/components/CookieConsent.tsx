@@ -137,7 +137,18 @@ export default function CookieConsent() {
                 <p className="text-xs leading-relaxed text-zinc-600">
                   当サイトでは、サイトの基本機能の提供、アクセス解析、アフィリエイトの成果計測のために Cookie およびローカルストレージを利用します。
                   「すべて同意」を選択すると、これらの利用に同意したものとみなされます。詳しくは
-                  <a href="./privacy/" className="mx-0.5 font-medium text-zinc-900 underline underline-offset-2 hover:text-zinc-600">プライバシーポリシー</a>
+                  <a
+                    href="?view=privacy"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      window.history.pushState(null, '', `${window.location.pathname}?view=privacy`);
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                    }}
+                    className="mx-0.5 font-medium text-[#0071e3] underline underline-offset-2 hover:text-[#0077ed]"
+                  >
+                    プライバシーポリシー
+                  </a>
                   をご確認ください。
                 </p>
               </div>

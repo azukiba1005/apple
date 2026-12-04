@@ -14,13 +14,15 @@ import {
 import { TimelineView } from './components/TimelineView';
 import CookieConsent, { openCookieSettings } from './components/CookieConsent';
 import { FxView, LaunchFxView } from './components/LaunchFxView';
+import { DevelopersView } from './components/DevelopersView';
+import { PrivacyView, TermsView } from './components/LegalViews';
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ComposedChart, Bar,
 } from 'recharts';
 import {
   Smartphone, Tablet, Watch, Laptop, Sun, Moon, TrendingUp, TrendingDown, Minus, Copy, Download,
   Check, Scale, LineChart as LineIcon, Coins, X, Link2, FileSpreadsheet,
-  Info, Trophy, Apple, Headphones, Search, ExternalLink, Sparkles, ChevronDown, ChevronUp,
+  Info, Trophy, Apple, Headphones, Search, ExternalLink, Sparkles, ChevronDown, ChevronUp, Code2,
 } from 'lucide-react';
 import { toBlob, toPng } from 'html-to-image';
 import {
@@ -2667,8 +2669,30 @@ function loadInitialSpecPrefs(
   };
 }
 
+export type PageView = 'app' | 'developers' | 'terms' | 'privacy';
+
+function parsePageViewParam(raw: string | null): PageView {
+  const v = (raw ?? '').trim().toLowerCase();
+  if (v === 'developers' || v === 'developer' || v === 'portal') return 'developers';
+  if (v === 'terms') return 'terms';
+  if (v === 'privacy') return 'privacy';
+  return 'app';
+}
+
+export function buildViewQueryString(view: Exclude<PageView, 'app'>, section?: string | null): string {
+  const params = new URLSearchParams();
+  params.set('view', view);
+  if (section && section.trim()) {
+    params.set('section', section.trim().toLowerCase());
+  }
+  return `?${params.toString()}`;
+}
+
 function parseUrlSearchParams(search: string) {
   const params = new URLSearchParams(search);
+  const view = parsePageViewParam(params.get('view'));
+  const sectionRaw = (params.get('section') ?? '').trim().toLowerCase();
+  const section: string | null = sectionRaw || null;
   const compareRaw = params.get('compare');
   const modeRaw = (params.get('mode') ?? '').toLowerCase();
   const mode: Mode = modeRaw === 'program' || modeRaw === 'return' ? 'return' : 'bulk';
@@ -2710,6 +2734,8 @@ function parseUrlSearchParams(search: string) {
       ? null
       : rawSpecs.toLowerCase() === 'all' || rawSpecs.toLowerCase() === 'full' || rawSpecs === '1';
   return {
+    view,
+    section,
     compareRaw,
     mode,
     mnp,
@@ -2947,6 +2973,8 @@ export default function App() {
     typeof window !== 'undefined'
       ? parseUrlSearchParams(window.location.search)
       : {
+          view: 'app' as PageView,
+          section: null as string | null,
           compareRaw: null as string | null,
           mode: 'bulk' as Mode,
           mnp: false,
@@ -2972,6 +3000,8 @@ export default function App() {
   });
   const productsRef = useRef(products);
   productsRef.current = products;
+  const [pageView, setPageView] = useState<PageView>(() => initQuery.view);
+  const [viewSection, setViewSection] = useState<string | null>(() => initQuery.section);
   const [tab, setTab] = useState<Tab>(() => initQuery.tab);
   const [mode, setMode] = useState<Mode>(() => initQuery.mode);
   const [mnp, setMnp] = useState<boolean>(() => initQuery.mnp);
@@ -3147,6 +3177,8 @@ export default function App() {
   useEffect(() => {
     const onPopState = () => {
       const q = parseUrlSearchParams(window.location.search);
+      setPageView(q.view);
+      setViewSection(q.section);
       setMode(q.mode);
       setMnp(q.mnp);
       setTab(q.tab);
@@ -3173,9 +3205,9 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // 選択状態 (sels / mode / mnp / tab / budgetMaxPrice / budgetCat / mySel / sellMode / sellCustom / showFlags / diffOnly / specExpanded) を URL クエリパラメータへリアルタイム同期 (リロードなし)
+  // 選択状態 (pageView === 'app' のときのみ) を URL クエリパラメータへリアルタイム同期 (リロードなし)
   useEffect(() => {
-    if (typeof window === 'undefined' || pendingCompareRef.current || pendingMyRef.current) return;
+    if (typeof window === 'undefined' || pageView !== 'app' || pendingCompareRef.current || pendingMyRef.current) return;
     const nextSearch = buildShareSearchString(
       products,
       sels,
@@ -3195,7 +3227,42 @@ export default function App() {
       const nextUrl = `${window.location.pathname}${nextSearch}${window.location.hash}`;
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [products, sels, mode, mnp, tab, budgetMaxPrice, budgetCat, mySel, sellMode, sellCustom, showFlags, diffOnly, specExpanded]);
+  }, [pageView, products, sels, mode, mnp, tab, budgetMaxPrice, budgetCat, mySel, sellMode, sellCustom, showFlags, diffOnly, specExpanded]);
+
+  // ?view=developers / ?view=terms / ?view=privacy への画面遷移（pushState 履歴連動）
+  const navigateToView = useCallback(
+    (nextView: PageView, nextSection: string | null = null) => {
+      setPageView(nextView);
+      setViewSection(nextSection);
+      if (typeof window === 'undefined') return;
+      const nextSearch =
+        nextView === 'app'
+          ? buildShareSearchString(
+              productsRef.current,
+              sels,
+              mode,
+              mnp,
+              tab,
+              budgetMaxPrice,
+              budgetCat,
+              mySel,
+              sellMode,
+              sellCustom,
+              showFlags,
+              diffOnly,
+              specExpanded,
+            )
+          : buildViewQueryString(nextView, nextSection);
+      const nextUrl = `${window.location.pathname}${nextSearch}`;
+      if (window.location.search !== nextSearch) {
+        window.history.pushState(null, '', nextUrl);
+      }
+      if (!nextSection) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [sels, mode, mnp, tab, budgetMaxPrice, budgetCat, mySel, sellMode, sellCustom, showFlags, diffOnly, specExpanded],
+  );
 
   // メインナビゲーション（4タブ）。「予算から探す」はモデル比較タブの「条件・ツール」から開く
   const tabs: { id: Tab; label: string; shortLabel: string; icon: React.ReactNode }[] = [
@@ -3204,10 +3271,45 @@ export default function App() {
     { id: 'timeline', label: '価格タイムライン', shortLabel: '価格推移', icon: <LineIcon className="h-[18px] w-[18px] shrink-0" /> },
     { id: 'fx', label: '発売時×為替', shortLabel: '為替', icon: <Coins className="h-[18px] w-[18px] shrink-0" /> },
   ];
-  const activeNavTab: Tab = tab === 'budget' ? 'compare' : tab;
+  const activeNavTab: Tab | null = pageView !== 'app' ? null : tab === 'budget' ? 'compare' : tab;
   const selectTab = (t: Tab) => {
+    if (pageView !== 'app') {
+      setPageView('app');
+      setViewSection(null);
+      setTab(t);
+      if (typeof window !== 'undefined') {
+        const nextSearch = buildShareSearchString(
+          productsRef.current,
+          sels,
+          mode,
+          mnp,
+          t,
+          budgetMaxPrice,
+          budgetCat,
+          mySel,
+          sellMode,
+          sellCustom,
+          showFlags,
+          diffOnly,
+          specExpanded,
+        );
+        window.history.pushState(null, '', `${window.location.pathname}${nextSearch}`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
     setTab(t);
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const onSpaLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetView: PageView,
+    targetSection: string | null = null,
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigateToView(targetView, targetSection);
   };
 
   return (
@@ -3216,7 +3318,11 @@ export default function App() {
         {/* 浮遊カプセル型 Liquid Glass ナビゲーションバー（通常スクロール） */}
         <header ref={appHeaderRef} className="px-3 pt-3 pb-2 sm:px-6">
           <div className={`${glassCls} mx-auto flex max-w-7xl items-center gap-2 rounded-full py-1.5 pl-2 pr-2 sm:gap-3`}>
-            <a href="./" className="group flex min-w-0 items-center gap-2 rounded-full py-0.5 pl-0.5 pr-2">
+            <a
+              href="./"
+              onClick={(e) => onSpaLinkClick(e, 'app')}
+              className="group flex min-w-0 items-center gap-2 rounded-full py-0.5 pl-0.5 pr-2"
+            >
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#1d1d1f] text-white transition group-hover:opacity-85">
                 <Apple className="h-4 w-4" />
               </span>
@@ -3246,6 +3352,20 @@ export default function App() {
                 );
               })}
             </nav>
+            <div className="ml-auto md:ml-0 flex shrink-0 items-center">
+              <a
+                href="?view=developers"
+                onClick={(e) => onSpaLinkClick(e, 'developers')}
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-tight transition ${
+                  pageView === 'developers'
+                    ? 'bg-[#0071e3] text-white shadow-sm'
+                    : 'bg-black/[0.04] text-[#1d1d1f] hover:bg-black/[0.08]'
+                }`}
+              >
+                <Code2 className="h-3.5 w-3.5" />
+                <span>API</span>
+              </a>
+            </div>
           </div>
         </header>
 
@@ -3277,71 +3397,148 @@ export default function App() {
         </nav>
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-3 pb-28 pt-3 sm:px-6 sm:pt-6 md:pb-10">
-          {tab === 'compare' && (
-            <CompareView
-              products={products}
-              all={products}
-              sels={sels}
-              setSels={setSels}
-              mode={mode}
-              setMode={setMode}
-              mnp={mnp}
-              setMnp={setMnp}
-              mySel={mySel}
-              setMySel={setMySel}
-              sellMode={sellMode}
-              setSellMode={setSellMode}
-              sellCustom={sellCustom}
-              setSellCustom={setSellCustom}
-              showFlags={showFlags}
-              setShowFlags={setShowFlags}
-              diffOnly={diffOnly}
-              setDiffOnly={setDiffOnly}
-              specExpanded={specExpanded}
-              setSpecExpanded={setSpecExpanded}
-              toast={toast}
-              onOpenBudgetTab={handleOpenBudgetTab}
-            />
+          {pageView === 'developers' && (
+            <DevelopersView onNavigateView={navigateToView} toast={toast} />
           )}
-          {tab === 'budget' && (
-            <BudgetView
-              products={products}
-              sels={sels}
-              setSels={setSels}
-              setTab={setTab}
-              maxPrice={budgetMaxPrice}
-              setMaxPrice={setBudgetMaxPrice}
-              catFilter={budgetCat}
-              setCatFilter={setBudgetCat}
-              mnp={mnp}
-              toast={toast}
-            />
+          {pageView === 'terms' && (
+            <TermsView section={viewSection} onNavigateView={navigateToView} />
           )}
-          {tab === 'refurbished' && (
-            <RefurbishedView
-              products={products}
-              refurbDataset={refurbDataset}
-              sels={sels}
-              setSels={setSels}
-              setTab={setTab}
-              toast={toast}
-            />
+          {pageView === 'privacy' && (
+            <PrivacyView section={viewSection} onNavigateView={navigateToView} />
           )}
-          {tab === 'timeline' && <TimelineView products={products} toast={toast} />}
-          {tab === 'fx' && <FxView products={products} toast={toast} />}
+          {pageView === 'app' && (
+            <>
+              {tab === 'compare' && (
+                <CompareView
+                  products={products}
+                  all={products}
+                  sels={sels}
+                  setSels={setSels}
+                  mode={mode}
+                  setMode={setMode}
+                  mnp={mnp}
+                  setMnp={setMnp}
+                  mySel={mySel}
+                  setMySel={setMySel}
+                  sellMode={sellMode}
+                  setSellMode={setSellMode}
+                  sellCustom={sellCustom}
+                  setSellCustom={setSellCustom}
+                  showFlags={showFlags}
+                  setShowFlags={setShowFlags}
+                  diffOnly={diffOnly}
+                  setDiffOnly={setDiffOnly}
+                  specExpanded={specExpanded}
+                  setSpecExpanded={setSpecExpanded}
+                  toast={toast}
+                  onOpenBudgetTab={handleOpenBudgetTab}
+                />
+              )}
+              {tab === 'budget' && (
+                <BudgetView
+                  products={products}
+                  sels={sels}
+                  setSels={setSels}
+                  setTab={setTab}
+                  maxPrice={budgetMaxPrice}
+                  setMaxPrice={setBudgetMaxPrice}
+                  catFilter={budgetCat}
+                  setCatFilter={setBudgetCat}
+                  mnp={mnp}
+                  toast={toast}
+                />
+              )}
+              {tab === 'refurbished' && (
+                <RefurbishedView
+                  products={products}
+                  refurbDataset={refurbDataset}
+                  sels={sels}
+                  setSels={setSels}
+                  setTab={setTab}
+                  toast={toast}
+                />
+              )}
+              {tab === 'timeline' && <TimelineView products={products} toast={toast} />}
+              {tab === 'fx' && <FxView products={products} toast={toast} />}
+            </>
+          )}
         </main>
 
-        <footer className="mx-auto w-full max-w-7xl px-4 pb-32 pt-6 text-xs text-[#6e6e73] sm:px-6 md:pb-12">
-          <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1 leading-relaxed">
-              <div>※ 価格は日本国内の税込表示。為替・USD価格・キャリア価格・中古相場には概算/モデル値を含みます。購入前に各公式サイト・販売店で最新情報をご確認ください。</div>
-              <div>※ 当サイトはもしもアフィリエイト（楽天市場・Yahoo!ショッピング・Amazon）に参加しており、一部ショップリンクに広告（PR）を含みます。</div>
+        {/* Apple HIG 風 サイトフッター */}
+        <footer className="mt-auto border-t border-black/[0.08] bg-[#f5f5f7] text-xs text-[#6e6e73]">
+          <div className="mx-auto w-full max-w-7xl space-y-4 px-4 pb-32 pt-6 sm:px-6 md:pb-12">
+            <div className="space-y-1.5 border-b border-black/[0.06] pb-4 text-[11px] leading-relaxed text-[#86868b]">
+              <p>
+                ※ 価格は日本国内の税込表示。為替・USD価格・通信キャリア価格・リアルタイム中古相場・Apple認定整備済品データには概算・モデル推計値を含みます。ご購入や契約の前に必ずApple公式サイト・各通信キャリア・各販売ショップで最新情報をご確認ください。
+              </p>
+              <p>
+                ※ 当サイトはもしもアフィリエイト（楽天市場・Yahoo!ショッピング・Amazon.co.jp）に参加しており、一部ショップリンクに広告（PR）を含みます。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。Apple、iPhone、iPad、Mac、Apple Watch、AirPodsは Apple Inc. の商標です。
+              </p>
             </div>
-            <div className="flex flex-wrap shrink-0 items-center gap-5 font-medium">
-              <a href="./privacy/" className="hover:text-zinc-900 hover:underline">プライバシーポリシー</a>
-              <a href="./terms/" className="hover:text-zinc-900 hover:underline">利用規約</a>
-              <button type="button" onClick={openCookieSettings} className="hover:text-zinc-900 hover:underline">Cookie 設定</button>
-              <a href="https://azarin.me/inquiry?category=personal&type=bug&message=Apple%20Price%20Atlas%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 hover:underline">お問い合わせ</a>
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="text-[11px] font-medium text-[#86868b]">
+                Copyright &copy; {new Date().getFullYear()} Apple Price Atlas (apple.azarin.me)
+              </div>
+
+              <nav aria-label="フッターナビゲーション" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#424245]">
+                <a
+                  href="?view=developers"
+                  onClick={(e) => onSpaLinkClick(e, 'developers')}
+                  className={`transition hover:text-[#0071e3] hover:underline ${
+                    pageView === 'developers' ? 'font-semibold text-[#0071e3]' : ''
+                  }`}
+                >
+                  API・開発者コンソール
+                </a>
+                <span className="hidden text-black/15 sm:inline">|</span>
+                <a
+                  href="?view=terms"
+                  onClick={(e) => onSpaLinkClick(e, 'terms')}
+                  className={`transition hover:text-[#0071e3] hover:underline ${
+                    pageView === 'terms' && !viewSection ? 'font-semibold text-[#0071e3]' : ''
+                  }`}
+                >
+                  利用規約
+                </a>
+                <span className="hidden text-black/15 sm:inline">|</span>
+                <a
+                  href="?view=terms&section=api"
+                  onClick={(e) => onSpaLinkClick(e, 'terms', 'api')}
+                  className={`transition hover:text-[#0071e3] hover:underline ${
+                    pageView === 'terms' && viewSection === 'api' ? 'font-semibold text-[#0071e3]' : ''
+                  }`}
+                >
+                  API規約
+                </a>
+                <span className="hidden text-black/15 sm:inline">|</span>
+                <a
+                  href="?view=privacy"
+                  onClick={(e) => onSpaLinkClick(e, 'privacy')}
+                  className={`transition hover:text-[#0071e3] hover:underline ${
+                    pageView === 'privacy' ? 'font-semibold text-[#0071e3]' : ''
+                  }`}
+                >
+                  プライバシーポリシー
+                </a>
+                <span className="hidden text-black/15 sm:inline">|</span>
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className="transition hover:text-[#0071e3] hover:underline"
+                >
+                  Cookie 設定
+                </button>
+                <span className="hidden text-black/15 sm:inline">|</span>
+                <a
+                  href="https://azarin.me/inquiry?category=personal&type=bug&message=Apple%20Price%20Atlas%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-[#0071e3] hover:underline"
+                >
+                  お問い合わせ
+                </a>
+              </nav>
             </div>
           </div>
         </footer>

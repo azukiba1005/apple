@@ -4,12 +4,126 @@ import { configureRuntimeEnv, searchRakutenUsedPrice } from './scripts/fetch-liv
 import { MOSHIMO_DEFAULT_AIDS } from './scripts/lib/moshimo.mjs';
 
 /**
- * 開発/プレビューサーバー用 `/api/used-price` ミドルウェア
- * （本番は Cloudflare Pages Functions: functions/api/used-price.js）
- * 楽天市場は APIキー不要の公開検索ページ抽出、Yahoo!は YAHOO_CLIENT_ID で取得。
+ * 開発/プレビューサーバー用 API ミドルウェア
+ * （本番は Cloudflare Pages Functions: functions/api/*）
+ * - /api/used-price : 既存フロントエンド用中古検索
+ * - /api/portal/*   : Zero Trust 開発者コンソール（ローカル SQLite D1 互換 DB + DEV_USER_EMAIL 対応）
+ * - /api/v1/*       : 外部公開 REST API v1（認証・レート制限・アフィリエイト出し分け対応）
  */
-function usedPriceProxy(envConfig: { yahooClientId: string; rakutenProxyUrl: string }): Plugin {
+function usedPriceProxy(envConfig: {
+  yahooClientId: string;
+  rakutenProxyUrl: string;
+  fullEnv: Record<string, string>;
+}): Plugin {
+  let localDbPromise: Promise<any> | null = null;
+  const getLocalDb = () => {
+    if (!localDbPromise) {
+      localDbPromise = import('./scripts/lib/node-d1-sqlite.mjs').then((m) =>
+        m.createLocalD1Database('.wrangler/vite-local-d1.sqlite', 'migrations/0001_api_platform.sql'),
+      );
+    }
+    return localDbPromise;
+  };
+
   const attachMiddleware = (middlewares: any) => {
+    middlewares.use(async (req: any, res: any, next: any) => {
+      const rawUrl = String(req.url ?? '');
+      if (!rawUrl.startsWith('/api/portal') && !rawUrl.startsWith('/api/v1')) {
+        return next();
+      }
+      try {
+        const db = await getLocalDb();
+        const fullUrl = new URL(rawUrl, `http://${req.headers.host || 'localhost:5173'}`);
+        const pathname = fullUrl.pathname.replace(/\/+$/, '') || '/';
+        const method = String(req.method || 'GET').toUpperCase();
+
+        const chunks: Buffer[] = [];
+        if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
+          for await (const ch of req) {
+            chunks.push(Buffer.isBuffer(ch) ? ch : Buffer.from(ch));
+          }
+        }
+        const headers = new Headers();
+        for (const [k, v] of Object.entries(req.headers || {})) {
+          if (Array.isArray(v)) headers.set(k, v.join(', '));
+          else if (typeof v === 'string') headers.set(k, v);
+        }
+        const webReq = new Request(fullUrl.toString(), {
+          method,
+          headers,
+          body: chunks.length > 0 ? Buffer.concat(chunks) : undefined,
+        });
+
+        const runtimeEnv = {
+          ...envConfig.fullEnv,
+          OWNER_EMAIL: envConfig.fullEnv.OWNER_EMAIL || 'owner@example.com',
+          DEV_USER_EMAIL: envConfig.fullEnv.DEV_USER_EMAIL || envConfig.fullEnv.OWNER_EMAIL || 'owner@example.com',
+          DB: db,
+        };
+
+        let mod: any = null;
+        let params: Record<string, string> = {};
+
+        if (pathname === '/api/portal/me') {
+          mod = await import('./functions/api/portal/me.js');
+        } else if (pathname === '/api/portal/login') {
+          mod = await import('./functions/api/portal/login.js');
+        } else if (pathname === '/api/portal/sync-access') {
+          mod = await import('./functions/api/portal/sync-access.js');
+        } else if (pathname === '/api/portal/keys') {
+          mod = await import('./functions/api/portal/keys/index.js');
+        } else if (pathname.startsWith('/api/portal/keys/')) {
+          params = { id: pathname.slice('/api/portal/keys/'.length) };
+          mod = await import('./functions/api/portal/keys/[id].js');
+        } else if (pathname === '/api/portal/users') {
+          mod = await import('./functions/api/portal/users/index.js');
+        } else if (pathname.startsWith('/api/portal/users/')) {
+          params = { email: pathname.slice('/api/portal/users/'.length) };
+          mod = await import('./functions/api/portal/users/[email].js');
+        } else if (pathname === '/api/v1/products') {
+          mod = await import('./functions/api/v1/products/index.js');
+        } else if (pathname.startsWith('/api/v1/products/')) {
+          params = { id: pathname.slice('/api/v1/products/'.length) };
+          mod = await import('./functions/api/v1/products/[id].js');
+        } else if (pathname === '/api/v1/used-price') {
+          mod = await import('./functions/api/v1/used-price.js');
+        } else if (pathname === '/api/v1/refurbished') {
+          mod = await import('./functions/api/v1/refurbished.js');
+        } else {
+          return next();
+        }
+
+        const handlerName = `onRequest${method[0]}${method.slice(1).toLowerCase()}`;
+        const handler = mod[handlerName] || mod.onRequest;
+        if (typeof handler !== 'function') {
+          res.statusCode = 405;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(JSON.stringify({ error: `Method ${method} Not Allowed` }));
+          return;
+        }
+
+        const webRes: Response = await handler({
+          request: webReq,
+          env: runtimeEnv,
+          params,
+          waitUntil: (p: Promise<unknown>) => {
+            Promise.resolve(p).catch(() => {});
+          },
+        });
+
+        res.statusCode = webRes.status;
+        webRes.headers.forEach((val, key) => {
+          res.setHeader(key, val);
+        });
+        const buf = Buffer.from(await webRes.arrayBuffer());
+        res.end(buf);
+      } catch (err: any) {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ error: err?.message ?? 'Internal Dev API Error' }));
+      }
+    });
+
     middlewares.use('/api/used-price', async (req: any, res: any) => {
       try {
         const url = new URL(req.url ?? '', 'http://localhost');
@@ -87,7 +201,7 @@ export default defineConfig(({ mode }) => {
       'import.meta.env.MOSHIMO_YAHOO_AID': JSON.stringify(moshimoYahooAid),
       'import.meta.env.MOSHIMO_AMAZON_AID': JSON.stringify(moshimoAmazonAid),
     },
-    plugins: [react(), usedPriceProxy({ yahooClientId, rakutenProxyUrl })],
+    plugins: [react(), usedPriceProxy({ yahooClientId, rakutenProxyUrl, fullEnv: env })],
     build: {
       rollupOptions: {
         input: {

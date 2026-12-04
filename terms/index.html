@@ -6,15 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>利用規約 | Apple Price Atlas</title>
   <meta name="description" content="Apple Price Atlas（スペック・キャリア価格・価格改定比較サイト）の利用規約・免責事項" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { darkMode: 'class' };
     (function () {
-      try {
-        var t = localStorage.getItem('apple-price-atlas:theme');
-        var isDark = t ? t === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', !!isDark);
-      } catch (e) { }
+      var params = new URLSearchParams(window.location.search);
+      params.set('view', 'terms');
+      var base = window.location.pathname.replace(/\/terms(\/index\.html|\/)?$/, '/');
+      if (!base.endsWith('/')) base += '/';
+      window.location.replace(base + '?' + params.toString());
     })();
   </script>
   <style>

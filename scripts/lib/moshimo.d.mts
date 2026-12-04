@@ -34,6 +34,13 @@ export declare function resolveMoshimoConfig(explicit?: MoshimoAidOptions): Requ
 export declare function detectMallPlatform(rawUrl: string | null | undefined): MoshimoPlatform | null;
 export declare function isMoshimoUrl(rawUrl: string | null | undefined): boolean;
 export declare function unwrapAffiliateUrl(rawUrl: string | null | undefined): string;
+export declare function normalizeCleanDirectUrl(rawUrl: string | null | undefined): string;
+export declare function isTransformableCommerceUrl(rawUrl: unknown): boolean;
+export declare function formatCommerceUrlByMode(
+  rawUrl: string,
+  affiliateMode?: 'default' | 'raw',
+  opts?: MoshimoUrlOptions,
+): string;
 export declare function buildMoshimoUrl(targetUrl: string, aId: string, platform: MoshimoPlatform): string;
 export declare function toMoshimoAffiliateUrl(targetUrl: string | null | undefined, opts?: MoshimoUrlOptions): string;
 export declare function toMoshimoRakutenUrl(url: string | null | undefined, opts?: MoshimoAidOptions): string;
