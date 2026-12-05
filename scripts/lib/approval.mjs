@@ -58,38 +58,34 @@ export function buildApprovalEmailContent({
   email,
   developersUrl = 'https://apple.azarin.me/?view=developers',
   termsUrl = 'https://apple.azarin.me/?view=terms&section=api',
-  privacyUrl = 'https://apple.azarin.me/?view=privacy&section=api',
 }) {
-  const safeName = escapeHtml(applicantName || '開発者');
+  const displayName = String(applicantName || '開発者').trim() || '開発者';
+  const safeName = escapeHtml(displayName);
   const safeEmail = escapeHtml(email);
   const safeDevUrl = escapeHtml(developersUrl);
   const safeTermsUrl = escapeHtml(termsUrl);
-  const safePrivacyUrl = escapeHtml(privacyUrl);
 
-  const subject = '【Apple Price Atlas】API利用申請が承認されました';
+  const subject = 'Apple Price Atlas API ご利用承認のお知らせ';
 
   const text = [
-    `${applicantName || '開発者'} 様`,
+    'Apple Price Atlas',
     '',
-    'Apple Price Atlas 運営事務局です。',
-    'このたびは Apple Price Atlas 公開REST API（/api/v1/*）の利用申請をいただき、誠にありがとうございます。',
+    'API利用申請を承認いたしました',
     '',
-    '審査の結果、APIのご利用が承認され、ご申請のメールアドレス（' + email + '）の Cloudflare Access 許可メンバー登録が完了いたしました。',
+    `${displayName} 様`,
     '',
-    '■ ご利用開始の3ステップ',
-    '1. 開発者コンソールを開く',
-    `   ${developersUrl}`,
-    '2. 「Cloudflare Access でログイン」を押し、ご申請のメールアドレス（' + email + '）で認証する',
-    '3. マイページからAPIキー（apa_live_...）を発行し、リンク出力モード（標準アフィリエイト／直リンク）を選択して利用を開始する',
+    `Apple Price Atlas API のご利用申請を承認し、ご登録のメールアドレス（${email}）を Cloudflare Access の許可メンバーに登録いたしました。`,
     '',
-    '■ API利用規約・アフィリエイト仕様',
-    `${termsUrl}`,
+    'ご利用開始の手順:',
+    `1. 開発者コンソール（${developersUrl}）を開きます。`,
+    `2. 「Cloudflare Access でログイン」を選択し、申請されたメールアドレス（${email}）で認証します。`,
+    '3. コンソール画面からAPIキーを発行し、リンク出力設定を選択してご利用を開始いただけます。',
     '',
-    '■ プライバシーポリシー',
-    `${privacyUrl}`,
+    `開発者コンソールを開く: ${developersUrl}`,
     '',
     '---',
-    'Apple Price Atlas (https://apple.azarin.me)',
+    'apple.azarin.me',
+    `利用規約: ${termsUrl}`,
   ].join('\n');
 
   const html = `<!DOCTYPE html>
@@ -97,61 +93,51 @@ export function buildApprovalEmailContent({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
   <title>${escapeHtml(subject)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f5f7;padding:36px 16px;">
+<body style="margin:0;padding:32px 16px;background-color:#ffffff;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;border:1px solid #e5e5e7;border-radius:8px;background-color:#ffffff;">
     <tr>
-      <td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background-color:#ffffff;border:1px solid #e5e5ea;border-radius:24px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.03);">
+      <td style="padding:36px 32px;">
+        <p style="margin:0 0 12px 0;font-size:12px;line-height:1.4;letter-spacing:0.04em;color:#6e6e73;">
+          Apple Price Atlas
+        </p>
+        <h1 style="margin:0 0 24px 0;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-0.01em;color:#1d1d1f;">
+          API利用申請を承認いたしました
+        </h1>
+        <p style="margin:0 0 12px 0;font-size:14px;line-height:1.7;color:#1d1d1f;">
+          ${safeName} 様
+        </p>
+        <p style="margin:0 0 24px 0;font-size:14px;line-height:1.75;color:#1d1d1f;">
+          Apple Price Atlas API のご利用申請を承認し、ご登録のメールアドレス（${safeEmail}）を Cloudflare Access の許可メンバーに登録いたしました。
+        </p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e5e5e7;border-bottom:1px solid #e5e5e7;margin:0 0 28px 0;">
           <tr>
-            <td style="padding:36px 32px 28px 32px;">
-              <div style="display:inline-block;background-color:#e8f2ff;color:#0071e3;font-size:12px;font-weight:600;padding:5px 12px;border-radius:9999px;letter-spacing:0.01em;">
-                Apple Price Atlas · Developer Platform
-              </div>
-              <h1 style="margin:16px 0 12px 0;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-0.015em;color:#1d1d1f;">
-                API利用申請が承認されました
-              </h1>
-              <p style="margin:0 0 14px 0;font-size:15px;line-height:1.7;color:#1d1d1f;font-weight:600;">
-                ${safeName} 様
+            <td style="padding:18px 0;">
+              <p style="margin:0 0 10px 0;font-size:13px;line-height:1.7;color:#1d1d1f;">
+                1. 開発者コンソール（<a href="${safeDevUrl}" style="color:#1d1d1f;text-decoration:underline;">apple.azarin.me/?view=developers</a>）を開きます。
               </p>
-              <p style="margin:0 0 20px 0;font-size:14px;line-height:1.75;color:#3a3a3c;">
-                このたびは Apple Price Atlas 公開REST API（<code style="background:#f5f5f7;padding:2px 6px;border-radius:6px;font-size:12px;">/api/v1/*</code>）へお申し込みいただきありがとうございます。<br />
-                審査が完了し、ご申請のメールアドレス（<strong style="color:#1d1d1f;">${safeEmail}</strong>）が Cloudflare Access の許可メンバーに登録されました。
+              <p style="margin:0 0 10px 0;font-size:13px;line-height:1.7;color:#1d1d1f;">
+                2. 「Cloudflare Access でログイン」を選択し、申請されたメールアドレス（${safeEmail}）で認証します。
               </p>
-
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f5f7;border-radius:18px;margin:0 0 24px 0;">
-                <tr>
-                  <td style="padding:20px 22px;">
-                    <div style="font-size:13px;font-weight:700;color:#1d1d1f;margin-bottom:12px;">
-                      ご利用開始の3ステップ
-                    </div>
-                    <ol style="margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:#3a3a3c;">
-                      <li style="margin-bottom:6px;">下のボタンから<strong>開発者コンソール</strong>を開く</li>
-                      <li style="margin-bottom:6px;"><strong>「Cloudflare Access でログイン」</strong>を押し、<code style="background:#ffffff;padding:1px 6px;border-radius:5px;font-size:12px;">${safeEmail}</code> で認証する</li>
-                      <li>マイページから<strong>APIキーを発行</strong>し、リンクモード（標準アフィリエイト／直リンク）を選択して利用開始</li>
-                    </ol>
-                  </td>
-                </tr>
-              </table>
-
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px 0;">
-                <tr>
-                  <td align="center">
-                    <a href="${safeDevUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#0071e3;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:13px 28px;border-radius:9999px;">
-                      開発者コンソールを開く
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <p style="margin:0;font-size:12px;line-height:1.7;color:#6e6e73;border-top:1px solid #e5e5ea;padding-top:18px;">
-                ご利用にあたっては <a href="${safeTermsUrl}" style="color:#0071e3;text-decoration:underline;">API利用規約</a> および <a href="${safePrivacyUrl}" style="color:#0071e3;text-decoration:underline;">プライバシーポリシー</a> をご確認ください。<br />
-                Apple Price Atlas (<a href="https://apple.azarin.me" style="color:#6e6e73;text-decoration:none;">apple.azarin.me</a>)
+              <p style="margin:0;font-size:13px;line-height:1.7;color:#1d1d1f;">
+                3. コンソール画面からAPIキーを発行し、リンク出力設定を選択してご利用を開始いただけます。
               </p>
             </td>
           </tr>
         </table>
+        <p style="margin:0 0 32px 0;">
+          <a href="${safeDevUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#1d1d1f;color:#ffffff;font-size:14px;font-weight:500;line-height:1.2;padding:12px 22px;border-radius:6px;text-decoration:none;">
+            開発者コンソールを開く
+          </a>
+        </p>
+        <p style="margin:0;font-size:12px;line-height:1.6;color:#86868b;">
+          <a href="https://apple.azarin.me" style="color:#86868b;text-decoration:underline;">apple.azarin.me</a>
+          &nbsp;·&nbsp;
+          <a href="${safeTermsUrl}" style="color:#86868b;text-decoration:underline;">利用規約</a>
+        </p>
       </td>
     </tr>
   </table>
@@ -159,6 +145,34 @@ export function buildApprovalEmailContent({
 </html>`;
 
   return { subject, text, html };
+}
+
+function resolveReplyToEmail(env) {
+  const explicitReplyTo = readEnv(env, 'RESEND_REPLY_TO')
+    .replace(/^['"]|['"]$/g, '')
+    .trim();
+  if (
+    explicitReplyTo &&
+    !isPlaceholderConfigValue(explicitReplyTo) &&
+    explicitReplyTo.includes('@') &&
+    !/example\.com$/i.test(explicitReplyTo)
+  ) {
+    return explicitReplyTo;
+  }
+
+  const ownerEmail = readEnv(env, 'OWNER_EMAIL')
+    .replace(/^['"]|['"]$/g, '')
+    .trim();
+  if (
+    ownerEmail &&
+    !isPlaceholderConfigValue(ownerEmail) &&
+    ownerEmail.includes('@') &&
+    !/example\.com$/i.test(ownerEmail)
+  ) {
+    return ownerEmail;
+  }
+
+  return '';
 }
 
 /**
@@ -182,7 +196,12 @@ export async function sendApprovalEmailViaResend({
 
   const apiKey = readEnv(env, 'RESEND_API_KEY');
   const rawFrom = readEnv(env, 'RESEND_FROM_EMAIL').replace(/^['"]|['"]$/g, '').trim();
-  const from = rawFrom || 'Apple Price Atlas <noreply@azarin.me>';
+  const from = rawFrom
+    ? rawFrom.includes('<')
+      ? rawFrom
+      : `Apple Price Atlas <${rawFrom}>`
+    : 'Apple Price Atlas <noreply@azarin.me>';
+  const replyTo = resolveReplyToEmail(env);
 
   const cleanOrigin =
     originUrl && !originUrl.includes('localhost') && !originUrl.includes('127.0.0.1')
@@ -194,8 +213,16 @@ export async function sendApprovalEmailViaResend({
     email,
     developersUrl: `${cleanOrigin}/?view=developers`,
     termsUrl: `${cleanOrigin}/?view=terms&section=api`,
-    privacyUrl: `${cleanOrigin}/?view=privacy&section=api`,
   });
+
+  const emailPayload = {
+    from,
+    to: [email],
+    subject,
+    html,
+    text,
+    ...(replyTo ? { reply_to: replyTo } : {}),
+  };
 
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -204,13 +231,7 @@ export async function sendApprovalEmailViaResend({
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        from,
-        to: [email],
-        subject,
-        html,
-        text,
-      }),
+      body: JSON.stringify(emailPayload),
     });
 
     const payload = await res.json().catch(() => null);

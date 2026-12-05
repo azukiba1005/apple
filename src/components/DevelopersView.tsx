@@ -1,38 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertCircle,
   ArrowLeft,
-  BookOpen,
   Check,
-  CheckCircle2,
-  Clock,
-  Code2,
+  ChevronDown,
+  ChevronRight,
   Copy,
   ExternalLink,
-  FileCheck2,
-  Globe,
-  Inbox,
-  KeyRound,
-  Link2,
-  Lock,
-  Mail,
-  Play,
-  Plus,
   RefreshCw,
-  RotateCw,
-  Search,
-  Send,
-  Shield,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-  Trash2,
-  UserPlus,
-  Users,
   X,
-  XCircle,
-  Zap,
 } from 'lucide-react';
 
 declare global {
@@ -300,13 +275,16 @@ function buildExternalSiteHref(raw: string): string | null {
   return null;
 }
 
-const cardCls = 'apple-card rounded-3xl';
+// 統一デザインシステム: カード 12px (rounded-xl) / 入力欄・ボタン 8px (rounded-lg) / 1px ヘアラインボーダー
+const cardCls = 'rounded-xl border border-black/[0.08] bg-white';
 const inputCls =
-  'w-full rounded-2xl border border-black/10 bg-[#f5f5f7] px-3.5 py-2.5 text-sm font-medium text-[#1d1d1f] outline-none transition placeholder:text-[#86868b] hover:bg-[#ebebf0] focus:border-[#0071e3] focus:bg-white focus:ring-2 focus:ring-[#0071e3]/20';
+  'w-full rounded-lg border border-black/[0.12] bg-white px-3 py-2 text-sm text-[#1d1d1f] outline-none transition placeholder:text-[#86868b] focus:border-[#1d1d1f] focus:ring-1 focus:ring-[#1d1d1f]/15 disabled:bg-[#f5f5f7] disabled:text-[#86868b]';
 const primaryBtn =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0071e3] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-[#0077ed] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1d1d1f] px-4 py-2 text-xs sm:text-sm font-medium text-white transition hover:bg-[#323236] active:opacity-90 disabled:cursor-not-allowed disabled:opacity-40';
 const secondaryBtn =
-  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#f5f5f7] px-3.5 py-2 text-xs font-semibold text-[#1d1d1f] transition hover:bg-[#e8e8ed] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-black/[0.1] bg-white px-3.5 py-2 text-xs font-medium text-[#1d1d1f] transition hover:bg-[#f5f5f7] disabled:cursor-not-allowed disabled:opacity-40';
+const dangerBtn =
+  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-black/[0.1] bg-white px-3 py-1.5 text-xs font-medium text-[#c9342b] transition hover:border-[#c9342b]/30 hover:bg-[#c9342b]/[0.04] disabled:cursor-not-allowed disabled:opacity-40';
 
 async function copyToClipboard(text: string): Promise<boolean> {
   try {
@@ -339,23 +317,21 @@ function formatDateTime(iso: string | null | undefined): string {
 function RoleBadge({ role }: { role: PortalRole }) {
   if (role === 'owner') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#1d1d1f] px-2.5 py-0.5 text-xs font-semibold text-white">
-        <Sparkles className="h-3 w-3 text-[#ffd60a]" />
-        <span>Owner · 無制限</span>
+      <span className="inline-flex items-center rounded-md border border-[#1d1d1f] bg-[#1d1d1f] px-2 py-0.5 text-[11px] font-medium text-white">
+        Owner · 無制限
       </span>
     );
   }
   if (role === 'admin') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#0071e3]/12 px-2.5 py-0.5 text-xs font-semibold text-[#0071e3]">
-        <ShieldCheck className="h-3 w-3" />
-        <span>Admin · 300 req/m</span>
+      <span className="inline-flex items-center rounded-md border border-black/[0.12] bg-[#f5f5f7] px-2 py-0.5 text-[11px] font-medium text-[#1d1d1f]">
+        Admin · 300 req/m
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.06] px-2.5 py-0.5 text-xs font-semibold text-[#3a3a3c]">
-      <span>User · 60 req/m</span>
+    <span className="inline-flex items-center rounded-md border border-black/[0.08] bg-[#f5f5f7] px-2 py-0.5 text-[11px] font-medium text-[#6e6e73]">
+      User · 60 req/m
     </span>
   );
 }
@@ -363,23 +339,23 @@ function RoleBadge({ role }: { role: PortalRole }) {
 function ApplicationStatusBadge({ status }: { status: ApplicationStatus }) {
   if (status === 'approved') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#34c759]/15 px-2.5 py-0.5 text-xs font-semibold text-[#248a3d]">
-        <CheckCircle2 className="h-3.5 w-3.5" />
-        <span>承認済み</span>
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-black/[0.1] bg-[#f5f5f7] px-2 py-0.5 text-[11px] font-medium text-[#1d1d1f]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#1f7a3f]" />
+        <span>承認済</span>
       </span>
     );
   }
   if (status === 'rejected') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#ff3b30]/12 px-2.5 py-0.5 text-xs font-semibold text-[#ff3b30]">
-        <XCircle className="h-3.5 w-3.5" />
-        <span>却下済み</span>
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-black/[0.08] bg-[#f5f5f7] px-2 py-0.5 text-[11px] font-medium text-[#6e6e73]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#86868b]" />
+        <span>見送り</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-[#ff9500]/15 px-2.5 py-0.5 text-xs font-semibold text-[#b26200]">
-      <Clock className="h-3.5 w-3.5" />
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1d1d1f]/20 bg-white px-2 py-0.5 text-[11px] font-medium text-[#1d1d1f]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#1d1d1f]" />
       <span>未審査</span>
     </span>
   );
@@ -396,23 +372,23 @@ const API_ENDPOINTS_DOC = [
   {
     method: 'GET',
     path: '/api/v1/products/:id',
-    summary: '指定モデルの32項目詳細スペック・4キャリア価格・為替データ完全取得',
+    summary: '指定モデルの32項目詳細スペック・4キャリア価格・為替データ取得',
     params: '例: /api/v1/products/iphone-16?affiliate=raw',
     desc: '32項目以上の構造化スペック（specSheet）、docomo/au/SoftBank/楽天モバイルの一括・2年返却・MNP実質負担額、全価格改定履歴、発売時為替＆現在レート理論価格、認定整備済品在庫を単一JSONで返します。',
   },
   {
     method: 'GET',
     path: '/api/v1/used-price',
-    summary: 'リアルタイム中古・未使用品ショップ横断在庫＆最安ランキング',
+    summary: 'リアルタイム中古・未使用品ショップ横断在庫＆最安リスト',
     params: '?id=iphone-16&storage=128GB または ?q=iPhone+15+128GB &affiliate=default|raw',
-    desc: '楽天市場・Yahoo!ショッピングから状態ランク・SIMフリー判定・大手中古ショップ認定済みの最安出品リスト（最大50件）を取得します（Cloudflareエッジキャッシュ10分対応）。',
+    desc: '楽天市場・Yahoo!ショッピングから状態ランク・SIMフリー判定・大手中古ショップ認定済みの最安出品リスト（最大50件）を取得します（エッジキャッシュ10分）。',
   },
   {
     method: 'GET',
     path: '/api/v1/refurbished',
     summary: 'Apple認定整備済品のリアルタイム在庫・新品定価割引率リスト',
     params: '?category=mac|ipad|iphone|watch|airpods &q=M3 &affiliate=default|raw',
-    desc: 'Apple公式整備済製品ページの現在庫、新品定価からの割引額・割引率（%）、中古最安相場との価格差を取得します（エッジキャッシュ15分対応）。',
+    desc: 'Apple公式整備済製品ページの現在庫、新品定価からの割引額・割引率（%）、中古最安相場との価格差を取得します（エッジキャッシュ15分）。',
   },
 ];
 
@@ -430,7 +406,7 @@ function readInitialRequestedSubTab(): ConsoleSubTab | null {
 }
 
 /* ============================================================================
- * 未ログイン訪問者向け：審査ステータスバッジカード ＆ ステータス確認セクション
+ * 未ログイン訪問者向け：審査ステータス表示 ＆ ステータス照会セクション
  * ============================================================================ */
 
 function PublicStatusResultCard({
@@ -442,12 +418,12 @@ function PublicStatusResultCard({
 }) {
   if (result.status === 'approved') {
     return (
-      <div className="rounded-2xl border border-[#34c759]/30 bg-[#34c759]/[0.08] p-4 sm:p-5">
+      <div className="rounded-lg border border-black/[0.1] bg-[#f5f5f7]/70 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#34c759]/20 px-2.5 py-0.5 text-xs font-bold text-[#248a3d]">
-                <CheckCircle2 className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-black/[0.1] bg-white px-2 py-0.5 text-xs font-medium text-[#1d1d1f]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#1f7a3f]" />
                 <span>承認済み</span>
               </span>
               {result.appliedDate && (
@@ -456,13 +432,12 @@ function PublicStatusResultCard({
                 </span>
               )}
             </div>
-            <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#1d1d1f]">
+            <p className="text-xs sm:text-sm leading-relaxed text-[#1d1d1f]">
               {result.message ||
                 '承認されています！上の「Cloudflare Access でログイン」ボタンから申請メールアドレスでログインし、APIキーを発行できます。'}
             </p>
           </div>
           <a href={loginHref} className={`${primaryBtn} shrink-0`}>
-            <Lock className="h-4 w-4" />
             <span>Cloudflare Access でログイン</span>
           </a>
         </div>
@@ -472,11 +447,11 @@ function PublicStatusResultCard({
 
   if (result.status === 'pending') {
     return (
-      <div className="rounded-2xl border border-[#ff9500]/30 bg-[#ff9500]/[0.08] p-4 sm:p-5">
-        <div className="space-y-1.5">
+      <div className="rounded-lg border border-black/[0.08] bg-[#f5f5f7]/70 p-4">
+        <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#ff9500]/20 px-2.5 py-0.5 text-xs font-bold text-[#b26200]">
-              <Clock className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-black/[0.1] bg-white px-2 py-0.5 text-xs font-medium text-[#1d1d1f]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#b26200]" />
               <span>審査中</span>
             </span>
             {result.appliedDate && (
@@ -485,7 +460,7 @@ function PublicStatusResultCard({
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#1d1d1f]">
+          <p className="text-xs sm:text-sm leading-relaxed text-[#1d1d1f]">
             {result.message ||
               '現在審査中です。承認されるとメールが届き、そのままログインできるようになります。'}
           </p>
@@ -496,11 +471,11 @@ function PublicStatusResultCard({
 
   if (result.status === 'rejected') {
     return (
-      <div className="rounded-2xl border border-black/10 bg-[#f5f5f7] p-4 sm:p-5">
-        <div className="space-y-1.5">
+      <div className="rounded-lg border border-black/[0.08] bg-[#f5f5f7] p-4">
+        <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.08] px-2.5 py-0.5 text-xs font-semibold text-[#6e6e73]">
-              <span>審査結果</span>
+            <span className="inline-flex items-center rounded-md border border-black/[0.08] bg-white px-2 py-0.5 text-xs font-medium text-[#6e6e73]">
+              見送り
             </span>
             {result.appliedDate && (
               <span className="text-xs text-[#6e6e73] tabular-nums">
@@ -508,7 +483,7 @@ function PublicStatusResultCard({
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#3a3a3c]">
+          <p className="text-xs sm:text-sm leading-relaxed text-[#3a3a3c]">
             {result.message || '誠に恐れ入りますが、今回の申請は見送りとなりました。'}
           </p>
         </div>
@@ -517,12 +492,12 @@ function PublicStatusResultCard({
   }
 
   return (
-    <div className="rounded-2xl border border-black/10 bg-white/85 p-4 sm:p-5">
-      <div className="space-y-1.5">
-        <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.06] px-2.5 py-0.5 text-xs font-semibold text-[#6e6e73]">
-          <span>該当なし</span>
+    <div className="rounded-lg border border-black/[0.08] bg-[#f5f5f7]/60 p-4">
+      <div className="space-y-1">
+        <span className="inline-flex items-center rounded-md border border-black/[0.08] bg-white px-2 py-0.5 text-xs font-medium text-[#6e6e73]">
+          該当なし
         </span>
-        <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#3a3a3c]">
+        <p className="text-xs sm:text-sm leading-relaxed text-[#3a3a3c]">
           {result.message ||
             '該当するメールアドレスの申請が見つかりませんでした。下のフォームから新規申請を行えます。'}
         </p>
@@ -579,44 +554,45 @@ function SavedApplicationAutoBanner({
   }, [fetchSavedStatus]);
 
   return (
-    <div className="liquid-glass rounded-3xl p-5 sm:p-6">
+    <div className={`${cardCls} p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
-          <Mail className="h-3.5 w-3.5" />
-          <span>このブラウザからの申請ステータス</span>
-        </div>
+        <span className="text-xs font-medium text-[#6e6e73]">
+          このブラウザからの申請ステータス
+        </span>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={fetchSavedStatus}
             disabled={checking}
             className={secondaryBtn}
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
-            <span>最新の状態に更新</span>
+            <RefreshCw
+              strokeWidth={1.5}
+              className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`}
+            />
+            <span>更新</span>
           </button>
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#6e6e73] transition hover:bg-black/[0.1] hover:text-[#1d1d1f]"
+            className={secondaryBtn}
             title="このブラウザに保存された申請IDの表示を解除します"
           >
-            <X className="h-3.5 w-3.5" />
+            <X strokeWidth={1.5} className="h-3.5 w-3.5 text-[#6e6e73]" />
             <span>表示を解除</span>
           </button>
         </div>
       </div>
 
       {checking && !statusResult ? (
-        <div className="flex items-center gap-2 rounded-2xl bg-white/75 px-4 py-3 text-xs sm:text-sm text-[#6e6e73]">
-          <RefreshCw className="h-4 w-4 animate-spin text-[#0071e3]" />
+        <div className="flex items-center gap-2 rounded-lg bg-[#f5f5f7] px-4 py-3 text-xs text-[#6e6e73]">
+          <RefreshCw strokeWidth={1.5} className="h-3.5 w-3.5 animate-spin" />
           <span>最新の審査ステータスを確認しています...</span>
         </div>
       ) : checkError ? (
-        <div className="flex items-center gap-2 rounded-2xl border border-[#ff3b30]/25 bg-[#ff3b30]/[0.06] px-4 py-3 text-xs sm:text-sm text-[#d70015]">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>{checkError}</span>
+        <div className="rounded-lg border border-[#c9342b]/25 bg-[#c9342b]/[0.04] px-4 py-3 text-xs text-[#c9342b]">
+          {checkError}
         </div>
       ) : (
         statusResult && <PublicStatusResultCard result={statusResult} loginHref={loginHref} />
@@ -676,18 +652,14 @@ function PublicApplicationStatusChecker({
   };
 
   return (
-    <div className="liquid-glass rounded-3xl p-5 sm:p-7">
+    <div className={`${cardCls} p-5 sm:p-6`}>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.05] px-2.5 py-0.5 text-xs font-semibold text-[#3a3a3c]">
-            <Search className="h-3.5 w-3.5 text-[#0071e3]" />
-            <span>Application Status Check</span>
-          </div>
-          <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#1d1d1f]">
+          <h2 className="text-base font-semibold tracking-tight text-[#1d1d1f]">
             審査状況を確認する
           </h2>
           <p className="text-xs leading-relaxed text-[#6e6e73]">
-            申請済みのメールアドレスを入力すると、現在の審査ステータス（承認済み・審査中）をすぐに確認できます。
+            申請済みのメールアドレスを入力すると、現在の審査ステータスを確認できます。
           </p>
         </div>
 
@@ -702,7 +674,7 @@ function PublicApplicationStatusChecker({
             value={queryEmail}
             onChange={(e) => setQueryEmail(e.target.value)}
             placeholder="申請したメールアドレスを入力"
-            className={`bg-white/90 ${inputCls}`}
+            className={inputCls}
             disabled={checking}
           />
           <button
@@ -710,16 +682,14 @@ function PublicApplicationStatusChecker({
             disabled={checking || !queryEmail.trim()}
             className={`${primaryBtn} shrink-0`}
           >
-            <Search className="h-4 w-4" />
             <span>{checking ? '確認中...' : '確認する'}</span>
           </button>
         </form>
       </div>
 
       {errorMsg && (
-        <div className="mt-4 flex items-start gap-2 rounded-2xl border border-[#ff3b30]/25 bg-[#ff3b30]/[0.06] px-4 py-3 text-xs sm:text-sm font-medium text-[#d70015]">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{errorMsg}</span>
+        <div className="mt-4 rounded-lg border border-[#c9342b]/25 bg-[#c9342b]/[0.04] px-4 py-3 text-xs sm:text-sm text-[#c9342b]">
+          {errorMsg}
         </div>
       )}
 
@@ -809,7 +779,6 @@ function PublicApiApplicationForm({
       })
       .catch(() => {
         if (!cancelled) {
-          // オフライン開発環境等でスクリプトが読めない場合もフォーム操作自体は阻害しない
           setTurnstileUnavailable(true);
         }
       });
@@ -890,23 +859,19 @@ function PublicApiApplicationForm({
 
   if (submittedEmail) {
     return (
-      <div className="liquid-glass rounded-3xl p-6 sm:p-8">
-        <div className="mx-auto max-w-2xl space-y-4 text-center py-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#34c759]/15 text-[#248a3d]">
-            <CheckCircle2 className="h-6 w-6" />
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
+      <div className={`${cardCls} p-6 sm:p-8`}>
+        <div className="max-w-xl space-y-3">
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#1d1d1f]">
             申請を受け付けました
           </h2>
           <p className="text-sm leading-relaxed text-[#3a3a3c]">
-            申請を受け付けました。審査完了後、ご登録のメールアドレス（<strong className="font-semibold text-[#1d1d1f]">{submittedEmail}</strong>）宛に承認完了メールが届き、Cloudflare Access からそのままログイン可能になります。
+            審査完了後、ご登録のメールアドレス（<strong className="font-medium text-[#1d1d1f]">{submittedEmail}</strong>）宛に承認のお知らせメールをお送りし、Cloudflare Access からそのままログイン可能になります。
           </p>
           <p className="text-xs leading-relaxed text-[#6e6e73]">
-            このブラウザで再度このページを開くと上部に最新の審査ステータスが自動表示されるほか、「審査状況を確認する」欄からもいつでも確認できます。
+            このブラウザで再度このページを開くと上部に審査ステータスが自動表示されるほか、「審査状況を確認する」欄からも確認できます。
           </p>
           <div className="pt-2">
             <a href="/api/portal/login" className={secondaryBtn}>
-              <Lock className="h-3.5 w-3.5 text-[#0071e3]" />
               <span>承認済みの方はこちら（Cloudflare Access ログイン）</span>
             </a>
           </div>
@@ -916,25 +881,21 @@ function PublicApiApplicationForm({
   }
 
   return (
-    <div className="liquid-glass rounded-3xl p-6 sm:p-8">
-      <div className="space-y-1.5">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
-          <FileCheck2 className="h-3.5 w-3.5" />
-          <span>API Access Application</span>
-        </div>
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
+    <div className={`${cardCls} p-6 sm:p-8`}>
+      <div className="space-y-1.5 border-b border-black/[0.08] pb-5">
+        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#1d1d1f]">
           新規API利用申請フォーム
         </h2>
         <p className="text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
-          ブログ・価格比較メディア・個人開発ツール等で Apple Price Atlas API（<code className="rounded bg-white/80 px-1.5 py-0.5 text-xs text-[#1d1d1f]">/api/v1/*</code>）をご利用になりたい方は、以下のフォームから申請してください。管理者の承認と同時に Cloudflare Access の許可リストへ自動登録されます。
+          ブログ・価格比較メディア・個人開発ツール等で公開REST API（/api/v1/*）をご利用になりたい方は、以下のフォームから申請してください。承認と同時に Cloudflare Access の許可リストへ自動登録されます。
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold text-[#1d1d1f]">
-              1. メールアドレス <span className="text-[#ff3b30]">*</span>
+            <label className="block text-xs font-medium text-[#1d1d1f]">
+              1. メールアドレス <span className="text-[#6e6e73]">*</span>
             </label>
             <input
               type="email"
@@ -943,17 +904,17 @@ function PublicApiApplicationForm({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className={`mt-1.5 bg-white/90 ${inputCls}`}
+              className={`mt-1.5 ${inputCls}`}
               disabled={submitting}
             />
             <p className="mt-1 text-[11px] text-[#6e6e73]">
-              ※ 承認後、このメールアドレスを Cloudflare Access のログイン（ワンタイムPIN等）に使用します。
+              承認後、このメールアドレスを Cloudflare Access のログイン認証に使用します。
             </p>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#1d1d1f]">
-              2. お名前 / ハンドルネーム <span className="text-[#ff3b30]">*</span>
+            <label className="block text-xs font-medium text-[#1d1d1f]">
+              2. お名前 / ハンドルネーム <span className="text-[#6e6e73]">*</span>
             </label>
             <input
               type="text"
@@ -961,16 +922,16 @@ function PublicApiApplicationForm({
               maxLength={80}
               value={applicantName}
               onChange={(e) => setApplicantName(e.target.value)}
-              placeholder="例: あざりん / 山田 太郎"
-              className={`mt-1.5 bg-white/90 ${inputCls}`}
+              placeholder="例: 山田 太郎"
+              className={`mt-1.5 ${inputCls}`}
               disabled={submitting}
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#1d1d1f]">
-            3. 利用予定のWebサイトURL または SNSアカウント <span className="text-[#ff3b30]">*</span>
+          <label className="block text-xs font-medium text-[#1d1d1f]">
+            3. 利用予定のWebサイトURL または SNSアカウント <span className="text-[#6e6e73]">*</span>
           </label>
           <input
             type="text"
@@ -979,14 +940,14 @@ function PublicApiApplicationForm({
             value={websiteOrSns}
             onChange={(e) => setWebsiteOrSns(e.target.value)}
             placeholder="例: https://example.com または @your_handle"
-            className={`mt-1.5 bg-white/90 ${inputCls}`}
+            className={`mt-1.5 ${inputCls}`}
             disabled={submitting}
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#1d1d1f]">
-            4. 利用目的・実装予定の内容 <span className="text-[#ff3b30]">*</span>
+          <label className="block text-xs font-medium text-[#1d1d1f]">
+            4. 利用目的・実装予定の内容 <span className="text-[#6e6e73]">*</span>
           </label>
           <textarea
             required
@@ -995,14 +956,14 @@ function PublicApiApplicationForm({
             maxLength={2000}
             value={purpose}
             onChange={(e) => setPurpose(e.target.value)}
-            placeholder="例: ガジェットレビュー記事内で iPhone 各世代のキャリア実質価格・中古最安値を自動表示する比較ウィジェットとして利用予定"
-            className={`mt-1.5 resize-y bg-white/90 ${inputCls}`}
+            placeholder="例: ガジェットレビュー記事内で iPhone 各世代のキャリア実質価格・中古最安値を表示する比較表として利用予定"
+            className={`mt-1.5 resize-y ${inputCls}`}
             disabled={submitting}
           />
         </div>
 
         {/* 5. 規約・プライバシー同意チェック */}
-        <div className="rounded-2xl border border-black/[0.06] bg-white/75 p-4">
+        <div className="rounded-lg border border-black/[0.08] bg-[#f5f5f7]/60 p-3.5">
           <label className="flex cursor-pointer items-start gap-2.5 text-xs sm:text-sm text-[#1d1d1f]">
             <input
               type="checkbox"
@@ -1010,7 +971,7 @@ function PublicApiApplicationForm({
               checked={agreed}
               onChange={(e) => setAgreed(e.target.checked)}
               disabled={submitting}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-black/20 accent-[#0071e3]"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-black/20 accent-[#1d1d1f]"
             />
             <span className="leading-relaxed">
               <a
@@ -1022,7 +983,7 @@ function PublicApiApplicationForm({
                   e.preventDefault();
                   onNavigateView('terms', 'api');
                 }}
-                className="font-semibold text-[#0071e3] underline underline-offset-2 hover:text-[#0077ed]"
+                className="font-medium text-[#1d1d1f] underline underline-offset-2 hover:text-[#6e6e73]"
               >
                 利用規約（API利用規約）
               </a>
@@ -1036,24 +997,23 @@ function PublicApiApplicationForm({
                   e.preventDefault();
                   onNavigateView('privacy', 'api');
                 }}
-                className="mx-0.5 font-semibold text-[#0071e3] underline underline-offset-2 hover:text-[#0077ed]"
+                className="mx-0.5 font-medium text-[#1d1d1f] underline underline-offset-2 hover:text-[#6e6e73]"
               >
                 プライバシーポリシー
               </a>
-              に同意する <span className="text-[#ff3b30]">*</span>
+              に同意する <span className="text-[#6e6e73]">*</span>
             </span>
           </label>
         </div>
 
         {errorMsg && (
-          <div className="flex items-start gap-2 rounded-2xl border border-[#ff3b30]/25 bg-[#ff3b30]/[0.06] px-4 py-3 text-xs sm:text-sm font-medium text-[#d70015]">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{errorMsg}</span>
+          <div className="rounded-lg border border-[#c9342b]/25 bg-[#c9342b]/[0.04] px-4 py-3 text-xs sm:text-sm text-[#c9342b]">
+            {errorMsg}
           </div>
         )}
 
         {/* Cloudflare Turnstile Widget + Submit Button */}
-        <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-black/[0.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-h-[65px]">
             <div ref={turnstileContainerRef} />
           </div>
@@ -1070,7 +1030,6 @@ function PublicApiApplicationForm({
             }
             className={primaryBtn}
           >
-            <Send className="h-4 w-4" />
             <span>{submitting ? '送信中...' : 'API利用を申請する'}</span>
           </button>
         </div>
@@ -1297,13 +1256,13 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast(data?.error || 'リンクモードの変更に失敗しました');
+        toast(data?.error || 'リンク出力設定の変更に失敗しました');
         return;
       }
       toast(
         nextMode === 'direct'
-          ? '直リンクモード（affiliate=raw）へ切り替えました'
-          : '標準もしもアフィリエイトモードへ切り替えました',
+          ? '直リンク出力（affiliate=raw）へ切り替えました'
+          : '標準出力（affiliate=default）へ切り替えました',
       );
       await fetchPortalMe();
     } finally {
@@ -1385,7 +1344,7 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
       }
     } else {
       const reasonInput = window.prompt(
-        `${app.applicantName} 様（${app.email}）の利用申請を却下します。\nメモ用の却下理由があれば入力してください（空欄のままOKでも却下できます）:`,
+        `${app.applicantName} 様（${app.email}）の利用申請を見送り（却下）にします。\nメモ用の理由があれば入力してください（空欄のままOKでも処理できます）:`,
         '',
       );
       if (reasonInput === null) return;
@@ -1415,16 +1374,16 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
         const mailInfo = (data?.emailDelivery ?? null) as EmailDeliveryStatus | null;
         setLastEmailResult(mailInfo);
         const mailLabel = mailInfo?.sent
-          ? '（📧 承認通知メール送信済み）'
+          ? '（承認通知メール送信済み）'
           : mailInfo?.skipped
-            ? `（${mailInfo.reason || 'メール送信スキップ（APIキー未設定）'}）`
+            ? `（${mailInfo.reason || 'メール送信スキップ'}）`
             : mailInfo?.error
-              ? '（⚠️ 承認通知メール送信失敗）'
+              ? '（承認通知メール送信失敗）'
               : '';
         toast(`${app.email} を承認し Cloudflare Access へ追加しました${mailLabel}`);
       } else {
         setLastEmailResult(null);
-        toast(`${app.email} の申請を却下しました`);
+        toast(`${app.email} の申請を見送りにしました`);
       }
       await fetchPortalMe();
     } finally {
@@ -1609,7 +1568,7 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
   const curlSnippet = `curl -sS "${originExample}/api/v1/products/iphone-16?affiliate=raw" \\
   -H "Authorization: Bearer ${sampleKeyForDocs}"`;
 
-  const jsFetchSnippet = `// ブラウザJS (CORS完全開放) または Cloudflare Workers / Next.js / Node.js から呼び出し可能
+  const jsFetchSnippet = `// ブラウザJS (CORS開放) または Cloudflare Workers / Next.js / Node.js から呼び出し可能
 const res = await fetch('${originExample}/api/v1/used-price?id=iphone-16&storage=128GB&affiliate=raw', {
   headers: {
     'Authorization': 'Bearer ${sampleKeyForDocs}',
@@ -1619,12 +1578,10 @@ const res = await fetch('${originExample}/api/v1/used-price?id=iphone-16&storage
 if (!res.ok) throw new Error(\`API Error: \${res.status}\`);
 const data = await res.json();
 
-// affiliateMode === 'raw' のとき、offers[].url はアフィリエイトラッパー除去済みの純粋な直リンク
-console.log('Affiliate Mode:', data.affiliateMode); // "raw"
+// affiliateMode === 'raw' のとき、offers[].url はラッパー除去済みの正規化直リンク
+console.log('Link Mode:', data.affiliateMode); // "raw"
 for (const offer of data.offers) {
   console.log(offer.platform, offer.price, offer.shopName, offer.url);
-  // 例: https://store.shopping.yahoo.co.jp/u-sofmap/2133078667887.html
-  // → ご自身のもしも / バリューコマース / 楽天アフィリエイト変換関数にそのまま渡せます
 }`;
 
   const loginHref =
@@ -1633,29 +1590,28 @@ for (const offer of data.offers) {
       : '/api/portal/login';
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5">
+    <div className="mx-auto max-w-5xl space-y-5">
       {/* Top Navigation Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => onNavigateView('app')}
-          className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-2 text-xs sm:text-sm font-medium text-[#1d1d1f] border border-black/[0.06] shadow-sm transition hover:bg-white active:scale-[0.98]"
+          className={secondaryBtn}
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft strokeWidth={1.5} className="h-3.5 w-3.5" />
           <span>比較ツールへ戻る</span>
         </button>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-[#6e6e73]">
           <a
             href="?view=terms&section=api"
             onClick={(e) => {
               e.preventDefault();
               onNavigateView('terms', 'api');
             }}
-            className={secondaryBtn}
+            className="hover:text-[#1d1d1f] hover:underline underline-offset-4"
           >
-            <BookOpen className="h-3.5 w-3.5 text-[#0071e3]" />
-            <span>API利用規約</span>
+            API利用規約
           </a>
           <a
             href="?view=terms&section=affiliate"
@@ -1663,10 +1619,9 @@ for (const offer of data.offers) {
               e.preventDefault();
               onNavigateView('terms', 'affiliate');
             }}
-            className={secondaryBtn}
+            className="hover:text-[#1d1d1f] hover:underline underline-offset-4"
           >
-            <Link2 className="h-3.5 w-3.5 text-[#0071e3]" />
-            <span>アフィリエイト仕様</span>
+            リンク出力仕様
           </a>
           <a
             href="?view=privacy&section=api"
@@ -1674,10 +1629,9 @@ for (const offer of data.offers) {
               e.preventDefault();
               onNavigateView('privacy', 'api');
             }}
-            className={secondaryBtn}
+            className="hover:text-[#1d1d1f] hover:underline underline-offset-4"
           >
-            <Shield className="h-3.5 w-3.5 text-[#6e6e73]" />
-            <span>APIログ・プライバシー</span>
+            プライバシー・ログ規約
           </a>
         </div>
       </div>
@@ -1686,7 +1640,7 @@ for (const offer of data.offers) {
        * 未ログイン時:
        * (0) 保存済み申請IDの自動ステータスバナー（localStorage に記録がある場合）
        * (1) 承認済みログインカード
-       * (2) 審査状況を確認する（コンパクト Liquid Glass カード）
+       * (2) 審査状況を確認するカード
        * (3) 新規API利用申請フォーム
        * ===================================================================== */}
       {!loading && !user && (
@@ -1702,50 +1656,42 @@ for (const offer of data.offers) {
             />
           )}
 
-          {/* 1. すでに承認済みの方：Cloudflare Access でログイン カード */}
+          {/* 1. すでに承認済みの方：Cloudflare Access でログイン */}
           <div className={`${cardCls} p-6 sm:p-8`}>
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
-                  <Lock className="h-3.5 w-3.5" />
-                  <span>Cloudflare Zero Trust Authentication</span>
-                </div>
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
+              <div className="space-y-1.5">
+                <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f]">
                   すでに承認済みの方：Cloudflare Access でログイン
                 </h1>
                 <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
-                  利用承認済みのメンバーおよび管理者の方は、ご登録のメールアドレスで Cloudflare Access 認証を通過すると、APIキーの発行・リンクモード切替・管理コンソールをご利用いただけます。
+                  利用承認済みのメンバーおよび管理者の方は、登録メールアドレスで Cloudflare Access 認証を通過すると、APIキーの発行・リンク出力設定・管理コンソールをご利用いただけます。
                 </p>
                 {httpStatus === 403 && portalState?.email && (
-                  <div className="mt-2 inline-flex items-center gap-2 rounded-2xl bg-[#ff9500]/12 px-3.5 py-2 text-xs font-medium text-[#b26200]">
-                    <ShieldAlert className="h-4 w-4 shrink-0" />
-                    <span>
-                      現在ログイン中の <strong>{portalState.email}</strong> は未承認です。下のフォームから利用申請を送信してください。
-                    </span>
+                  <div className="mt-3 rounded-lg border border-black/[0.1] bg-[#f5f5f7] px-3.5 py-2.5 text-xs text-[#1d1d1f]">
+                    現在ログイン中の <strong>{portalState.email}</strong> は未登録です。下のフォームから利用申請を送信してください。
                   </div>
                 )}
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
                 <a href={loginHref} className={primaryBtn}>
-                  <Lock className="h-4 w-4" />
                   <span>Cloudflare Access でログイン</span>
                 </a>
                 <button type="button" onClick={fetchPortalMe} className={secondaryBtn}>
-                  <RefreshCw className="h-3.5 w-3.5" />
+                  <RefreshCw strokeWidth={1.5} className="h-3.5 w-3.5" />
                   <span>再確認</span>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* 2. 審査状況を確認する（コンパクト Liquid Glass カード） */}
+          {/* 2. 審査状況を確認する */}
           <PublicApplicationStatusChecker
             prefillEmail={portalState?.email}
             loginHref={loginHref}
           />
 
-          {/* 3. 新規API利用申請フォーム（Liquid Glass + Turnstile） */}
+          {/* 3. 新規API利用申請フォーム */}
           <PublicApiApplicationForm
             prefillEmail={portalState?.email}
             onNavigateView={onNavigateView}
@@ -1763,52 +1709,49 @@ for (const offer of data.offers) {
        * ===================================================================== */}
       {(loading || user) && (
         <div className={`${cardCls} p-6 sm:p-8`}>
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
-                <Terminal className="h-3.5 w-3.5" />
-                <span>Apple Price Atlas Developer Platform · REST API v1</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f]">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+            <div className="space-y-1.5">
+              <p className="text-xs tracking-wide text-[#6e6e73]">Apple Price Atlas</p>
+              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f]">
                 開発者・メンバー管理コンソール
               </h1>
               <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
-                全製品カタログ・32項目詳細スペック・4キャリア実質価格・リアルタイム中古在庫・Apple認定整備済品データへ外部サイトからアクセスできる公開REST API（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs text-[#1d1d1f]">/api/v1/*</code>）の管理ポータルです。
+                製品カタログ・詳細スペック・キャリア実質価格・中古在庫・認定整備済品データへアクセスする公開REST API（/api/v1/*）の管理ポータルです。
               </p>
             </div>
 
-            <div className="shrink-0 rounded-2xl border border-black/[0.06] bg-[#f5f5f7]/80 p-4 lg:min-w-[320px]">
+            <div className="shrink-0 rounded-lg border border-black/[0.08] bg-[#f5f5f7]/70 p-4 lg:min-w-[300px]">
               {loading ? (
-                <div className="flex items-center gap-2.5 text-sm text-[#6e6e73]">
-                  <RefreshCw className="h-4 w-4 animate-spin text-[#0071e3]" />
-                  <span>Cloudflare Access 認証状態を確認中...</span>
+                <div className="flex items-center gap-2 text-xs text-[#6e6e73]">
+                  <RefreshCw strokeWidth={1.5} className="h-3.5 w-3.5 animate-spin" />
+                  <span>認証状態を確認中...</span>
                 </div>
               ) : (
                 user && (
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34c759]">
-                        <Lock className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1.5 text-xs text-[#6e6e73]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#1f7a3f]" />
                         <span>
                           {portalState?.authSource === 'cloudflare-access'
-                            ? 'Cloudflare Zero Trust 認証済'
+                            ? 'Cloudflare Access 認証済'
                             : '開発環境認証 (DEV_USER_EMAIL)'}
                         </span>
                       </span>
                       <RoleBadge role={user.role} />
                     </div>
-                    <div className="truncate text-sm font-bold text-[#1d1d1f]">{user.email}</div>
+                    <div className="truncate text-sm font-medium text-[#1d1d1f]">{user.email}</div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6e6e73] tabular-nums">
                       <span>
                         有効キー:{' '}
-                        <strong className="text-[#1d1d1f]">
+                        <strong className="font-medium text-[#1d1d1f]">
                           {activeMyKeys.length}
                           {maxActiveKeys != null ? ` / ${maxActiveKeys}` : '（無制限）'}
                         </strong>
                       </span>
                       <span>
                         累計リクエスト:{' '}
-                        <strong className="text-[#1d1d1f]">
+                        <strong className="font-medium text-[#1d1d1f]">
                           {totalMyRequests.toLocaleString()}
                         </strong>
                       </span>
@@ -1821,35 +1764,33 @@ for (const offer of data.offers) {
 
           {/* Sub-navigation Segmented Tabs */}
           {user && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
-              <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f5f5f7] p-1">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] pt-4">
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-black/[0.08] bg-[#f5f5f7] p-1">
                 <button
                   type="button"
                   onClick={() => selectConsoleSubTab('keys')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition ${
                     activeSubTab === 'keys'
-                      ? 'bg-white text-[#1d1d1f] shadow-sm'
+                      ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                       : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                   }`}
                 >
-                  <KeyRound className="h-4 w-4" />
-                  <span>APIキー管理 ({activeMyKeys.length})</span>
+                  APIキー管理 ({activeMyKeys.length})
                 </button>
 
                 {isStaff && (
                   <button
                     type="button"
                     onClick={() => selectConsoleSubTab('applications')}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition ${
                       activeSubTab === 'applications'
-                        ? 'bg-white text-[#1d1d1f] shadow-sm'
+                        ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                         : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                     }`}
                   >
-                    <Inbox className="h-4 w-4" />
                     <span>利用申請</span>
                     {appCounts.pending > 0 ? (
-                      <span className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#ff3b30] px-1.5 py-0.5 text-[11px] font-bold leading-none text-white tabular-nums">
+                      <span className="inline-flex min-w-[18px] items-center justify-center rounded bg-[#1d1d1f] px-1.5 py-0.5 text-[10px] font-medium leading-none text-white tabular-nums">
                         {appCounts.pending}
                       </span>
                     ) : (
@@ -1862,28 +1803,26 @@ for (const offer of data.offers) {
                   <button
                     type="button"
                     onClick={() => selectConsoleSubTab('members')}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
+                    className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition ${
                       activeSubTab === 'members'
-                        ? 'bg-white text-[#1d1d1f] shadow-sm'
+                        ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                         : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                     }`}
                   >
-                    <Users className="h-4 w-4" />
-                    <span>メンバー＆Access同期 ({portalState?.members?.length ?? 0})</span>
+                    メンバー・Access同期 ({portalState?.members?.length ?? 0})
                   </button>
                 )}
 
                 <button
                   type="button"
                   onClick={() => selectConsoleSubTab('docs')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition ${
                     activeSubTab === 'docs'
-                      ? 'bg-white text-[#1d1d1f] shadow-sm'
+                      ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                       : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                   }`}
                 >
-                  <Code2 className="h-4 w-4" />
-                  <span>APIリファレンス＆テスト実行</span>
+                  APIリファレンス・テスト
                 </button>
               </div>
 
@@ -1893,8 +1832,11 @@ for (const offer of data.offers) {
                 disabled={loading}
                 className={secondaryBtn}
               >
-                <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-                <span>最新の状態に更新</span>
+                <RefreshCw
+                  strokeWidth={1.5}
+                  className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
+                />
+                <span>更新</span>
               </button>
             </div>
           )}
@@ -1903,38 +1845,37 @@ for (const offer of data.offers) {
 
       {/* One-time Plaintext API Key Reveal Banner */}
       {revealedKey && (
-        <div className="liquid-glass rounded-3xl border-2 border-[#0071e3]/35 p-5 sm:p-6 shadow-[0_12px_36px_rgba(0,113,227,0.12)]">
+        <div className="rounded-xl border border-[#1d1d1f] bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#34c759]/15 px-3 py-0.5 text-xs font-bold text-[#248a3d]">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>APIキーを発行しました（今回限り平文表示）</span>
-              </div>
-              <h2 className="text-base sm:text-lg font-bold text-[#1d1d1f]">
+              <p className="text-xs font-medium text-[#6e6e73]">
+                APIキーを発行しました（今回限り平文表示）
+              </p>
+              <h2 className="text-base font-semibold text-[#1d1d1f]">
                 {revealedKey.name}{' '}
-                <span className="text-xs font-medium text-[#6e6e73]">
-                  （初期出力モード:{' '}
+                <span className="text-xs font-normal text-[#6e6e73]">
+                  （出力設定:{' '}
                   {revealedKey.linkMode === 'direct'
-                    ? '純粋な直リンク / raw'
-                    : '標準もしもアフィリエイト / default'}
+                    ? '直リンク / raw'
+                    : '標準出力 / default'}
                   ）
                 </span>
               </h2>
               <p className="text-xs text-[#6e6e73]">
-                セキュリティ保護のため、データベースには Web Crypto API による SHA-256 ハッシュ値のみが保存されています。画面を閉じると二度と平文キーを確認できないため、今すぐ安全な環境変数へ保存してください。
+                データベースには SHA-256 ハッシュ値のみが保存されます。この表示を閉じると平文キーは再確認できないため、安全な環境変数へ保存してください。
               </p>
             </div>
             <button
               type="button"
               onClick={() => setRevealedKey(null)}
-              className="rounded-full bg-black/[0.05] px-3 py-1 text-xs font-semibold text-[#6e6e73] hover:bg-black/[0.1] hover:text-[#1d1d1f]"
+              className={secondaryBtn}
             >
               閉じる
             </button>
           </div>
 
           <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-            <code className="flex-1 select-all overflow-x-auto rounded-2xl border border-black/10 bg-white px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-[#1d1d1f]">
+            <code className="flex-1 select-all overflow-x-auto rounded-lg border border-black/[0.12] bg-[#f5f5f7] px-3.5 py-2.5 font-mono text-xs sm:text-sm text-[#1d1d1f]">
               {revealedKey.rawKey}
             </code>
             <div className="flex shrink-0 items-center gap-2">
@@ -1944,9 +1885,9 @@ for (const offer of data.offers) {
                 className={primaryBtn}
               >
                 {copiedId === 'raw-key' ? (
-                  <Check className="h-4 w-4" />
+                  <Check strokeWidth={1.5} className="h-3.5 w-3.5" />
                 ) : (
-                  <Copy className="h-4 w-4" />
+                  <Copy strokeWidth={1.5} className="h-3.5 w-3.5" />
                 )}
                 <span>キーをコピー</span>
               </button>
@@ -1959,8 +1900,7 @@ for (const offer of data.offers) {
                 }}
                 className={secondaryBtn}
               >
-                <Play className="h-3.5 w-3.5 text-[#0071e3]" />
-                <span>今すぐ試す</span>
+                <span>テスト実行へ</span>
               </button>
             </div>
           </div>
@@ -1973,37 +1913,32 @@ for (const offer of data.offers) {
       {activeSubTab === 'keys' && user && (
         <div className="space-y-5">
           {/* Issue New Key Card */}
-          <div className={`${cardCls} p-5 sm:p-7`}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className={`${cardCls} p-6`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-black/[0.08] pb-4">
               <div>
-                <h2 className="text-lg font-bold text-[#1d1d1f]">新規APIキーの発行</h2>
+                <h2 className="text-base font-semibold text-[#1d1d1f]">新規APIキーの発行</h2>
                 <p className="mt-0.5 text-xs text-[#6e6e73]">
-                  利用先のサイト・用途ごとにキーを分けて発行し、アフィリエイト出力方式を個別に設定できます。
+                  利用先のサイト・用途ごとにキーを分けて発行し、リンク出力設定を個別に選択できます。
                 </p>
               </div>
-              {user.role === 'owner' ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
-                  <Zap className="h-3.5 w-3.5" />
-                  <span>オーナー特権: レート制限完全免除（無制限）</span>
-                </span>
-              ) : (
-                <span className="rounded-full bg-[#f5f5f7] px-3 py-1 text-xs font-semibold text-[#6e6e73] tabular-nums">
-                  レート上限: {portalState?.limits?.rateLimitPerMin ?? 60} req/分
-                </span>
-              )}
+              <span className="text-xs text-[#6e6e73] tabular-nums">
+                {user.role === 'owner'
+                  ? 'レート上限: 無制限（Owner）'
+                  : `レート上限: ${portalState?.limits?.rateLimitPerMin ?? 60} req/分`}
+              </span>
             </div>
 
             <form onSubmit={handleIssueKey} className="mt-5 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#1d1d1f]">
-                  キーの識別名 <span className="text-[#ff3b30]">*</span>
+                <label className="block text-xs font-medium text-[#1d1d1f]">
+                  キーの識別名 <span className="text-[#6e6e73]">*</span>
                 </label>
                 <input
                   type="text"
                   maxLength={80}
                   value={newKeyName}
                   onChange={(e) => setNewKeyName(e.target.value)}
-                  placeholder="例: azarin.me ブログ埋め込み用 / 価格比較バッチ用"
+                  placeholder="例: ブログ記事埋め込み用 / 価格比較バッチ用"
                   className={`mt-1.5 ${inputCls}`}
                   disabled={issuingKey || reachedKeyLimit}
                 />
@@ -2011,8 +1946,8 @@ for (const offer of data.offers) {
 
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="text-xs font-semibold text-[#1d1d1f]">
-                    既定のアフィリエイトURL出力モード（発行後も1クリックで変更可能）
+                  <label className="text-xs font-medium text-[#1d1d1f]">
+                    既定のリンク出力設定（発行後も切り替え可能）
                   </label>
                   <a
                     href="?view=terms&section=affiliate"
@@ -2020,9 +1955,9 @@ for (const offer of data.offers) {
                       e.preventDefault();
                       onNavigateView('terms', 'affiliate');
                     }}
-                    className="text-xs font-medium text-[#0071e3] hover:underline"
+                    className="text-xs text-[#6e6e73] underline underline-offset-4 hover:text-[#1d1d1f]"
                   >
-                    出力仕様の詳細規約を見る →
+                    出力仕様の詳細規約を見る
                   </a>
                 </div>
 
@@ -2030,44 +1965,44 @@ for (const offer of data.offers) {
                   <button
                     type="button"
                     onClick={() => setNewKeyLinkMode('default')}
-                    className={`rounded-2xl border p-4 text-left transition ${
+                    className={`rounded-lg border p-4 text-left transition ${
                       newKeyLinkMode === 'default'
-                        ? 'border-[#0071e3] bg-[#0071e3]/[0.05] ring-1 ring-[#0071e3]'
-                        : 'border-black/10 bg-[#f5f5f7]/60 hover:bg-[#f5f5f7]'
+                        ? 'border-[#1d1d1f] bg-[#f5f5f7]/60 ring-1 ring-[#1d1d1f]'
+                        : 'border-black/[0.08] bg-white hover:bg-[#f5f5f7]/50'
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-[#1d1d1f]">
-                        標準モード（default）
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-[#1d1d1f]">
+                        標準出力（default）
                       </span>
-                      <span className="rounded-full bg-[#0071e3]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0071e3]">
+                      <code className="rounded border border-black/[0.08] bg-[#f5f5f7] px-1.5 py-0.5 font-mono text-[11px] text-[#3a3a3c]">
                         affiliate=default
-                      </span>
+                      </code>
                     </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#6e6e73]">
-                      運営者のもしもアフィリエイトURL（<code className="text-[11px]">af.moshimo.com</code>）に変換済みのリンクを返します。変換処理なしでそのまま設置したい場合に最適です。
+                      運営者の計測リンク（af.moshimo.com）に変換済みのURLを返します。自前でのURL変換処理なしにそのまま設置できます。
                     </p>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setNewKeyLinkMode('direct')}
-                    className={`rounded-2xl border p-4 text-left transition ${
+                    className={`rounded-lg border p-4 text-left transition ${
                       newKeyLinkMode === 'direct'
-                        ? 'border-[#0071e3] bg-[#0071e3]/[0.05] ring-1 ring-[#0071e3]'
-                        : 'border-black/10 bg-[#f5f5f7]/60 hover:bg-[#f5f5f7]'
+                        ? 'border-[#1d1d1f] bg-[#f5f5f7]/60 ring-1 ring-[#1d1d1f]'
+                        : 'border-black/[0.08] bg-white hover:bg-[#f5f5f7]/50'
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-[#1d1d1f]">
-                        直リンクモード（direct / raw）
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-[#1d1d1f]">
+                        直リンク出力（direct / raw）
                       </span>
-                      <span className="rounded-full bg-[#34c759]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#248a3d]">
+                      <code className="rounded border border-black/[0.08] bg-[#f5f5f7] px-1.5 py-0.5 font-mono text-[11px] text-[#3a3a3c]">
                         affiliate=raw
-                      </span>
+                      </code>
                     </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#6e6e73]">
-                      自分のアフィリエイトを使う／付属しない場合。ラッパーを完全除去した純粋な正規化済み直リンク（楽天・Yahoo!・Amazon）を返します。
+                      中間ラッパーを除去した正規化済みの直リンク（楽天・Yahoo!・Amazon）を返します。独自のリンク変換を行う場合や直リンク表示に適しています。
                     </p>
                   </button>
                 </div>
@@ -2075,15 +2010,12 @@ for (const offer of data.offers) {
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 {reachedKeyLimit ? (
-                  <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#ff3b30]">
-                    <AlertCircle className="h-4 w-4" />
-                    <span>
-                      有効キーの上限（最大{maxActiveKeys}個）に達しています。既存キーを失効または再発行してください。
-                    </span>
+                  <p className="text-xs text-[#c9342b]">
+                    有効キーの上限（最大{maxActiveKeys}個）に達しています。既存キーを失効または再発行してください。
                   </p>
                 ) : (
                   <p className="text-xs text-[#6e6e73]">
-                    ※ リクエスト時に <code className="rounded bg-[#f5f5f7] px-1 py-0.5">?affiliate=default</code> または <code className="rounded bg-[#f5f5f7] px-1 py-0.5">?affiliate=raw</code> を付けると一時上書きも可能です。
+                    リクエスト時に ?affiliate=default または ?affiliate=raw クエリで一時上書きも可能です。
                   </p>
                 )}
 
@@ -2092,7 +2024,6 @@ for (const offer of data.offers) {
                   disabled={issuingKey || reachedKeyLimit || !newKeyName.trim()}
                   className={primaryBtn}
                 >
-                  <Plus className="h-4 w-4" />
                   <span>{issuingKey ? '発行中...' : 'APIキーを発行する'}</span>
                 </button>
               </div>
@@ -2100,39 +2031,37 @@ for (const offer of data.offers) {
           </div>
 
           {/* Active Keys List */}
-          <div className={`${cardCls} p-5 sm:p-7`}>
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-[#1d1d1f]">
-                有効なAPIキー一覧 ({activeMyKeys.length})
-              </h2>
-            </div>
+          <div className={`${cardCls} p-6`}>
+            <h2 className="text-base font-semibold text-[#1d1d1f]">
+              有効なAPIキー一覧 ({activeMyKeys.length})
+            </h2>
 
             {activeMyKeys.length === 0 ? (
-              <div className="mt-4 rounded-2xl border border-dashed border-black/10 bg-[#f5f5f7]/60 p-8 text-center text-sm text-[#6e6e73]">
-                有効なAPIキーはまだありません。上のフォームから最初のキーを発行してください。
+              <div className="mt-4 rounded-lg border border-black/[0.08] bg-[#f5f5f7]/50 p-8 text-center text-xs sm:text-sm text-[#6e6e73]">
+                有効なAPIキーはありません。上のフォームから発行してください。
               </div>
             ) : (
-              <div className="mt-4 divide-y divide-black/[0.06]">
+              <div className="mt-4 divide-y divide-black/[0.08] border-t border-black/[0.08]">
                 {activeMyKeys.map((k) => {
                   const busy = busyKeyId === k.id;
                   return (
                     <div
                       key={k.id}
-                      className="flex flex-col gap-4 py-4 first:pt-1 last:pb-1 lg:flex-row lg:items-center lg:justify-between"
+                      className="flex flex-col gap-4 py-4 last:pb-0 lg:flex-row lg:items-center lg:justify-between"
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm sm:text-base font-bold text-[#1d1d1f]">
+                          <span className="text-sm font-semibold text-[#1d1d1f]">
                             {k.name}
                           </span>
-                          <code className="rounded-lg bg-[#f5f5f7] px-2 py-0.5 font-mono text-xs text-[#3a3a3c]">
+                          <code className="rounded border border-black/[0.08] bg-[#f5f5f7] px-2 py-0.5 font-mono text-xs text-[#3a3a3c]">
                             {k.keyPrefix}
                           </code>
                         </div>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6e6e73] tabular-nums">
                           <span>
                             累計利用:{' '}
-                            <strong className="text-[#1d1d1f]">
+                            <strong className="font-medium text-[#1d1d1f]">
                               {k.requestCount.toLocaleString()}
                             </strong>{' '}
                             回
@@ -2144,29 +2073,29 @@ for (const offer of data.offers) {
 
                       <div className="flex flex-wrap items-center gap-2">
                         <div
-                          className="inline-flex rounded-full bg-[#f5f5f7] p-0.5 text-xs"
+                          className="inline-flex rounded-lg border border-black/[0.08] bg-[#f5f5f7] p-0.5 text-xs"
                           role="group"
-                          aria-label="アフィリエイトリンクモード切替"
+                          aria-label="リンク出力設定切替"
                         >
                           <button
                             type="button"
                             disabled={busy}
                             onClick={() => handleSwitchLinkMode(k, 'default')}
-                            className={`rounded-full px-3 py-1 font-semibold transition ${
+                            className={`rounded-md px-2.5 py-1 font-medium transition ${
                               k.linkMode === 'default'
-                                ? 'bg-white text-[#0071e3] shadow-sm'
+                                ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                                 : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                             }`}
                           >
-                            標準アフィリエイト
+                            標準出力
                           </button>
                           <button
                             type="button"
                             disabled={busy}
                             onClick={() => handleSwitchLinkMode(k, 'direct')}
-                            className={`rounded-full px-3 py-1 font-semibold transition ${
+                            className={`rounded-md px-2.5 py-1 font-medium transition ${
                               k.linkMode === 'direct'
-                                ? 'bg-white text-[#248a3d] shadow-sm'
+                                ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                                 : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                             }`}
                           >
@@ -2181,7 +2110,6 @@ for (const offer of data.offers) {
                           className={secondaryBtn}
                           title="古いキーを失効させて新しいキーを再発行します"
                         >
-                          <RotateCw className="h-3.5 w-3.5" />
                           <span>再発行</span>
                         </button>
 
@@ -2189,9 +2117,8 @@ for (const offer of data.offers) {
                           type="button"
                           disabled={busy}
                           onClick={() => handleRevokeKey(k, false)}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#ff3b30]/10 px-3.5 py-2 text-xs font-semibold text-[#ff3b30] transition hover:bg-[#ff3b30]/18 disabled:opacity-40"
+                          className={dangerBtn}
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
                           <span>失効</span>
                         </button>
                       </div>
@@ -2202,23 +2129,28 @@ for (const offer of data.offers) {
             )}
 
             {revokedMyKeys.length > 0 && (
-              <div className="mt-5 border-t border-black/[0.06] pt-4">
+              <div className="mt-5 border-t border-black/[0.08] pt-4">
                 <button
                   type="button"
                   onClick={() => setShowRevokedMine((v) => !v)}
-                  className="text-xs font-semibold text-[#6e6e73] hover:text-[#1d1d1f]"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f]"
                 >
-                  {showRevokedMine ? '▼' : '▶'} 失効済みのAPIキー履歴 ({revokedMyKeys.length})
+                  {showRevokedMine ? (
+                    <ChevronDown strokeWidth={1.5} className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+                  )}
+                  <span>失効済みのAPIキー履歴 ({revokedMyKeys.length})</span>
                 </button>
                 {showRevokedMine && (
                   <div className="mt-3 space-y-2">
                     {revokedMyKeys.map((rk) => (
                       <div
                         key={rk.id}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#f5f5f7]/70 px-4 py-2.5 text-xs text-[#6e6e73]"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black/[0.06] bg-[#f5f5f7]/60 px-3.5 py-2.5 text-xs text-[#6e6e73]"
                       >
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold line-through">{rk.name}</span>
+                          <span className="font-medium line-through">{rk.name}</span>
                           <code className="font-mono">{rk.keyPrefix}</code>
                           <span>({rk.requestCount.toLocaleString()} reqs)</span>
                           <span>失効: {formatDateTime(rk.revokedAt)}</span>
@@ -2226,7 +2158,7 @@ for (const offer of data.offers) {
                         <button
                           type="button"
                           onClick={() => handleRevokeKey(rk, true)}
-                          className="text-xs font-medium text-[#ff3b30] hover:underline"
+                          className="text-xs font-medium text-[#c9342b] hover:underline"
                         >
                           履歴削除
                         </button>
@@ -2245,34 +2177,34 @@ for (const offer of data.offers) {
        * ===================================================================== */}
       {activeSubTab === 'applications' && isStaff && user && (
         <div className="space-y-5">
-          <div className={`${cardCls} p-5 sm:p-7`}>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className={`${cardCls} p-6`}>
+            <div className="flex flex-col gap-4 border-b border-black/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-lg font-bold text-[#1d1d1f]">
+                <h2 className="text-base font-semibold text-[#1d1d1f]">
                   API利用申請の審査・承認管理
                 </h2>
                 <p className="mt-0.5 text-xs text-[#6e6e73]">
-                  ［承認（Accessへ追加）］を押すと、D1登録・Cloudflare Access 許可メール同期・承認通知メール自動送信・Discordメッセージ更新が一括で完了します。
+                  承認を実行すると、D1登録・Cloudflare Access 許可メール同期・承認通知メール送信・Discordステータス更新が一括で行われます。
                 </p>
               </div>
 
               {/* Filter Segmented Control */}
-              <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f5f5f7] p-1 text-xs">
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-black/[0.08] bg-[#f5f5f7] p-1 text-xs">
                 {(
                   [
                     { id: 'pending', label: `未審査 (${appCounts.pending})` },
                     { id: 'all', label: `すべて (${appCounts.total})` },
                     { id: 'approved', label: `承認済 (${appCounts.approved})` },
-                    { id: 'rejected', label: `却下済 (${appCounts.rejected})` },
+                    { id: 'rejected', label: `見送り (${appCounts.rejected})` },
                   ] as const
                 ).map((f) => (
                   <button
                     key={f.id}
                     type="button"
                     onClick={() => setAppFilter(f.id)}
-                    className={`rounded-full px-3 py-1 font-semibold transition ${
+                    className={`rounded-md px-2.5 py-1 font-medium transition ${
                       appFilter === f.id
-                        ? 'bg-white text-[#1d1d1f] shadow-sm'
+                        ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                         : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                     }`}
                   >
@@ -2284,12 +2216,10 @@ for (const offer of data.offers) {
 
             {lastSyncResult && (
               <div
-                className={`mt-4 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
+                className={`mt-4 rounded-lg border px-4 py-3 text-xs leading-relaxed ${
                   lastSyncResult.error
-                    ? 'border-[#ff3b30]/30 bg-[#ff3b30]/5 text-[#ff3b30]'
-                    : lastSyncResult.synced
-                      ? 'border-[#34c759]/30 bg-[#34c759]/10 text-[#1d1d1f]'
-                      : 'border-black/10 bg-[#f5f5f7] text-[#3a3a3c]'
+                    ? 'border-[#c9342b]/30 bg-[#c9342b]/[0.04] text-[#c9342b]'
+                    : 'border-black/[0.08] bg-[#f5f5f7] text-[#1d1d1f]'
                 }`}
               >
                 {lastSyncResult.error ? (
@@ -2307,28 +2237,26 @@ for (const offer of data.offers) {
 
             {lastEmailResult && (
               <div
-                className={`mt-2.5 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
-                  lastEmailResult.sent
-                    ? 'border-[#34c759]/30 bg-[#34c759]/10 text-[#1d1d1f]'
-                    : lastEmailResult.skipped
-                      ? 'border-black/10 bg-[#f5f5f7] text-[#3a3a3c]'
-                      : 'border-[#ff9500]/35 bg-[#ff9500]/10 text-[#b26200]'
+                className={`mt-2.5 rounded-lg border px-4 py-3 text-xs leading-relaxed ${
+                  lastEmailResult.sent || lastEmailResult.skipped
+                    ? 'border-black/[0.08] bg-[#f5f5f7] text-[#3a3a3c]'
+                    : 'border-[#c9342b]/30 bg-[#c9342b]/[0.04] text-[#c9342b]'
                 }`}
               >
                 {lastEmailResult.sent ? (
-                  <span>📧 承認通知メール送信済み（Resend API 経由で申請者へ案内メールを配信しました）</span>
+                  <span>承認通知メール送信済み（Resend API 経由で申請者へ配信しました）</span>
                 ) : lastEmailResult.skipped ? (
-                  <span>📭 {lastEmailResult.reason || 'メール送信スキップ（APIキー未設定）'}</span>
+                  <span>{lastEmailResult.reason || 'メール送信スキップ（APIキー未設定）'}</span>
                 ) : (
                   <span>
-                    ⚠️ 承認通知メール送信失敗（{lastEmailResult.error || '不明なエラー'}）※ D1登録および Access 同期は完了しています。
+                    承認通知メール送信失敗（{lastEmailResult.error || '不明なエラー'}）— D1登録および Access 同期は完了しています。
                   </span>
                 )}
               </div>
             )}
 
             {filteredApplications.length === 0 ? (
-              <div className="mt-5 rounded-2xl border border-dashed border-black/10 bg-[#f5f5f7]/60 p-10 text-center text-sm text-[#6e6e73]">
+              <div className="mt-5 rounded-lg border border-black/[0.08] bg-[#f5f5f7]/50 p-10 text-center text-xs sm:text-sm text-[#6e6e73]">
                 該当するAPI利用申請はありません。
               </div>
             ) : (
@@ -2340,20 +2268,20 @@ for (const offer of data.offers) {
                   return (
                     <div
                       key={app.id}
-                      className={`rounded-2xl border p-4 sm:p-5 transition ${
+                      className={`rounded-lg border p-4 sm:p-5 ${
                         app.status === 'pending'
-                          ? 'border-[#0071e3]/25 bg-white shadow-sm'
-                          : 'border-black/[0.06] bg-[#f5f5f7]/50'
+                          ? 'border-black/[0.14] bg-white'
+                          : 'border-black/[0.08] bg-[#f5f5f7]/50'
                       }`}
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <ApplicationStatusBadge status={app.status} />
-                            <span className="text-sm sm:text-base font-bold text-[#1d1d1f]">
+                            <span className="text-sm font-semibold text-[#1d1d1f]">
                               {app.applicantName}
                             </span>
-                            <code className="rounded-lg bg-[#f5f5f7] px-2 py-0.5 font-mono text-xs text-[#1d1d1f]">
+                            <code className="rounded border border-black/[0.08] bg-[#f5f5f7] px-2 py-0.5 font-mono text-xs text-[#1d1d1f]">
                               {app.email}
                             </code>
                           </div>
@@ -2367,13 +2295,13 @@ for (const offer of data.offers) {
                                   href={externalHref}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 font-semibold text-[#0071e3] hover:underline"
+                                  className="inline-flex items-center gap-1 font-medium text-[#1d1d1f] underline underline-offset-2 hover:text-[#6e6e73]"
                                 >
                                   <span>{app.websiteOrSns}</span>
-                                  <ExternalLink className="h-3 w-3" />
+                                  <ExternalLink strokeWidth={1.5} className="h-3 w-3" />
                                 </a>
                               ) : (
-                                <strong className="text-[#1d1d1f]">{app.websiteOrSns}</strong>
+                                <strong className="font-medium text-[#1d1d1f]">{app.websiteOrSns}</strong>
                               )}
                             </span>
                           </div>
@@ -2385,34 +2313,32 @@ for (const offer of data.offers) {
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleReviewApplication(app, 'approve')}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-[#34c759] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#2db84d] active:scale-[0.98] disabled:opacity-40"
+                              className={primaryBtn}
                             >
-                              <Check className="h-4 w-4" />
                               <span>{isBusy ? '処理中...' : '承認（Accessへ追加）'}</span>
                             </button>
                             <button
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleReviewApplication(app, 'reject')}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#ff3b30]/12 px-4 py-2 text-xs font-semibold text-[#ff3b30] transition hover:bg-[#ff3b30]/20 active:scale-[0.98] disabled:opacity-40"
+                              className={dangerBtn}
                             >
-                              <XCircle className="h-3.5 w-3.5" />
-                              <span>却下</span>
+                              <span>見送り</span>
                             </button>
                           </div>
                         )}
                       </div>
 
-                      <div className="mt-3 whitespace-pre-wrap rounded-xl border border-black/[0.05] bg-[#f5f5f7]/80 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed text-[#3a3a3c]">
+                      <div className="mt-3 whitespace-pre-wrap rounded-lg border border-black/[0.06] bg-[#f5f5f7]/70 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed text-[#3a3a3c]">
                         {app.purpose}
                       </div>
 
                       {app.status !== 'pending' && (
                         <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6e6e73]">
-                          <span>審査担当: {app.reviewedBy || '—'}</span>
-                          <span>審査日時: {formatDateTime(app.reviewedAt)}</span>
+                          <span>担当: {app.reviewedBy || '—'}</span>
+                          <span>処理日時: {formatDateTime(app.reviewedAt)}</span>
                           {app.rejectReason && (
-                            <span className="text-[#ff3b30]">却下理由: {app.rejectReason}</span>
+                            <span className="text-[#3a3a3c]">メモ: {app.rejectReason}</span>
                           )}
                         </div>
                       )}
@@ -2431,25 +2357,21 @@ for (const offer of data.offers) {
       {activeSubTab === 'members' && isStaff && user && (
         <div className="space-y-5">
           {/* Cloudflare Zero Trust Sync Status Card */}
-          <div className={`${cardCls} p-5 sm:p-7`}>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className={`${cardCls} p-6`}>
+            <div className="flex flex-col gap-4 border-b border-black/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-bold text-[#1d1d1f]">
-                    Cloudflare Zero Trust（Access）ポリシー自動同期
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-base font-semibold text-[#1d1d1f]">
+                    Cloudflare Zero Trust（Access）ポリシー同期
                   </h2>
-                  {portalState?.accessApiConfigured ? (
-                    <span className="rounded-full bg-[#34c759]/15 px-2.5 py-0.5 text-xs font-semibold text-[#248a3d]">
-                      API連携 有効
-                    </span>
-                  ) : (
-                    <span className="rounded-full bg-[#ff9500]/15 px-2.5 py-0.5 text-xs font-semibold text-[#b26200]">
-                      開発モード（D1のみ更新）
-                    </span>
-                  )}
+                  <span className="rounded-md border border-black/[0.08] bg-[#f5f5f7] px-2 py-0.5 text-[11px] font-medium text-[#6e6e73]">
+                    {portalState?.accessApiConfigured
+                      ? 'API連携 有効'
+                      : '開発モード（D1のみ更新）'}
+                  </span>
                 </div>
                 <p className="text-xs leading-relaxed text-[#6e6e73]">
-                  メンバーを追加・削除すると、D1 の <code className="rounded bg-[#f5f5f7] px-1 py-0.5">allowed_users</code> 更新と同時に Cloudflare Access API（App専用ポリシー・Reusable Policy 両対応）をリアルタイム更新します。
+                  メンバーを追加・削除すると、D1 の allowed_users 更新と同時に Cloudflare Access ポリシーを自動更新します。
                 </p>
               </div>
 
@@ -2458,9 +2380,12 @@ for (const offer of data.offers) {
                   type="button"
                   disabled={syncingAccess}
                   onClick={handleManualSyncAccess}
-                  className={primaryBtn}
+                  className={secondaryBtn}
                 >
-                  <RefreshCw className={`h-4 w-4 ${syncingAccess ? 'animate-spin' : ''}`} />
+                  <RefreshCw
+                    strokeWidth={1.5}
+                    className={`h-3.5 w-3.5 ${syncingAccess ? 'animate-spin' : ''}`}
+                  />
                   <span>{syncingAccess ? '同期中...' : 'Accessポリシーを手動再同期'}</span>
                 </button>
               )}
@@ -2468,12 +2393,10 @@ for (const offer of data.offers) {
 
             {lastSyncResult && (
               <div
-                className={`mt-4 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
+                className={`mt-4 rounded-lg border px-4 py-3 text-xs leading-relaxed ${
                   lastSyncResult.error
-                    ? 'border-[#ff3b30]/30 bg-[#ff3b30]/5 text-[#ff3b30]'
-                    : lastSyncResult.synced
-                      ? 'border-[#34c759]/30 bg-[#34c759]/10 text-[#1d1d1f]'
-                      : 'border-black/10 bg-[#f5f5f7] text-[#3a3a3c]'
+                    ? 'border-[#c9342b]/30 bg-[#c9342b]/[0.04] text-[#c9342b]'
+                    : 'border-black/[0.08] bg-[#f5f5f7] text-[#1d1d1f]'
                 }`}
               >
                 {lastSyncResult.error ? (
@@ -2494,11 +2417,11 @@ for (const offer of data.offers) {
             {/* Add Member Form */}
             <form
               onSubmit={handleAddMember}
-              className="mt-5 grid gap-3 rounded-2xl border border-black/[0.06] bg-[#f5f5f7]/60 p-4 sm:grid-cols-12"
+              className="mt-5 grid gap-3 rounded-lg border border-black/[0.08] bg-[#f5f5f7]/50 p-4 sm:grid-cols-12"
             >
               <div className="sm:col-span-4">
-                <label className="block text-xs font-semibold text-[#1d1d1f]">
-                  許可するメールアドレス <span className="text-[#ff3b30]">*</span>
+                <label className="block text-xs font-medium text-[#1d1d1f]">
+                  許可するメールアドレス <span className="text-[#6e6e73]">*</span>
                 </label>
                 <input
                   type="email"
@@ -2506,29 +2429,29 @@ for (const offer of data.offers) {
                   value={memberEmail}
                   onChange={(e) => setMemberEmail(e.target.value)}
                   placeholder="developer@example.com"
-                  className={`mt-1 bg-white ${inputCls}`}
+                  className={`mt-1 ${inputCls}`}
                 />
               </div>
 
               <div className="sm:col-span-3">
-                <label className="block text-xs font-semibold text-[#1d1d1f]">表示名</label>
+                <label className="block text-xs font-medium text-[#1d1d1f]">表示名</label>
                 <input
                   type="text"
                   maxLength={80}
                   value={memberDisplayName}
                   onChange={(e) => setMemberDisplayName(e.target.value)}
                   placeholder="例: 山田 太郎"
-                  className={`mt-1 bg-white ${inputCls}`}
+                  className={`mt-1 ${inputCls}`}
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#1d1d1f]">ロール</label>
+                <label className="block text-xs font-medium text-[#1d1d1f]">ロール</label>
                 <select
                   value={user.role === 'owner' ? memberRole : 'user'}
                   disabled={user.role !== 'owner'}
                   onChange={(e) => setMemberRole(e.target.value as 'user' | 'admin')}
-                  className={`mt-1 bg-white ${inputCls}`}
+                  className={`mt-1 ${inputCls}`}
                 >
                   <option value="user">user (60/m)</option>
                   {user.role === 'owner' && <option value="admin">admin (300/m)</option>}
@@ -2536,29 +2459,28 @@ for (const offer of data.offers) {
               </div>
 
               <div className="sm:col-span-3">
-                <label className="block text-xs font-semibold text-[#1d1d1f]">用途メモ</label>
+                <label className="block text-xs font-medium text-[#1d1d1f]">用途メモ</label>
                 <input
                   type="text"
                   maxLength={120}
                   value={memberNote}
                   onChange={(e) => setMemberNote(e.target.value)}
-                  placeholder="例: メディア提携・API利用"
-                  className={`mt-1 bg-white ${inputCls}`}
+                  placeholder="例: メディア提携"
+                  className={`mt-1 ${inputCls}`}
                 />
               </div>
 
               <div className="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-1">
                 <span className="text-xs text-[#6e6e73]">
                   {user.role === 'admin'
-                    ? '※ 管理者（admin）は一般ユーザー（user）のみ追加・削除できます。'
-                    : '※ 追加と同時に Cloudflare Access の許可メールリストへ自動反映されます。'}
+                    ? '管理者（admin）は一般ユーザー（user）のみ追加・削除できます。'
+                    : '追加と同時に Cloudflare Access の許可メールリストへ自動反映されます。'}
                 </span>
                 <button
                   type="submit"
                   disabled={addingMember || !memberEmail.trim()}
                   className={primaryBtn}
                 >
-                  <UserPlus className="h-4 w-4" />
                   <span>{addingMember ? '追加・同期中...' : 'メンバーを追加'}</span>
                 </button>
               </div>
@@ -2566,22 +2488,22 @@ for (const offer of data.offers) {
           </div>
 
           {/* Members Table */}
-          <div className={`${cardCls} p-5 sm:p-7`}>
-            <h2 className="text-lg font-bold text-[#1d1d1f]">
+          <div className={`${cardCls} p-6`}>
+            <h2 className="text-base font-semibold text-[#1d1d1f]">
               Access許可メンバー一覧 ({portalState?.members?.length ?? 0})
             </h2>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[680px] text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-black/[0.06] text-[#6e6e73]">
-                    <th className="py-2.5 pr-3 font-semibold">メールアドレス / 表示名</th>
-                    <th className="px-3 py-2.5 font-semibold">ロール</th>
-                    <th className="px-3 py-2.5 font-semibold">用途メモ</th>
-                    <th className="px-3 py-2.5 font-semibold tabular-nums">有効キー / 累計Req</th>
-                    <th className="pl-3 py-2.5 text-right font-semibold">操作</th>
+                  <tr className="border-b border-black/[0.08] text-xs text-[#6e6e73]">
+                    <th className="py-2.5 pr-3 font-medium">メールアドレス / 表示名</th>
+                    <th className="px-3 py-2.5 font-medium">ロール</th>
+                    <th className="px-3 py-2.5 font-medium">用途メモ</th>
+                    <th className="px-3 py-2.5 font-medium tabular-nums">有効キー / 累計Req</th>
+                    <th className="pl-3 py-2.5 text-right font-medium">操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/[0.06]">
+                <tbody className="divide-y divide-black/[0.08]">
                   {(portalState?.members ?? []).map((m) => {
                     const isRowOwner = m.role === 'owner' || Boolean(m.isOwnerBootstrap);
                     const canDelete =
@@ -2593,7 +2515,7 @@ for (const offer of data.offers) {
                     return (
                       <tr key={m.email}>
                         <td className="py-3 pr-3">
-                          <div className="font-bold text-[#1d1d1f]">{m.email}</div>
+                          <div className="font-medium text-[#1d1d1f]">{m.email}</div>
                           {m.displayName && (
                             <div className="text-xs text-[#6e6e73]">{m.displayName}</div>
                           )}
@@ -2606,7 +2528,7 @@ for (const offer of data.offers) {
                               onChange={(e) =>
                                 handleChangeMemberRole(m, e.target.value as 'admin' | 'user')
                               }
-                              className="rounded-full border border-black/10 bg-[#f5f5f7] px-3 py-1 text-xs font-semibold text-[#1d1d1f] outline-none focus:border-[#0071e3]"
+                              className="rounded-lg border border-black/[0.12] bg-white px-2.5 py-1 text-xs font-medium text-[#1d1d1f] outline-none focus:border-[#1d1d1f]"
                             >
                               <option value="user">User (60/m)</option>
                               <option value="admin">Admin (300/m)</option>
@@ -2617,8 +2539,11 @@ for (const offer of data.offers) {
                         </td>
                         <td className="px-3 py-3 text-xs text-[#6e6e73]">{m.note || '—'}</td>
                         <td className="px-3 py-3 text-xs tabular-nums text-[#3a3a3c]">
-                          <strong>{m.activeKeyCount}</strong> キー /{' '}
-                          <strong>{m.totalRequests.toLocaleString()}</strong> req
+                          <strong className="font-medium text-[#1d1d1f]">{m.activeKeyCount}</strong> キー /{' '}
+                          <strong className="font-medium text-[#1d1d1f]">
+                            {m.totalRequests.toLocaleString()}
+                          </strong>{' '}
+                          req
                         </td>
                         <td className="pl-3 py-3 text-right">
                           {canDelete ? (
@@ -2626,16 +2551,12 @@ for (const offer of data.offers) {
                               type="button"
                               disabled={rowBusy}
                               onClick={() => handleDeleteMember(m)}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#ff3b30]/10 px-3 py-1 text-xs font-semibold text-[#ff3b30] transition hover:bg-[#ff3b30]/20 disabled:opacity-40"
+                              className={dangerBtn}
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
                               <span>削除</span>
                             </button>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-xs text-[#86868b]">
-                              <Lock className="h-3 w-3" />
-                              <span>保護</span>
-                            </span>
+                            <span className="text-xs text-[#86868b]">保護</span>
                           )}
                         </td>
                       </tr>
@@ -2647,8 +2568,8 @@ for (const offer of data.offers) {
           </div>
 
           {/* All Users API Keys Supervision */}
-          <div className={`${cardCls} p-5 sm:p-7`}>
-            <h2 className="text-lg font-bold text-[#1d1d1f]">
+          <div className={`${cardCls} p-6`}>
+            <h2 className="text-base font-semibold text-[#1d1d1f]">
               {user.role === 'owner'
                 ? '全メンバーのAPIキー監視・強制失効管理'
                 : '一般ユーザーのAPIキー監視・失効管理'}
@@ -2660,15 +2581,15 @@ for (const offer of data.offers) {
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[700px] text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-black/[0.06] text-[#6e6e73]">
-                    <th className="py-2.5 pr-3 font-semibold">所有者 / キー識別名</th>
-                    <th className="px-3 py-2.5 font-semibold">プレフィックス</th>
-                    <th className="px-3 py-2.5 font-semibold">リンクモード</th>
-                    <th className="px-3 py-2.5 font-semibold tabular-nums">累計Req / 最終利用</th>
-                    <th className="pl-3 py-2.5 text-right font-semibold">状態・操作</th>
+                  <tr className="border-b border-black/[0.08] text-xs text-[#6e6e73]">
+                    <th className="py-2.5 pr-3 font-medium">所有者 / キー識別名</th>
+                    <th className="px-3 py-2.5 font-medium">プレフィックス</th>
+                    <th className="px-3 py-2.5 font-medium">リンク出力設定</th>
+                    <th className="px-3 py-2.5 font-medium tabular-nums">累計Req / 最終利用</th>
+                    <th className="pl-3 py-2.5 text-right font-medium">状態・操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/[0.06]">
+                <tbody className="divide-y divide-black/[0.08]">
                   {(portalState?.allKeys ?? []).map((ak) => {
                     const isRevoked = Boolean(ak.revokedAt);
                     const canRevoke =
@@ -2679,44 +2600,38 @@ for (const offer of data.offers) {
                           ak.ownerRole !== 'owner' &&
                           ak.ownerRole !== 'admin'));
                     return (
-                      <tr key={ak.id} className={isRevoked ? 'opacity-55' : ''}>
+                      <tr key={ak.id} className={isRevoked ? 'opacity-50' : ''}>
                         <td className="py-3 pr-3">
-                          <div className="font-bold text-[#1d1d1f]">{ak.name}</div>
+                          <div className="font-medium text-[#1d1d1f]">{ak.name}</div>
                           <div className="text-xs text-[#6e6e73]">{ak.userEmail}</div>
                         </td>
                         <td className="px-3 py-3 font-mono text-xs text-[#3a3a3c]">
                           {ak.keyPrefix}
                         </td>
                         <td className="px-3 py-3">
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                              ak.linkMode === 'direct'
-                                ? 'bg-[#34c759]/15 text-[#248a3d]'
-                                : 'bg-[#0071e3]/10 text-[#0071e3]'
-                            }`}
-                          >
-                            {ak.linkMode === 'direct' ? 'direct (raw)' : 'default (もしも)'}
+                          <span className="rounded border border-black/[0.08] bg-[#f5f5f7] px-2 py-0.5 font-mono text-[11px] text-[#3a3a3c]">
+                            {ak.linkMode === 'direct' ? 'direct (raw)' : 'default'}
                           </span>
                         </td>
                         <td className="px-3 py-3 text-xs tabular-nums text-[#3a3a3c]">
                           <div>
-                            <strong>{ak.requestCount.toLocaleString()}</strong> 回
+                            <strong className="font-medium text-[#1d1d1f]">
+                              {ak.requestCount.toLocaleString()}
+                            </strong>{' '}
+                            回
                           </div>
                           <div className="text-[#6e6e73]">{formatDateTime(ak.lastUsedAt)}</div>
                         </td>
                         <td className="pl-3 py-3 text-right">
                           {isRevoked ? (
-                            <span className="rounded-full bg-black/[0.06] px-2.5 py-0.5 text-xs font-medium text-[#6e6e73]">
-                              失効済
-                            </span>
+                            <span className="text-xs text-[#86868b]">失効済</span>
                           ) : canRevoke ? (
                             <button
                               type="button"
                               disabled={busyKeyId === ak.id}
                               onClick={() => handleRevokeKey(ak, false)}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#ff3b30]/10 px-3 py-1 text-xs font-semibold text-[#ff3b30] hover:bg-[#ff3b30]/20"
+                              className={dangerBtn}
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
                               <span>強制失効</span>
                             </button>
                           ) : (
@@ -2734,31 +2649,30 @@ for (const offer of data.offers) {
       )}
 
       {/* =====================================================================
-       * SUB-TAB 4: REST API v1 リファレンス＆インタラクティブ試用
+       * SUB-TAB 4: REST API v1 リファレンス＆テスト実行
        * ===================================================================== */}
       {(activeSubTab === 'docs' || (!loading && !user)) && (
         <div className="space-y-5">
-          {/* Interactive API Runner (ログイン中または既にキーを持っている場合) */}
-          <div className={`${cardCls} p-5 sm:p-7`}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          {/* Interactive API Runner */}
+          <div className={`${cardCls} p-6`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-black/[0.08] pb-4">
               <div>
-                <h2 className="text-lg font-bold text-[#1d1d1f]">
-                  ライブAPIテスター（ブラウザから即座に動作確認）
+                <h2 className="text-base font-semibold text-[#1d1d1f]">
+                  APIリクエスト テスト実行
                 </h2>
                 <p className="mt-0.5 text-xs text-[#6e6e73]">
-                  発行したAPIキーを使って実際の <code className="rounded bg-[#f5f5f7] px-1 py-0.5">/api/v1/*</code> レスポンス・レート制限ヘッダー・アフィリエイトURL変換結果を確認できます。
+                  発行したAPIキーで /api/v1/* エンドポイントのレスポンスとレート制限ヘッダーを確認できます。
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#34c759]/12 px-3 py-1 text-xs font-semibold text-[#248a3d]">
-                <Globe className="h-3.5 w-3.5" />
-                <span>CORS 完全開放 (Access-Control-Allow-Origin: *)</span>
+              <span className="font-mono text-xs text-[#6e6e73]">
+                Access-Control-Allow-Origin: *
               </span>
             </div>
 
             <form onSubmit={handleRunSandbox} className="mt-4 space-y-3">
               <div className="grid gap-3 sm:grid-cols-12">
                 <div className="sm:col-span-5">
-                  <label className="block text-xs font-semibold text-[#1d1d1f]">
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
                     APIキー（Authorization: Bearer）
                   </label>
                   <input
@@ -2770,7 +2684,7 @@ for (const offer of data.offers) {
                   />
                 </div>
                 <div className="sm:col-span-5">
-                  <label className="block text-xs font-semibold text-[#1d1d1f]">
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
                     リクエストパス・クエリ
                   </label>
                   <input
@@ -2781,7 +2695,7 @@ for (const offer of data.offers) {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#1d1d1f]">
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
                     ?affiliate=
                   </label>
                   <select
@@ -2792,29 +2706,29 @@ for (const offer of data.offers) {
                     className={`mt-1 ${inputCls}`}
                   >
                     <option value="">キー設定に従う</option>
-                    <option value="default">default (もしも)</option>
+                    <option value="default">default</option>
                     <option value="raw">raw (直リンク)</option>
                   </select>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-xs text-[#6e6e73]">プリセット:</span>
                   {[
                     { label: 'iPhone一覧', path: '/api/v1/products?category=iphone&limit=3' },
-                    { label: 'iPhone 16 完全詳細', path: '/api/v1/products/iphone-16' },
+                    { label: 'iPhone 16 詳細', path: '/api/v1/products/iphone-16' },
                     {
-                      label: '中古在庫ランキング',
+                      label: '中古在庫リスト',
                       path: '/api/v1/used-price?id=iphone-16&storage=128GB',
                     },
-                    { label: 'Apple認定整備済品', path: '/api/v1/refurbished?category=mac' },
+                    { label: '認定整備済品', path: '/api/v1/refurbished?category=mac' },
                   ].map((preset) => (
                     <button
                       key={preset.path}
                       type="button"
                       onClick={() => setSandboxEndpoint(preset.path)}
-                      className="rounded-full bg-[#f5f5f7] px-2.5 py-1 text-xs font-medium text-[#1d1d1f] hover:bg-[#e8e8ed]"
+                      className="rounded-lg border border-black/[0.08] bg-[#f5f5f7] px-2.5 py-1 text-xs font-medium text-[#1d1d1f] transition hover:bg-[#ebebf0]"
                     >
                       {preset.label}
                     </button>
@@ -2822,29 +2736,22 @@ for (const offer of data.offers) {
                 </div>
 
                 <button type="submit" disabled={sandboxRunning} className={primaryBtn}>
-                  <Play className="h-4 w-4" />
                   <span>{sandboxRunning ? '取得中...' : 'GET リクエスト実行'}</span>
                 </button>
               </div>
             </form>
 
             {sandboxResult && (
-              <div className="mt-4 space-y-2 rounded-2xl border border-black/[0.08] bg-[#1d1d1f] p-4 text-xs text-white">
+              <div className="mt-4 space-y-2 rounded-lg border border-black/[0.12] bg-[#1d1d1f] p-4 text-xs text-white">
                 <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-2.5 font-mono">
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 font-bold ${
-                      sandboxResult.status >= 200 && sandboxResult.status < 300
-                        ? 'bg-[#34c759] text-black'
-                        : 'bg-[#ff453a] text-white'
-                    }`}
-                  >
+                  <span className="rounded bg-white/15 px-2 py-0.5 font-medium text-white">
                     HTTP {sandboxResult.status || 'ERR'}
                   </span>
                   <span className="text-white/60">{sandboxResult.elapsedMs} ms</span>
                   {Object.entries(sandboxResult.headers).map(([hk, hv]) => (
                     <span
                       key={hk}
-                      className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-white/90"
+                      className="rounded bg-white/10 px-2 py-0.5 text-[11px] text-white/85"
                     >
                       {hk}: {hv}
                     </span>
@@ -2858,74 +2765,73 @@ for (const offer of data.offers) {
           </div>
 
           {/* Endpoint Reference */}
-          <div className={`${cardCls} p-5 sm:p-7 space-y-4`}>
-            <h2 className="text-lg font-bold text-[#1d1d1f]">エンドポイント一覧（/api/v1/*）</h2>
-            <p className="text-xs sm:text-sm text-[#6e6e73]">
-              すべてのリクエストに <code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs text-[#1d1d1f]">Authorization: Bearer &lt;API_KEY&gt;</code> または <code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs text-[#1d1d1f]">X-API-Key: &lt;API_KEY&gt;</code> ヘッダーを付与してください。
-            </p>
+          <div className={`${cardCls} p-6 space-y-4`}>
+            <div className="border-b border-black/[0.08] pb-3">
+              <h2 className="text-base font-semibold text-[#1d1d1f]">エンドポイント一覧（/api/v1/*）</h2>
+              <p className="mt-1 text-xs text-[#6e6e73]">
+                すべてのリクエストに <code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 font-mono text-[11px] text-[#1d1d1f]">Authorization: Bearer &lt;API_KEY&gt;</code> または <code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 font-mono text-[11px] text-[#1d1d1f]">X-API-Key: &lt;API_KEY&gt;</code> ヘッダーを付与してください。
+              </p>
+            </div>
 
-            <div className="grid gap-3">
+            <div className="divide-y divide-black/[0.08]">
               {API_ENDPOINTS_DOC.map((ep) => (
-                <div
-                  key={ep.path}
-                  className="rounded-2xl border border-black/[0.06] bg-[#f5f5f7]/60 p-4 space-y-1.5"
-                >
+                <div key={ep.path} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[#0071e3] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                    <span className="rounded border border-black/[0.12] bg-[#f5f5f7] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1d1d1f]">
                       {ep.method}
                     </span>
-                    <code className="font-mono text-sm font-bold text-[#1d1d1f]">{ep.path}</code>
-                    <span className="text-xs font-semibold text-[#3a3a3c]">— {ep.summary}</span>
+                    <code className="font-mono text-sm font-semibold text-[#1d1d1f]">{ep.path}</code>
+                    <span className="text-xs text-[#6e6e73]">— {ep.summary}</span>
                   </div>
-                  <div className="font-mono text-xs text-[#0071e3]">{ep.params}</div>
-                  <p className="text-xs leading-relaxed text-[#6e6e73]">{ep.desc}</p>
+                  <div className="font-mono text-xs text-[#6e6e73]">{ep.params}</div>
+                  <p className="text-xs leading-relaxed text-[#3a3a3c]">{ep.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Code Samples */}
-          <div className={`${cardCls} p-5 sm:p-7 space-y-5`}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-[#1d1d1f]">実装サンプルコード</h2>
+          <div className={`${cardCls} p-6 space-y-5`}>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] pb-3">
+              <h2 className="text-base font-semibold text-[#1d1d1f]">実装サンプルコード</h2>
               <a
                 href="?view=terms&section=affiliate"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigateView('terms', 'affiliate');
                 }}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0071e3] hover:underline"
+                className="inline-flex items-center gap-1 text-xs text-[#6e6e73] underline underline-offset-4 hover:text-[#1d1d1f]"
               >
-                <span>アフィリエイトリンク変換の規約を確認</span>
-                <ExternalLink className="h-3.5 w-3.5" />
+                <span>リンク出力仕様の規約を確認</span>
+                <ExternalLink strokeWidth={1.5} className="h-3 w-3" />
               </a>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#1d1d1f]">cURL での呼び出し例</span>
+                <span className="text-xs font-medium text-[#1d1d1f]">cURL</span>
                 <button
                   type="button"
                   onClick={() => handleCopy('curl', curlSnippet, 'cURLコマンドをコピーしました')}
                   className={secondaryBtn}
                 >
                   {copiedId === 'curl' ? (
-                    <Check className="h-3.5 w-3.5" />
+                    <Check strokeWidth={1.5} className="h-3.5 w-3.5" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5" />
+                    <Copy strokeWidth={1.5} className="h-3.5 w-3.5" />
                   )}
                   <span>コピー</span>
                 </button>
               </div>
-              <pre className="overflow-x-auto rounded-2xl bg-[#1d1d1f] p-4 font-mono text-xs leading-relaxed text-[#f5f5f7]">
+              <pre className="overflow-x-auto rounded-lg bg-[#1d1d1f] p-4 font-mono text-xs leading-relaxed text-[#f5f5f7]">
                 {curlSnippet}
               </pre>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#1d1d1f]">
-                  JavaScript / TypeScript（fetch・直リンク取得＆独自アフィリエイト変換用）
+                <span className="text-xs font-medium text-[#1d1d1f]">
+                  JavaScript / TypeScript (fetch)
                 </span>
                 <button
                   type="button"
@@ -2933,14 +2839,14 @@ for (const offer of data.offers) {
                   className={secondaryBtn}
                 >
                   {copiedId === 'js' ? (
-                    <Check className="h-3.5 w-3.5" />
+                    <Check strokeWidth={1.5} className="h-3.5 w-3.5" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5" />
+                    <Copy strokeWidth={1.5} className="h-3.5 w-3.5" />
                   )}
                   <span>コピー</span>
                 </button>
               </div>
-              <pre className="overflow-x-auto rounded-2xl bg-[#1d1d1f] p-4 font-mono text-xs leading-relaxed text-[#f5f5f7]">
+              <pre className="overflow-x-auto rounded-lg bg-[#1d1d1f] p-4 font-mono text-xs leading-relaxed text-[#f5f5f7]">
                 {jsFetchSnippet}
               </pre>
             </div>
