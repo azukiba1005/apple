@@ -3,7 +3,7 @@
     "title": "AirPods 全世代 日本 Apple Store 価格履歴 & キャリア価格マスター (2016〜2026)",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-11-04",
+    "updatedAt": "2026-12-05",
     "familyCount": 13,
     "notes": "watch-airpods.json: 日本 Apple Store 税込価格。Apple Watch はアルミニウムケース (初代は Sport) の最廉価構成を基準。2021-03 以前の税別表示価格は税込換算 (1円未満切り捨て) し note に税別価格を記載。出典は検索結果のリダイレクト URL しか得られなかったものはドメイン名と記事概要で記載。"
   },
@@ -126,6 +126,15 @@
               "confidence": "medium",
               "source": "apple.com/jp / kakaku.com / ascii.jp (AirPods Max 2 89,800円, 2026年4月上旬発売) / lifehacker.com (USD)",
               "note": "2026-07-18 の値上げでは据え置き"
+            },
+            {
+              "confidence": "medium",
+              "date": "2026-12-01",
+              "event": "(PRODUCT)RED発売",
+              "jpy": 89800,
+              "note": "シルバーをベースに赤のアクセント。通常版と同価格",
+              "source": "watch.impress.co.jp 2026-12-01 (AirPods Max 2 (RED) は89,800円から) / apple.com/jp/newsroom 2026-11-30",
+              "taxRate": 0.1
             }
           ],
           "carrierPricing": {
@@ -217,6 +226,23 @@
               "returnProgram": null
             }
           }
+        },
+        {
+          "storage": "-",
+          "connectivity": "-",
+          "history": [
+            {
+              "confidence": "medium",
+              "date": "2026-12-01",
+              "event": "(PRODUCT)RED発売",
+              "jpy": 45800,
+              "note": "通常版の現行価格42,800円との差はリストストラップ同梱分とみられる。USD価格は未確認のため未記載",
+              "source": "watch.impress.co.jp 2026-12-01 (AirPods Pro 3 (RED) は45,800円から) / apple.com/jp/newsroom 2026-11-30",
+              "taxRate": 0.1
+            }
+          ],
+          "carrierPricing": null,
+          "note": "(PRODUCT)RED（充電ケース背面に (RED) 刻印、リストストラップ (RED) 付属）"
         }
       ]
     },

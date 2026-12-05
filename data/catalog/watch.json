@@ -3,7 +3,7 @@
     "title": "Apple Watch 全世代 日本 Apple Store 価格履歴 & キャリア価格マスター (2015〜2026)",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-11-04",
+    "updatedAt": "2026-12-05",
     "familyCount": 20,
     "notes": "watch-airpods.json: 日本 Apple Store 税込価格。Apple Watch はアルミニウムケース (初代は Sport) の最廉価構成を基準。2021-03 以前の税別表示価格は税込換算 (1円未満切り捨て) し note に税別価格を記載。出典は検索結果のリダイレクト URL しか得られなかったものはドメイン名と記事概要で記載。"
   },
@@ -178,6 +178,60 @@
               }
             }
           }
+        },
+        {
+          "size": "42mm",
+          "storage": "-",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "confidence": "medium",
+              "date": "2026-09-18",
+              "event": "発売時",
+              "jpy": 125800,
+              "note": "バンドにより価格が変わる開始価格。USD価格は未確認のため未記載",
+              "source": "tokeitan.net (Apple公式価格を2026-11-20確認：Series 12 チタニウム 42mm GPS+Cellular 125,800円〜)",
+              "taxRate": 0.1
+            },
+            {
+              "confidence": "medium",
+              "date": "2026-12-01",
+              "event": "(PRODUCT)RED発売",
+              "jpy": 125800,
+              "note": "通常チタニウム版と同価格",
+              "source": "watch.impress.co.jp 2026-12-01 / apple.com/jp/newsroom 2026-11-30",
+              "taxRate": 0.1
+            }
+          ],
+          "carrierPricing": null,
+          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）"
+        },
+        {
+          "size": "46mm",
+          "storage": "-",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "confidence": "medium",
+              "date": "2026-09-18",
+              "event": "発売時",
+              "jpy": 134800,
+              "note": "バンドにより価格が変わる開始価格。USD価格は未確認のため未記載",
+              "source": "tokeitan.net (Apple公式価格を2026-11-20確認：Series 12 チタニウム 46mm GPS+Cellular 134,800円〜)",
+              "taxRate": 0.1
+            },
+            {
+              "confidence": "medium",
+              "date": "2026-12-01",
+              "event": "(PRODUCT)RED発売",
+              "jpy": 134800,
+              "note": "通常チタニウム版と同価格",
+              "source": "watch.impress.co.jp 2026-12-01 / apple.com/jp/newsroom 2026-11-30",
+              "taxRate": 0.1
+            }
+          ],
+          "carrierPricing": null,
+          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）"
         }
       ]
     },
