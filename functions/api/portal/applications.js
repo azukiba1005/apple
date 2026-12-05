@@ -135,6 +135,7 @@ export async function onRequestPost(context) {
     alreadyProcessed: result.alreadyProcessed,
     application: result.application,
     accessSync: result.accessSync,
+    emailDelivery: result.emailDelivery,
     discordSync: result.discordSync,
   });
 }

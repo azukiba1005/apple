@@ -15,10 +15,12 @@ import {
   KeyRound,
   Link2,
   Lock,
+  Mail,
   Play,
   Plus,
   RefreshCw,
   RotateCw,
+  Search,
   Send,
   Shield,
   ShieldAlert,
@@ -28,6 +30,7 @@ import {
   Trash2,
   UserPlus,
   Users,
+  X,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -144,6 +147,80 @@ interface AccessSyncStatus {
   policyName?: string;
   policyMode?: string;
   syncedAt?: string;
+}
+
+interface EmailDeliveryStatus {
+  sent: boolean;
+  skipped?: boolean;
+  reason?: string;
+  error?: string;
+  emailId?: string | null;
+}
+
+type PublicCheckStatus = 'approved' | 'pending' | 'rejected' | 'not_found';
+
+interface PublicApplicationStatusPayload {
+  status: PublicCheckStatus;
+  appliedDate: string | null;
+  message: string;
+}
+
+interface SavedLocalApplication {
+  applicationId: string;
+  submittedAt: string;
+}
+
+const LS_SAVED_APPLICATION_KEY = 'apple-price-atlas:api-application:v1';
+
+function readSavedApplicationFromStorage(): SavedLocalApplication | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(LS_SAVED_APPLICATION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed.applicationId === 'string' &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        parsed.applicationId.trim(),
+      )
+    ) {
+      return {
+        applicationId: parsed.applicationId.trim(),
+        submittedAt:
+          typeof parsed.submittedAt === 'string' ? parsed.submittedAt : new Date().toISOString(),
+      };
+    }
+  } catch {
+    /* ignore storage errors */
+  }
+  return null;
+}
+
+function writeSavedApplicationToStorage(applicationId: string): SavedLocalApplication | null {
+  const cleanId = String(applicationId ?? '').trim();
+  if (!cleanId) return null;
+  const record: SavedLocalApplication = {
+    applicationId: cleanId,
+    submittedAt: new Date().toISOString(),
+  };
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(LS_SAVED_APPLICATION_KEY, JSON.stringify(record));
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+  return record;
+}
+
+function clearSavedApplicationFromStorage(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(LS_SAVED_APPLICATION_KEY);
+  } catch {
+    /* ignore storage errors */
+  }
 }
 
 interface DevelopersViewProps {
@@ -353,16 +430,321 @@ function readInitialRequestedSubTab(): ConsoleSubTab | null {
 }
 
 /* ============================================================================
+ * 未ログイン訪問者向け：審査ステータスバッジカード ＆ ステータス確認セクション
+ * ============================================================================ */
+
+function PublicStatusResultCard({
+  result,
+  loginHref,
+}: {
+  result: PublicApplicationStatusPayload;
+  loginHref: string;
+}) {
+  if (result.status === 'approved') {
+    return (
+      <div className="rounded-2xl border border-[#34c759]/30 bg-[#34c759]/[0.08] p-4 sm:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#34c759]/20 px-2.5 py-0.5 text-xs font-bold text-[#248a3d]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                <span>承認済み</span>
+              </span>
+              {result.appliedDate && (
+                <span className="text-xs text-[#6e6e73] tabular-nums">
+                  申請日: {result.appliedDate}
+                </span>
+              )}
+            </div>
+            <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#1d1d1f]">
+              {result.message ||
+                '承認されています！上の「Cloudflare Access でログイン」ボタンから申請メールアドレスでログインし、APIキーを発行できます。'}
+            </p>
+          </div>
+          <a href={loginHref} className={`${primaryBtn} shrink-0`}>
+            <Lock className="h-4 w-4" />
+            <span>Cloudflare Access でログイン</span>
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  if (result.status === 'pending') {
+    return (
+      <div className="rounded-2xl border border-[#ff9500]/30 bg-[#ff9500]/[0.08] p-4 sm:p-5">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#ff9500]/20 px-2.5 py-0.5 text-xs font-bold text-[#b26200]">
+              <Clock className="h-3.5 w-3.5" />
+              <span>審査中</span>
+            </span>
+            {result.appliedDate && (
+              <span className="text-xs text-[#6e6e73] tabular-nums">
+                申請日: {result.appliedDate}
+              </span>
+            )}
+          </div>
+          <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#1d1d1f]">
+            {result.message ||
+              '現在審査中です。承認されるとメールが届き、そのままログインできるようになります。'}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (result.status === 'rejected') {
+    return (
+      <div className="rounded-2xl border border-black/10 bg-[#f5f5f7] p-4 sm:p-5">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.08] px-2.5 py-0.5 text-xs font-semibold text-[#6e6e73]">
+              <span>審査結果</span>
+            </span>
+            {result.appliedDate && (
+              <span className="text-xs text-[#6e6e73] tabular-nums">
+                申請日: {result.appliedDate}
+              </span>
+            )}
+          </div>
+          <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#3a3a3c]">
+            {result.message || '誠に恐れ入りますが、今回の申請は見送りとなりました。'}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-2xl border border-black/10 bg-white/85 p-4 sm:p-5">
+      <div className="space-y-1.5">
+        <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.06] px-2.5 py-0.5 text-xs font-semibold text-[#6e6e73]">
+          <span>該当なし</span>
+        </span>
+        <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#3a3a3c]">
+          {result.message ||
+            '該当するメールアドレスの申請が見つかりませんでした。下のフォームから新規申請を行えます。'}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function SavedApplicationAutoBanner({
+  savedApp,
+  loginHref,
+  onClear,
+}: {
+  savedApp: SavedLocalApplication;
+  loginHref: string;
+  onClear: () => void;
+}) {
+  const [checking, setChecking] = useState(true);
+  const [statusResult, setStatusResult] = useState<PublicApplicationStatusPayload | null>(null);
+  const [checkError, setCheckError] = useState<string | null>(null);
+
+  const fetchSavedStatus = useCallback(async () => {
+    setChecking(true);
+    setCheckError(null);
+    try {
+      const res = await fetch('/api/application-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ applicationId: savedApp.applicationId }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        setCheckError(data?.error || '審査状況の取得に失敗しました。');
+        return;
+      }
+      if (data?.status === 'not_found') {
+        onClear();
+        return;
+      }
+      setStatusResult({
+        status: data.status,
+        appliedDate: data.appliedDate ?? null,
+        message: data.message || '',
+      });
+    } catch {
+      setCheckError('通信エラーのため審査状況を取得できませんでした。');
+    } finally {
+      setChecking(false);
+    }
+  }, [savedApp.applicationId, onClear]);
+
+  useEffect(() => {
+    fetchSavedStatus();
+  }, [fetchSavedStatus]);
+
+  return (
+    <div className="liquid-glass rounded-3xl p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
+          <Mail className="h-3.5 w-3.5" />
+          <span>このブラウザからの申請ステータス</span>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={fetchSavedStatus}
+            disabled={checking}
+            className={secondaryBtn}
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
+            <span>最新の状態に更新</span>
+          </button>
+          <button
+            type="button"
+            onClick={onClear}
+            className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#6e6e73] transition hover:bg-black/[0.1] hover:text-[#1d1d1f]"
+            title="このブラウザに保存された申請IDの表示を解除します"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>表示を解除</span>
+          </button>
+        </div>
+      </div>
+
+      {checking && !statusResult ? (
+        <div className="flex items-center gap-2 rounded-2xl bg-white/75 px-4 py-3 text-xs sm:text-sm text-[#6e6e73]">
+          <RefreshCw className="h-4 w-4 animate-spin text-[#0071e3]" />
+          <span>最新の審査ステータスを確認しています...</span>
+        </div>
+      ) : checkError ? (
+        <div className="flex items-center gap-2 rounded-2xl border border-[#ff3b30]/25 bg-[#ff3b30]/[0.06] px-4 py-3 text-xs sm:text-sm text-[#d70015]">
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{checkError}</span>
+        </div>
+      ) : (
+        statusResult && <PublicStatusResultCard result={statusResult} loginHref={loginHref} />
+      )}
+    </div>
+  );
+}
+
+function PublicApplicationStatusChecker({
+  prefillEmail,
+  loginHref,
+}: {
+  prefillEmail?: string | null;
+  loginHref: string;
+}) {
+  const [queryEmail, setQueryEmail] = useState(prefillEmail || '');
+  const [checking, setChecking] = useState(false);
+  const [result, setResult] = useState<PublicApplicationStatusPayload | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (prefillEmail && !queryEmail) {
+      setQueryEmail(prefillEmail);
+    }
+  }, [prefillEmail, queryEmail]);
+
+  const handleCheck = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = queryEmail.trim().toLowerCase();
+    if (!trimmed) return;
+
+    setChecking(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch('/api/application-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmed }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        setResult(null);
+        setErrorMsg(data?.error || '審査状況の確認に失敗しました。時間をおいて再度お試しください。');
+        return;
+      }
+      setResult({
+        status: data.status,
+        appliedDate: data.appliedDate ?? null,
+        message: data.message || '',
+      });
+    } catch {
+      setResult(null);
+      setErrorMsg('通信エラーが発生しました。時間をおいて再度お試しください。');
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  return (
+    <div className="liquid-glass rounded-3xl p-5 sm:p-7">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.05] px-2.5 py-0.5 text-xs font-semibold text-[#3a3a3c]">
+            <Search className="h-3.5 w-3.5 text-[#0071e3]" />
+            <span>Application Status Check</span>
+          </div>
+          <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#1d1d1f]">
+            審査状況を確認する
+          </h2>
+          <p className="text-xs leading-relaxed text-[#6e6e73]">
+            申請済みのメールアドレスを入力すると、現在の審査ステータス（承認済み・審査中）をすぐに確認できます。
+          </p>
+        </div>
+
+        <form
+          onSubmit={handleCheck}
+          className="flex w-full flex-col gap-2 sm:flex-row sm:items-center lg:max-w-md"
+        >
+          <input
+            type="email"
+            required
+            maxLength={254}
+            value={queryEmail}
+            onChange={(e) => setQueryEmail(e.target.value)}
+            placeholder="申請したメールアドレスを入力"
+            className={`bg-white/90 ${inputCls}`}
+            disabled={checking}
+          />
+          <button
+            type="submit"
+            disabled={checking || !queryEmail.trim()}
+            className={`${primaryBtn} shrink-0`}
+          >
+            <Search className="h-4 w-4" />
+            <span>{checking ? '確認中...' : '確認する'}</span>
+          </button>
+        </form>
+      </div>
+
+      {errorMsg && (
+        <div className="mt-4 flex items-start gap-2 rounded-2xl border border-[#ff3b30]/25 bg-[#ff3b30]/[0.06] px-4 py-3 text-xs sm:text-sm font-medium text-[#d70015]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
+      {result && (
+        <div className="mt-4">
+          <PublicStatusResultCard result={result} loginHref={loginHref} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
  * 未ログイン訪問者向け：新規API利用申請フォーム（Cloudflare Turnstile 保護付き）
  * ============================================================================ */
 
 function PublicApiApplicationForm({
   prefillEmail,
   onNavigateView,
+  onApplicationSubmitted,
   toast,
 }: {
   prefillEmail?: string | null;
   onNavigateView: DevelopersViewProps['onNavigateView'];
+  onApplicationSubmitted?: (applicationId: string) => void;
   toast: (msg: string) => void;
 }) {
   const [email, setEmail] = useState(prefillEmail || '');
@@ -492,6 +874,10 @@ function PublicApiApplicationForm({
         return;
       }
 
+      if (typeof data?.applicationId === 'string' && data.applicationId.trim()) {
+        writeSavedApplicationToStorage(data.applicationId);
+        onApplicationSubmitted?.(data.applicationId.trim());
+      }
       setSubmittedEmail(email.trim().toLowerCase());
       toast('API利用申請を受け付けました');
     } catch {
@@ -513,10 +899,10 @@ function PublicApiApplicationForm({
             申請を受け付けました
           </h2>
           <p className="text-sm leading-relaxed text-[#3a3a3c]">
-            申請を受け付けました。審査完了後、ご登録のメールアドレス（<strong className="font-semibold text-[#1d1d1f]">{submittedEmail}</strong>）で Cloudflare Access からログイン可能になります。
+            申請を受け付けました。審査完了後、ご登録のメールアドレス（<strong className="font-semibold text-[#1d1d1f]">{submittedEmail}</strong>）宛に承認完了メールが届き、Cloudflare Access からそのままログイン可能になります。
           </p>
           <p className="text-xs leading-relaxed text-[#6e6e73]">
-            ログイン後、開発者コンソールからAPIキーの発行およびリンクモード（標準アフィリエイト／純粋な直リンク）の切り替えがいつでも行えます。
+            このブラウザで再度このページを開くと上部に最新の審査ステータスが自動表示されるほか、「審査状況を確認する」欄からもいつでも確認できます。
           </p>
           <div className="pt-2">
             <a href="/api/portal/login" className={secondaryBtn}>
@@ -734,6 +1120,10 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
   const [busyMemberEmail, setBusyMemberEmail] = useState<string | null>(null);
   const [syncingAccess, setSyncingAccess] = useState(false);
   const [lastSyncResult, setLastSyncResult] = useState<AccessSyncStatus | null>(null);
+  const [lastEmailResult, setLastEmailResult] = useState<EmailDeliveryStatus | null>(null);
+  const [savedLocalApp, setSavedLocalApp] = useState<SavedLocalApplication | null>(() =>
+    readSavedApplicationFromStorage(),
+  );
 
   // Interactive API Sandbox
   const [sandboxKey, setSandboxKey] = useState('');
@@ -1021,11 +1411,21 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
       if (data?.accessSync) {
         setLastSyncResult(data.accessSync);
       }
-      toast(
-        action === 'approve'
-          ? `${app.email} を承認し Cloudflare Access へ追加しました`
-          : `${app.email} の申請を却下しました`,
-      );
+      if (action === 'approve') {
+        const mailInfo = (data?.emailDelivery ?? null) as EmailDeliveryStatus | null;
+        setLastEmailResult(mailInfo);
+        const mailLabel = mailInfo?.sent
+          ? '（📧 承認通知メール送信済み）'
+          : mailInfo?.skipped
+            ? `（${mailInfo.reason || 'メール送信スキップ（APIキー未設定）'}）`
+            : mailInfo?.error
+              ? '（⚠️ 承認通知メール送信失敗）'
+              : '';
+        toast(`${app.email} を承認し Cloudflare Access へ追加しました${mailLabel}`);
+      } else {
+        setLastEmailResult(null);
+        toast(`${app.email} の申請を却下しました`);
+      }
       await fetchPortalMe();
     } finally {
       setBusyAppId(null);
@@ -1283,10 +1683,25 @@ for (const offer of data.offers) {
       </div>
 
       {/* =====================================================================
-       * 未ログイン時: (1) 承認済みログインカード ＋ (2) 新規API利用申請フォーム
+       * 未ログイン時:
+       * (0) 保存済み申請IDの自動ステータスバナー（localStorage に記録がある場合）
+       * (1) 承認済みログインカード
+       * (2) 審査状況を確認する（コンパクト Liquid Glass カード）
+       * (3) 新規API利用申請フォーム
        * ===================================================================== */}
       {!loading && !user && (
         <>
+          {savedLocalApp && (
+            <SavedApplicationAutoBanner
+              savedApp={savedLocalApp}
+              loginHref={loginHref}
+              onClear={() => {
+                clearSavedApplicationFromStorage();
+                setSavedLocalApp(null);
+              }}
+            />
+          )}
+
           {/* 1. すでに承認済みの方：Cloudflare Access でログイン カード */}
           <div className={`${cardCls} p-6 sm:p-8`}>
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -1324,10 +1739,20 @@ for (const offer of data.offers) {
             </div>
           </div>
 
-          {/* 2. 新規API利用申請フォーム（Liquid Glass + Turnstile） */}
+          {/* 2. 審査状況を確認する（コンパクト Liquid Glass カード） */}
+          <PublicApplicationStatusChecker
+            prefillEmail={portalState?.email}
+            loginHref={loginHref}
+          />
+
+          {/* 3. 新規API利用申請フォーム（Liquid Glass + Turnstile） */}
           <PublicApiApplicationForm
             prefillEmail={portalState?.email}
             onNavigateView={onNavigateView}
+            onApplicationSubmitted={(appId) => {
+              const saved = writeSavedApplicationToStorage(appId);
+              if (saved) setSavedLocalApp(saved);
+            }}
             toast={toast}
           />
         </>
@@ -1827,7 +2252,7 @@ for (const offer of data.offers) {
                   API利用申請の審査・承認管理
                 </h2>
                 <p className="mt-0.5 text-xs text-[#6e6e73]">
-                  ［承認（Accessへ追加）］を押すと、D1登録・Cloudflare Access 許可メール同期・Discord通知メッセージの更新が一括で完了します。
+                  ［承認（Accessへ追加）］を押すと、D1登録・Cloudflare Access 許可メール同期・承認通知メール自動送信・Discordメッセージ更新が一括で完了します。
                 </p>
               </div>
 
@@ -1876,6 +2301,28 @@ for (const offer of data.offers) {
                   </span>
                 ) : (
                   <span>{lastSyncResult.reason}</span>
+                )}
+              </div>
+            )}
+
+            {lastEmailResult && (
+              <div
+                className={`mt-2.5 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
+                  lastEmailResult.sent
+                    ? 'border-[#34c759]/30 bg-[#34c759]/10 text-[#1d1d1f]'
+                    : lastEmailResult.skipped
+                      ? 'border-black/10 bg-[#f5f5f7] text-[#3a3a3c]'
+                      : 'border-[#ff9500]/35 bg-[#ff9500]/10 text-[#b26200]'
+                }`}
+              >
+                {lastEmailResult.sent ? (
+                  <span>📧 承認通知メール送信済み（Resend API 経由で申請者へ案内メールを配信しました）</span>
+                ) : lastEmailResult.skipped ? (
+                  <span>📭 {lastEmailResult.reason || 'メール送信スキップ（APIキー未設定）'}</span>
+                ) : (
+                  <span>
+                    ⚠️ 承認通知メール送信失敗（{lastEmailResult.error || '不明なエラー'}）※ D1登録および Access 同期は完了しています。
+                  </span>
                 )}
               </div>
             )}

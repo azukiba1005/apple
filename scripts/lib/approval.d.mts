@@ -13,10 +13,31 @@ export declare function verifyTurnstileToken(args: {
   errorCodes?: string[];
 }>;
 export declare function buildPortalApplicationsUrl(originUrl?: string): string;
+export declare function isResendConfigured(env?: Record<string, unknown>): boolean;
+export declare function buildApprovalEmailContent(args: {
+  applicantName: string;
+  email: string;
+  developersUrl?: string;
+  termsUrl?: string;
+  privacyUrl?: string;
+}): { subject: string; text: string; html: string };
+export declare function sendApprovalEmailViaResend(args: {
+  email: string;
+  applicantName: string;
+  env?: Record<string, unknown>;
+  originUrl?: string;
+}): Promise<{
+  sent: boolean;
+  skipped: boolean;
+  reason?: string;
+  emailId?: string | null;
+  error?: string;
+}>;
 export declare function buildDiscordApplicationPayload(args: {
   application: Record<string, any>;
   source?: 'web' | 'discord';
   accessSync?: Record<string, any> | null;
+  emailDelivery?: Record<string, any> | null;
   portalUrl?: string;
   includeComponents?: boolean;
 }): Record<string, any>;

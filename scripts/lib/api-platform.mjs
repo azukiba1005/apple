@@ -902,7 +902,7 @@ export async function authenticateV1Request(context) {
         .bind(nowIso, keyRow.id),
       db
         .prepare('DELETE FROM rate_limits WHERE window_minute < ?1')
-        .bind(windowMinute - 10),
+        .bind(windowMinute - 25),
     ])
     .catch(() => {});
 

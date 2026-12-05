@@ -37,6 +37,210 @@ function truncateText(str, maxLen = 900) {
   return s.length > maxLen ? `${s.slice(0, maxLen - 1)}…` : s;
 }
 
+function escapeHtml(raw) {
+  return String(raw ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function isResendConfigured(env) {
+  const key = readEnv(env, 'RESEND_API_KEY');
+  if (isPlaceholderConfigValue(key)) return false;
+  if (/^re_x+$/i.test(key)) return false;
+  return true;
+}
+
+export function buildApprovalEmailContent({
+  applicantName,
+  email,
+  developersUrl = 'https://apple.azarin.me/?view=developers',
+  termsUrl = 'https://apple.azarin.me/?view=terms&section=api',
+  privacyUrl = 'https://apple.azarin.me/?view=privacy&section=api',
+}) {
+  const safeName = escapeHtml(applicantName || '開発者');
+  const safeEmail = escapeHtml(email);
+  const safeDevUrl = escapeHtml(developersUrl);
+  const safeTermsUrl = escapeHtml(termsUrl);
+  const safePrivacyUrl = escapeHtml(privacyUrl);
+
+  const subject = '【Apple Price Atlas】API利用申請が承認されました';
+
+  const text = [
+    `${applicantName || '開発者'} 様`,
+    '',
+    'Apple Price Atlas 運営事務局です。',
+    'このたびは Apple Price Atlas 公開REST API（/api/v1/*）の利用申請をいただき、誠にありがとうございます。',
+    '',
+    '審査の結果、APIのご利用が承認され、ご申請のメールアドレス（' + email + '）の Cloudflare Access 許可メンバー登録が完了いたしました。',
+    '',
+    '■ ご利用開始の3ステップ',
+    '1. 開発者コンソールを開く',
+    `   ${developersUrl}`,
+    '2. 「Cloudflare Access でログイン」を押し、ご申請のメールアドレス（' + email + '）で認証する',
+    '3. マイページからAPIキー（apa_live_...）を発行し、リンク出力モード（標準アフィリエイト／直リンク）を選択して利用を開始する',
+    '',
+    '■ API利用規約・アフィリエイト仕様',
+    `${termsUrl}`,
+    '',
+    '■ プライバシーポリシー',
+    `${privacyUrl}`,
+    '',
+    '---',
+    'Apple Price Atlas (https://apple.azarin.me)',
+  ].join('\n');
+
+  const html = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f5f7;padding:36px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background-color:#ffffff;border:1px solid #e5e5ea;border-radius:24px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.03);">
+          <tr>
+            <td style="padding:36px 32px 28px 32px;">
+              <div style="display:inline-block;background-color:#e8f2ff;color:#0071e3;font-size:12px;font-weight:600;padding:5px 12px;border-radius:9999px;letter-spacing:0.01em;">
+                Apple Price Atlas · Developer Platform
+              </div>
+              <h1 style="margin:16px 0 12px 0;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-0.015em;color:#1d1d1f;">
+                API利用申請が承認されました
+              </h1>
+              <p style="margin:0 0 14px 0;font-size:15px;line-height:1.7;color:#1d1d1f;font-weight:600;">
+                ${safeName} 様
+              </p>
+              <p style="margin:0 0 20px 0;font-size:14px;line-height:1.75;color:#3a3a3c;">
+                このたびは Apple Price Atlas 公開REST API（<code style="background:#f5f5f7;padding:2px 6px;border-radius:6px;font-size:12px;">/api/v1/*</code>）へお申し込みいただきありがとうございます。<br />
+                審査が完了し、ご申請のメールアドレス（<strong style="color:#1d1d1f;">${safeEmail}</strong>）が Cloudflare Access の許可メンバーに登録されました。
+              </p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f5f7;border-radius:18px;margin:0 0 24px 0;">
+                <tr>
+                  <td style="padding:20px 22px;">
+                    <div style="font-size:13px;font-weight:700;color:#1d1d1f;margin-bottom:12px;">
+                      ご利用開始の3ステップ
+                    </div>
+                    <ol style="margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:#3a3a3c;">
+                      <li style="margin-bottom:6px;">下のボタンから<strong>開発者コンソール</strong>を開く</li>
+                      <li style="margin-bottom:6px;"><strong>「Cloudflare Access でログイン」</strong>を押し、<code style="background:#ffffff;padding:1px 6px;border-radius:5px;font-size:12px;">${safeEmail}</code> で認証する</li>
+                      <li>マイページから<strong>APIキーを発行</strong>し、リンクモード（標準アフィリエイト／直リンク）を選択して利用開始</li>
+                    </ol>
+                  </td>
+                </tr>
+              </table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px 0;">
+                <tr>
+                  <td align="center">
+                    <a href="${safeDevUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#0071e3;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:13px 28px;border-radius:9999px;">
+                      開発者コンソールを開く
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0;font-size:12px;line-height:1.7;color:#6e6e73;border-top:1px solid #e5e5ea;padding-top:18px;">
+                ご利用にあたっては <a href="${safeTermsUrl}" style="color:#0071e3;text-decoration:underline;">API利用規約</a> および <a href="${safePrivacyUrl}" style="color:#0071e3;text-decoration:underline;">プライバシーポリシー</a> をご確認ください。<br />
+                Apple Price Atlas (<a href="https://apple.azarin.me" style="color:#6e6e73;text-decoration:none;">apple.azarin.me</a>)
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return { subject, text, html };
+}
+
+/**
+ * Resend REST API (POST https://api.resend.com/emails) による承認完了メール送信
+ * ※ スパム踏み台対策のため、承認（approved）時のみ呼び出される（却下時は絶対に送信しない）。
+ * ※ APIキー未設定時や送信失敗時も例外で承認処理をロールバックせず結果オブジェクトを返す。
+ */
+export async function sendApprovalEmailViaResend({
+  email,
+  applicantName,
+  env,
+  originUrl = 'https://apple.azarin.me',
+}) {
+  if (!isResendConfigured(env)) {
+    return {
+      sent: false,
+      skipped: true,
+      reason: 'メール送信スキップ（APIキー未設定）',
+    };
+  }
+
+  const apiKey = readEnv(env, 'RESEND_API_KEY');
+  const rawFrom = readEnv(env, 'RESEND_FROM_EMAIL').replace(/^['"]|['"]$/g, '').trim();
+  const from = rawFrom || 'Apple Price Atlas <noreply@azarin.me>';
+
+  const cleanOrigin =
+    originUrl && !originUrl.includes('localhost') && !originUrl.includes('127.0.0.1')
+      ? originUrl.replace(/\/+$/, '')
+      : 'https://apple.azarin.me';
+
+  const { subject, text, html } = buildApprovalEmailContent({
+    applicantName,
+    email,
+    developersUrl: `${cleanOrigin}/?view=developers`,
+    termsUrl: `${cleanOrigin}/?view=terms&section=api`,
+    privacyUrl: `${cleanOrigin}/?view=privacy&section=api`,
+  });
+
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from,
+        to: [email],
+        subject,
+        html,
+        text,
+      }),
+    });
+
+    const payload = await res.json().catch(() => null);
+    if (!res.ok) {
+      const errMsg =
+        payload?.message || payload?.error?.message || `HTTP ${res.status}`;
+      console.warn('[warn] Resend approval email failed:', errMsg);
+      return {
+        sent: false,
+        skipped: false,
+        error: String(errMsg),
+      };
+    }
+
+    return {
+      sent: true,
+      skipped: false,
+      emailId: payload?.id || null,
+    };
+  } catch (err) {
+    const errMsg = String(err?.message ?? err);
+    console.warn('[warn] Resend approval email network error:', errMsg);
+    return {
+      sent: false,
+      skipped: false,
+      error: errMsg,
+    };
+  }
+}
+
 /* ============================================================================
  * 1. Cloudflare Turnstile サーバーサイド検証 (siteverify)
  * ============================================================================ */
@@ -103,6 +307,7 @@ export function buildDiscordApplicationPayload({
   application,
   source = 'web',
   accessSync = null,
+  emailDelivery = null,
   portalUrl = DEFAULT_PORTAL_APPLICATIONS_URL,
   includeComponents = true,
 }) {
@@ -129,7 +334,16 @@ export function buildDiscordApplicationPayload({
             ? `\n⚠️ D1 登録完了（Access API 同期警告: ${truncateText(accessSync.error, 180)}）`
             : ''
       : '';
-    statusText = `✅ ${viaLabel}で承認済み（担当: ${application.reviewedBy || 'admin'}）${syncNote}`;
+    const emailNote = emailDelivery
+      ? emailDelivery.sent
+        ? '\n📧 承認通知メール送信済み'
+        : emailDelivery.skipped
+          ? `\n📭 ${emailDelivery.reason || 'メール送信スキップ（APIキー未設定）'}`
+          : emailDelivery.error
+            ? `\n⚠️ 承認通知メール送信失敗（${truncateText(emailDelivery.error, 140)}）`
+            : ''
+      : '';
+    statusText = `✅ ${viaLabel}で承認済み（担当: ${application.reviewedBy || 'admin'}）${syncNote}${emailNote}`;
   } else if (status === 'rejected') {
     const viaLabel = source === 'discord' ? 'Discord' : 'Web管理画面';
     const reasonNote = application.rejectReason
@@ -403,6 +617,7 @@ export async function reviewApiApplication({
       alreadyProcessed: true,
       application: existingApp,
       accessSync: null,
+      emailDelivery: null,
       discordSync: { updated: false, skipped: true },
       discordPayload,
     };
@@ -413,6 +628,7 @@ export async function reviewApiApplication({
   const cleanedReason = String(rejectReason ?? '').trim().slice(0, 300);
 
   let accessSync = null;
+  let emailDelivery = null;
 
   if (action === 'approve') {
     const memberNote = `[${row.website_or_sns}] ${row.purpose}`
@@ -441,16 +657,25 @@ export async function reviewApiApplication({
         .bind(row.email, displayName || null, memberNote || null, reviewer, now),
     ]);
 
-    try {
-      accessSync = await syncCloudflareAccessPolicy(db, env);
-    } catch (err) {
-      accessSync = {
+    // Cloudflare Access ポリシー同期と Resend 承認通知メール送信を並列実行してレイテンシを最小化
+    const [syncRes, mailRes] = await Promise.all([
+      syncCloudflareAccessPolicy(db, env).catch((err) => ({
         synced: false,
         skipped: false,
         error: String(err?.message ?? err),
-      };
-    }
+      })),
+      sendApprovalEmailViaResend({
+        email: row.email,
+        applicantName: row.applicant_name,
+        env,
+        originUrl,
+      }),
+    ]);
+
+    accessSync = syncRes;
+    emailDelivery = mailRes;
   } else {
+    // 却下時はスパム踏み台防止のためメールを一切送信しない
     await db
       .prepare(
         `UPDATE api_applications
@@ -477,6 +702,7 @@ export async function reviewApiApplication({
     application: updatedApp,
     source,
     accessSync,
+    emailDelivery,
     portalUrl,
     includeComponents: true,
   });
@@ -503,6 +729,7 @@ export async function reviewApiApplication({
     alreadyProcessed: false,
     application: updatedApp,
     accessSync,
+    emailDelivery,
     discordSync,
     discordPayload,
   };

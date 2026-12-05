@@ -32,6 +32,7 @@ function usedPriceProxy(envConfig: {
         !rawUrl.startsWith('/api/portal') &&
         !rawUrl.startsWith('/api/v1') &&
         !rawUrl.startsWith('/api/apply') &&
+        !rawUrl.startsWith('/api/application-status') &&
         !rawUrl.startsWith('/api/discord/interactions')
       ) {
         return next();
@@ -71,6 +72,8 @@ function usedPriceProxy(envConfig: {
 
         if (pathname === '/api/apply') {
           mod = await import('./functions/api/apply.js');
+        } else if (pathname === '/api/application-status') {
+          mod = await import('./functions/api/application-status.js');
         } else if (pathname === '/api/discord/interactions') {
           mod = await import('./functions/api/discord/interactions.js');
         } else if (pathname === '/api/portal/me') {
