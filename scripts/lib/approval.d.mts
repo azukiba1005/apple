@@ -1,0 +1,54 @@
+export declare const DEFAULT_PORTAL_APPLICATIONS_URL: string;
+
+export declare function mapApplicationRow(row: unknown): Record<string, any> | null;
+export declare function verifyTurnstileToken(args: {
+  token: unknown;
+  remoteIp?: string;
+  env?: Record<string, unknown>;
+}): Promise<{
+  verified: boolean;
+  skipped: boolean;
+  hostname?: string;
+  action?: string;
+  errorCodes?: string[];
+}>;
+export declare function buildPortalApplicationsUrl(originUrl?: string): string;
+export declare function buildDiscordApplicationPayload(args: {
+  application: Record<string, any>;
+  source?: 'web' | 'discord';
+  accessSync?: Record<string, any> | null;
+  portalUrl?: string;
+  includeComponents?: boolean;
+}): Record<string, any>;
+export declare function isDiscordBotConfigured(env?: Record<string, unknown>): boolean;
+export declare function sendDiscordApplicationNotification(args: {
+  application: Record<string, any>;
+  env?: Record<string, unknown>;
+  originUrl?: string;
+}): Promise<{
+  sent: boolean;
+  skipped?: boolean;
+  mode: 'bot' | 'webhook' | 'none';
+  messageId: string | null;
+}>;
+export declare function updateDiscordMessageOnWebReview(args: {
+  discordMessageId: string;
+  payload: Record<string, any>;
+  env?: Record<string, unknown>;
+}): Promise<{ updated: boolean; skipped: boolean; error?: string }>;
+export declare function reviewApiApplication(args: {
+  db: unknown;
+  env?: Record<string, unknown>;
+  applicationId: string;
+  action: 'approve' | 'reject';
+  reviewerLabel: string;
+  rejectReason?: string;
+  source?: 'web' | 'discord';
+  originUrl?: string;
+}): Promise<Record<string, any>>;
+export declare function verifyDiscordEd25519Signature(args: {
+  rawBody: string;
+  signatureHex: string;
+  timestamp: string;
+  publicKeyHex: string;
+}): Promise<boolean>;

@@ -19,7 +19,7 @@ function usedPriceProxy(envConfig: {
   const getLocalDb = () => {
     if (!localDbPromise) {
       localDbPromise = import('./scripts/lib/node-d1-sqlite.mjs').then((m) =>
-        m.createLocalD1Database('.wrangler/vite-local-d1.sqlite', 'migrations/0001_api_platform.sql'),
+        m.createLocalD1Database('.wrangler/vite-local-d1.sqlite', 'migrations'),
       );
     }
     return localDbPromise;
@@ -28,7 +28,12 @@ function usedPriceProxy(envConfig: {
   const attachMiddleware = (middlewares: any) => {
     middlewares.use(async (req: any, res: any, next: any) => {
       const rawUrl = String(req.url ?? '');
-      if (!rawUrl.startsWith('/api/portal') && !rawUrl.startsWith('/api/v1')) {
+      if (
+        !rawUrl.startsWith('/api/portal') &&
+        !rawUrl.startsWith('/api/v1') &&
+        !rawUrl.startsWith('/api/apply') &&
+        !rawUrl.startsWith('/api/discord/interactions')
+      ) {
         return next();
       }
       try {
@@ -64,10 +69,16 @@ function usedPriceProxy(envConfig: {
         let mod: any = null;
         let params: Record<string, string> = {};
 
-        if (pathname === '/api/portal/me') {
+        if (pathname === '/api/apply') {
+          mod = await import('./functions/api/apply.js');
+        } else if (pathname === '/api/discord/interactions') {
+          mod = await import('./functions/api/discord/interactions.js');
+        } else if (pathname === '/api/portal/me') {
           mod = await import('./functions/api/portal/me.js');
         } else if (pathname === '/api/portal/login') {
           mod = await import('./functions/api/portal/login.js');
+        } else if (pathname === '/api/portal/applications') {
+          mod = await import('./functions/api/portal/applications.js');
         } else if (pathname === '/api/portal/sync-access') {
           mod = await import('./functions/api/portal/sync-access.js');
         } else if (pathname === '/api/portal/keys') {

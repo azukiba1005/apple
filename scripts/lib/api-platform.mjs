@@ -255,6 +255,25 @@ export async function ensurePlatformSchema(db) {
       )
     `),
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_rate_limits_window ON rate_limits(window_minute)`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS api_applications (
+        id TEXT PRIMARY KEY,
+        email TEXT NOT NULL,
+        applicant_name TEXT NOT NULL,
+        website_or_sns TEXT NOT NULL,
+        purpose TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+        reviewed_by TEXT,
+        reviewed_at TEXT,
+        reject_reason TEXT,
+        discord_message_id TEXT,
+        ip_hash TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+      )
+    `),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_api_applications_status_created ON api_applications(status, created_at DESC)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_api_applications_email ON api_applications(email)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_api_applications_ip_created ON api_applications(ip_hash, created_at)`),
   ]);
 
   initializedDbs.add(db);
@@ -429,7 +448,7 @@ export async function authenticatePortalRequest(request, env) {
   };
 }
 
-function isPlaceholderConfigValue(v) {
+export function isPlaceholderConfigValue(v) {
   const s = String(v ?? '').trim();
   if (!s) return true;
   if (/^0{8,}(-0{4,}){0,4}$/.test(s)) return true;
@@ -439,12 +458,10 @@ function isPlaceholderConfigValue(v) {
 
 export function isAccessApiConfigured(env) {
   const accountId = readEnv(env, 'CF_ACCOUNT_ID');
-  const appId = readEnv(env, 'CF_ACCESS_APP_ID');
   const policyId = readEnv(env, 'CF_ACCESS_POLICY_ID');
   const apiToken = readEnv(env, 'CF_API_TOKEN');
   return (
     !isPlaceholderConfigValue(accountId) &&
-    !isPlaceholderConfigValue(appId) &&
     !isPlaceholderConfigValue(policyId) &&
     !isPlaceholderConfigValue(apiToken)
   );
@@ -453,6 +470,10 @@ export function isAccessApiConfigured(env) {
 /**
  * D1 の allowed_users 全メンバー（OWNER_EMAIL を必ず含む）と
  * Cloudflare Zero Trust Access ポリシーの include メールルールを完全同期する。
+ *
+ * 新旧両方の Cloudflare Access ポリシー形式に対応:
+ *   1) App専用ポリシー : /client/v4/accounts/{CF_ACCOUNT_ID}/access/apps/{CF_ACCESS_APP_ID}/policies/{CF_ACCESS_POLICY_ID}
+ *   2) Reusable Policy : /client/v4/accounts/{CF_ACCOUNT_ID}/access/policies/{CF_ACCESS_POLICY_ID}
  */
 export async function syncCloudflareAccessPolicy(db, env) {
   const ownerEmail = await bootstrapOwnerInDb(db, env);
@@ -477,13 +498,16 @@ export async function syncCloudflareAccessPolicy(db, env) {
     return {
       synced: false,
       skipped: true,
-      reason: 'CF_API_TOKEN / CF_ACCOUNT_ID / CF_ACCESS_APP_ID / CF_ACCESS_POLICY_ID が未設定のため、D1 の更新のみ完了しました（Cloudflare Access API 同期はスキップ）。',
+      reason: 'CF_API_TOKEN / CF_ACCOUNT_ID / CF_ACCESS_POLICY_ID が未設定のため、D1 の更新のみ完了しました（Cloudflare Access API 同期はスキップ）。',
       memberCount: emails.length,
       emails,
     };
   }
 
-  const appPolicyUrl = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/access/apps/${encodeURIComponent(appId)}/policies/${encodeURIComponent(policyId)}`;
+  const hasAppId = !isPlaceholderConfigValue(appId);
+  const appPolicyUrl = hasAppId
+    ? `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/access/apps/${encodeURIComponent(appId)}/policies/${encodeURIComponent(policyId)}`
+    : '';
   const reusablePolicyUrl = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/access/policies/${encodeURIComponent(policyId)}`;
 
   const authHeaders = {
@@ -491,21 +515,31 @@ export async function syncCloudflareAccessPolicy(db, env) {
     'Content-Type': 'application/json',
   };
 
-  let targetUrl = appPolicyUrl;
-  let getRes = await fetch(targetUrl, { method: 'GET', headers: authHeaders });
-  if (getRes.status === 404) {
-    // Reusable Policy として作成されている場合のフォールバック
-    const retryRes = await fetch(reusablePolicyUrl, { method: 'GET', headers: authHeaders });
-    if (retryRes.ok) {
-      targetUrl = reusablePolicyUrl;
-      getRes = retryRes;
+  let useReusable = !hasAppId;
+  let getRes = null;
+  let getPayload = null;
+
+  if (!useReusable && appPolicyUrl) {
+    getRes = await fetch(appPolicyUrl, { method: 'GET', headers: authHeaders });
+    getPayload = await getRes.json().catch(() => null);
+    // 404等のエラー、またはポリシー自体が reusable: true の場合は Reusable Policy エンドポイントへ自動切替
+    if (!getRes.ok || !getPayload?.success || !getPayload?.result || getPayload.result.reusable === true) {
+      const retryRes = await fetch(reusablePolicyUrl, { method: 'GET', headers: authHeaders });
+      const retryPayload = await retryRes.json().catch(() => null);
+      if (retryRes.ok && retryPayload?.success && retryPayload?.result) {
+        useReusable = true;
+        getRes = retryRes;
+        getPayload = retryPayload;
+      }
     }
+  } else {
+    getRes = await fetch(reusablePolicyUrl, { method: 'GET', headers: authHeaders });
+    getPayload = await getRes.json().catch(() => null);
   }
 
-  const getPayload = await getRes.json().catch(() => null);
-  if (!getRes.ok || !getPayload?.success || !getPayload?.result) {
+  if (!getRes?.ok || !getPayload?.success || !getPayload?.result) {
     const errDetail =
-      getPayload?.errors?.map((e) => e.message).join('; ') || `HTTP ${getRes.status}`;
+      getPayload?.errors?.map((e) => e.message).join('; ') || `HTTP ${getRes?.status ?? 0}`;
     throw new Error(`Cloudflare Access ポリシー取得に失敗しました: ${errDetail}`);
   }
 
@@ -517,13 +551,13 @@ export async function syncCloudflareAccessPolicy(db, env) {
   const emailIncludes = emails.map((email) => ({ email: { email } }));
   const nextInclude = [...nonEmailIncludes, ...emailIncludes];
 
-  const putBody = {
+  const buildPutBody = (forReusable) => ({
     name: existing.name || 'Apple Price Atlas Portal Members',
     decision: existing.decision || 'allow',
     include: nextInclude,
     exclude: Array.isArray(existing.exclude) ? existing.exclude : [],
     require: Array.isArray(existing.require) ? existing.require : [],
-    ...(existing.precedence != null ? { precedence: existing.precedence } : {}),
+    ...(!forReusable && existing.precedence != null ? { precedence: existing.precedence } : {}),
     ...(existing.session_duration ? { session_duration: existing.session_duration } : {}),
     ...(existing.purpose_justification_required != null
       ? { purpose_justification_required: existing.purpose_justification_required }
@@ -534,22 +568,35 @@ export async function syncCloudflareAccessPolicy(db, env) {
     ...(existing.approval_required != null ? { approval_required: existing.approval_required } : {}),
     ...(Array.isArray(existing.approval_groups) ? { approval_groups: existing.approval_groups } : {}),
     ...(existing.isolation_required != null ? { isolation_required: existing.isolation_required } : {}),
-  };
+  });
 
+  let targetUrl = useReusable ? reusablePolicyUrl : appPolicyUrl;
+  let activePutBody = buildPutBody(useReusable);
   let putRes = await fetch(targetUrl, {
     method: 'PUT',
     headers: authHeaders,
-    body: JSON.stringify(putBody),
+    body: JSON.stringify(activePutBody),
   });
-  if (!putRes.ok && existing.reusable && targetUrl !== reusablePolicyUrl) {
-    putRes = await fetch(reusablePolicyUrl, {
+  let putPayload = await putRes.json().catch(() => null);
+
+  // App専用エンドポイントへの PUT が 404 / 400 / 405 等で失敗した場合も Reusable Policy エンドポイントへ自動フォールバック
+  if ((!putRes.ok || !putPayload?.success) && !useReusable) {
+    const fallbackBody = buildPutBody(true);
+    const retryPut = await fetch(reusablePolicyUrl, {
       method: 'PUT',
       headers: authHeaders,
-      body: JSON.stringify(putBody),
+      body: JSON.stringify(fallbackBody),
     });
+    const retryPutPayload = await retryPut.json().catch(() => null);
+    if (retryPut.ok && retryPutPayload?.success) {
+      useReusable = true;
+      targetUrl = reusablePolicyUrl;
+      activePutBody = fallbackBody;
+      putRes = retryPut;
+      putPayload = retryPutPayload;
+    }
   }
 
-  const putPayload = await putRes.json().catch(() => null);
   if (!putRes.ok || !putPayload?.success) {
     const errDetail =
       putPayload?.errors?.map((e) => e.message).join('; ') || `HTTP ${putRes.status}`;
@@ -559,9 +606,10 @@ export async function syncCloudflareAccessPolicy(db, env) {
   return {
     synced: true,
     skipped: false,
+    policyMode: useReusable ? 'reusable' : 'app_scoped',
     policyId,
-    policyName: putPayload.result?.name || putBody.name,
-    decision: putPayload.result?.decision || putBody.decision,
+    policyName: putPayload.result?.name || activePutBody.name,
+    decision: putPayload.result?.decision || activePutBody.decision,
     memberCount: emails.length,
     emails,
     syncedAt: new Date().toISOString(),

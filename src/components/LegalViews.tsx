@@ -114,7 +114,7 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
           利用規約・API利用規約
         </h1>
         <p className="mt-2 text-xs sm:text-sm text-[#6e6e73] leading-relaxed">
-          制定日: 2026年11月2日 ／ 最終改定日: 2026年12月4日（公開REST API v1・Cloudflare Access開発者コンソール対応）
+          制定日: 2026年11月2日 ／ 最終改定日: 2026年12月5日（API利用申請・Turnstileボット対策・Cloudflare Access対応）
         </p>
         <p className="mt-4 text-sm leading-relaxed text-[#1d1d1f]/90">
           この利用規約（以下「本規約」）は、「Apple Price Atlas」（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">apple.azarin.me</code>、以下「当サービス」）が提供するWebアプリケーション、データベース比較・出力機能、ならびに外部連携用の公開REST API（以下「Apple Price Atlas API」）および開発者コンソールの利用条件を定めるものです。当サービスまたはAPIをご利用いただくことで、本規約に同意したものとみなされます。
@@ -228,7 +228,7 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
 
         <div className="mt-3 space-y-4 text-sm leading-relaxed text-[#3a3a3c]">
           <p>
-            公開REST API（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/api/v1/*</code>）および開発者コンソール（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/api/portal/*</code>）は、<strong>Cloudflare Zero Trust（Cloudflare Access）による事前承認制</strong>を採用しています。許可メンバーリスト（<code className="rounded bg-[#f5f5f7] px-1 py-0.5 text-xs">allowed_users</code>）に登録されたメールアドレスのみがコンソールへログインし、APIキーを発行できます。
+            公開REST API（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/api/v1/*</code>）および開発者コンソール（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/api/portal/*</code>）は、<strong>Cloudflare Zero Trust（Cloudflare Access）による事前承認制</strong>を採用しています。未登録の方は開発者ページの「新規API利用申請フォーム」（Cloudflare Turnstile ボット防止保護付き）からお名前/ハンドルネーム・メールアドレス・利用予定Webサイト/SNS・利用目的を送信して申請でき、管理者による審査承認後に許可メンバーリスト（<code className="rounded bg-[#f5f5f7] px-1 py-0.5 text-xs">allowed_users</code>）および Cloudflare Access ポリシーへ登録されます（運営者は審査基準を開示する義務を負わず、虚偽申告や不適切な用途の申請は却下する場合があります）。
           </p>
 
           {/* 3段階ロール定義テーブル */}
@@ -427,7 +427,7 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
           プライバシーポリシー
         </h1>
         <p className="mt-2 text-xs sm:text-sm text-[#6e6e73] leading-relaxed">
-          制定日: 2026年11月2日 ／ 最終改定日: 2026年12月4日（Cloudflare Access認証・APIプラットフォーム対応）
+          制定日: 2026年11月2日 ／ 最終改定日: 2026年12月5日（API利用申請フォーム・Turnstile・Cloudflare Access対応）
         </p>
         <p className="mt-4 text-sm leading-relaxed text-[#1d1d1f]/90">
           「Apple Price Atlas」（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">apple.azarin.me</code>、以下「当サービス」）は、利用者およびAPI開発者のプライバシーを尊重し、個人情報の保護に関する法令を遵守するとともに、以下のとおりプライバシーポリシーを定め適切な情報管理に努めます。
@@ -530,6 +530,10 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
             </h3>
             <ul className="list-disc space-y-1.5 pl-5 text-xs sm:text-sm text-[#3a3a3c]">
               <li>
+                <strong>API利用申請フォームの送信情報およびボット判定（api_applications ＆ Cloudflare Turnstile）：</strong>
+                新規API利用申請時にご入力いただくお名前/ハンドルネーム、メールアドレス（小文字正規化）、利用予定WebサイトURLまたはSNSアカウント、利用目的、申請日時、およびスパム連投抑止用のSHA-256ハッシュ化IPアドレスを D1 に保存します。また、自動化されたスパム申請を防止するため Cloudflare, Inc. の <strong>Cloudflare Turnstile</strong>（<code className="rounded bg-white px-1 py-0.5">challenges.cloudflare.com</code>）によるボット判定を利用しており、審査迅速化のため申請内容を運営者専用の非公開 Discord チャンネルへ通知します。
+              </li>
+              <li>
                 <strong>Cloudflare Access 認証情報（allowed_users）：</strong>
                 ログイン時に <code className="rounded bg-white px-1 py-0.5">Cf-Access-Authenticated-User-Email</code> ヘッダー（およびJWTアサーション）から取得される小文字正規化済みメールアドレス、権限ロール（<code className="rounded bg-white px-1 py-0.5">owner</code> / <code className="rounded bg-white px-1 py-0.5">admin</code> / <code className="rounded bg-white px-1 py-0.5">user</code>）、任意の表示名・用途メモ、メンバー追加実行者、登録・更新日時。
               </li>
@@ -554,7 +558,7 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
                 公開REST APIにおける認証照合、ロール別レート制限（60 req/min・300 req/min）の適用、および不正利用・過剰アクセスの検知・遮断のため。
               </li>
               <li>
-                取得したメールアドレスやAPI利用記録は、法令に基づく開示請求がある場合を除き、本人の同意なく第三者へ提供・販売することはありません（インフラ提供事業者である Cloudflare, Inc. における委託処理を除きます）。メンバー登録の削除およびAPIキーの失効は、開発者コンソールまたはお問い合わせ窓口よりいつでも申請いただけます。
+                取得したメールアドレスやAPI申請・利用記録は、法令に基づく開示請求がある場合を除き、本人の同意なく第三者へ提供・販売することはありません（インフラ提供事業者である Cloudflare, Inc. および運営者通知用の Discord Inc. における通信処理を除きます）。メンバー登録の削除およびAPIキーの失効は、開発者コンソールまたはお問い合わせ窓口よりいつでも申請いただけます。
               </li>
             </ol>
           </div>

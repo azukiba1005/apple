@@ -3,8 +3,8 @@
  * Node.js 標準の `node:sqlite` (DatabaseSync) をラップし、Cloudflare D1 の
  * `.prepare(sql).bind(...).first() / .all() / .run()` および `.batch([...])` を完全再現する。
  */
-import { mkdirSync, readFileSync, existsSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { mkdirSync, readdirSync, readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 /**
@@ -74,14 +74,23 @@ class LocalD1PreparedStatement {
   }
 }
 
-export function createLocalD1Database(dbFilePath = ':memory:', migrationSqlPath = 'migrations/0001_api_platform.sql') {
+export function createLocalD1Database(dbFilePath = ':memory:', migrationsDirOrFile = 'migrations') {
   if (dbFilePath !== ':memory:') {
     mkdirSync(dirname(dbFilePath), { recursive: true });
   }
   const sqlite = new DatabaseSync(dbFilePath);
   sqlite.exec('PRAGMA journal_mode = WAL;');
-  if (migrationSqlPath && existsSync(migrationSqlPath)) {
-    sqlite.exec(readFileSync(migrationSqlPath, 'utf8'));
+  if (migrationsDirOrFile && existsSync(migrationsDirOrFile)) {
+    if (migrationsDirOrFile.endsWith('.sql')) {
+      sqlite.exec(readFileSync(migrationsDirOrFile, 'utf8'));
+    } else {
+      const files = readdirSync(migrationsDirOrFile)
+        .filter((f) => f.endsWith('.sql'))
+        .sort();
+      for (const f of files) {
+        sqlite.exec(readFileSync(join(migrationsDirOrFile, f), 'utf8'));
+      }
+    }
   }
 
   return {

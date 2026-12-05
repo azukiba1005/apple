@@ -1,0 +1,552 @@
+/**
+ * Apple Price Atlas: API利用申請・共通審査ワークフロー ＆ Discord / Turnstile 連携モジュール
+ *
+ * - Web管理画面（/api/portal/applications/*）と Discord インタラクティブボタン（/api/discord/interactions）の
+ *   双方から 100% 同一の承認・却下・D1登録・Cloudflare Accessポリシー同期・Discordメッセージ更新を実行する。
+ * - 外部ライブラリ不要の Web Crypto API による Discord Ed25519 署名検証を実装。
+ */
+import {
+  bootstrapOwnerInDb,
+  isPlaceholderConfigValue,
+  readEnv,
+  syncCloudflareAccessPolicy,
+} from './api-platform.mjs';
+
+export const DEFAULT_PORTAL_APPLICATIONS_URL =
+  'https://apple.azarin.me/?view=developers&tab=applications';
+
+export function mapApplicationRow(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    email: row.email,
+    applicantName: row.applicant_name,
+    websiteOrSns: row.website_or_sns,
+    purpose: row.purpose,
+    status: row.status,
+    reviewedBy: row.reviewed_by || null,
+    reviewedAt: row.reviewed_at || null,
+    rejectReason: row.reject_reason || null,
+    discordMessageId: row.discord_message_id || null,
+    createdAt: row.created_at,
+  };
+}
+
+function truncateText(str, maxLen = 900) {
+  const s = String(str ?? '').trim();
+  return s.length > maxLen ? `${s.slice(0, maxLen - 1)}…` : s;
+}
+
+/* ============================================================================
+ * 1. Cloudflare Turnstile サーバーサイド検証 (siteverify)
+ * ============================================================================ */
+
+export async function verifyTurnstileToken({ token, remoteIp = '', env }) {
+  const secret = readEnv(env, 'TURNSTILE_SECRET_KEY');
+  if (isPlaceholderConfigValue(secret)) {
+    return { verified: true, skipped: true };
+  }
+
+  const trimmedToken = String(token ?? '').trim();
+  if (!trimmedToken || trimmedToken.length > 2048) {
+    return {
+      verified: false,
+      skipped: false,
+      errorCodes: ['missing-input-response'],
+    };
+  }
+
+  const form = new URLSearchParams();
+  form.set('secret', secret);
+  form.set('response', trimmedToken);
+  if (remoteIp) form.set('remoteip', remoteIp);
+
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString(),
+    });
+    if (!res.ok) {
+      return { verified: false, skipped: false, errorCodes: [`http-${res.status}`] };
+    }
+    const payload = await res.json();
+    return {
+      verified: Boolean(payload?.success),
+      skipped: false,
+      hostname: payload?.hostname || '',
+      action: payload?.action || '',
+      errorCodes: Array.isArray(payload?.['error-codes']) ? payload['error-codes'] : [],
+    };
+  } catch (err) {
+    return {
+      verified: false,
+      skipped: false,
+      errorCodes: [String(err?.message ?? 'network-error')],
+    };
+  }
+}
+
+/* ============================================================================
+ * 2. Discord Embed・インタラクティブボタン構築 ＆ 通知・双方向ステータス更新
+ * ============================================================================ */
+
+export function buildPortalApplicationsUrl(originUrl) {
+  const base = String(originUrl ?? '').trim().replace(/\/+$/, '');
+  if (!base || base.includes('localhost') || base.includes('127.0.0.1')) {
+    return DEFAULT_PORTAL_APPLICATIONS_URL;
+  }
+  return `${base}/?view=developers&tab=applications`;
+}
+
+export function buildDiscordApplicationPayload({
+  application,
+  source = 'web',
+  accessSync = null,
+  portalUrl = DEFAULT_PORTAL_APPLICATIONS_URL,
+  includeComponents = true,
+}) {
+  const status = application.status;
+  const isPending = status === 'pending';
+  const isApproved = status === 'approved';
+
+  const color = isPending ? 0x0071e3 : isApproved ? 0x34c759 : 0xff3b30;
+  const title = isPending
+    ? '📩 Apple Price Atlas API 新規利用申請'
+    : isApproved
+      ? '✅ Apple Price Atlas API 利用申請 — 承認済み'
+      : '❌ Apple Price Atlas API 利用申請 — 却下済み';
+
+  let statusText = '⏳ 審査待ち（下のボタンまたはWeb管理画面からワンクリックで処理できます）';
+  if (isApproved) {
+    const viaLabel = source === 'discord' ? 'Discord' : 'Web管理画面';
+    const syncNote = accessSync
+      ? accessSync.synced
+        ? `\n🔐 Cloudflare Access ポリシー自動同期完了（許可メンバー数: ${accessSync.memberCount}件）`
+        : accessSync.skipped
+          ? '\nℹ️ D1 登録完了（CF_API_TOKEN 未設定のため Access 同期スキップ）'
+          : accessSync.error
+            ? `\n⚠️ D1 登録完了（Access API 同期警告: ${truncateText(accessSync.error, 180)}）`
+            : ''
+      : '';
+    statusText = `✅ ${viaLabel}で承認済み（担当: ${application.reviewedBy || 'admin'}）${syncNote}`;
+  } else if (status === 'rejected') {
+    const viaLabel = source === 'discord' ? 'Discord' : 'Web管理画面';
+    const reasonNote = application.rejectReason
+      ? `\n理由: ${truncateText(application.rejectReason, 240)}`
+      : '';
+    statusText = `❌ ${viaLabel}で却下済み（担当: ${application.reviewedBy || 'admin'}）${reasonNote}`;
+  }
+
+  const embed = {
+    title,
+    color,
+    fields: [
+      {
+        name: 'お名前 / ハンドルネーム',
+        value: truncateText(application.applicantName || '—', 200),
+        inline: true,
+      },
+      {
+        name: '申請メールアドレス（Access用）',
+        value: `\`${truncateText(application.email || '—', 200)}\``,
+        inline: true,
+      },
+      {
+        name: '利用予定サイト / SNS',
+        value: truncateText(application.websiteOrSns || '—', 500),
+        inline: false,
+      },
+      {
+        name: '利用目的・実装予定の内容',
+        value: truncateText(application.purpose || '—', 950),
+        inline: false,
+      },
+      {
+        name: '審査ステータス',
+        value: statusText,
+        inline: false,
+      },
+    ],
+    footer: {
+      text: `Application ID: ${application.id}`,
+    },
+    timestamp: application.reviewedAt || application.createdAt || new Date().toISOString(),
+  };
+
+  if (!includeComponents) {
+    return {
+      content: isPending ? `🔗 **管理画面で審査:** ${portalUrl}` : undefined,
+      embeds: [embed],
+    };
+  }
+
+  const components = [
+    {
+      type: 1, // ActionRow
+      components: [
+        {
+          type: 2, // Button
+          style: 3, // Success (Green)
+          label: isApproved ? '承認済み (Access登録済)' : '承認してAccessに追加',
+          custom_id: `approve_app:${application.id}`,
+          disabled: !isPending,
+        },
+        {
+          type: 2, // Button
+          style: 4, // Danger (Red)
+          label: status === 'rejected' ? '却下済み' : '却下する',
+          custom_id: `reject_app:${application.id}`,
+          disabled: !isPending,
+        },
+        {
+          type: 2, // Button
+          style: 5, // Link
+          label: '管理画面を開く',
+          url: portalUrl,
+        },
+      ],
+    },
+  ];
+
+  return {
+    embeds: [embed],
+    components,
+  };
+}
+
+export function isDiscordBotConfigured(env) {
+  const botToken = readEnv(env, 'DISCORD_BOT_TOKEN');
+  const channelId = readEnv(env, 'DISCORD_CHANNEL_ID');
+  return !isPlaceholderConfigValue(botToken) && !isPlaceholderConfigValue(channelId);
+}
+
+/**
+ * 新規申請保存直後に Discord へ通知を送信
+ * - パターンA: DISCORD_BOT_TOKEN + DISCORD_CHANNEL_ID → インタラクティブ承認・却下ボタン付きメッセージを送信し message.id を返す
+ * - パターンB: DISCORD_WEBHOOK_URL のみ → 通常 Webhook で Embed + 管理画面直リンクを送信
+ */
+export async function sendDiscordApplicationNotification({ application, env, originUrl }) {
+  const portalUrl = buildPortalApplicationsUrl(originUrl);
+
+  if (isDiscordBotConfigured(env)) {
+    const botToken = readEnv(env, 'DISCORD_BOT_TOKEN');
+    const channelId = readEnv(env, 'DISCORD_CHANNEL_ID');
+    const payload = buildDiscordApplicationPayload({
+      application,
+      portalUrl,
+      includeComponents: true,
+    });
+
+    const res = await fetch(
+      `https://discord.com/api/v10/channels/${encodeURIComponent(channelId)}/messages`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bot ${botToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      },
+    );
+
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.id) {
+      throw new Error(
+        `Discord Bot メッセージ送信失敗: HTTP ${res.status} ${data?.message || ''}`.trim(),
+      );
+    }
+
+    return {
+      sent: true,
+      mode: 'bot',
+      messageId: String(data.id),
+    };
+  }
+
+  const webhookUrl = readEnv(env, 'DISCORD_WEBHOOK_URL');
+  if (!isPlaceholderConfigValue(webhookUrl) && /^https:\/\/(ptb\.|canary\.)?discord(app)?\.com\/api\/webhooks\//i.test(webhookUrl)) {
+    const payload = buildDiscordApplicationPayload({
+      application,
+      portalUrl,
+      includeComponents: false,
+    });
+
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      throw new Error(`Discord Webhook 送信失敗: HTTP ${res.status}`);
+    }
+
+    return {
+      sent: true,
+      mode: 'webhook',
+      messageId: null,
+    };
+  }
+
+  return {
+    sent: false,
+    skipped: true,
+    mode: 'none',
+    messageId: null,
+  };
+}
+
+/**
+ * Web管理画面側から承認/却下された際、既存の Discord メッセージのボタンを disabled 化しステータスを更新する
+ */
+export async function updateDiscordMessageOnWebReview({ discordMessageId, payload, env }) {
+  if (!discordMessageId || !isDiscordBotConfigured(env)) {
+    return { updated: false, skipped: true };
+  }
+
+  const botToken = readEnv(env, 'DISCORD_BOT_TOKEN');
+  const channelId = readEnv(env, 'DISCORD_CHANNEL_ID');
+
+  const res = await fetch(
+    `https://discord.com/api/v10/channels/${encodeURIComponent(channelId)}/messages/${encodeURIComponent(discordMessageId)}`,
+    {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bot ${botToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    },
+  );
+
+  if (!res.ok) {
+    const errJson = await res.json().catch(() => null);
+    return {
+      updated: false,
+      skipped: false,
+      error: `HTTP ${res.status} ${errJson?.message || ''}`.trim(),
+    };
+  }
+
+  return { updated: true, skipped: false };
+}
+
+/* ============================================================================
+ * 3. Web管理画面 ＆ Discord ボタン 100%共通の承認・却下審査ロジック
+ * ============================================================================ */
+
+export async function reviewApiApplication({
+  db,
+  env,
+  applicationId,
+  action, // 'approve' | 'reject'
+  reviewerLabel,
+  rejectReason = '',
+  source = 'web', // 'web' | 'discord'
+  originUrl = 'https://apple.azarin.me',
+}) {
+  await bootstrapOwnerInDb(db, env);
+
+  const cleanId = String(applicationId ?? '').trim();
+  if (!cleanId) {
+    return {
+      ok: false,
+      status: 400,
+      code: 'MISSING_APPLICATION_ID',
+      error: '申請IDが指定されていません。',
+    };
+  }
+
+  if (action !== 'approve' && action !== 'reject') {
+    return {
+      ok: false,
+      status: 400,
+      code: 'INVALID_ACTION',
+      error: "action は 'approve' または 'reject' を指定してください。",
+    };
+  }
+
+  const row = await db
+    .prepare(
+      `SELECT id, email, applicant_name, website_or_sns, purpose, status,
+              reviewed_by, reviewed_at, reject_reason, discord_message_id, created_at
+       FROM api_applications
+       WHERE id = ?1
+       LIMIT 1`,
+    )
+    .bind(cleanId)
+    .first();
+
+  if (!row) {
+    return {
+      ok: false,
+      status: 404,
+      code: 'APPLICATION_NOT_FOUND',
+      error: '指定されたAPI利用申請が見つかりません。',
+    };
+  }
+
+  const portalUrl = buildPortalApplicationsUrl(originUrl);
+
+  // すでに処理済み（approved / rejected）の場合は二重更新せず現在のステータスをそのまま返す
+  if (row.status !== 'pending') {
+    const existingApp = mapApplicationRow(row);
+    const discordPayload = buildDiscordApplicationPayload({
+      application: existingApp,
+      source,
+      portalUrl,
+      includeComponents: true,
+    });
+    return {
+      ok: true,
+      alreadyProcessed: true,
+      application: existingApp,
+      accessSync: null,
+      discordSync: { updated: false, skipped: true },
+      discordPayload,
+    };
+  }
+
+  const now = new Date().toISOString();
+  const reviewer = String(reviewerLabel || 'admin').trim().slice(0, 120);
+  const cleanedReason = String(rejectReason ?? '').trim().slice(0, 300);
+
+  let accessSync = null;
+
+  if (action === 'approve') {
+    const memberNote = `[${row.website_or_sns}] ${row.purpose}`
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 240);
+    const displayName = String(row.applicant_name ?? '').trim().slice(0, 80);
+
+    await db.batch([
+      db
+        .prepare(
+          `UPDATE api_applications
+           SET status = 'approved', reviewed_by = ?1, reviewed_at = ?2, reject_reason = NULL
+           WHERE id = ?3 AND status = 'pending'`,
+        )
+        .bind(reviewer, now, cleanId),
+      db
+        .prepare(
+          `INSERT INTO allowed_users (email, role, display_name, note, added_by, created_at, updated_at)
+           VALUES (?1, 'user', ?2, ?3, ?4, ?5, ?5)
+           ON CONFLICT(email) DO UPDATE SET
+             display_name = COALESCE(allowed_users.display_name, excluded.display_name),
+             note = COALESCE(allowed_users.note, excluded.note),
+             updated_at = excluded.updated_at`,
+        )
+        .bind(row.email, displayName || null, memberNote || null, reviewer, now),
+    ]);
+
+    try {
+      accessSync = await syncCloudflareAccessPolicy(db, env);
+    } catch (err) {
+      accessSync = {
+        synced: false,
+        skipped: false,
+        error: String(err?.message ?? err),
+      };
+    }
+  } else {
+    await db
+      .prepare(
+        `UPDATE api_applications
+         SET status = 'rejected', reviewed_by = ?1, reviewed_at = ?2, reject_reason = ?3
+         WHERE id = ?4 AND status = 'pending'`,
+      )
+      .bind(reviewer, now, cleanedReason || null, cleanId)
+      .run();
+  }
+
+  const updatedRow = await db
+    .prepare(
+      `SELECT id, email, applicant_name, website_or_sns, purpose, status,
+              reviewed_by, reviewed_at, reject_reason, discord_message_id, created_at
+       FROM api_applications
+       WHERE id = ?1
+       LIMIT 1`,
+    )
+    .bind(cleanId)
+    .first();
+
+  const updatedApp = mapApplicationRow(updatedRow);
+  const discordPayload = buildDiscordApplicationPayload({
+    application: updatedApp,
+    source,
+    accessSync,
+    portalUrl,
+    includeComponents: true,
+  });
+
+  let discordSync = { updated: false, skipped: true };
+  if (source === 'web' && updatedApp?.discordMessageId) {
+    try {
+      discordSync = await updateDiscordMessageOnWebReview({
+        discordMessageId: updatedApp.discordMessageId,
+        payload: discordPayload,
+        env,
+      });
+    } catch (err) {
+      discordSync = {
+        updated: false,
+        skipped: false,
+        error: String(err?.message ?? err),
+      };
+    }
+  }
+
+  return {
+    ok: true,
+    alreadyProcessed: false,
+    application: updatedApp,
+    accessSync,
+    discordSync,
+    discordPayload,
+  };
+}
+
+/* ============================================================================
+ * 4. Discord Interactions 用 Ed25519 署名検証（Web Crypto API・外部依存ゼロ）
+ * ============================================================================ */
+
+function hexToUint8Array(hex) {
+  const clean = String(hex ?? '').trim();
+  if (!clean || clean.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(clean)) {
+    return null;
+  }
+  const out = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+export async function verifyDiscordEd25519Signature({
+  rawBody,
+  signatureHex,
+  timestamp,
+  publicKeyHex,
+}) {
+  if (!timestamp || typeof rawBody !== 'string') return false;
+  const pubKeyBytes = hexToUint8Array(publicKeyHex);
+  const sigBytes = hexToUint8Array(signatureHex);
+  if (!pubKeyBytes || pubKeyBytes.length !== 32) return false;
+  if (!sigBytes || sigBytes.length !== 64) return false;
+
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw',
+      pubKeyBytes,
+      { name: 'Ed25519' },
+      false,
+      ['verify'],
+    );
+    const message = new TextEncoder().encode(`${timestamp}${rawBody}`);
+    return await crypto.subtle.verify({ name: 'Ed25519' }, key, sigBytes, message);
+  } catch {
+    return false;
+  }
+}

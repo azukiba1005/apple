@@ -8,6 +8,7 @@ import {
   ROLE_MAX_ACTIVE_KEYS,
   ROLE_RATE_LIMITS,
 } from '../../../scripts/lib/api-platform.mjs';
+import { mapApplicationRow } from '../../../scripts/lib/approval.mjs';
 
 function mapKeyRow(row) {
   return {
@@ -58,6 +59,8 @@ export async function onRequestGet(context) {
 
   let members = null;
   let allKeys = null;
+  let applications = null;
+  let applicationCounts = null;
 
   if (user.role === 'owner' || user.role === 'admin') {
     const membersRes = await db
@@ -111,6 +114,36 @@ export async function onRequestGet(context) {
 
     const allKeysRes = await keysQuery.all();
     allKeys = (allKeysRes.results || []).map(mapKeyRow);
+
+    const [appCountsRow, appsRes] = await Promise.all([
+      db
+        .prepare(
+          `SELECT
+             COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending_count,
+             COUNT(CASE WHEN status = 'approved' THEN 1 END) AS approved_count,
+             COUNT(CASE WHEN status = 'rejected' THEN 1 END) AS rejected_count,
+             COUNT(*) AS total_count
+           FROM api_applications`,
+        )
+        .first(),
+      db
+        .prepare(
+          `SELECT id, email, applicant_name, website_or_sns, purpose, status,
+                  reviewed_by, reviewed_at, reject_reason, discord_message_id, created_at
+           FROM api_applications
+           ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created_at DESC
+           LIMIT 200`,
+        )
+        .all(),
+    ]);
+
+    applicationCounts = {
+      pending: Number(appCountsRow?.pending_count ?? 0),
+      approved: Number(appCountsRow?.approved_count ?? 0),
+      rejected: Number(appCountsRow?.rejected_count ?? 0),
+      total: Number(appCountsRow?.total_count ?? 0),
+    };
+    applications = (appsRes.results || []).map(mapApplicationRow);
   }
 
   return portalJsonResponse({
@@ -126,5 +159,7 @@ export async function onRequestGet(context) {
     myKeys,
     ...(members ? { members } : {}),
     ...(allKeys ? { allKeys } : {}),
+    ...(applications ? { applications } : {}),
+    ...(applicationCounts ? { applicationCounts } : {}),
   });
 }

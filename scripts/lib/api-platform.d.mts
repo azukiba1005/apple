@@ -24,6 +24,7 @@ export declare function authenticatePortalRequest(
   request: Request,
   env: Record<string, unknown> | undefined,
 ): Promise<Record<string, any>>;
+export declare function isPlaceholderConfigValue(v: unknown): boolean;
 export declare function isAccessApiConfigured(env: Record<string, unknown> | undefined): boolean;
 export declare function syncCloudflareAccessPolicy(
   db: unknown,

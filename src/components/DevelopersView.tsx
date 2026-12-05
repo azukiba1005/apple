@@ -1,14 +1,17 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
   BookOpen,
   Check,
   CheckCircle2,
+  Clock,
   Code2,
   Copy,
   ExternalLink,
+  FileCheck2,
   Globe,
+  Inbox,
   KeyRound,
   Link2,
   Lock,
@@ -16,6 +19,7 @@ import {
   Plus,
   RefreshCw,
   RotateCw,
+  Send,
   Shield,
   ShieldAlert,
   ShieldCheck,
@@ -24,11 +28,33 @@ import {
   Trash2,
   UserPlus,
   Users,
+  XCircle,
   Zap,
 } from 'lucide-react';
 
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          theme?: 'light' | 'dark' | 'auto';
+          action?: string;
+          callback?: (token: string) => void;
+          'expired-callback'?: () => void;
+          'error-callback'?: () => void;
+        },
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
+
 export type PortalRole = 'owner' | 'admin' | 'user';
 export type PortalLinkMode = 'default' | 'direct';
+export type ApplicationStatus = 'pending' | 'approved' | 'rejected';
 
 export interface PortalUser {
   email: string;
@@ -68,6 +94,27 @@ export interface PortalMember {
   isOwnerBootstrap?: boolean;
 }
 
+export interface PortalApplication {
+  id: string;
+  email: string;
+  applicantName: string;
+  websiteOrSns: string;
+  purpose: string;
+  status: ApplicationStatus;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  rejectReason: string | null;
+  discordMessageId: string | null;
+  createdAt: string;
+}
+
+export interface PortalApplicationCounts {
+  pending: number;
+  approved: number;
+  rejected: number;
+  total: number;
+}
+
 interface PortalMePayload {
   authenticated: boolean;
   authSource?: string;
@@ -84,6 +131,8 @@ interface PortalMePayload {
   myKeys?: PortalApiKey[];
   members?: PortalMember[];
   allKeys?: PortalApiKey[];
+  applications?: PortalApplication[];
+  applicationCounts?: PortalApplicationCounts;
 }
 
 interface AccessSyncStatus {
@@ -93,12 +142,69 @@ interface AccessSyncStatus {
   error?: string;
   memberCount?: number;
   policyName?: string;
+  policyMode?: string;
   syncedAt?: string;
 }
 
 interface DevelopersViewProps {
   onNavigateView: (view: 'app' | 'developers' | 'terms' | 'privacy', section?: string | null) => void;
   toast: (msg: string) => void;
+}
+
+const TURNSTILE_SCRIPT_SRC =
+  'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const TURNSTILE_TEST_SITE_KEY = '1x00000000000000000000AA';
+
+function resolveTurnstileSiteKey(): string {
+  const raw = String(
+    (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+      ?.VITE_TURNSTILE_SITE_KEY ?? '',
+  ).trim();
+  if (!raw || /^your_/i.test(raw)) {
+    return TURNSTILE_TEST_SITE_KEY;
+  }
+  return raw;
+}
+
+function loadTurnstileScript(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve();
+  if (window.turnstile) return Promise.resolve();
+
+  const existing = document.querySelector<HTMLScriptElement>(
+    'script[data-apa-turnstile="1"]',
+  );
+  if (existing) {
+    return new Promise((resolve, reject) => {
+      existing.addEventListener('load', () => resolve(), { once: true });
+      existing.addEventListener('error', () => reject(new Error('Turnstile load error')), {
+        once: true,
+      });
+    });
+  }
+
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = TURNSTILE_SCRIPT_SRC;
+    script.async = true;
+    script.defer = true;
+    script.dataset.apaTurnstile = '1';
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Turnstile script failed to load'));
+    document.head.appendChild(script);
+  });
+}
+
+function buildExternalSiteHref(raw: string): string | null {
+  const s = String(raw ?? '').trim();
+  if (!s) return null;
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^@[a-zA-Z0-9_]{1,30}$/.test(s)) {
+    return `https://x.com/${s.slice(1)}`;
+  }
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(s)) {
+    return `https://${s}`;
+  }
+  return null;
 }
 
 const cardCls = 'apple-card rounded-3xl';
@@ -161,6 +267,31 @@ function RoleBadge({ role }: { role: PortalRole }) {
   );
 }
 
+function ApplicationStatusBadge({ status }: { status: ApplicationStatus }) {
+  if (status === 'approved') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#34c759]/15 px-2.5 py-0.5 text-xs font-semibold text-[#248a3d]">
+        <CheckCircle2 className="h-3.5 w-3.5" />
+        <span>承認済み</span>
+      </span>
+    );
+  }
+  if (status === 'rejected') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#ff3b30]/12 px-2.5 py-0.5 text-xs font-semibold text-[#ff3b30]">
+        <XCircle className="h-3.5 w-3.5" />
+        <span>却下済み</span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-[#ff9500]/15 px-2.5 py-0.5 text-xs font-semibold text-[#b26200]">
+      <Clock className="h-3.5 w-3.5" />
+      <span>未審査</span>
+    </span>
+  );
+}
+
 const API_ENDPOINTS_DOC = [
   {
     method: 'GET',
@@ -192,11 +323,373 @@ const API_ENDPOINTS_DOC = [
   },
 ];
 
+type ConsoleSubTab = 'keys' | 'applications' | 'members' | 'docs';
+
+function readInitialRequestedSubTab(): ConsoleSubTab | null {
+  if (typeof window === 'undefined') return null;
+  const p = new URLSearchParams(window.location.search);
+  const t = (p.get('tab') || '').trim().toLowerCase();
+  if (t === 'applications') return 'applications';
+  if (t === 'members') return 'members';
+  if (t === 'docs') return 'docs';
+  if (t === 'keys') return 'keys';
+  return null;
+}
+
+/* ============================================================================
+ * 未ログイン訪問者向け：新規API利用申請フォーム（Cloudflare Turnstile 保護付き）
+ * ============================================================================ */
+
+function PublicApiApplicationForm({
+  prefillEmail,
+  onNavigateView,
+  toast,
+}: {
+  prefillEmail?: string | null;
+  onNavigateView: DevelopersViewProps['onNavigateView'];
+  toast: (msg: string) => void;
+}) {
+  const [email, setEmail] = useState(prefillEmail || '');
+  const [applicantName, setApplicantName] = useState('');
+  const [websiteOrSns, setWebsiteOrSns] = useState('');
+  const [purpose, setPurpose] = useState('');
+  const [agreed, setAgreed] = useState(false);
+
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileReady, setTurnstileReady] = useState(false);
+  const [turnstileUnavailable, setTurnstileUnavailable] = useState(false);
+  const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (prefillEmail && !email) {
+      setEmail(prefillEmail);
+    }
+  }, [prefillEmail, email]);
+
+  useEffect(() => {
+    if (submittedEmail) return;
+    let cancelled = false;
+    const siteKey = resolveTurnstileSiteKey();
+
+    loadTurnstileScript()
+      .then(() => {
+        if (cancelled || !turnstileContainerRef.current || !window.turnstile) return;
+        if (turnstileWidgetIdRef.current) {
+          try {
+            window.turnstile.remove(turnstileWidgetIdRef.current);
+          } catch {
+            /* ignore */
+          }
+          turnstileWidgetIdRef.current = null;
+        }
+        const widgetId = window.turnstile.render(turnstileContainerRef.current, {
+          sitekey: siteKey,
+          theme: 'light',
+          action: 'api_apply',
+          callback: (token: string) => {
+            if (!cancelled) {
+              setTurnstileToken(token);
+              setTurnstileReady(true);
+            }
+          },
+          'expired-callback': () => {
+            if (!cancelled) setTurnstileToken('');
+          },
+          'error-callback': () => {
+            if (!cancelled) {
+              setTurnstileToken('');
+              setTurnstileUnavailable(true);
+            }
+          },
+        });
+        turnstileWidgetIdRef.current = widgetId;
+        setTurnstileReady(true);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          // オフライン開発環境等でスクリプトが読めない場合もフォーム操作自体は阻害しない
+          setTurnstileUnavailable(true);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        try {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+        } catch {
+          /* ignore */
+        }
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, [submittedEmail]);
+
+  const resetTurnstile = () => {
+    setTurnstileToken('');
+    if (turnstileWidgetIdRef.current && window.turnstile) {
+      try {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      } catch {
+        /* ignore */
+      }
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    if (!agreed) {
+      setErrorMsg('利用規約およびプライバシーポリシーへの同意チェックが必要です。');
+      return;
+    }
+
+    if (!turnstileUnavailable && turnstileReady && !turnstileToken) {
+      setErrorMsg('Cloudflare Turnstile（ボット防止チェック）の完了をお待ちください。');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          applicantName: applicantName.trim(),
+          websiteOrSns: websiteOrSns.trim(),
+          purpose: purpose.trim(),
+          agreedToTerms: agreed,
+          turnstileToken,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        setErrorMsg(data?.error || '申請の送信に失敗しました。入力内容をご確認ください。');
+        resetTurnstile();
+        return;
+      }
+
+      setSubmittedEmail(email.trim().toLowerCase());
+      toast('API利用申請を受け付けました');
+    } catch {
+      setErrorMsg('通信エラーが発生しました。時間をおいて再度お試しください。');
+      resetTurnstile();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (submittedEmail) {
+    return (
+      <div className="liquid-glass rounded-3xl p-6 sm:p-8">
+        <div className="mx-auto max-w-2xl space-y-4 text-center py-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#34c759]/15 text-[#248a3d]">
+            <CheckCircle2 className="h-6 w-6" />
+          </div>
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
+            申請を受け付けました
+          </h2>
+          <p className="text-sm leading-relaxed text-[#3a3a3c]">
+            申請を受け付けました。審査完了後、ご登録のメールアドレス（<strong className="font-semibold text-[#1d1d1f]">{submittedEmail}</strong>）で Cloudflare Access からログイン可能になります。
+          </p>
+          <p className="text-xs leading-relaxed text-[#6e6e73]">
+            ログイン後、開発者コンソールからAPIキーの発行およびリンクモード（標準アフィリエイト／純粋な直リンク）の切り替えがいつでも行えます。
+          </p>
+          <div className="pt-2">
+            <a href="/api/portal/login" className={secondaryBtn}>
+              <Lock className="h-3.5 w-3.5 text-[#0071e3]" />
+              <span>承認済みの方はこちら（Cloudflare Access ログイン）</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="liquid-glass rounded-3xl p-6 sm:p-8">
+      <div className="space-y-1.5">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
+          <FileCheck2 className="h-3.5 w-3.5" />
+          <span>API Access Application</span>
+        </div>
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
+          新規API利用申請フォーム
+        </h2>
+        <p className="text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
+          ブログ・価格比較メディア・個人開発ツール等で Apple Price Atlas API（<code className="rounded bg-white/80 px-1.5 py-0.5 text-xs text-[#1d1d1f]">/api/v1/*</code>）をご利用になりたい方は、以下のフォームから申請してください。管理者の承認と同時に Cloudflare Access の許可リストへ自動登録されます。
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="block text-xs font-semibold text-[#1d1d1f]">
+              1. メールアドレス <span className="text-[#ff3b30]">*</span>
+            </label>
+            <input
+              type="email"
+              required
+              maxLength={254}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className={`mt-1.5 bg-white/90 ${inputCls}`}
+              disabled={submitting}
+            />
+            <p className="mt-1 text-[11px] text-[#6e6e73]">
+              ※ 承認後、このメールアドレスを Cloudflare Access のログイン（ワンタイムPIN等）に使用します。
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#1d1d1f]">
+              2. お名前 / ハンドルネーム <span className="text-[#ff3b30]">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              maxLength={80}
+              value={applicantName}
+              onChange={(e) => setApplicantName(e.target.value)}
+              placeholder="例: あざりん / 山田 太郎"
+              className={`mt-1.5 bg-white/90 ${inputCls}`}
+              disabled={submitting}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-[#1d1d1f]">
+            3. 利用予定のWebサイトURL または SNSアカウント <span className="text-[#ff3b30]">*</span>
+          </label>
+          <input
+            type="text"
+            required
+            maxLength={250}
+            value={websiteOrSns}
+            onChange={(e) => setWebsiteOrSns(e.target.value)}
+            placeholder="例: https://example.com または @your_handle"
+            className={`mt-1.5 bg-white/90 ${inputCls}`}
+            disabled={submitting}
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-[#1d1d1f]">
+            4. 利用目的・実装予定の内容 <span className="text-[#ff3b30]">*</span>
+          </label>
+          <textarea
+            required
+            rows={4}
+            minLength={5}
+            maxLength={2000}
+            value={purpose}
+            onChange={(e) => setPurpose(e.target.value)}
+            placeholder="例: ガジェットレビュー記事内で iPhone 各世代のキャリア実質価格・中古最安値を自動表示する比較ウィジェットとして利用予定"
+            className={`mt-1.5 resize-y bg-white/90 ${inputCls}`}
+            disabled={submitting}
+          />
+        </div>
+
+        {/* 5. 規約・プライバシー同意チェック */}
+        <div className="rounded-2xl border border-black/[0.06] bg-white/75 p-4">
+          <label className="flex cursor-pointer items-start gap-2.5 text-xs sm:text-sm text-[#1d1d1f]">
+            <input
+              type="checkbox"
+              required
+              checked={agreed}
+              onChange={(e) => setAgreed(e.target.checked)}
+              disabled={submitting}
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-black/20 accent-[#0071e3]"
+            />
+            <span className="leading-relaxed">
+              <a
+                href="?view=terms&section=api"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey) return;
+                  e.preventDefault();
+                  onNavigateView('terms', 'api');
+                }}
+                className="font-semibold text-[#0071e3] underline underline-offset-2 hover:text-[#0077ed]"
+              >
+                利用規約（API利用規約）
+              </a>
+              および
+              <a
+                href="?view=privacy&section=api"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey) return;
+                  e.preventDefault();
+                  onNavigateView('privacy', 'api');
+                }}
+                className="mx-0.5 font-semibold text-[#0071e3] underline underline-offset-2 hover:text-[#0077ed]"
+              >
+                プライバシーポリシー
+              </a>
+              に同意する <span className="text-[#ff3b30]">*</span>
+            </span>
+          </label>
+        </div>
+
+        {errorMsg && (
+          <div className="flex items-start gap-2 rounded-2xl border border-[#ff3b30]/25 bg-[#ff3b30]/[0.06] px-4 py-3 text-xs sm:text-sm font-medium text-[#d70015]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
+
+        {/* Cloudflare Turnstile Widget + Submit Button */}
+        <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-h-[65px]">
+            <div ref={turnstileContainerRef} />
+          </div>
+
+          <button
+            type="submit"
+            disabled={
+              submitting ||
+              !email.trim() ||
+              !applicantName.trim() ||
+              !websiteOrSns.trim() ||
+              !purpose.trim() ||
+              !agreed
+            }
+            className={primaryBtn}
+          >
+            <Send className="h-4 w-4" />
+            <span>{submitting ? '送信中...' : 'API利用を申請する'}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * メインコンポーネント: DevelopersView
+ * ============================================================================ */
+
 export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
+  const initialTabRef = useRef<ConsoleSubTab | null>(readInitialRequestedSubTab());
   const [loading, setLoading] = useState(true);
   const [portalState, setPortalState] = useState<PortalMePayload | null>(null);
   const [httpStatus, setHttpStatus] = useState<number>(200);
-  const [activeSubTab, setActiveSubTab] = useState<'keys' | 'members' | 'docs'>('keys');
+  const [activeSubTab, setActiveSubTab] = useState<ConsoleSubTab>(
+    initialTabRef.current ?? 'keys',
+  );
 
   // Issue Key Form
   const [newKeyName, setNewKeyName] = useState('');
@@ -210,6 +703,12 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [busyKeyId, setBusyKeyId] = useState<string | null>(null);
   const [showRevokedMine, setShowRevokedMine] = useState(false);
+
+  // Application Review State (Owner / Admin)
+  const [appFilter, setAppFilter] = useState<'pending' | 'all' | 'approved' | 'rejected'>(
+    'pending',
+  );
+  const [busyAppId, setBusyAppId] = useState<string | null>(null);
 
   // Member Management Form (Owner / Admin)
   const [memberEmail, setMemberEmail] = useState('');
@@ -240,12 +739,17 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
         headers: { Accept: 'application/json' },
         redirect: 'manual',
       });
-      if (res.type === 'opaqueredirect' || res.status === 302 || res.status === 301 || res.status === 0) {
+      if (
+        res.type === 'opaqueredirect' ||
+        res.status === 302 ||
+        res.status === 301 ||
+        res.status === 0
+      ) {
         setHttpStatus(401);
         setPortalState({
           authenticated: false,
           code: 'ACCESS_LOGIN_REQUIRED',
-          error: 'Cloudflare Access での認証が必要です。下のボタンからログインしてください。',
+          error: 'Cloudflare Access での認証が必要です。',
         });
         setActiveSubTab('docs');
         return;
@@ -255,6 +759,24 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
       setPortalState(data);
       if (!res.ok || !data?.authenticated) {
         setActiveSubTab('docs');
+      } else {
+        const isStaffNow = data.user?.role === 'owner' || data.user?.role === 'admin';
+        const requested = initialTabRef.current;
+        if (requested) {
+          initialTabRef.current = null;
+          if ((requested === 'applications' || requested === 'members') && !isStaffNow) {
+            setActiveSubTab('keys');
+          } else {
+            setActiveSubTab(requested);
+          }
+        } else {
+          setActiveSubTab((cur) =>
+            cur === 'docs' && !isStaffNow ? 'keys' : cur === 'docs' ? 'keys' : cur,
+          );
+        }
+        if ((data.applicationCounts?.pending ?? 0) === 0) {
+          setAppFilter((cur) => (cur === 'pending' ? 'all' : cur));
+        }
       }
     } catch (err: any) {
       setHttpStatus(503);
@@ -281,10 +803,37 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
   const maxActiveKeys = portalState?.limits?.maxActiveKeys ?? null;
   const reachedKeyLimit = maxActiveKeys !== null && activeMyKeys.length >= maxActiveKeys;
 
+  const applications = portalState?.applications ?? [];
+  const appCounts: PortalApplicationCounts = portalState?.applicationCounts ?? {
+    pending: 0,
+    approved: 0,
+    rejected: 0,
+    total: 0,
+  };
+
+  const filteredApplications = useMemo(() => {
+    if (appFilter === 'all') return applications;
+    return applications.filter((a) => a.status === appFilter);
+  }, [applications, appFilter]);
+
   const totalMyRequests = useMemo(
     () => myKeys.reduce((acc, k) => acc + (k.requestCount || 0), 0),
     [myKeys],
   );
+
+  const selectConsoleSubTab = (nextTab: ConsoleSubTab) => {
+    setActiveSubTab(nextTab);
+    if (typeof window !== 'undefined') {
+      const u = new URL(window.location.href);
+      u.searchParams.set('view', 'developers');
+      if (nextTab === 'applications') {
+        u.searchParams.set('tab', 'applications');
+      } else {
+        u.searchParams.delete('tab');
+      }
+      window.history.replaceState(null, '', `${u.pathname}${u.search}`);
+    }
+  };
 
   const handleCopy = async (id: string, text: string, label = 'コピーしました') => {
     const ok = await copyToClipboard(text);
@@ -413,6 +962,58 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
       await fetchPortalMe();
     } finally {
       setBusyKeyId(null);
+    }
+  };
+
+  const handleReviewApplication = async (
+    app: PortalApplication,
+    action: 'approve' | 'reject',
+  ) => {
+    let rejectReason = '';
+    if (action === 'approve') {
+      if (
+        !window.confirm(
+          `${app.applicantName} 様（${app.email}）の利用申請を承認しますか？\nD1へのメンバー登録（role: user）と Cloudflare Access 許可メール同期が即座に実行されます。`,
+        )
+      ) {
+        return;
+      }
+    } else {
+      const reasonInput = window.prompt(
+        `${app.applicantName} 様（${app.email}）の利用申請を却下します。\nメモ用の却下理由があれば入力してください（空欄のままOKでも却下できます）:`,
+        '',
+      );
+      if (reasonInput === null) return;
+      rejectReason = reasonInput.trim();
+    }
+
+    setBusyAppId(app.id);
+    try {
+      const res = await fetch('/api/portal/applications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: app.id,
+          action,
+          rejectReason,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast(data?.error || '審査処理に失敗しました');
+        return;
+      }
+      if (data?.accessSync) {
+        setLastSyncResult(data.accessSync);
+      }
+      toast(
+        action === 'approve'
+          ? `${app.email} を承認し Cloudflare Access へ追加しました`
+          : `${app.email} の申請を却下しました`,
+      );
+      await fetchPortalMe();
+    } finally {
+      setBusyAppId(null);
     }
   };
 
@@ -611,6 +1212,11 @@ for (const offer of data.offers) {
   // → ご自身のもしも / バリューコマース / 楽天アフィリエイト変換関数にそのまま渡せます
 }`;
 
+  const loginHref =
+    initialTabRef.current === 'applications'
+      ? '/api/portal/login?next=applications'
+      : '/api/portal/login';
+
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       {/* Top Navigation Row */}
@@ -661,139 +1267,199 @@ for (const offer of data.offers) {
         </div>
       </div>
 
-      {/* Hero & Zero Trust Identity Banner */}
-      <div className={`${cardCls} p-6 sm:p-8`}>
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
-              <Terminal className="h-3.5 w-3.5" />
-              <span>Apple Price Atlas Developer Platform · REST API v1</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f]">
-              開発者・メンバー管理コンソール
-            </h1>
-            <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
-              全製品カタログ・32項目詳細スペック・4キャリア実質価格・リアルタイム中古在庫・Apple認定整備済品データへ外部サイトからアクセスできる公開REST API（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs text-[#1d1d1f]">/api/v1/*</code>）の管理ポータルです。
-            </p>
-          </div>
-
-          {/* Auth Status Pill Box */}
-          <div className="shrink-0 rounded-2xl border border-black/[0.06] bg-[#f5f5f7]/80 p-4 lg:min-w-[320px]">
-            {loading ? (
-              <div className="flex items-center gap-2.5 text-sm text-[#6e6e73]">
-                <RefreshCw className="h-4 w-4 animate-spin text-[#0071e3]" />
-                <span>Cloudflare Access 認証状態を確認中...</span>
-              </div>
-            ) : user ? (
+      {/* =====================================================================
+       * 未ログイン時: (1) 承認済みログインカード ＋ (2) 新規API利用申請フォーム
+       * ===================================================================== */}
+      {!loading && !user && (
+        <>
+          {/* 1. すでに承認済みの方：Cloudflare Access でログイン カード */}
+          <div className={`${cardCls} p-6 sm:p-8`}>
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34c759]">
-                    <Lock className="h-3.5 w-3.5" />
-                    <span>
-                      {portalState?.authSource === 'cloudflare-access'
-                        ? 'Cloudflare Zero Trust 認証済'
-                        : '開発環境認証 (DEV_USER_EMAIL)'}
-                    </span>
-                  </span>
-                  <RoleBadge role={user.role} />
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
+                  <Lock className="h-3.5 w-3.5" />
+                  <span>Cloudflare Zero Trust Authentication</span>
                 </div>
-                <div className="truncate text-sm font-bold text-[#1d1d1f]">{user.email}</div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6e6e73] tabular-nums">
-                  <span>
-                    有効キー:{' '}
-                    <strong className="text-[#1d1d1f]">
-                      {activeMyKeys.length}
-                      {maxActiveKeys != null ? ` / ${maxActiveKeys}` : '（無制限）'}
-                    </strong>
-                  </span>
-                  <span>
-                    累計リクエスト:{' '}
-                    <strong className="text-[#1d1d1f]">{totalMyRequests.toLocaleString()}</strong>
-                  </span>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#ff9500]">
-                  <ShieldAlert className="h-4 w-4" />
-                  <span>
-                    {httpStatus === 403 ? 'メンバー未登録 (Access拒否)' : 'Cloudflare Access 未ログイン'}
-                  </span>
-                </div>
-                <p className="text-xs leading-relaxed text-[#6e6e73]">
-                  {portalState?.error ||
-                    'APIキーの発行・管理には Cloudflare Access で許可されたメールアドレスでのログインが必要です。'}
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
+                  すでに承認済みの方：Cloudflare Access でログイン
+                </h1>
+                <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
+                  利用承認済みのメンバーおよび管理者の方は、ご登録のメールアドレスで Cloudflare Access 認証を通過すると、APIキーの発行・リンクモード切替・管理コンソールをご利用いただけます。
                 </p>
-                {httpStatus === 401 && (
-                  <a
-                    href="/api/portal/login"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0077ed]"
-                  >
-                    <Lock className="h-3.5 w-3.5" />
-                    <span>Cloudflare Access でログイン</span>
-                  </a>
+                {httpStatus === 403 && portalState?.email && (
+                  <div className="mt-2 inline-flex items-center gap-2 rounded-2xl bg-[#ff9500]/12 px-3.5 py-2 text-xs font-medium text-[#b26200]">
+                    <ShieldAlert className="h-4 w-4 shrink-0" />
+                    <span>
+                      現在ログイン中の <strong>{portalState.email}</strong> は未承認です。下のフォームから利用申請を送信してください。
+                    </span>
+                  </div>
                 )}
               </div>
-            )}
-          </div>
-        </div>
 
-        {/* Sub-navigation Segmented Tabs */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f5f5f7] p-1">
-            {user && (
-              <button
-                type="button"
-                onClick={() => setActiveSubTab('keys')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
-                  activeSubTab === 'keys'
-                    ? 'bg-white text-[#1d1d1f] shadow-sm'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f]'
-                }`}
-              >
-                <KeyRound className="h-4 w-4" />
-                <span>APIキー管理 ({activeMyKeys.length})</span>
-              </button>
-            )}
-            {isStaff && (
-              <button
-                type="button"
-                onClick={() => setActiveSubTab('members')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
-                  activeSubTab === 'members'
-                    ? 'bg-white text-[#1d1d1f] shadow-sm'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f]'
-                }`}
-              >
-                <Users className="h-4 w-4" />
-                <span>メンバー＆Access同期 ({portalState?.members?.length ?? 0})</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setActiveSubTab('docs')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
-                activeSubTab === 'docs'
-                  ? 'bg-white text-[#1d1d1f] shadow-sm'
-                  : 'text-[#6e6e73] hover:text-[#1d1d1f]'
-              }`}
-            >
-              <Code2 className="h-4 w-4" />
-              <span>APIリファレンス＆テスト実行</span>
-            </button>
+              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+                <a href={loginHref} className={primaryBtn}>
+                  <Lock className="h-4 w-4" />
+                  <span>Cloudflare Access でログイン</span>
+                </a>
+                <button type="button" onClick={fetchPortalMe} className={secondaryBtn}>
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  <span>再確認</span>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={fetchPortalMe}
-            disabled={loading}
-            className={secondaryBtn}
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>最新の状態に更新</span>
-          </button>
+          {/* 2. 新規API利用申請フォーム（Liquid Glass + Turnstile） */}
+          <PublicApiApplicationForm
+            prefillEmail={portalState?.email}
+            onNavigateView={onNavigateView}
+            toast={toast}
+          />
+        </>
+      )}
+
+      {/* =====================================================================
+       * ログイン中（または認証確認中）: コンソールヘッダー＆タブバー
+       * ===================================================================== */}
+      {(loading || user) && (
+        <div className={`${cardCls} p-6 sm:p-8`}>
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
+                <Terminal className="h-3.5 w-3.5" />
+                <span>Apple Price Atlas Developer Platform · REST API v1</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f]">
+                開発者・メンバー管理コンソール
+              </h1>
+              <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#6e6e73]">
+                全製品カタログ・32項目詳細スペック・4キャリア実質価格・リアルタイム中古在庫・Apple認定整備済品データへ外部サイトからアクセスできる公開REST API（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs text-[#1d1d1f]">/api/v1/*</code>）の管理ポータルです。
+              </p>
+            </div>
+
+            <div className="shrink-0 rounded-2xl border border-black/[0.06] bg-[#f5f5f7]/80 p-4 lg:min-w-[320px]">
+              {loading ? (
+                <div className="flex items-center gap-2.5 text-sm text-[#6e6e73]">
+                  <RefreshCw className="h-4 w-4 animate-spin text-[#0071e3]" />
+                  <span>Cloudflare Access 認証状態を確認中...</span>
+                </div>
+              ) : (
+                user && (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34c759]">
+                        <Lock className="h-3.5 w-3.5" />
+                        <span>
+                          {portalState?.authSource === 'cloudflare-access'
+                            ? 'Cloudflare Zero Trust 認証済'
+                            : '開発環境認証 (DEV_USER_EMAIL)'}
+                        </span>
+                      </span>
+                      <RoleBadge role={user.role} />
+                    </div>
+                    <div className="truncate text-sm font-bold text-[#1d1d1f]">{user.email}</div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6e6e73] tabular-nums">
+                      <span>
+                        有効キー:{' '}
+                        <strong className="text-[#1d1d1f]">
+                          {activeMyKeys.length}
+                          {maxActiveKeys != null ? ` / ${maxActiveKeys}` : '（無制限）'}
+                        </strong>
+                      </span>
+                      <span>
+                        累計リクエスト:{' '}
+                        <strong className="text-[#1d1d1f]">
+                          {totalMyRequests.toLocaleString()}
+                        </strong>
+                      </span>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+
+          {/* Sub-navigation Segmented Tabs */}
+          {user && (
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f5f5f7] p-1">
+                <button
+                  type="button"
+                  onClick={() => selectConsoleSubTab('keys')}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
+                    activeSubTab === 'keys'
+                      ? 'bg-white text-[#1d1d1f] shadow-sm'
+                      : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                  }`}
+                >
+                  <KeyRound className="h-4 w-4" />
+                  <span>APIキー管理 ({activeMyKeys.length})</span>
+                </button>
+
+                {isStaff && (
+                  <button
+                    type="button"
+                    onClick={() => selectConsoleSubTab('applications')}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
+                      activeSubTab === 'applications'
+                        ? 'bg-white text-[#1d1d1f] shadow-sm'
+                        : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                    }`}
+                  >
+                    <Inbox className="h-4 w-4" />
+                    <span>利用申請</span>
+                    {appCounts.pending > 0 ? (
+                      <span className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#ff3b30] px-1.5 py-0.5 text-[11px] font-bold leading-none text-white tabular-nums">
+                        {appCounts.pending}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-[#86868b] tabular-nums">(0)</span>
+                    )}
+                  </button>
+                )}
+
+                {isStaff && (
+                  <button
+                    type="button"
+                    onClick={() => selectConsoleSubTab('members')}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
+                      activeSubTab === 'members'
+                        ? 'bg-white text-[#1d1d1f] shadow-sm'
+                        : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                    }`}
+                  >
+                    <Users className="h-4 w-4" />
+                    <span>メンバー＆Access同期 ({portalState?.members?.length ?? 0})</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => selectConsoleSubTab('docs')}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${
+                    activeSubTab === 'docs'
+                      ? 'bg-white text-[#1d1d1f] shadow-sm'
+                      : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                  }`}
+                >
+                  <Code2 className="h-4 w-4" />
+                  <span>APIリファレンス＆テスト実行</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={fetchPortalMe}
+                disabled={loading}
+                className={secondaryBtn}
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <span>最新の状態に更新</span>
+              </button>
+            </div>
+          )}
         </div>
-      </div>
+      )}
 
       {/* One-time Plaintext API Key Reveal Banner */}
       {revealedKey && (
@@ -848,7 +1514,7 @@ for (const offer of data.offers) {
                 type="button"
                 onClick={() => {
                   setSandboxKey(revealedKey.rawKey);
-                  setActiveSubTab('docs');
+                  selectConsoleSubTab('docs');
                   toast('テスト実行フォームにAPIキーをセットしました');
                 }}
                 className={secondaryBtn}
@@ -1025,7 +1691,11 @@ for (const offer of data.offers) {
                         </div>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6e6e73] tabular-nums">
                           <span>
-                            累計利用: <strong className="text-[#1d1d1f]">{k.requestCount.toLocaleString()}</strong> 回
+                            累計利用:{' '}
+                            <strong className="text-[#1d1d1f]">
+                              {k.requestCount.toLocaleString()}
+                            </strong>{' '}
+                            回
                           </span>
                           <span>最終アクセス: {formatDateTime(k.lastUsedAt)}</span>
                           <span>発行日: {formatDateTime(k.createdAt)}</span>
@@ -1033,7 +1703,6 @@ for (const offer of data.offers) {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        {/* Link Mode Segmented Switch */}
                         <div
                           className="inline-flex rounded-full bg-[#f5f5f7] p-0.5 text-xs"
                           role="group"
@@ -1092,7 +1761,6 @@ for (const offer of data.offers) {
               </div>
             )}
 
-            {/* Revoked Keys History */}
             {revokedMyKeys.length > 0 && (
               <div className="mt-5 border-t border-black/[0.06] pt-4">
                 <button
@@ -1133,7 +1801,170 @@ for (const offer of data.offers) {
       )}
 
       {/* =====================================================================
-       * SUB-TAB 2: メンバー＆Cloudflare Access管理（Owner / Admin 専用）
+       * SUB-TAB 2: 利用申請の審査管理（Owner / Admin 専用）
+       * ===================================================================== */}
+      {activeSubTab === 'applications' && isStaff && user && (
+        <div className="space-y-5">
+          <div className={`${cardCls} p-5 sm:p-7`}>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-lg font-bold text-[#1d1d1f]">
+                  API利用申請の審査・承認管理
+                </h2>
+                <p className="mt-0.5 text-xs text-[#6e6e73]">
+                  ［承認（Accessへ追加）］を押すと、D1登録・Cloudflare Access 許可メール同期・Discord通知メッセージの更新が一括で完了します。
+                </p>
+              </div>
+
+              {/* Filter Segmented Control */}
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f5f5f7] p-1 text-xs">
+                {(
+                  [
+                    { id: 'pending', label: `未審査 (${appCounts.pending})` },
+                    { id: 'all', label: `すべて (${appCounts.total})` },
+                    { id: 'approved', label: `承認済 (${appCounts.approved})` },
+                    { id: 'rejected', label: `却下済 (${appCounts.rejected})` },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setAppFilter(f.id)}
+                    className={`rounded-full px-3 py-1 font-semibold transition ${
+                      appFilter === f.id
+                        ? 'bg-white text-[#1d1d1f] shadow-sm'
+                        : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {lastSyncResult && (
+              <div
+                className={`mt-4 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
+                  lastSyncResult.error
+                    ? 'border-[#ff3b30]/30 bg-[#ff3b30]/5 text-[#ff3b30]'
+                    : lastSyncResult.synced
+                      ? 'border-[#34c759]/30 bg-[#34c759]/10 text-[#1d1d1f]'
+                      : 'border-black/10 bg-[#f5f5f7] text-[#3a3a3c]'
+                }`}
+              >
+                {lastSyncResult.error ? (
+                  <span>Access API 同期警告: {lastSyncResult.error}</span>
+                ) : lastSyncResult.synced ? (
+                  <span>
+                    Cloudflare Access ポリシー「<strong>{lastSyncResult.policyName}</strong>」同期完了（許可メール数:{' '}
+                    <strong>{lastSyncResult.memberCount}件</strong>）
+                  </span>
+                ) : (
+                  <span>{lastSyncResult.reason}</span>
+                )}
+              </div>
+            )}
+
+            {filteredApplications.length === 0 ? (
+              <div className="mt-5 rounded-2xl border border-dashed border-black/10 bg-[#f5f5f7]/60 p-10 text-center text-sm text-[#6e6e73]">
+                該当するAPI利用申請はありません。
+              </div>
+            ) : (
+              <div className="mt-5 space-y-3">
+                {filteredApplications.map((app) => {
+                  const externalHref = buildExternalSiteHref(app.websiteOrSns);
+                  const isBusy = busyAppId === app.id;
+
+                  return (
+                    <div
+                      key={app.id}
+                      className={`rounded-2xl border p-4 sm:p-5 transition ${
+                        app.status === 'pending'
+                          ? 'border-[#0071e3]/25 bg-white shadow-sm'
+                          : 'border-black/[0.06] bg-[#f5f5f7]/50'
+                      }`}
+                    >
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <ApplicationStatusBadge status={app.status} />
+                            <span className="text-sm sm:text-base font-bold text-[#1d1d1f]">
+                              {app.applicantName}
+                            </span>
+                            <code className="rounded-lg bg-[#f5f5f7] px-2 py-0.5 font-mono text-xs text-[#1d1d1f]">
+                              {app.email}
+                            </code>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6e6e73]">
+                            <span>申請日時: {formatDateTime(app.createdAt)}</span>
+                            <span>
+                              サイト / SNS:{' '}
+                              {externalHref ? (
+                                <a
+                                  href={externalHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 font-semibold text-[#0071e3] hover:underline"
+                                >
+                                  <span>{app.websiteOrSns}</span>
+                                  <ExternalLink className="h-3 w-3" />
+                                </a>
+                              ) : (
+                                <strong className="text-[#1d1d1f]">{app.websiteOrSns}</strong>
+                              )}
+                            </span>
+                          </div>
+                        </div>
+
+                        {app.status === 'pending' && (
+                          <div className="flex shrink-0 flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => handleReviewApplication(app, 'approve')}
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#34c759] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#2db84d] active:scale-[0.98] disabled:opacity-40"
+                            >
+                              <Check className="h-4 w-4" />
+                              <span>{isBusy ? '処理中...' : '承認（Accessへ追加）'}</span>
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => handleReviewApplication(app, 'reject')}
+                              className="inline-flex items-center gap-1 rounded-full bg-[#ff3b30]/12 px-4 py-2 text-xs font-semibold text-[#ff3b30] transition hover:bg-[#ff3b30]/20 active:scale-[0.98] disabled:opacity-40"
+                            >
+                              <XCircle className="h-3.5 w-3.5" />
+                              <span>却下</span>
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mt-3 whitespace-pre-wrap rounded-xl border border-black/[0.05] bg-[#f5f5f7]/80 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed text-[#3a3a3c]">
+                        {app.purpose}
+                      </div>
+
+                      {app.status !== 'pending' && (
+                        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6e6e73]">
+                          <span>審査担当: {app.reviewedBy || '—'}</span>
+                          <span>審査日時: {formatDateTime(app.reviewedAt)}</span>
+                          {app.rejectReason && (
+                            <span className="text-[#ff3b30]">却下理由: {app.rejectReason}</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+       * SUB-TAB 3: メンバー＆Cloudflare Access管理（Owner / Admin 専用）
        * ===================================================================== */}
       {activeSubTab === 'members' && isStaff && user && (
         <div className="space-y-5">
@@ -1156,7 +1987,7 @@ for (const offer of data.offers) {
                   )}
                 </div>
                 <p className="text-xs leading-relaxed text-[#6e6e73]">
-                  メンバーを追加・削除すると、D1 の <code className="rounded bg-[#f5f5f7] px-1 py-0.5">allowed_users</code> 更新と同時に Cloudflare Access API（<code className="rounded bg-[#f5f5f7] px-1 py-0.5">include</code> メールリスト）をリアルタイム更新します。
+                  メンバーを追加・削除すると、D1 の <code className="rounded bg-[#f5f5f7] px-1 py-0.5">allowed_users</code> 更新と同時に Cloudflare Access API（App専用ポリシー・Reusable Policy 両対応）をリアルタイム更新します。
                 </p>
               </div>
 
@@ -1382,7 +2213,9 @@ for (const offer of data.offers) {
                       !isRevoked &&
                       (user.role === 'owner' ||
                         ak.userEmail === user.email ||
-                        (user.role === 'admin' && ak.ownerRole !== 'owner' && ak.ownerRole !== 'admin'));
+                        (user.role === 'admin' &&
+                          ak.ownerRole !== 'owner' &&
+                          ak.ownerRole !== 'admin'));
                     return (
                       <tr key={ak.id} className={isRevoked ? 'opacity-55' : ''}>
                         <td className="py-3 pr-3">
@@ -1439,11 +2272,11 @@ for (const offer of data.offers) {
       )}
 
       {/* =====================================================================
-       * SUB-TAB 3: REST API v1 リファレンス＆インタラクティブ試用
+       * SUB-TAB 4: REST API v1 リファレンス＆インタラクティブ試用
        * ===================================================================== */}
-      {activeSubTab === 'docs' && (
+      {(activeSubTab === 'docs' || (!loading && !user)) && (
         <div className="space-y-5">
-          {/* Interactive API Runner */}
+          {/* Interactive API Runner (ログイン中または既にキーを持っている場合) */}
           <div className={`${cardCls} p-5 sm:p-7`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -1491,7 +2324,9 @@ for (const offer of data.offers) {
                   </label>
                   <select
                     value={sandboxAffiliate}
-                    onChange={(e) => setSandboxAffiliate(e.target.value as '' | 'default' | 'raw')}
+                    onChange={(e) =>
+                      setSandboxAffiliate(e.target.value as '' | 'default' | 'raw')
+                    }
                     className={`mt-1 ${inputCls}`}
                   >
                     <option value="">キー設定に従う</option>
@@ -1507,7 +2342,10 @@ for (const offer of data.offers) {
                   {[
                     { label: 'iPhone一覧', path: '/api/v1/products?category=iphone&limit=3' },
                     { label: 'iPhone 16 完全詳細', path: '/api/v1/products/iphone-16' },
-                    { label: '中古在庫ランキング', path: '/api/v1/used-price?id=iphone-16&storage=128GB' },
+                    {
+                      label: '中古在庫ランキング',
+                      path: '/api/v1/used-price?id=iphone-16&storage=128GB',
+                    },
                     { label: 'Apple認定整備済品', path: '/api/v1/refurbished?category=mac' },
                   ].map((preset) => (
                     <button
@@ -1609,7 +2447,11 @@ for (const offer of data.offers) {
                   onClick={() => handleCopy('curl', curlSnippet, 'cURLコマンドをコピーしました')}
                   className={secondaryBtn}
                 >
-                  {copiedId === 'curl' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedId === 'curl' ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
                   <span>コピー</span>
                 </button>
               </div>
@@ -1628,7 +2470,11 @@ for (const offer of data.offers) {
                   onClick={() => handleCopy('js', jsFetchSnippet, 'サンプルコードをコピーしました')}
                   className={secondaryBtn}
                 >
-                  {copiedId === 'js' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedId === 'js' ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
                   <span>コピー</span>
                 </button>
               </div>
