@@ -155,15 +155,31 @@ const TURNSTILE_SCRIPT_SRC =
   'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 const TURNSTILE_TEST_SITE_KEY = '1x00000000000000000000AA';
 
-function resolveTurnstileSiteKey(): string {
+function resolveBuildTimeTurnstileSiteKey(): string {
   const raw = String(
     (import.meta as unknown as { env?: Record<string, string | undefined> }).env
       ?.VITE_TURNSTILE_SITE_KEY ?? '',
   ).trim();
-  if (!raw || /^your_/i.test(raw)) {
-    return TURNSTILE_TEST_SITE_KEY;
+  if (!raw || /^your_/i.test(raw) || raw === TURNSTILE_TEST_SITE_KEY) {
+    return '';
   }
   return raw;
+}
+
+async function resolveEffectiveTurnstileSiteKey(): Promise<string> {
+  const buildKey = resolveBuildTimeTurnstileSiteKey();
+  try {
+    const res = await fetch('/api/apply', { headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.turnstileSiteKey && typeof data.turnstileSiteKey === 'string') {
+        return data.turnstileSiteKey.trim();
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  return buildKey || TURNSTILE_TEST_SITE_KEY;
 }
 
 function loadTurnstileScript(): Promise<void> {
@@ -374,10 +390,9 @@ function PublicApiApplicationForm({
   useEffect(() => {
     if (submittedEmail) return;
     let cancelled = false;
-    const siteKey = resolveTurnstileSiteKey();
 
-    loadTurnstileScript()
-      .then(() => {
+    Promise.all([resolveEffectiveTurnstileSiteKey(), loadTurnstileScript()])
+      .then(([siteKey]) => {
         if (cancelled || !turnstileContainerRef.current || !window.turnstile) return;
         if (turnstileWidgetIdRef.current) {
           try {

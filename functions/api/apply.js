@@ -3,8 +3,10 @@
 // D1 (api_applications) に保存し、Discord（Botインタラクティブボタン または Webhook）へ即時通知する。
 import {
   bootstrapOwnerInDb,
+  isPlaceholderConfigValue,
   normalizeEmail,
   portalJsonResponse,
+  readEnv,
   sha256Hex,
 } from '../../scripts/lib/api-platform.mjs';
 import {
@@ -13,6 +15,22 @@ import {
 } from '../../scripts/lib/approval.mjs';
 
 const MAX_APPLICATIONS_PER_HOUR_PER_IP = 3;
+
+/**
+ * Cloudflare Pages ダッシュボードの環境変数 (VITE_TURNSTILE_SITE_KEY / TURNSTILE_SITE_KEY) を
+ * ローカル CLI デプロイ時でもフロントエンドへ確実に渡すための公開設定取得エンドポイント
+ */
+export async function onRequestGet(context) {
+  const { env } = context;
+  const rawSiteKey =
+    readEnv(env, 'VITE_TURNSTILE_SITE_KEY') || readEnv(env, 'TURNSTILE_SITE_KEY');
+  const turnstileSiteKey = !isPlaceholderConfigValue(rawSiteKey) ? rawSiteKey : null;
+  const turnstileEnabled = !isPlaceholderConfigValue(readEnv(env, 'TURNSTILE_SECRET_KEY'));
+  return portalJsonResponse({
+    turnstileSiteKey,
+    turnstileEnabled,
+  });
+}
 
 function resolveClientIp(request) {
   const cfIp = (request.headers.get('CF-Connecting-IP') || '').trim();
