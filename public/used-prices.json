@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:13:33.520Z",
+  "generatedAt": "2026-12-05T14:11:02.235Z",
   "items": {
     "iphone-13:128GB": {
       "keyword": "iPhone 13 128GB 中古",
@@ -124,7 +124,7 @@
       "unused": null,
       "resaleRate": 36,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14:128GB": {
       "keyword": "iPhone 14 128GB 中古",
@@ -242,7 +242,7 @@
             "isTrusted": false,
             "conditionRank": "used",
             "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F810495.html"
+            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F753730.html"
           },
           {
             "platform": "yahoo",
@@ -395,7 +395,7 @@
           "isTrusted": false,
           "conditionRank": "used",
           "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F810495.html"
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F753730.html"
         },
         {
           "platform": "yahoo",
@@ -469,7 +469,7 @@
       "unused": null,
       "resaleRate": 42,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15:128GB": {
       "keyword": "iPhone 15 128GB 中古",
@@ -534,7 +534,7 @@
       "unused": null,
       "resaleRate": 69,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16:128GB": {
       "keyword": "iPhone 16 128GB 中古",
@@ -599,7 +599,7 @@
       "unused": null,
       "resaleRate": 77,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-10:64GB": {
       "keyword": "iPad 第10世代 64GB 中古",
@@ -641,7 +641,7 @@
       "unused": null,
       "resaleRate": 30,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-m2:128GB": {
       "keyword": "iPad Air 11インチ M2 128GB 中古",
@@ -683,7 +683,7 @@
       "unused": null,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "watch-s10:42mm GPS": {
       "keyword": "Apple Watch Series 10 42mm 中古",
@@ -767,7 +767,7 @@
       "unused": null,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-mini:128GB": {
       "keyword": "iPhone 13 mini 128GB 中古",
@@ -1062,7 +1062,7 @@
       "isEstimated": false,
       "resaleRate": 50,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-mini:256GB": {
       "keyword": "iPhone 13 mini 256GB 中古",
@@ -1397,7 +1397,7 @@
       "isEstimated": false,
       "resaleRate": 47,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-mini:512GB": {
       "keyword": "iPhone 13 mini 512GB 中古",
@@ -1692,7 +1692,7 @@
       "isEstimated": false,
       "resaleRate": 45,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13:256GB": {
       "keyword": "iPhone 13 256GB 中古",
@@ -1967,7 +1967,7 @@
       "isEstimated": false,
       "resaleRate": 52,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13:512GB": {
       "keyword": "iPhone 13 512GB 中古",
@@ -2222,7 +2222,7 @@
       "isEstimated": false,
       "resaleRate": 46,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-pro:128GB": {
       "keyword": "iPhone 13 Pro 128GB 中古",
@@ -2557,7 +2557,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-pro:256GB": {
       "keyword": "iPhone 13 Pro 256GB 中古",
@@ -2872,7 +2872,7 @@
       "isEstimated": false,
       "resaleRate": 50,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-pro:512GB": {
       "keyword": "iPhone 13 Pro 512GB 中古",
@@ -3167,7 +3167,7 @@
       "isEstimated": false,
       "resaleRate": 49,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-pro:1TB": {
       "keyword": "iPhone 13 Pro 1TB 中古",
@@ -3282,7 +3282,7 @@
       "isEstimated": false,
       "resaleRate": 46,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-pro-max:128GB": {
       "keyword": "iPhone 13 Pro Max 128GB 中古",
@@ -3617,7 +3617,7 @@
       "isEstimated": false,
       "resaleRate": 58,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-pro-max:256GB": {
       "keyword": "iPhone 13 Pro Max 256GB 中古",
@@ -3952,7 +3952,7 @@
       "isEstimated": false,
       "resaleRate": 57,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-pro-max:512GB": {
       "keyword": "iPhone 13 Pro Max 512GB 中古",
@@ -4287,7 +4287,7 @@
       "isEstimated": false,
       "resaleRate": 52,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-13-pro-max:1TB": {
       "keyword": "iPhone 13 Pro Max 1TB 中古",
@@ -4602,7 +4602,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-se-3rd-generation:64GB": {
       "keyword": "iPhone SE (3rd generation) 64GB 中古",
@@ -4677,7 +4677,7 @@
       "isEstimated": false,
       "resaleRate": 38,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-se-3rd-generation:128GB": {
       "keyword": "iPhone SE (3rd generation) 128GB 中古",
@@ -4872,7 +4872,7 @@
       "isEstimated": false,
       "resaleRate": 39,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-se-3rd-generation:256GB": {
       "keyword": "iPhone SE (3rd generation) 256GB 中古",
@@ -5207,7 +5207,7 @@
       "isEstimated": false,
       "resaleRate": 71,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14:256GB": {
       "keyword": "iPhone 14 256GB 中古",
@@ -5502,7 +5502,7 @@
       "isEstimated": false,
       "resaleRate": 52,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14:512GB": {
       "keyword": "iPhone 14 512GB 中古",
@@ -5797,7 +5797,7 @@
       "isEstimated": false,
       "resaleRate": 49,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-pro:128GB": {
       "keyword": "iPhone 14 Pro 128GB 中古",
@@ -6132,7 +6132,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-pro:256GB": {
       "keyword": "iPhone 14 Pro 256GB 中古",
@@ -6347,7 +6347,7 @@
       "isEstimated": false,
       "resaleRate": 54,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-pro:512GB": {
       "keyword": "iPhone 14 Pro 512GB 中古",
@@ -6542,7 +6542,7 @@
       "isEstimated": false,
       "resaleRate": 48,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-pro:1TB": {
       "keyword": "iPhone 14 Pro 1TB 中古",
@@ -6617,7 +6617,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-pro-max:128GB": {
       "keyword": "iPhone 14 Pro Max 128GB 中古",
@@ -6872,7 +6872,7 @@
       "isEstimated": false,
       "resaleRate": 60,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-pro-max:256GB": {
       "keyword": "iPhone 14 Pro Max 256GB 中古",
@@ -7167,7 +7167,7 @@
       "isEstimated": false,
       "resaleRate": 61,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-pro-max:512GB": {
       "keyword": "iPhone 14 Pro Max 512GB 中古",
@@ -7204,146 +7204,6 @@
             "conditionRank": "used",
             "simFree": false,
             "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2343260037538.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 119966,
-            "title": "iPhone14 Pro Max[512GB] au シルバー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2338680063625.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 119966,
-            "title": "iPhone14 Pro Max[512GB] SoftBank ディープパープル【安心保 …",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2325700115129.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 119966,
-            "title": "iPhone14 Pro Max[512GB] SIMフリー ディープパープル【安心保…",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850266514.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 119966,
-            "title": "iPhone14 Pro Max[512GB] docomo スペースブラック【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2312730088998.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 119966,
-            "title": "iPhone14 Pro Max[512GB] docomo シルバー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2311590212901.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 119966,
-            "title": "iPhone14 Pro Max[512GB] SoftBank ゴールド【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2333700234771.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 121180,
-            "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 512GB シルバー MQ9G3J／A SIMフリー〔269-ud〕",
-            "shopName": "ソフマップ中古専門ヤフー店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133075641675.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 126280,
-            "title": "iPhone14 Pro Max[512GB] SIMフリー ディープパープル【安心保…",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2329998648369.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 126280,
-            "title": "iPhone14 Pro Max[512GB] 楽天モバイル シルバー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332030044463.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 126280,
-            "title": "iPhone14 Pro Max[512GB] au ゴールド【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307000030241.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 126280,
-            "title": "iPhone14 Pro Max[512GB] au ディープパープル【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2345930036100.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 126280,
-            "title": "iPhone14 Pro Max[512GB] SIMフリー スペースブラック【安心保…",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307300103904.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 126280,
-            "title": "iPhone14 Pro Max[512GB] docomo シルバー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2321370171687.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 126280,
-            "title": "iPhone14 Pro Max[512GB] au スペースブラック【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2339630077211.html"
           }
         ]
       },
@@ -7357,152 +7217,12 @@
           "conditionRank": "used",
           "simFree": false,
           "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2343260037538.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 119966,
-          "title": "iPhone14 Pro Max[512GB] au シルバー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2338680063625.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 119966,
-          "title": "iPhone14 Pro Max[512GB] SoftBank ディープパープル【安心保 …",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2325700115129.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 119966,
-          "title": "iPhone14 Pro Max[512GB] SIMフリー ディープパープル【安心保…",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850266514.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 119966,
-          "title": "iPhone14 Pro Max[512GB] docomo スペースブラック【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2312730088998.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 119966,
-          "title": "iPhone14 Pro Max[512GB] docomo シルバー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2311590212901.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 119966,
-          "title": "iPhone14 Pro Max[512GB] SoftBank ゴールド【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2333700234771.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 121180,
-          "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 512GB シルバー MQ9G3J／A SIMフリー〔269-ud〕",
-          "shopName": "ソフマップ中古専門ヤフー店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133075641675.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 126280,
-          "title": "iPhone14 Pro Max[512GB] SIMフリー ディープパープル【安心保…",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2329998648369.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 126280,
-          "title": "iPhone14 Pro Max[512GB] 楽天モバイル シルバー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332030044463.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 126280,
-          "title": "iPhone14 Pro Max[512GB] au ゴールド【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307000030241.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 126280,
-          "title": "iPhone14 Pro Max[512GB] au ディープパープル【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2345930036100.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 126280,
-          "title": "iPhone14 Pro Max[512GB] SIMフリー スペースブラック【安心保…",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307300103904.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 126280,
-          "title": "iPhone14 Pro Max[512GB] docomo シルバー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2321370171687.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 126280,
-          "title": "iPhone14 Pro Max[512GB] au スペースブラック【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2339630077211.html"
         }
       ],
       "isEstimated": false,
       "resaleRate": 57,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-pro-max:1TB": {
       "keyword": "iPhone 14 Pro Max 1TB 中古",
@@ -7539,126 +7259,6 @@
             "conditionRank": "used",
             "simFree": false,
             "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2308120129433.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 125191,
-            "title": "iPhone14 Pro Max[1TB] au シルバー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2313510206731.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 125191,
-            "title": "iPhone14 Pro Max[1TB] SIMフリー ゴールド【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2333210197221.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 125191,
-            "title": "iPhone14 Pro Max[1TB] au ディープパープル【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2328760159690.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 131780,
-            "title": "iPhone14 Pro Max[1TB] SoftBank スペースブラック【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2317130081235.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 131780,
-            "title": "iPhone14 Pro Max[1TB] docomo ゴールド【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2309310407416.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 131780,
-            "title": "iPhone14 Pro Max[1TB] docomo ディープパープル【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2304890029515.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 131780,
-            "title": "iPhone14 Pro Max[1TB] SIMフリー スペースブラック【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2314350088655.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 131780,
-            "title": "iPhone14 Pro Max[1TB] au ディープパープル【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2329600107062.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 131780,
-            "title": "iPhone14 Pro Max[1TB] docomo シルバー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2311710080922.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 135180,
-            "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 1TB スペースブラック MQ9K3J／A SIMフリー〔269-ud〕",
-            "shopName": "ソフマップ中古専門ヤフー店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133077763979.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 135680,
-            "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 1TB スペースブラック MQ9K3J／A SIMフリー〔269-ud〕",
-            "shopName": "ソフマップ中古専門ヤフー店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079159480.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 135680,
-            "title": "〔中古〕楽天モバイル iPhone14 Pro Max 1TB シルバー MQ9L3J／A SIMフリー〔368-ud〕",
-            "shopName": "ソフマップ中古専門ヤフー店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079354168.html"
           }
         ]
       },
@@ -7672,132 +7272,12 @@
           "conditionRank": "used",
           "simFree": false,
           "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2308120129433.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 125191,
-          "title": "iPhone14 Pro Max[1TB] au シルバー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2313510206731.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 125191,
-          "title": "iPhone14 Pro Max[1TB] SIMフリー ゴールド【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2333210197221.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 125191,
-          "title": "iPhone14 Pro Max[1TB] au ディープパープル【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2328760159690.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 131780,
-          "title": "iPhone14 Pro Max[1TB] SoftBank スペースブラック【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2317130081235.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 131780,
-          "title": "iPhone14 Pro Max[1TB] docomo ゴールド【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2309310407416.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 131780,
-          "title": "iPhone14 Pro Max[1TB] docomo ディープパープル【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2304890029515.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 131780,
-          "title": "iPhone14 Pro Max[1TB] SIMフリー スペースブラック【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2314350088655.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 131780,
-          "title": "iPhone14 Pro Max[1TB] au ディープパープル【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2329600107062.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 131780,
-          "title": "iPhone14 Pro Max[1TB] docomo シルバー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2311710080922.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 135180,
-          "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 1TB スペースブラック MQ9K3J／A SIMフリー〔269-ud〕",
-          "shopName": "ソフマップ中古専門ヤフー店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133077763979.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 135680,
-          "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 1TB スペースブラック MQ9K3J／A SIMフリー〔269-ud〕",
-          "shopName": "ソフマップ中古専門ヤフー店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079159480.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 135680,
-          "title": "〔中古〕楽天モバイル iPhone14 Pro Max 1TB シルバー MQ9L3J／A SIMフリー〔368-ud〕",
-          "shopName": "ソフマップ中古専門ヤフー店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079354168.html"
         }
       ],
       "isEstimated": false,
       "resaleRate": 52,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-plus:128GB": {
       "keyword": "iPhone 14 Plus 128GB 中古",
@@ -7827,26 +7307,6 @@
         "offers": [
           {
             "platform": "yahoo",
-            "price": 61000,
-            "title": "[中古]SIMフリー Apple iPhone14 Plus 128GB Midnight A2885 MQ4A3J/A",
-            "shopName": "中古 アウトレット Joshin日本橋店",
-            "isTrusted": false,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F794290.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 67800,
-            "title": "[中古]SIMフリー Apple iPhone14 Plus 128GB Midnight A2885 MQ4A3J/A",
-            "shopName": "中古 アウトレット Joshin日本橋店",
-            "isTrusted": false,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F835832.html"
-          },
-          {
-            "platform": "yahoo",
             "price": 68553,
             "title": "〔中古〕Apple(アップル) iPhone14 Plus 128GB ミッドナイト MQ4A3J／A SIMフリー〔198-ud〕",
             "shopName": "ソフマップ中古専門ヤフー店",
@@ -7854,140 +7314,10 @@
             "conditionRank": "used",
             "simFree": true,
             "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079175718.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 68553,
-            "title": "〔中古〕Apple(アップル) iPhone14 Plus 128GB ブルー MQ4H3J／A SIMフリー〔297-ud〕",
-            "shopName": "ソフマップ中古専門ヤフー店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133077216925.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] SoftBank ミッドナイト【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2302790205046.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] SIMフリー ミッドナイト【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2305840066529.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] SIMフリー ブルー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2325230106055.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] docomo ミッドナイト【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2303380062902.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] docomo PRODUCTRED【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2317250090476.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] au/UQ パープル【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850293657.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] 楽天モバイル ミッドナイト【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2328710180262.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] SIMフリー スターライト【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337050080873.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 72941,
-            "title": "iPhone14 Plus[128GB] SoftBank ブルー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332900119970.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 75580,
-            "title": "整備済み品 iPhone14 Plus 128GB Bランク 利用制限あり 中古 スマホ スマートフォン 本体 SIMフリー アイフォン シムフリー",
-            "shopName": "エムコムヤフーショッピング店",
-            "isTrusted": false,
-            "conditionRank": "rankB",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmcom2022%2Fseibi14plus128b1.html"
           }
         ]
       },
       "offers": [
-        {
-          "platform": "yahoo",
-          "price": 61000,
-          "title": "[中古]SIMフリー Apple iPhone14 Plus 128GB Midnight A2885 MQ4A3J/A",
-          "shopName": "中古 アウトレット Joshin日本橋店",
-          "isTrusted": false,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F794290.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 67800,
-          "title": "[中古]SIMフリー Apple iPhone14 Plus 128GB Midnight A2885 MQ4A3J/A",
-          "shopName": "中古 アウトレット Joshin日本橋店",
-          "isTrusted": false,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F835832.html"
-        },
         {
           "platform": "yahoo",
           "price": 68553,
@@ -7997,122 +7327,12 @@
           "conditionRank": "used",
           "simFree": true,
           "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079175718.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 68553,
-          "title": "〔中古〕Apple(アップル) iPhone14 Plus 128GB ブルー MQ4H3J／A SIMフリー〔297-ud〕",
-          "shopName": "ソフマップ中古専門ヤフー店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133077216925.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] SoftBank ミッドナイト【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2302790205046.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] SIMフリー ミッドナイト【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2305840066529.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] SIMフリー ブルー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2325230106055.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] docomo ミッドナイト【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2303380062902.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] docomo PRODUCTRED【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2317250090476.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] au/UQ パープル【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850293657.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] 楽天モバイル ミッドナイト【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2328710180262.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] SIMフリー スターライト【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337050080873.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 72941,
-          "title": "iPhone14 Plus[128GB] SoftBank ブルー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332900119970.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 75580,
-          "title": "整備済み品 iPhone14 Plus 128GB Bランク 利用制限あり 中古 スマホ スマートフォン 本体 SIMフリー アイフォン シムフリー",
-          "shopName": "エムコムヤフーショッピング店",
-          "isTrusted": false,
-          "conditionRank": "rankB",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmcom2022%2Fseibi14plus128b1.html"
         }
       ],
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-plus:256GB": {
       "keyword": "iPhone 14 Plus 256GB 中古",
@@ -8142,26 +7362,6 @@
         "offers": [
           {
             "platform": "yahoo",
-            "price": 63000,
-            "title": "iPhone 14 Plus 256GB SIMフリー 中古 スマホ スマートフォン Cランク 本体 即日発送",
-            "shopName": "MyWiT Japan",
-            "isTrusted": false,
-            "conditionRank": "rankC",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmywit%2Fiphone14plus256gen-c.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 69800,
-            "title": "docomo NQ4M3J/A Apple iPhone 14 Plus 256GB 【IMEI：350504999732974】【利用制限：○】店頭/他モール併売《家電・山城店》A4123",
-            "shopName": "開放倉庫京都山城店",
-            "isTrusted": false,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fkaihou%2Fyel-elk-260618305001.html"
-          },
-          {
-            "platform": "yahoo",
             "price": 79103,
             "title": "〔中古〕Apple(アップル) iPhone14 Plus 256GB ミッドナイト MQ4J3J／A SIMフリー〔198-ud〕",
             "shopName": "ソフマップ中古専門ヤフー店",
@@ -8169,150 +7369,10 @@
             "conditionRank": "used",
             "simFree": true,
             "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133078560027.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 79103,
-            "title": "〔中古〕Apple(アップル) iPhone14 Plus 256GB ブルー MQ4Q3J／A SIMフリー〔297-ud〕",
-            "shopName": "ソフマップ中古専門ヤフー店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079126598.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 80980,
-            "title": "整備済み品 iPhone 14 Plus 256GB ランクA 中古 スマホ スマートフォン 本体 SIMフリー アイフォン シムフリー",
-            "shopName": "エムコムヤフーショッピング店",
-            "isTrusted": false,
-            "conditionRank": "rankA",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmcom2022%2Fseibi14plus256a.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 82800,
-            "title": "iPhone14 Plus 256GB パープル SIMフリー 中古 本体 美品 スマホ  7日間返品OK あすつく ip14plmtm2148",
-            "shopName": "ニューズドテック Yahoo!店",
-            "isTrusted": false,
-            "conditionRank": "rankA",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip14plmtm2148.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] SIMフリー ブルー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850147622.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] docomo ブルー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2314690066115.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] SoftBank イエロー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2316854554650.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] SIMフリー PRODUCTRED【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2344213984305.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] au/UQ イエロー【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332400166047.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] au/UQ パープル【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307570144720.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] au/UQ ミッドナイト【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2306440271467.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] SIMフリー パープル【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": true,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2304190184983.html"
-          },
-          {
-            "platform": "yahoo",
-            "price": 83391,
-            "title": "iPhone14 Plus[256GB] SoftBank パープル【安心保証】",
-            "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-            "isTrusted": true,
-            "conditionRank": "used",
-            "simFree": false,
-            "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850147134.html"
           }
         ]
       },
       "offers": [
-        {
-          "platform": "yahoo",
-          "price": 63000,
-          "title": "iPhone 14 Plus 256GB SIMフリー 中古 スマホ スマートフォン Cランク 本体 即日発送",
-          "shopName": "MyWiT Japan",
-          "isTrusted": false,
-          "conditionRank": "rankC",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmywit%2Fiphone14plus256gen-c.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 69800,
-          "title": "docomo NQ4M3J/A Apple iPhone 14 Plus 256GB 【IMEI：350504999732974】【利用制限：○】店頭/他モール併売《家電・山城店》A4123",
-          "shopName": "開放倉庫京都山城店",
-          "isTrusted": false,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fkaihou%2Fyel-elk-260618305001.html"
-        },
         {
           "platform": "yahoo",
           "price": 79103,
@@ -8322,132 +7382,12 @@
           "conditionRank": "used",
           "simFree": true,
           "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133078560027.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 79103,
-          "title": "〔中古〕Apple(アップル) iPhone14 Plus 256GB ブルー MQ4Q3J／A SIMフリー〔297-ud〕",
-          "shopName": "ソフマップ中古専門ヤフー店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079126598.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 80980,
-          "title": "整備済み品 iPhone 14 Plus 256GB ランクA 中古 スマホ スマートフォン 本体 SIMフリー アイフォン シムフリー",
-          "shopName": "エムコムヤフーショッピング店",
-          "isTrusted": false,
-          "conditionRank": "rankA",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmcom2022%2Fseibi14plus256a.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 82800,
-          "title": "iPhone14 Plus 256GB パープル SIMフリー 中古 本体 美品 スマホ  7日間返品OK あすつく ip14plmtm2148",
-          "shopName": "ニューズドテック Yahoo!店",
-          "isTrusted": false,
-          "conditionRank": "rankA",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip14plmtm2148.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] SIMフリー ブルー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850147622.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] docomo ブルー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2314690066115.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] SoftBank イエロー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2316854554650.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] SIMフリー PRODUCTRED【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2344213984305.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] au/UQ イエロー【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332400166047.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] au/UQ パープル【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307570144720.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] au/UQ ミッドナイト【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2306440271467.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] SIMフリー パープル【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": true,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2304190184983.html"
-        },
-        {
-          "platform": "yahoo",
-          "price": 83391,
-          "title": "iPhone14 Plus[256GB] SoftBank パープル【安心保証】",
-          "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-          "isTrusted": true,
-          "conditionRank": "used",
-          "simFree": false,
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850147134.html"
         }
       ],
       "isEstimated": false,
       "resaleRate": 53,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-14-plus:512GB": {
       "keyword": "iPhone 14 Plus 512GB 中古",
@@ -8502,7 +7442,7 @@
       "isEstimated": false,
       "resaleRate": 50,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15:256GB": {
       "keyword": "iPhone 15 256GB 中古",
@@ -8557,7 +7497,7 @@
       "isEstimated": false,
       "resaleRate": 62,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15:512GB": {
       "keyword": "iPhone 15 512GB 中古",
@@ -8612,7 +7552,7 @@
       "isEstimated": false,
       "resaleRate": 65,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-plus:128GB": {
       "keyword": "iPhone 15 Plus 128GB 中古",
@@ -8667,7 +7607,7 @@
       "isEstimated": false,
       "resaleRate": 61,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-plus:256GB": {
       "keyword": "iPhone 15 Plus 256GB 中古",
@@ -8722,7 +7662,7 @@
       "isEstimated": false,
       "resaleRate": 72,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-plus:512GB": {
       "keyword": "iPhone 15 Plus 512GB 中古",
@@ -8777,7 +7717,7 @@
       "isEstimated": false,
       "resaleRate": 68,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-pro:128GB": {
       "keyword": "iPhone 15 Pro 128GB 中古",
@@ -8832,7 +7772,7 @@
       "isEstimated": false,
       "resaleRate": 60,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-pro:256GB": {
       "keyword": "iPhone 15 Pro 256GB 中古",
@@ -8887,7 +7827,7 @@
       "isEstimated": false,
       "resaleRate": 61,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-pro:512GB": {
       "keyword": "iPhone 15 Pro 512GB 中古",
@@ -8942,7 +7882,7 @@
       "isEstimated": false,
       "resaleRate": 66,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-pro:1TB": {
       "keyword": "iPhone 15 Pro 1TB 中古",
@@ -8997,7 +7937,7 @@
       "isEstimated": false,
       "resaleRate": 64,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-pro-max:256GB": {
       "keyword": "iPhone 15 Pro Max 256GB 中古",
@@ -9052,7 +7992,7 @@
       "isEstimated": false,
       "resaleRate": 64,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-pro-max:512GB": {
       "keyword": "iPhone 15 Pro Max 512GB 中古",
@@ -9107,7 +8047,7 @@
       "isEstimated": false,
       "resaleRate": 66,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-15-pro-max:1TB": {
       "keyword": "iPhone 15 Pro Max 1TB 中古",
@@ -9162,7 +8102,7 @@
       "isEstimated": false,
       "resaleRate": 58,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16:256GB": {
       "keyword": "iPhone 16 256GB 中古",
@@ -9217,7 +8157,7 @@
       "isEstimated": false,
       "resaleRate": 79,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16:512GB": {
       "keyword": "iPhone 16 512GB 中古",
@@ -9272,7 +8212,7 @@
       "isEstimated": false,
       "resaleRate": 82,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-plus:128GB": {
       "keyword": "iPhone 16 Plus 128GB 中古",
@@ -9327,7 +8267,7 @@
       "isEstimated": false,
       "resaleRate": 81,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-plus:256GB": {
       "keyword": "iPhone 16 Plus 256GB 中古",
@@ -9382,7 +8322,7 @@
       "isEstimated": false,
       "resaleRate": 84,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-plus:512GB": {
       "keyword": "iPhone 16 Plus 512GB 中古",
@@ -9437,7 +8377,7 @@
       "isEstimated": false,
       "resaleRate": 85,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-pro:128GB": {
       "keyword": "iPhone 16 Pro 128GB 中古",
@@ -9492,7 +8432,7 @@
       "isEstimated": false,
       "resaleRate": 85,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-pro:256GB": {
       "keyword": "iPhone 16 Pro 256GB 中古",
@@ -9547,7 +8487,7 @@
       "isEstimated": false,
       "resaleRate": 78,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-pro:512GB": {
       "keyword": "iPhone 16 Pro 512GB 中古",
@@ -9602,7 +8542,7 @@
       "isEstimated": false,
       "resaleRate": 76,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-pro:1TB": {
       "keyword": "iPhone 16 Pro 1TB 中古",
@@ -9657,7 +8597,7 @@
       "isEstimated": false,
       "resaleRate": 84,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-pro-max:256GB": {
       "keyword": "iPhone 16 Pro Max 256GB 中古",
@@ -9712,7 +8652,7 @@
       "isEstimated": false,
       "resaleRate": 79,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-pro-max:512GB": {
       "keyword": "iPhone 16 Pro Max 512GB 中古",
@@ -9767,7 +8707,7 @@
       "isEstimated": false,
       "resaleRate": 77,
       "source": "api",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16-pro-max:1TB": {
       "keyword": "iPhone 16 Pro Max 1TB 中古",
@@ -9799,7 +8739,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16e:128GB": {
       "keyword": "iPhone 16e 128GB 中古",
@@ -9831,7 +8771,7 @@
       "isEstimated": true,
       "resaleRate": 66,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16e:256GB": {
       "keyword": "iPhone 16e 256GB 中古",
@@ -9863,7 +8803,7 @@
       "isEstimated": true,
       "resaleRate": 63,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-16e:512GB": {
       "keyword": "iPhone 16e 512GB 中古",
@@ -9895,7 +8835,7 @@
       "isEstimated": true,
       "resaleRate": 61,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17:256GB": {
       "keyword": "iPhone 17 256GB 中古",
@@ -9927,7 +8867,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17:512GB": {
       "keyword": "iPhone 17 512GB 中古",
@@ -9959,7 +8899,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-air:256GB": {
       "keyword": "iPhone Air 256GB 中古",
@@ -9991,7 +8931,7 @@
       "isEstimated": true,
       "resaleRate": 72,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-air:512GB": {
       "keyword": "iPhone Air 512GB 中古",
@@ -10023,7 +8963,7 @@
       "isEstimated": true,
       "resaleRate": 71,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-air:1TB": {
       "keyword": "iPhone Air 1TB 中古",
@@ -10055,7 +8995,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17-pro:256GB": {
       "keyword": "iPhone 17 Pro 256GB 中古",
@@ -10087,7 +9027,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17-pro:512GB": {
       "keyword": "iPhone 17 Pro 512GB 中古",
@@ -10119,7 +9059,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17-pro:1TB": {
       "keyword": "iPhone 17 Pro 1TB 中古",
@@ -10151,7 +9091,7 @@
       "isEstimated": true,
       "resaleRate": 69,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17-pro-max:256GB": {
       "keyword": "iPhone 17 Pro Max 256GB 中古",
@@ -10183,7 +9123,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17-pro-max:512GB": {
       "keyword": "iPhone 17 Pro Max 512GB 中古",
@@ -10215,7 +9155,7 @@
       "isEstimated": true,
       "resaleRate": 67,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17-pro-max:1TB": {
       "keyword": "iPhone 17 Pro Max 1TB 中古",
@@ -10247,7 +9187,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17-pro-max:2TB": {
       "keyword": "iPhone 17 Pro Max 2TB 中古",
@@ -10279,7 +9219,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17e:256GB": {
       "keyword": "iPhone 17e 256GB 中古",
@@ -10311,7 +9251,7 @@
       "isEstimated": true,
       "resaleRate": 76,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-17e:512GB": {
       "keyword": "iPhone 17e 512GB 中古",
@@ -10343,7 +9283,7 @@
       "isEstimated": true,
       "resaleRate": 73,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-18-pro:256GB": {
       "keyword": "iPhone 18 Pro 256GB 中古",
@@ -10375,7 +9315,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-18-pro:512GB": {
       "keyword": "iPhone 18 Pro 512GB 中古",
@@ -10407,7 +9347,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-18-pro:1TB": {
       "keyword": "iPhone 18 Pro 1TB 中古",
@@ -10439,7 +9379,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-18-pro:2TB": {
       "keyword": "iPhone 18 Pro 2TB 中古",
@@ -10471,7 +9411,7 @@
       "isEstimated": true,
       "resaleRate": 84,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-18-pro-max:256GB": {
       "keyword": "iPhone 18 Pro Max 256GB 中古",
@@ -10503,7 +9443,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-18-pro-max:512GB": {
       "keyword": "iPhone 18 Pro Max 512GB 中古",
@@ -10535,7 +9475,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-18-pro-max:1TB": {
       "keyword": "iPhone 18 Pro Max 1TB 中古",
@@ -10567,7 +9507,7 @@
       "isEstimated": true,
       "resaleRate": 83,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-18-pro-max:2TB": {
       "keyword": "iPhone 18 Pro Max 2TB 中古",
@@ -10599,7 +9539,7 @@
       "isEstimated": true,
       "resaleRate": 81,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-duo:256GB": {
       "keyword": "iPhone Duo 256GB 中古",
@@ -10631,7 +9571,7 @@
       "isEstimated": true,
       "resaleRate": 82,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-duo:512GB": {
       "keyword": "iPhone Duo 512GB 中古",
@@ -10663,7 +9603,7 @@
       "isEstimated": true,
       "resaleRate": 80,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-duo:1TB": {
       "keyword": "iPhone Duo 1TB 中古",
@@ -10695,7 +9635,7 @@
       "isEstimated": true,
       "resaleRate": 81,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "iphone-duo:2TB": {
       "keyword": "iPhone Duo 2TB 中古",
@@ -10727,7 +9667,7 @@
       "isEstimated": true,
       "resaleRate": 83,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-mini-6th-generation:64GB": {
       "keyword": "iPad mini (6th generation) 64GB 中古",
@@ -10759,7 +9699,7 @@
       "isEstimated": true,
       "resaleRate": 28,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-mini-6th-generation:256GB": {
       "keyword": "iPad mini (6th generation) 256GB 中古",
@@ -10791,7 +9731,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-5th-generation:64GB": {
       "keyword": "iPad Air (5th generation) 64GB 中古",
@@ -10823,7 +9763,7 @@
       "isEstimated": true,
       "resaleRate": 32,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-5th-generation:256GB": {
       "keyword": "iPad Air (5th generation) 256GB 中古",
@@ -10855,7 +9795,7 @@
       "isEstimated": true,
       "resaleRate": 31,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-10:256GB": {
       "keyword": "iPad (第10世代) 256GB 中古",
@@ -10887,7 +9827,7 @@
       "isEstimated": true,
       "resaleRate": 34,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-4th-generation:128GB": {
       "keyword": "iPad Pro 11-inch (4th generation) 128GB 中古",
@@ -10919,7 +9859,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-4th-generation:256GB": {
       "keyword": "iPad Pro 11-inch (4th generation) 256GB 中古",
@@ -10951,7 +9891,7 @@
       "isEstimated": true,
       "resaleRate": 34,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-4th-generation:512GB": {
       "keyword": "iPad Pro 11-inch (4th generation) 512GB 中古",
@@ -10983,7 +9923,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-4th-generation:1TB": {
       "keyword": "iPad Pro 11-inch (4th generation) 1TB 中古",
@@ -11015,7 +9955,7 @@
       "isEstimated": true,
       "resaleRate": 40,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-4th-generation:2TB": {
       "keyword": "iPad Pro 11-inch (4th generation) 2TB 中古",
@@ -11047,7 +9987,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-12-9-inch-6th-generation:128GB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 128GB 中古",
@@ -11079,7 +10019,7 @@
       "isEstimated": true,
       "resaleRate": 39,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-12-9-inch-6th-generation:256GB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 256GB 中古",
@@ -11111,7 +10051,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-12-9-inch-6th-generation:512GB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 512GB 中古",
@@ -11143,7 +10083,7 @@
       "isEstimated": true,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-12-9-inch-6th-generation:1TB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 1TB 中古",
@@ -11175,7 +10115,7 @@
       "isEstimated": true,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-12-9-inch-6th-generation:2TB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 2TB 中古",
@@ -11207,7 +10147,7 @@
       "isEstimated": true,
       "resaleRate": 40,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-m2:256GB": {
       "keyword": "iPad Air 11インチ (M2) 256GB 中古",
@@ -11239,7 +10179,7 @@
       "isEstimated": true,
       "resaleRate": 42,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-m2:512GB": {
       "keyword": "iPad Air 11インチ (M2) 512GB 中古",
@@ -11271,7 +10211,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-m2:1TB": {
       "keyword": "iPad Air 11インチ (M2) 1TB 中古",
@@ -11303,7 +10243,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m2:128GB": {
       "keyword": "iPad Air 13-inch (M2) 128GB 中古",
@@ -11335,7 +10275,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m2:256GB": {
       "keyword": "iPad Air 13-inch (M2) 256GB 中古",
@@ -11367,7 +10307,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m2:512GB": {
       "keyword": "iPad Air 13-inch (M2) 512GB 中古",
@@ -11399,7 +10339,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m2:1TB": {
       "keyword": "iPad Air 13-inch (M2) 1TB 中古",
@@ -11431,7 +10371,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-m4:256GB": {
       "keyword": "iPad Pro 11-inch (M4) 256GB 中古",
@@ -11463,7 +10403,7 @@
       "isEstimated": true,
       "resaleRate": 44,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-m4:512GB": {
       "keyword": "iPad Pro 11-inch (M4) 512GB 中古",
@@ -11495,7 +10435,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-m4:1TB": {
       "keyword": "iPad Pro 11-inch (M4) 1TB 中古",
@@ -11527,7 +10467,7 @@
       "isEstimated": true,
       "resaleRate": 45,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-m4:2TB": {
       "keyword": "iPad Pro 11-inch (M4) 2TB 中古",
@@ -11559,7 +10499,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-13-inch-m4:256GB": {
       "keyword": "iPad Pro 13-inch (M4) 256GB 中古",
@@ -11591,7 +10531,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-13-inch-m4:512GB": {
       "keyword": "iPad Pro 13-inch (M4) 512GB 中古",
@@ -11623,7 +10563,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-13-inch-m4:1TB": {
       "keyword": "iPad Pro 13-inch (M4) 1TB 中古",
@@ -11655,7 +10595,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-13-inch-m4:2TB": {
       "keyword": "iPad Pro 13-inch (M4) 2TB 中古",
@@ -11687,7 +10627,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-mini-a17-pro:128GB": {
       "keyword": "iPad mini (A17 Pro) 128GB 中古",
@@ -11719,7 +10659,7 @@
       "isEstimated": true,
       "resaleRate": 42,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-mini-a17-pro:256GB": {
       "keyword": "iPad mini (A17 Pro) 256GB 中古",
@@ -11751,7 +10691,7 @@
       "isEstimated": true,
       "resaleRate": 41,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-mini-a17-pro:512GB": {
       "keyword": "iPad mini (A17 Pro) 512GB 中古",
@@ -11783,7 +10723,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-a16:128GB": {
       "keyword": "iPad (A16) 128GB 中古",
@@ -11815,7 +10755,7 @@
       "isEstimated": true,
       "resaleRate": 40,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-a16:256GB": {
       "keyword": "iPad (A16) 256GB 中古",
@@ -11847,7 +10787,7 @@
       "isEstimated": true,
       "resaleRate": 45,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-a16:512GB": {
       "keyword": "iPad (A16) 512GB 中古",
@@ -11879,7 +10819,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-inch-m3:128GB": {
       "keyword": "iPad Air 11-inch (M3) 128GB 中古",
@@ -11911,7 +10851,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-inch-m3:256GB": {
       "keyword": "iPad Air 11-inch (M3) 256GB 中古",
@@ -11943,7 +10883,7 @@
       "isEstimated": true,
       "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-inch-m3:512GB": {
       "keyword": "iPad Air 11-inch (M3) 512GB 中古",
@@ -11975,7 +10915,7 @@
       "isEstimated": true,
       "resaleRate": 52,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-inch-m3:1TB": {
       "keyword": "iPad Air 11-inch (M3) 1TB 中古",
@@ -12007,7 +10947,7 @@
       "isEstimated": true,
       "resaleRate": 53,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m3:128GB": {
       "keyword": "iPad Air 13-inch (M3) 128GB 中古",
@@ -12039,7 +10979,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m3:256GB": {
       "keyword": "iPad Air 13-inch (M3) 256GB 中古",
@@ -12071,7 +11011,7 @@
       "isEstimated": true,
       "resaleRate": 52,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m3:512GB": {
       "keyword": "iPad Air 13-inch (M3) 512GB 中古",
@@ -12103,7 +11043,7 @@
       "isEstimated": true,
       "resaleRate": 54,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m3:1TB": {
       "keyword": "iPad Air 13-inch (M3) 1TB 中古",
@@ -12135,7 +11075,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-m5:256GB": {
       "keyword": "iPad Pro 11-inch (M5) 256GB 中古",
@@ -12167,7 +11107,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-m5:512GB": {
       "keyword": "iPad Pro 11-inch (M5) 512GB 中古",
@@ -12199,7 +11139,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-m5:1TB": {
       "keyword": "iPad Pro 11-inch (M5) 1TB 中古",
@@ -12231,7 +11171,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-11-inch-m5:2TB": {
       "keyword": "iPad Pro 11-inch (M5) 2TB 中古",
@@ -12263,7 +11203,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-13-inch-m5:256GB": {
       "keyword": "iPad Pro 13-inch (M5) 256GB 中古",
@@ -12295,7 +11235,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-13-inch-m5:512GB": {
       "keyword": "iPad Pro 13-inch (M5) 512GB 中古",
@@ -12327,7 +11267,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-13-inch-m5:1TB": {
       "keyword": "iPad Pro 13-inch (M5) 1TB 中古",
@@ -12359,7 +11299,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-pro-13-inch-m5:2TB": {
       "keyword": "iPad Pro 13-inch (M5) 2TB 中古",
@@ -12391,7 +11331,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-inch-m4:128GB": {
       "keyword": "iPad Air 11-inch (M4) 128GB 中古",
@@ -12423,7 +11363,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-inch-m4:256GB": {
       "keyword": "iPad Air 11-inch (M4) 256GB 中古",
@@ -12455,7 +11395,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-inch-m4:512GB": {
       "keyword": "iPad Air 11-inch (M4) 512GB 中古",
@@ -12487,7 +11427,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-11-inch-m4:1TB": {
       "keyword": "iPad Air 11-inch (M4) 1TB 中古",
@@ -12519,7 +11459,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m4:128GB": {
       "keyword": "iPad Air 13-inch (M4) 128GB 中古",
@@ -12551,7 +11491,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m4:256GB": {
       "keyword": "iPad Air 13-inch (M4) 256GB 中古",
@@ -12583,7 +11523,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m4:512GB": {
       "keyword": "iPad Air 13-inch (M4) 512GB 中古",
@@ -12615,7 +11555,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-air-13-inch-m4:1TB": {
       "keyword": "iPad Air 13-inch (M4) 1TB 中古",
@@ -12647,7 +11587,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-mini-a20-pro:128GB": {
       "keyword": "iPad mini (A20 Pro) 128GB 中古",
@@ -12679,7 +11619,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-mini-a20-pro:256GB": {
       "keyword": "iPad mini (A20 Pro) 256GB 中古",
@@ -12711,7 +11651,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "ipad-mini-a20-pro:512GB": {
       "keyword": "iPad mini (A20 Pro) 512GB 中古",
@@ -12743,7 +11683,7 @@
       "isEstimated": true,
       "resaleRate": 67,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-2nd-generation:40mm GPS": {
       "keyword": "Apple Watch SE (2nd generation) 40mm GPS 中古",
@@ -13767,7 +12707,7 @@
       "isEstimated": true,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "mba-13-m2:16GB/256GB": {
       "keyword": "MacBook Air 13インチ (M2) 16GB/256GB 中古",
@@ -13799,7 +12739,7 @@
       "isEstimated": true,
       "resaleRate": 39,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-13-inch-m3-2024:8GB/256GB": {
       "keyword": "MacBook Air (13-inch, M3, 2024) 8GB/256GB 中古",
@@ -13831,7 +12771,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-13-inch-m3-2024:8GB/512GB": {
       "keyword": "MacBook Air (13-inch, M3, 2024) 8GB/512GB 中古",
@@ -13863,7 +12803,7 @@
       "isEstimated": true,
       "resaleRate": 39,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-13-inch-m3-2024:16GB/256GB": {
       "keyword": "MacBook Air (13-inch, M3, 2024) 16GB/256GB 中古",
@@ -13895,7 +12835,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-13-inch-m3-2024:16GB/512GB": {
       "keyword": "MacBook Air (13-inch, M3, 2024) 16GB/512GB 中古",
@@ -13927,7 +12867,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-15-inch-m3-2024:8GB/256GB": {
       "keyword": "MacBook Air (15-inch, M3, 2024) 8GB/256GB 中古",
@@ -13959,7 +12899,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-15-inch-m3-2024:8GB/512GB": {
       "keyword": "MacBook Air (15-inch, M3, 2024) 8GB/512GB 中古",
@@ -13991,7 +12931,7 @@
       "isEstimated": true,
       "resaleRate": 41,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-15-inch-m3-2024:16GB/256GB": {
       "keyword": "MacBook Air (15-inch, M3, 2024) 16GB/256GB 中古",
@@ -14023,7 +12963,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-15-inch-m3-2024:16GB/512GB": {
       "keyword": "MacBook Air (15-inch, M3, 2024) 16GB/512GB 中古",
@@ -14055,7 +12995,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-13-inch-m4-2025:16GB/256GB": {
       "keyword": "MacBook Air (13-inch, M4, 2025) 16GB/256GB 中古",
@@ -14087,7 +13027,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-13-inch-m4-2025:16GB/512GB": {
       "keyword": "MacBook Air (13-inch, M4, 2025) 16GB/512GB 中古",
@@ -14119,7 +13059,7 @@
       "isEstimated": true,
       "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-13-inch-m4-2025:24GB/512GB": {
       "keyword": "MacBook Air (13-inch, M4, 2025) 24GB/512GB 中古",
@@ -14151,7 +13091,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-15-inch-m4-2025:16GB/256GB": {
       "keyword": "MacBook Air (15-inch, M4, 2025) 16GB/256GB 中古",
@@ -14183,7 +13123,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-15-inch-m4-2025:16GB/512GB": {
       "keyword": "MacBook Air (15-inch, M4, 2025) 16GB/512GB 中古",
@@ -14215,7 +13155,7 @@
       "isEstimated": true,
       "resaleRate": 51,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-air-15-inch-m4-2025:24GB/512GB": {
       "keyword": "MacBook Air (15-inch, M4, 2025) 24GB/512GB 中古",
@@ -14247,7 +13187,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-neo:8GB/256GB": {
       "keyword": "MacBook Neo 8GB/256GB 中古",
@@ -14279,7 +13219,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-neo:8GB/512GB": {
       "keyword": "MacBook Neo 8GB/512GB 中古",
@@ -14311,7 +13251,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-pro-14-inch-m6:16GB/1TB": {
       "keyword": "MacBook Pro 14-inch (M6) 16GB/1TB 中古",
@@ -14343,7 +13283,7 @@
       "isEstimated": true,
       "resaleRate": 72,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-pro-14-inch-proled-xdr-m5-pro:24GB/1TB": {
       "keyword": "MacBook Pro (14-inch PROLED XDR, M5 Pro) 24GB/1TB 中古",
@@ -14375,7 +13315,7 @@
       "isEstimated": true,
       "resaleRate": 71,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-pro-14-inch-proled-xdr-m5-max:36GB/2TB": {
       "keyword": "MacBook Pro (14-inch PROLED XDR, M5 Max) 36GB/2TB 中古",
@@ -14407,7 +13347,7 @@
       "isEstimated": true,
       "resaleRate": 72,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-pro-16-inch-proled-xdr-m5-pro:24GB/1TB": {
       "keyword": "MacBook Pro (16-inch PROLED XDR, M5 Pro) 24GB/1TB 中古",
@@ -14439,7 +13379,7 @@
       "isEstimated": true,
       "resaleRate": 75,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-pro-16-inch-proled-xdr-m5-max:36GB/2TB": {
       "keyword": "MacBook Pro (16-inch PROLED XDR, M5 Max) 36GB/2TB 中古",
@@ -14471,7 +13411,7 @@
       "isEstimated": true,
       "resaleRate": 77,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "macbook-pro-16-inch-proled-xdr-m5-max:48GB/2TB": {
       "keyword": "MacBook Pro (16-inch PROLED XDR, M5 Max) 48GB/2TB 中古",
@@ -14503,7 +13443,7 @@
       "isEstimated": true,
       "resaleRate": 75,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "imac-24-inch-m6-2026:16GB/256GB (2ポート)": {
       "keyword": "iMac (24-inch, M6, 2026) 16GB/256GB (2ポート) 中古",
@@ -14535,7 +13475,7 @@
       "isEstimated": true,
       "resaleRate": 71,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "imac-24-inch-m6-2026:16GB/256GB (4ポート)": {
       "keyword": "iMac (24-inch, M6, 2026) 16GB/256GB (4ポート) 中古",
@@ -14567,7 +13507,7 @@
       "isEstimated": true,
       "resaleRate": 61,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-2nd-generation:標準": {
       "keyword": "AirPods (2nd generation) 標準 中古",
@@ -14599,7 +13539,7 @@
       "isEstimated": true,
       "resaleRate": 25,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-pro-1st-generation:標準": {
       "keyword": "AirPods Pro (1st generation) 標準 中古",
@@ -14631,7 +13571,7 @@
       "isEstimated": true,
       "resaleRate": 22,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-max:標準": {
       "keyword": "AirPods Max 標準 中古",
@@ -14663,7 +13603,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-3rd-generation:標準": {
       "keyword": "AirPods (3rd generation) 標準 中古",
@@ -14695,7 +13635,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-pro-2nd-generation:標準": {
       "keyword": "AirPods Pro (2nd generation) 標準 中古",
@@ -14727,7 +13667,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-4:標準": {
       "keyword": "AirPods 4 標準 中古",
@@ -14759,7 +13699,7 @@
       "isEstimated": true,
       "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-4-with-active-noise-cancellation:標準": {
       "keyword": "AirPods 4 with Active Noise Cancellation 標準 中古",
@@ -14791,7 +13731,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-max-with-usb-c:標準": {
       "keyword": "AirPods Max with USB-C 標準 中古",
@@ -14823,7 +13763,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-pro-3:標準": {
       "keyword": "AirPods Pro 3 標準 中古",
@@ -14855,7 +13795,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-max-2:標準": {
       "keyword": "AirPods Max 2 標準 中古",
@@ -14887,7 +13827,7 @@
       "isEstimated": true,
       "resaleRate": 61,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-5:標準": {
       "keyword": "AirPods 5 標準 中古",
@@ -14919,7 +13859,7 @@
       "isEstimated": true,
       "resaleRate": 62,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-5-with-wireless-charging-case:標準": {
       "keyword": "AirPods 5 with Wireless Charging Case 標準 中古",
@@ -14951,7 +13891,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-2nd-generation:40mm アルミニウム GPS": {
       "keyword": "Apple Watch SE (2nd generation) 40mm アルミニウム GPS 中古",
@@ -14983,7 +13923,7 @@
       "isEstimated": true,
       "resaleRate": 34,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-2nd-generation:40mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch SE (2nd generation) 40mm アルミニウム GPS + Cellular 中古",
@@ -15015,7 +13955,7 @@
       "isEstimated": true,
       "resaleRate": 28,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-2nd-generation:44mm アルミニウム GPS": {
       "keyword": "Apple Watch SE (2nd generation) 44mm アルミニウム GPS 中古",
@@ -15047,7 +13987,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-2nd-generation:44mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch SE (2nd generation) 44mm アルミニウム GPS + Cellular 中古",
@@ -15079,7 +14019,7 @@
       "isEstimated": true,
       "resaleRate": 31,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-8:41mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 8 41mm アルミニウム GPS 中古",
@@ -15111,7 +14051,7 @@
       "isEstimated": true,
       "resaleRate": 36,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-8:41mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 8 41mm アルミニウム GPS + Cellular 中古",
@@ -15143,7 +14083,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-8:45mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 8 45mm アルミニウム GPS 中古",
@@ -15175,7 +14115,7 @@
       "isEstimated": true,
       "resaleRate": 32,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-8:45mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 8 45mm アルミニウム GPS + Cellular 中古",
@@ -15207,7 +14147,7 @@
       "isEstimated": true,
       "resaleRate": 26,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-8:41mm ステンレススチール GPS + Cellular": {
       "keyword": "Apple Watch Series 8 41mm ステンレススチール GPS + Cellular 中古",
@@ -15239,7 +14179,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-8:45mm ステンレススチール GPS + Cellular": {
       "keyword": "Apple Watch Series 8 45mm ステンレススチール GPS + Cellular 中古",
@@ -15271,7 +14211,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-ultra:49mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Ultra 49mm チタニウム GPS + Cellular 中古",
@@ -15303,7 +14243,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-9:41mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 9 41mm アルミニウム GPS 中古",
@@ -15335,7 +14275,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-9:41mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 9 41mm アルミニウム GPS + Cellular 中古",
@@ -15367,7 +14307,7 @@
       "isEstimated": true,
       "resaleRate": 34,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-9:45mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 9 45mm アルミニウム GPS 中古",
@@ -15399,7 +14339,7 @@
       "isEstimated": true,
       "resaleRate": 41,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-9:45mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 9 45mm アルミニウム GPS + Cellular 中古",
@@ -15431,7 +14371,7 @@
       "isEstimated": true,
       "resaleRate": 33,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-9:41mm ステンレススチール GPS + Cellular": {
       "keyword": "Apple Watch Series 9 41mm ステンレススチール GPS + Cellular 中古",
@@ -15463,7 +14403,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-9:45mm ステンレススチール GPS + Cellular": {
       "keyword": "Apple Watch Series 9 45mm ステンレススチール GPS + Cellular 中古",
@@ -15495,7 +14435,7 @@
       "isEstimated": true,
       "resaleRate": 42,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-ultra-2:49mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Ultra 2 49mm チタニウム GPS + Cellular 中古",
@@ -15527,7 +14467,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "watch-s10:42mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 10 42mm アルミニウム GPS 中古",
@@ -15559,7 +14499,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "watch-s10:42mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 10 42mm アルミニウム GPS + Cellular 中古",
@@ -15591,7 +14531,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "watch-s10:46mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 10 46mm アルミニウム GPS 中古",
@@ -15623,7 +14563,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "watch-s10:46mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 10 46mm アルミニウム GPS + Cellular 中古",
@@ -15655,7 +14595,7 @@
       "isEstimated": true,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "watch-s10:42mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 10 42mm チタニウム GPS + Cellular 中古",
@@ -15687,7 +14627,7 @@
       "isEstimated": true,
       "resaleRate": 51,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "watch-s10:46mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 10 46mm チタニウム GPS + Cellular 中古",
@@ -15719,7 +14659,7 @@
       "isEstimated": true,
       "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-3:40mm アルミニウム GPS": {
       "keyword": "Apple Watch SE 3 40mm アルミニウム GPS 中古",
@@ -15751,7 +14691,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-3:40mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch SE 3 40mm アルミニウム GPS + Cellular 中古",
@@ -15783,7 +14723,7 @@
       "isEstimated": true,
       "resaleRate": 45,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-3:44mm アルミニウム GPS": {
       "keyword": "Apple Watch SE 3 44mm アルミニウム GPS 中古",
@@ -15815,7 +14755,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-se-3:44mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch SE 3 44mm アルミニウム GPS + Cellular 中古",
@@ -15847,7 +14787,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-11:42mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 11 42mm アルミニウム GPS 中古",
@@ -15879,7 +14819,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-11:42mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 11 42mm アルミニウム GPS + Cellular 中古",
@@ -15911,7 +14851,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-11:46mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 11 46mm アルミニウム GPS 中古",
@@ -15943,7 +14883,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-11:46mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 11 46mm アルミニウム GPS + Cellular 中古",
@@ -15975,7 +14915,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-11:42mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 11 42mm チタニウム GPS + Cellular 中古",
@@ -16007,7 +14947,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-11:46mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 11 46mm チタニウム GPS + Cellular 中古",
@@ -16039,7 +14979,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-ultra-3:49mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Ultra 3 49mm チタニウム GPS + Cellular 中古",
@@ -16071,7 +15011,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-12:42mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 12 42mm アルミニウム GPS 中古",
@@ -16103,7 +15043,7 @@
       "isEstimated": true,
       "resaleRate": 62,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-12:42mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 12 42mm アルミニウム GPS + Cellular 中古",
@@ -16135,7 +15075,7 @@
       "isEstimated": true,
       "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-12:46mm アルミニウム GPS": {
       "keyword": "Apple Watch Series 12 46mm アルミニウム GPS 中古",
@@ -16167,7 +15107,7 @@
       "isEstimated": true,
       "resaleRate": 66,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-12:46mm アルミニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 12 46mm アルミニウム GPS + Cellular 中古",
@@ -16199,7 +15139,7 @@
       "isEstimated": true,
       "resaleRate": 54,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-12:42mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 12 42mm チタニウム GPS + Cellular 中古",
@@ -16231,7 +15171,7 @@
       "isEstimated": true,
       "resaleRate": 67,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-series-12:46mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Series 12 46mm チタニウム GPS + Cellular 中古",
@@ -16263,7 +15203,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-watch-ultra-4:49mm チタニウム GPS + Cellular": {
       "keyword": "Apple Watch Ultra 4 49mm チタニウム GPS + Cellular 中古",
@@ -16295,7 +15235,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-vision-pro:256GB": {
       "keyword": "Apple Vision Pro (M2) 256GB 中古",
@@ -16327,7 +15267,7 @@
       "isEstimated": true,
       "resaleRate": 44,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-vision-pro:512GB": {
       "keyword": "Apple Vision Pro (M2) 512GB 中古",
@@ -16359,7 +15299,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-vision-pro:1TB": {
       "keyword": "Apple Vision Pro (M2) 1TB 中古",
@@ -16391,7 +15331,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-vision-pro-m5:256GB": {
       "keyword": "Apple Vision Pro (M5) 256GB 中古",
@@ -16423,7 +15363,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-vision-pro-m5:512GB": {
       "keyword": "Apple Vision Pro (M5) 512GB 中古",
@@ -16455,7 +15395,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-vision-pro-m5:1TB": {
       "keyword": "Apple Vision Pro (M5) 1TB 中古",
@@ -16487,7 +15427,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airpods-pro-3:標準 (PRODUCT)RED": {
       "keyword": "AirPods Pro 3 標準 (PRODUCT)RED 中古",
@@ -16519,7 +15459,7 @@
       "isEstimated": true,
       "resaleRate": 52,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-hd:32GB": {
       "keyword": "Apple TV HD 32GB 中古",
@@ -16532,7 +15472,7 @@
         "rakuten": {
           "price": 4968,
           "shopName": "",
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2BHD%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D4968%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2BHD%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D4968%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K",
           "updatedAt": "2026-12-05",
           "isTrustedShop": false,
           "source": "mock"
@@ -16540,7 +15480,7 @@
         "yahoo": {
           "price": 4968,
           "shopName": "",
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2BHD%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D4968%26used%3D1%26X%3D2",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2BHD%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%26pf%3D4968%26used%3D1%26X%3D2",
           "updatedAt": "2026-12-05",
           "isTrustedShop": false,
           "source": "mock"
@@ -16551,7 +15491,7 @@
       "isEstimated": true,
       "resaleRate": 25,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-hd:64GB": {
       "keyword": "Apple TV HD 64GB 中古",
@@ -16564,7 +15504,7 @@
         "rakuten": {
           "price": 5000,
           "shopName": "",
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2BHD%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D5000%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2BHD%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D5000%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K",
           "updatedAt": "2026-12-05",
           "isTrustedShop": false,
           "source": "mock"
@@ -16572,7 +15512,7 @@
         "yahoo": {
           "price": 6000,
           "shopName": "",
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2BHD%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D5000%26used%3D1%26X%3D2",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2BHD%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%26pf%3D5000%26used%3D1%26X%3D2",
           "updatedAt": "2026-12-05",
           "isTrustedShop": false,
           "source": "mock"
@@ -16583,7 +15523,7 @@
       "isEstimated": true,
       "resaleRate": 19,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-4k-1st-generation:32GB": {
       "keyword": "Apple TV 4K (第1世代) 32GB 中古",
@@ -16615,7 +15555,7 @@
       "isEstimated": true,
       "resaleRate": 25,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-4k-1st-generation:64GB": {
       "keyword": "Apple TV 4K (第1世代) 64GB 中古",
@@ -16647,7 +15587,7 @@
       "isEstimated": true,
       "resaleRate": 25,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "homepod-1st-generation:Wi-Fi": {
       "keyword": "HomePod (第1世代) Wi-Fi 中古",
@@ -16679,28 +15619,28 @@
       "isEstimated": true,
       "resaleRate": 16,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "homepod-mini:Wi-Fi": {
       "keyword": "HomePod mini (第1世代) Wi-Fi 中古",
       "genreId": "560202",
       "usedPricing": {
-        "lowestPrice": 3000,
+        "lowestPrice": 2800,
         "lowestPlatform": "yahoo",
-        "resaleValuePercent": 25,
+        "resaleValuePercent": 24,
         "isEstimated": true,
         "rakuten": {
           "price": 3800,
           "shopName": "",
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FHomePod%2Bmini%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D3000%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FHomePod%2Bmini%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D2376%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
           "updatedAt": "2026-12-05",
           "isTrustedShop": false,
           "source": "mock"
         },
         "yahoo": {
-          "price": 3000,
+          "price": 2800,
           "shopName": "",
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DHomePod%2Bmini%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D3000%26used%3D1%26X%3D2",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DHomePod%2Bmini%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D2376%26used%3D1%26X%3D2",
           "updatedAt": "2026-12-05",
           "isTrustedShop": false,
           "source": "mock"
@@ -16709,9 +15649,9 @@
       },
       "offers": [],
       "isEstimated": true,
-      "resaleRate": 25,
+      "resaleRate": 24,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-4k-2nd-generation:32GB": {
       "keyword": "Apple TV 4K (第2世代) 32GB 中古",
@@ -16743,7 +15683,7 @@
       "isEstimated": true,
       "resaleRate": 31,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-4k-2nd-generation:64GB": {
       "keyword": "Apple TV 4K (第2世代) 64GB 中古",
@@ -16775,7 +15715,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-4k-3rd-generation:64GB": {
       "keyword": "Apple TV 4K (第3世代) 64GB 中古",
@@ -16807,7 +15747,7 @@
       "isEstimated": true,
       "resaleRate": 34,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-4k-3rd-generation:128GB": {
       "keyword": "Apple TV 4K (第3世代) 128GB 中古",
@@ -16839,7 +15779,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "homepod-2nd-generation:Wi-Fi": {
       "keyword": "HomePod (第2世代) Wi-Fi 中古",
@@ -16871,7 +15811,7 @@
       "isEstimated": true,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "homepod-mini-2:Wi-Fi": {
       "keyword": "HomePod mini (第2世代) Wi-Fi 中古",
@@ -16903,7 +15843,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-homeview:標準ベースモデル": {
       "keyword": "Apple HomeView 標準ベースモデル 中古",
@@ -16935,7 +15875,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-4k-4th-generation:64GB": {
       "keyword": "Apple TV 4K (第4世代) 64GB 中古",
@@ -16967,7 +15907,7 @@
       "isEstimated": true,
       "resaleRate": 63,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-tv-4k-4th-generation:128GB": {
       "keyword": "Apple TV 4K (第4世代) 128GB 中古",
@@ -16999,7 +15939,7 @@
       "isEstimated": true,
       "resaleRate": 65,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-pencil-1st-generation:標準（USB-Cアダプタ同梱版含む）": {
       "keyword": "Apple Pencil (第1世代) 標準（USB-Cアダプタ同梱版含む） 中古",
@@ -17031,7 +15971,7 @@
       "isEstimated": true,
       "resaleRate": 25,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-pencil-2nd-generation:標準": {
       "keyword": "Apple Pencil (第2世代) 標準 中古",
@@ -17063,7 +16003,7 @@
       "isEstimated": true,
       "resaleRate": 25,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "pro-display-xdr:標準ガラス": {
       "keyword": "Pro Display XDR 標準ガラス 中古",
@@ -17095,7 +16035,7 @@
       "isEstimated": true,
       "resaleRate": 23,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "pro-display-xdr:Nano-textureガラス": {
       "keyword": "Pro Display XDR Nano-textureガラス 中古",
@@ -17127,7 +16067,7 @@
       "isEstimated": true,
       "resaleRate": 23,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airtag-1st-generation:1個入り": {
       "keyword": "AirTag (第1世代) 1個入り 中古",
@@ -17159,7 +16099,7 @@
       "isEstimated": true,
       "resaleRate": 39,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airtag-1st-generation:4個入り": {
       "keyword": "AirTag (第1世代) 4個入り 中古",
@@ -17191,7 +16131,7 @@
       "isEstimated": true,
       "resaleRate": 30,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "studio-display:標準ガラス": {
       "keyword": "Studio Display 標準ガラス 中古",
@@ -17223,7 +16163,7 @@
       "isEstimated": true,
       "resaleRate": 33,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "studio-display:Nano-textureガラス": {
       "keyword": "Studio Display Nano-textureガラス 中古",
@@ -17255,7 +16195,7 @@
       "isEstimated": true,
       "resaleRate": 33,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-pencil-usb-c:標準": {
       "keyword": "Apple Pencil (USB-C) 標準 中古",
@@ -17287,7 +16227,7 @@
       "isEstimated": true,
       "resaleRate": 45,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "apple-pencil-pro:標準": {
       "keyword": "Apple Pencil Pro 標準 中古",
@@ -17319,7 +16259,7 @@
       "isEstimated": true,
       "resaleRate": 45,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airtag-2nd-generation:1個入り": {
       "keyword": "AirTag (第2世代) 1個入り 中古",
@@ -17332,7 +16272,7 @@
         "rakuten": {
           "price": 2800,
           "shopName": "",
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FAirTag%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D1743%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FAirTag%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D1500%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
           "updatedAt": "2026-12-05",
           "isTrustedShop": false,
           "source": "mock"
@@ -17340,7 +16280,7 @@
         "yahoo": {
           "price": 3800,
           "shopName": "",
-          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DAirTag%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D1743%26used%3D1%26X%3D2",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DAirTag%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D1500%26used%3D1%26X%3D2",
           "updatedAt": "2026-12-05",
           "isTrustedShop": false,
           "source": "mock"
@@ -17351,7 +16291,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "airtag-2nd-generation:4個入り": {
       "keyword": "AirTag (第2世代) 4個入り 中古",
@@ -17383,7 +16323,7 @@
       "isEstimated": true,
       "resaleRate": 52,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "studio-display-2026:標準ガラス": {
       "keyword": "Studio Display (2026) 標準ガラス 中古",
@@ -17415,7 +16355,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "studio-display-2026:Nano-textureガラス": {
       "keyword": "Studio Display (2026) Nano-textureガラス 中古",
@@ -17447,7 +16387,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "studio-display-xdr:標準ガラス": {
       "keyword": "Studio Display XDR 標準ガラス 中古",
@@ -17479,7 +16419,7 @@
       "isEstimated": true,
       "resaleRate": 62,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     },
     "studio-display-xdr:Nano-textureガラス": {
       "keyword": "Studio Display XDR Nano-textureガラス 中古",
@@ -17511,7 +16451,135 @@
       "isEstimated": true,
       "resaleRate": 62,
       "source": "mock",
-      "fetchedAt": "2026-12-05T13:13:33.520Z"
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
+    },
+    "apple-tv-1st-generation:40GB": {
+      "keyword": "Apple TV (第1世代) 40GB 中古",
+      "genreId": "560202",
+      "usedPricing": {
+        "lowestPrice": 5800,
+        "lowestPlatform": "yahoo",
+        "resaleValuePercent": 16,
+        "isEstimated": true,
+        "rakuten": {
+          "price": 6800,
+          "shopName": "",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B40GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D5520%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K%2BHD",
+          "updatedAt": "2026-12-05",
+          "isTrustedShop": false,
+          "source": "mock"
+        },
+        "yahoo": {
+          "price": 5800,
+          "shopName": "",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B40GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%2B-HD%26pf%3D5520%26used%3D1%26X%3D2",
+          "updatedAt": "2026-12-05",
+          "isTrustedShop": false,
+          "source": "mock"
+        },
+        "offers": []
+      },
+      "offers": [],
+      "isEstimated": true,
+      "resaleRate": 16,
+      "source": "mock",
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
+    },
+    "apple-tv-1st-generation:160GB": {
+      "keyword": "Apple TV (第1世代) 160GB 中古",
+      "genreId": "560202",
+      "usedPricing": {
+        "lowestPrice": 8800,
+        "lowestPlatform": "rakuten",
+        "resaleValuePercent": 18,
+        "isEstimated": true,
+        "rakuten": {
+          "price": 8800,
+          "shopName": "",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B160GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D7470%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K%2BHD",
+          "updatedAt": "2026-12-05",
+          "isTrustedShop": false,
+          "source": "mock"
+        },
+        "yahoo": {
+          "price": 9800,
+          "shopName": "",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B160GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%2B-HD%26pf%3D7470%26used%3D1%26X%3D2",
+          "updatedAt": "2026-12-05",
+          "isTrustedShop": false,
+          "source": "mock"
+        },
+        "offers": []
+      },
+      "offers": [],
+      "isEstimated": true,
+      "resaleRate": 18,
+      "source": "mock",
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
+    },
+    "apple-tv-2nd-generation:8GB (キャッシュ用)": {
+      "keyword": "Apple TV (第2世代) 8GB (キャッシュ用) 中古",
+      "genreId": "560202",
+      "usedPricing": {
+        "lowestPrice": 1800,
+        "lowestPlatform": "rakuten",
+        "resaleValuePercent": 20,
+        "isEstimated": true,
+        "rakuten": {
+          "price": 1800,
+          "shopName": "",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D1760%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K%2BHD",
+          "updatedAt": "2026-12-05",
+          "isTrustedShop": false,
+          "source": "mock"
+        },
+        "yahoo": {
+          "price": 2800,
+          "shopName": "",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%2B-HD%26pf%3D1760%26used%3D1%26X%3D2",
+          "updatedAt": "2026-12-05",
+          "isTrustedShop": false,
+          "source": "mock"
+        },
+        "offers": []
+      },
+      "offers": [],
+      "isEstimated": true,
+      "resaleRate": 20,
+      "source": "mock",
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
+    },
+    "apple-tv-3rd-generation:8GB (キャッシュ用)": {
+      "keyword": "Apple TV (第3世代) 8GB (キャッシュ用) 中古",
+      "genreId": "560202",
+      "usedPricing": {
+        "lowestPrice": 1760,
+        "lowestPlatform": "yahoo",
+        "resaleValuePercent": 20,
+        "isEstimated": true,
+        "rakuten": {
+          "price": 1800,
+          "shopName": "",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2B%25E7%25AC%25AC3%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D1760%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K%2BHD",
+          "updatedAt": "2026-12-05",
+          "isTrustedShop": false,
+          "source": "mock"
+        },
+        "yahoo": {
+          "price": 1760,
+          "shopName": "",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2B%25E7%25AC%25AC3%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%2B-HD%26pf%3D1760%26used%3D1%26X%3D2",
+          "updatedAt": "2026-12-05",
+          "isTrustedShop": false,
+          "source": "mock"
+        },
+        "offers": []
+      },
+      "offers": [],
+      "isEstimated": true,
+      "resaleRate": 20,
+      "source": "mock",
+      "fetchedAt": "2026-12-05T14:11:02.235Z"
     }
   }
 }

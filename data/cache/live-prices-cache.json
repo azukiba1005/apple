@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T13:13:33.520Z",
+  "updatedAt": "2026-12-05T14:11:02.235Z",
   "sources": {
     "rakutenMobileScrape": "fallback",
     "carrierScraping": {
@@ -3903,7 +3903,7 @@
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F810495.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F753730.html"
               },
               {
                 "platform": "yahoo",
@@ -5713,146 +5713,6 @@
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2343260037538.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 119966,
-                "title": "iPhone14 Pro Max[512GB] au シルバー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2338680063625.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 119966,
-                "title": "iPhone14 Pro Max[512GB] SoftBank ディープパープル【安心保 …",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2325700115129.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 119966,
-                "title": "iPhone14 Pro Max[512GB] SIMフリー ディープパープル【安心保…",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850266514.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 119966,
-                "title": "iPhone14 Pro Max[512GB] docomo スペースブラック【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2312730088998.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 119966,
-                "title": "iPhone14 Pro Max[512GB] docomo シルバー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2311590212901.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 119966,
-                "title": "iPhone14 Pro Max[512GB] SoftBank ゴールド【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2333700234771.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 121180,
-                "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 512GB シルバー MQ9G3J／A SIMフリー〔269-ud〕",
-                "shopName": "ソフマップ中古専門ヤフー店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133075641675.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 126280,
-                "title": "iPhone14 Pro Max[512GB] SIMフリー ディープパープル【安心保…",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2329998648369.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 126280,
-                "title": "iPhone14 Pro Max[512GB] 楽天モバイル シルバー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332030044463.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 126280,
-                "title": "iPhone14 Pro Max[512GB] au ゴールド【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307000030241.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 126280,
-                "title": "iPhone14 Pro Max[512GB] au ディープパープル【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2345930036100.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 126280,
-                "title": "iPhone14 Pro Max[512GB] SIMフリー スペースブラック【安心保…",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307300103904.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 126280,
-                "title": "iPhone14 Pro Max[512GB] docomo シルバー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2321370171687.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 126280,
-                "title": "iPhone14 Pro Max[512GB] au スペースブラック【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2339630077211.html"
               }
             ]
           }
@@ -5962,126 +5822,6 @@
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2308120129433.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 125191,
-                "title": "iPhone14 Pro Max[1TB] au シルバー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2313510206731.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 125191,
-                "title": "iPhone14 Pro Max[1TB] SIMフリー ゴールド【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2333210197221.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 125191,
-                "title": "iPhone14 Pro Max[1TB] au ディープパープル【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2328760159690.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 131780,
-                "title": "iPhone14 Pro Max[1TB] SoftBank スペースブラック【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2317130081235.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 131780,
-                "title": "iPhone14 Pro Max[1TB] docomo ゴールド【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2309310407416.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 131780,
-                "title": "iPhone14 Pro Max[1TB] docomo ディープパープル【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2304890029515.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 131780,
-                "title": "iPhone14 Pro Max[1TB] SIMフリー スペースブラック【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2314350088655.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 131780,
-                "title": "iPhone14 Pro Max[1TB] au ディープパープル【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2329600107062.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 131780,
-                "title": "iPhone14 Pro Max[1TB] docomo シルバー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2311710080922.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 135180,
-                "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 1TB スペースブラック MQ9K3J／A SIMフリー〔269-ud〕",
-                "shopName": "ソフマップ中古専門ヤフー店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133077763979.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 135680,
-                "title": "〔中古〕Apple(アップル) iPhone14 Pro Max 1TB スペースブラック MQ9K3J／A SIMフリー〔269-ud〕",
-                "shopName": "ソフマップ中古専門ヤフー店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079159480.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 135680,
-                "title": "〔中古〕楽天モバイル iPhone14 Pro Max 1TB シルバー MQ9L3J／A SIMフリー〔368-ud〕",
-                "shopName": "ソフマップ中古専門ヤフー店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079354168.html"
               }
             ]
           }
@@ -6192,26 +5932,6 @@
             "offers": [
               {
                 "platform": "yahoo",
-                "price": 61000,
-                "title": "[中古]SIMフリー Apple iPhone14 Plus 128GB Midnight A2885 MQ4A3J/A",
-                "shopName": "中古 アウトレット Joshin日本橋店",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F794290.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 67800,
-                "title": "[中古]SIMフリー Apple iPhone14 Plus 128GB Midnight A2885 MQ4A3J/A",
-                "shopName": "中古 アウトレット Joshin日本橋店",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjtus2014%2F835832.html"
-              },
-              {
-                "platform": "yahoo",
                 "price": 68553,
                 "title": "〔中古〕Apple(アップル) iPhone14 Plus 128GB ミッドナイト MQ4A3J／A SIMフリー〔198-ud〕",
                 "shopName": "ソフマップ中古専門ヤフー店",
@@ -6219,116 +5939,6 @@
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079175718.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 68553,
-                "title": "〔中古〕Apple(アップル) iPhone14 Plus 128GB ブルー MQ4H3J／A SIMフリー〔297-ud〕",
-                "shopName": "ソフマップ中古専門ヤフー店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133077216925.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] SoftBank ミッドナイト【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2302790205046.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] SIMフリー ミッドナイト【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2305840066529.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] SIMフリー ブルー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2325230106055.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] docomo ミッドナイト【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2303380062902.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] docomo PRODUCTRED【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2317250090476.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] au/UQ パープル【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850293657.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] 楽天モバイル ミッドナイト【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2328710180262.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] SIMフリー スターライト【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337050080873.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 72941,
-                "title": "iPhone14 Plus[128GB] SoftBank ブルー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332900119970.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 75580,
-                "title": "整備済み品 iPhone14 Plus 128GB Bランク 利用制限あり 中古 スマホ スマートフォン 本体 SIMフリー アイフォン シムフリー",
-                "shopName": "エムコムヤフーショッピング店",
-                "isTrusted": false,
-                "conditionRank": "rankB",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmcom2022%2Fseibi14plus128b1.html"
               }
             ]
           }
@@ -6431,26 +6041,6 @@
             "offers": [
               {
                 "platform": "yahoo",
-                "price": 63000,
-                "title": "iPhone 14 Plus 256GB SIMフリー 中古 スマホ スマートフォン Cランク 本体 即日発送",
-                "shopName": "MyWiT Japan",
-                "isTrusted": false,
-                "conditionRank": "rankC",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmywit%2Fiphone14plus256gen-c.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 69800,
-                "title": "docomo NQ4M3J/A Apple iPhone 14 Plus 256GB 【IMEI：350504999732974】【利用制限：○】店頭/他モール併売《家電・山城店》A4123",
-                "shopName": "開放倉庫京都山城店",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fkaihou%2Fyel-elk-260618305001.html"
-              },
-              {
-                "platform": "yahoo",
                 "price": 79103,
                 "title": "〔中古〕Apple(アップル) iPhone14 Plus 256GB ミッドナイト MQ4J3J／A SIMフリー〔198-ud〕",
                 "shopName": "ソフマップ中古専門ヤフー店",
@@ -6458,126 +6048,6 @@
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133078560027.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 79103,
-                "title": "〔中古〕Apple(アップル) iPhone14 Plus 256GB ブルー MQ4Q3J／A SIMフリー〔297-ud〕",
-                "shopName": "ソフマップ中古専門ヤフー店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fu-sofmap%2F2133079126598.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 80980,
-                "title": "整備済み品 iPhone 14 Plus 256GB ランクA 中古 スマホ スマートフォン 本体 SIMフリー アイフォン シムフリー",
-                "shopName": "エムコムヤフーショッピング店",
-                "isTrusted": false,
-                "conditionRank": "rankA",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmcom2022%2Fseibi14plus256a.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 82800,
-                "title": "iPhone14 Plus 256GB パープル SIMフリー 中古 本体 美品 スマホ  7日間返品OK あすつく ip14plmtm2148",
-                "shopName": "ニューズドテック Yahoo!店",
-                "isTrusted": false,
-                "conditionRank": "rankA",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip14plmtm2148.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] SIMフリー ブルー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850147622.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] docomo ブルー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2314690066115.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] SoftBank イエロー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2316854554650.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] SIMフリー PRODUCTRED【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2344213984305.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] au/UQ イエロー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332400166047.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] au/UQ パープル【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2307570144720.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] au/UQ ミッドナイト【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2306440271467.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] SIMフリー パープル【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2304190184983.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 83391,
-                "title": "iPhone14 Plus[256GB] SoftBank パープル【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850147134.html"
               }
             ]
           }
@@ -25979,6 +25449,186 @@
         }
       }
     },
+    "apple-tv-1st-generation": {
+      "id": "apple-tv-1st-generation",
+      "name": "Apple TV (第1世代)",
+      "category": "TV & Home",
+      "releaseDate": "2007-03-21",
+      "skus": {
+        "40gb-hdd": {
+          "skuId": "40gb-hdd",
+          "label": "40GB HDD",
+          "storage": "40GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "carriers": {
+            "apple": {
+              "launchPrice": 36800,
+              "currentPrice": 29800,
+              "mnpPrice": null,
+              "returnProgram": null,
+              "isDiscontinued": true,
+              "discontinuedDate": "2009-09-14"
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 5800,
+            "lowestPlatform": "yahoo",
+            "resaleValuePercent": 16,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 6800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B40GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D5520%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K%2BHD",
+              "updatedAt": "2026-12-05",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 5800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B40GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%2B-HD%26pf%3D5520%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-05",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        },
+        "160gb-hdd": {
+          "skuId": "160gb-hdd",
+          "label": "160GB HDD",
+          "storage": "160GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "carriers": {
+            "apple": {
+              "launchPrice": 49800,
+              "currentPrice": 26800,
+              "mnpPrice": null,
+              "returnProgram": null,
+              "isDiscontinued": true,
+              "discontinuedDate": "2010-09-02"
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 8800,
+            "lowestPlatform": "rakuten",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 8800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B160GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D7470%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K%2BHD",
+              "updatedAt": "2026-12-05",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 9800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B160GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%2B-HD%26pf%3D7470%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-05",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        }
+      }
+    },
+    "apple-tv-2nd-generation": {
+      "id": "apple-tv-2nd-generation",
+      "name": "Apple TV (第2世代)",
+      "category": "TV & Home",
+      "releaseDate": "2010-09-28",
+      "skus": {
+        "standard": {
+          "skuId": "standard",
+          "label": "8GB (キャッシュ用)",
+          "storage": "",
+          "connectivity": "Wi-Fi + Ethernet",
+          "carriers": {
+            "apple": {
+              "launchPrice": 8800,
+              "currentPrice": 8800,
+              "mnpPrice": null,
+              "returnProgram": null,
+              "isDiscontinued": true,
+              "discontinuedDate": "2012-03-08"
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 1800,
+            "lowestPlatform": "rakuten",
+            "resaleValuePercent": 20,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 1800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D1760%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K%2BHD",
+              "updatedAt": "2026-12-05",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 2800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%2B-HD%26pf%3D1760%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-05",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        }
+      }
+    },
+    "apple-tv-3rd-generation": {
+      "id": "apple-tv-3rd-generation",
+      "name": "Apple TV (第3世代)",
+      "category": "TV & Home",
+      "releaseDate": "2012-03-16",
+      "skus": {
+        "standard": {
+          "skuId": "standard",
+          "label": "8GB (キャッシュ用)",
+          "storage": "",
+          "connectivity": "Wi-Fi + Ethernet",
+          "carriers": {
+            "apple": {
+              "launchPrice": 8800,
+              "currentPrice": 8856,
+              "mnpPrice": null,
+              "returnProgram": null,
+              "isDiscontinued": true,
+              "discontinuedDate": "2016-10-05"
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 1760,
+            "lowestPlatform": "yahoo",
+            "resaleValuePercent": 20,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 1800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2B%25E7%25AC%25AC3%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D1760%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K%2BHD",
+              "updatedAt": "2026-12-05",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 1760,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2B%25E7%25AC%25AC3%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%2B-HD%26pf%3D1760%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-05",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        }
+      }
+    },
     "apple-tv-hd": {
       "id": "apple-tv-hd",
       "name": "Apple TV HD",
@@ -26008,7 +25658,7 @@
             "rakuten": {
               "price": 4968,
               "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2BHD%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D4968%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2BHD%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D4968%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K",
               "updatedAt": "2026-12-05",
               "isTrustedShop": false,
               "source": "mock"
@@ -26016,7 +25666,7 @@
             "yahoo": {
               "price": 4968,
               "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2BHD%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D4968%26used%3D1%26X%3D2",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2BHD%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%26pf%3D4968%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-05",
               "isTrustedShop": false,
               "source": "mock"
@@ -26047,7 +25697,7 @@
             "rakuten": {
               "price": 5000,
               "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2BHD%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D5000%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FApple%2BTV%2BHD%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D5000%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%2B4K",
               "updatedAt": "2026-12-05",
               "isTrustedShop": false,
               "source": "mock"
@@ -26055,7 +25705,7 @@
             "yahoo": {
               "price": 6000,
               "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2BHD%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D5000%26used%3D1%26X%3D2",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DApple%2BTV%2BHD%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B-4K%26pf%3D5000%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-05",
               "isTrustedShop": false,
               "source": "mock"
@@ -26220,22 +25870,22 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 3000,
+            "lowestPrice": 2800,
             "lowestPlatform": "yahoo",
-            "resaleValuePercent": 25,
+            "resaleValuePercent": 24,
             "isEstimated": true,
             "rakuten": {
               "price": 3800,
               "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FHomePod%2Bmini%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D3000%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FHomePod%2Bmini%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D2376%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
               "updatedAt": "2026-12-05",
               "isTrustedShop": false,
               "source": "mock"
             },
             "yahoo": {
-              "price": 3000,
+              "price": 2800,
               "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DHomePod%2Bmini%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D3000%26used%3D1%26X%3D2",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DHomePod%2Bmini%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D2376%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-05",
               "isTrustedShop": false,
               "source": "mock"
@@ -27109,7 +26759,7 @@
             "rakuten": {
               "price": 2800,
               "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FAirTag%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D1743%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FAirTag%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D1500%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
               "updatedAt": "2026-12-05",
               "isTrustedShop": false,
               "source": "mock"
@@ -27117,7 +26767,7 @@
             "yahoo": {
               "price": 3800,
               "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DAirTag%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D1743%26used%3D1%26X%3D2",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DAirTag%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D1500%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-05",
               "isTrustedShop": false,
               "source": "mock"
