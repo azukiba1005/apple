@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T04:13:10.871Z",
+  "updatedAt": "2026-12-05T05:01:04.887Z",
   "sources": {
     "rakutenMobileScrape": "fallback",
     "carrierScraping": {
@@ -12029,12 +12029,12 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 322800,
+            "lowestPrice": 321800,
             "lowestPlatform": "yahoo",
-            "resaleValuePercent": 81,
+            "resaleValuePercent": 80,
             "isEstimated": true,
             "rakuten": {
-              "price": 323800,
+              "price": 322800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiPhone%2BDuo%2B512GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F560202%2F%3Fs%3D2%26min%3D59970%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
               "updatedAt": "2026-12-05",
@@ -12042,7 +12042,7 @@
               "source": "mock"
             },
             "yahoo": {
-              "price": 322800,
+              "price": 321800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2BDuo%2B512GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D59970%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-05",
@@ -22152,7 +22152,7 @@
           "usedPricing": {
             "lowestPrice": 45800,
             "lowestPlatform": "rakuten",
-            "resaleValuePercent": 51,
+            "resaleValuePercent": 36,
             "isEstimated": true,
             "rakuten": {
               "price": 45800,
@@ -22285,7 +22285,7 @@
           "usedPricing": {
             "lowestPrice": 48800,
             "lowestPlatform": "rakuten",
-            "resaleValuePercent": 51,
+            "resaleValuePercent": 36,
             "isEstimated": true,
             "rakuten": {
               "price": 48800,
@@ -24269,7 +24269,7 @@
           "usedPricing": {
             "lowestPrice": 22800,
             "lowestPlatform": "rakuten",
-            "resaleValuePercent": 57,
+            "resaleValuePercent": 50,
             "isEstimated": true,
             "rakuten": {
               "price": 22800,

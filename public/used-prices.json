@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:13:10.871Z",
+  "generatedAt": "2026-12-05T05:01:04.887Z",
   "items": {
     "iphone-13:128GB": {
       "keyword": "iPhone 13 128GB 中古",
@@ -84,7 +84,7 @@
       "unused": null,
       "resaleRate": 36,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14:128GB": {
       "keyword": "iPhone 14 128GB 中古",
@@ -429,7 +429,7 @@
       "unused": null,
       "resaleRate": 42,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15:128GB": {
       "keyword": "iPhone 15 128GB 中古",
@@ -494,7 +494,7 @@
       "unused": null,
       "resaleRate": 69,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16:128GB": {
       "keyword": "iPhone 16 128GB 中古",
@@ -559,7 +559,7 @@
       "unused": null,
       "resaleRate": 77,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-10:64GB": {
       "keyword": "iPad 第10世代 64GB 中古",
@@ -601,7 +601,7 @@
       "unused": null,
       "resaleRate": 30,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-m2:128GB": {
       "keyword": "iPad Air 11インチ M2 128GB 中古",
@@ -643,7 +643,7 @@
       "unused": null,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "watch-s10:42mm GPS": {
       "keyword": "Apple Watch Series 10 42mm 中古",
@@ -727,7 +727,7 @@
       "unused": null,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-mini:128GB": {
       "keyword": "iPhone 13 mini 128GB 中古",
@@ -1022,7 +1022,7 @@
       "isEstimated": false,
       "resaleRate": 50,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-mini:256GB": {
       "keyword": "iPhone 13 mini 256GB 中古",
@@ -1357,7 +1357,7 @@
       "isEstimated": false,
       "resaleRate": 47,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-mini:512GB": {
       "keyword": "iPhone 13 mini 512GB 中古",
@@ -1612,7 +1612,7 @@
       "isEstimated": false,
       "resaleRate": 45,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13:256GB": {
       "keyword": "iPhone 13 256GB 中古",
@@ -1847,7 +1847,7 @@
       "isEstimated": false,
       "resaleRate": 52,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13:512GB": {
       "keyword": "iPhone 13 512GB 中古",
@@ -2102,7 +2102,7 @@
       "isEstimated": false,
       "resaleRate": 46,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-pro:128GB": {
       "keyword": "iPhone 13 Pro 128GB 中古",
@@ -2437,7 +2437,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-pro:256GB": {
       "keyword": "iPhone 13 Pro 256GB 中古",
@@ -2692,7 +2692,7 @@
       "isEstimated": false,
       "resaleRate": 50,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-pro:512GB": {
       "keyword": "iPhone 13 Pro 512GB 中古",
@@ -2987,7 +2987,7 @@
       "isEstimated": false,
       "resaleRate": 49,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-pro:1TB": {
       "keyword": "iPhone 13 Pro 1TB 中古",
@@ -3102,7 +3102,7 @@
       "isEstimated": false,
       "resaleRate": 46,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-pro-max:128GB": {
       "keyword": "iPhone 13 Pro Max 128GB 中古",
@@ -3437,7 +3437,7 @@
       "isEstimated": false,
       "resaleRate": 58,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-pro-max:256GB": {
       "keyword": "iPhone 13 Pro Max 256GB 中古",
@@ -3752,7 +3752,7 @@
       "isEstimated": false,
       "resaleRate": 57,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-pro-max:512GB": {
       "keyword": "iPhone 13 Pro Max 512GB 中古",
@@ -4087,7 +4087,7 @@
       "isEstimated": false,
       "resaleRate": 52,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-13-pro-max:1TB": {
       "keyword": "iPhone 13 Pro Max 1TB 中古",
@@ -4402,7 +4402,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-se-3rd-generation:64GB": {
       "keyword": "iPhone SE (3rd generation) 64GB 中古",
@@ -4477,7 +4477,7 @@
       "isEstimated": false,
       "resaleRate": 36,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-se-3rd-generation:128GB": {
       "keyword": "iPhone SE (3rd generation) 128GB 中古",
@@ -4652,7 +4652,7 @@
       "isEstimated": false,
       "resaleRate": 39,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-se-3rd-generation:256GB": {
       "keyword": "iPhone SE (3rd generation) 256GB 中古",
@@ -4987,7 +4987,7 @@
       "isEstimated": false,
       "resaleRate": 71,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14:256GB": {
       "keyword": "iPhone 14 256GB 中古",
@@ -5302,7 +5302,7 @@
       "isEstimated": false,
       "resaleRate": 52,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14:512GB": {
       "keyword": "iPhone 14 512GB 中古",
@@ -5617,7 +5617,7 @@
       "isEstimated": false,
       "resaleRate": 49,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-pro:128GB": {
       "keyword": "iPhone 14 Pro 128GB 中古",
@@ -5932,7 +5932,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-pro:256GB": {
       "keyword": "iPhone 14 Pro 256GB 中古",
@@ -6147,7 +6147,7 @@
       "isEstimated": false,
       "resaleRate": 54,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-pro:512GB": {
       "keyword": "iPhone 14 Pro 512GB 中古",
@@ -6322,7 +6322,7 @@
       "isEstimated": false,
       "resaleRate": 48,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-pro:1TB": {
       "keyword": "iPhone 14 Pro 1TB 中古",
@@ -6397,7 +6397,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-pro-max:128GB": {
       "keyword": "iPhone 14 Pro Max 128GB 中古",
@@ -6652,7 +6652,7 @@
       "isEstimated": false,
       "resaleRate": 60,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-pro-max:256GB": {
       "keyword": "iPhone 14 Pro Max 256GB 中古",
@@ -6947,7 +6947,7 @@
       "isEstimated": false,
       "resaleRate": 61,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-pro-max:512GB": {
       "keyword": "iPhone 14 Pro Max 512GB 中古",
@@ -7282,7 +7282,7 @@
       "isEstimated": false,
       "resaleRate": 57,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-pro-max:1TB": {
       "keyword": "iPhone 14 Pro Max 1TB 中古",
@@ -7577,7 +7577,7 @@
       "isEstimated": false,
       "resaleRate": 52,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-plus:128GB": {
       "keyword": "iPhone 14 Plus 128GB 中古",
@@ -7872,7 +7872,7 @@
       "isEstimated": false,
       "resaleRate": 51,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-plus:256GB": {
       "keyword": "iPhone 14 Plus 256GB 中古",
@@ -8207,7 +8207,7 @@
       "isEstimated": false,
       "resaleRate": 53,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-14-plus:512GB": {
       "keyword": "iPhone 14 Plus 512GB 中古",
@@ -8262,7 +8262,7 @@
       "isEstimated": false,
       "resaleRate": 50,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15:256GB": {
       "keyword": "iPhone 15 256GB 中古",
@@ -8317,7 +8317,7 @@
       "isEstimated": false,
       "resaleRate": 62,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15:512GB": {
       "keyword": "iPhone 15 512GB 中古",
@@ -8372,7 +8372,7 @@
       "isEstimated": false,
       "resaleRate": 65,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-plus:128GB": {
       "keyword": "iPhone 15 Plus 128GB 中古",
@@ -8427,7 +8427,7 @@
       "isEstimated": false,
       "resaleRate": 61,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-plus:256GB": {
       "keyword": "iPhone 15 Plus 256GB 中古",
@@ -8482,7 +8482,7 @@
       "isEstimated": false,
       "resaleRate": 72,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-plus:512GB": {
       "keyword": "iPhone 15 Plus 512GB 中古",
@@ -8537,7 +8537,7 @@
       "isEstimated": false,
       "resaleRate": 68,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-pro:128GB": {
       "keyword": "iPhone 15 Pro 128GB 中古",
@@ -8592,7 +8592,7 @@
       "isEstimated": false,
       "resaleRate": 60,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-pro:256GB": {
       "keyword": "iPhone 15 Pro 256GB 中古",
@@ -8647,7 +8647,7 @@
       "isEstimated": false,
       "resaleRate": 61,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-pro:512GB": {
       "keyword": "iPhone 15 Pro 512GB 中古",
@@ -8702,7 +8702,7 @@
       "isEstimated": false,
       "resaleRate": 66,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-pro:1TB": {
       "keyword": "iPhone 15 Pro 1TB 中古",
@@ -8757,7 +8757,7 @@
       "isEstimated": false,
       "resaleRate": 64,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-pro-max:256GB": {
       "keyword": "iPhone 15 Pro Max 256GB 中古",
@@ -8812,7 +8812,7 @@
       "isEstimated": false,
       "resaleRate": 64,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-pro-max:512GB": {
       "keyword": "iPhone 15 Pro Max 512GB 中古",
@@ -8867,7 +8867,7 @@
       "isEstimated": false,
       "resaleRate": 66,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-15-pro-max:1TB": {
       "keyword": "iPhone 15 Pro Max 1TB 中古",
@@ -8922,7 +8922,7 @@
       "isEstimated": false,
       "resaleRate": 58,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16:256GB": {
       "keyword": "iPhone 16 256GB 中古",
@@ -8977,7 +8977,7 @@
       "isEstimated": false,
       "resaleRate": 79,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16:512GB": {
       "keyword": "iPhone 16 512GB 中古",
@@ -9032,7 +9032,7 @@
       "isEstimated": false,
       "resaleRate": 82,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-plus:128GB": {
       "keyword": "iPhone 16 Plus 128GB 中古",
@@ -9087,7 +9087,7 @@
       "isEstimated": false,
       "resaleRate": 81,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-plus:256GB": {
       "keyword": "iPhone 16 Plus 256GB 中古",
@@ -9142,7 +9142,7 @@
       "isEstimated": false,
       "resaleRate": 84,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-plus:512GB": {
       "keyword": "iPhone 16 Plus 512GB 中古",
@@ -9197,7 +9197,7 @@
       "isEstimated": false,
       "resaleRate": 85,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-pro:128GB": {
       "keyword": "iPhone 16 Pro 128GB 中古",
@@ -9252,7 +9252,7 @@
       "isEstimated": false,
       "resaleRate": 85,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-pro:256GB": {
       "keyword": "iPhone 16 Pro 256GB 中古",
@@ -9307,7 +9307,7 @@
       "isEstimated": false,
       "resaleRate": 78,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-pro:512GB": {
       "keyword": "iPhone 16 Pro 512GB 中古",
@@ -9362,7 +9362,7 @@
       "isEstimated": false,
       "resaleRate": 76,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-pro:1TB": {
       "keyword": "iPhone 16 Pro 1TB 中古",
@@ -9417,7 +9417,7 @@
       "isEstimated": false,
       "resaleRate": 84,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-pro-max:256GB": {
       "keyword": "iPhone 16 Pro Max 256GB 中古",
@@ -9472,7 +9472,7 @@
       "isEstimated": false,
       "resaleRate": 79,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-pro-max:512GB": {
       "keyword": "iPhone 16 Pro Max 512GB 中古",
@@ -9527,7 +9527,7 @@
       "isEstimated": false,
       "resaleRate": 77,
       "source": "api",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16-pro-max:1TB": {
       "keyword": "iPhone 16 Pro Max 1TB 中古",
@@ -9559,7 +9559,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16e:128GB": {
       "keyword": "iPhone 16e 128GB 中古",
@@ -9591,7 +9591,7 @@
       "isEstimated": true,
       "resaleRate": 66,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16e:256GB": {
       "keyword": "iPhone 16e 256GB 中古",
@@ -9623,7 +9623,7 @@
       "isEstimated": true,
       "resaleRate": 63,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-16e:512GB": {
       "keyword": "iPhone 16e 512GB 中古",
@@ -9655,7 +9655,7 @@
       "isEstimated": true,
       "resaleRate": 61,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17:256GB": {
       "keyword": "iPhone 17 256GB 中古",
@@ -9687,7 +9687,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17:512GB": {
       "keyword": "iPhone 17 512GB 中古",
@@ -9719,7 +9719,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-air:256GB": {
       "keyword": "iPhone Air 256GB 中古",
@@ -9751,7 +9751,7 @@
       "isEstimated": true,
       "resaleRate": 72,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-air:512GB": {
       "keyword": "iPhone Air 512GB 中古",
@@ -9783,7 +9783,7 @@
       "isEstimated": true,
       "resaleRate": 71,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-air:1TB": {
       "keyword": "iPhone Air 1TB 中古",
@@ -9815,7 +9815,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17-pro:256GB": {
       "keyword": "iPhone 17 Pro 256GB 中古",
@@ -9847,7 +9847,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17-pro:512GB": {
       "keyword": "iPhone 17 Pro 512GB 中古",
@@ -9879,7 +9879,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17-pro:1TB": {
       "keyword": "iPhone 17 Pro 1TB 中古",
@@ -9911,7 +9911,7 @@
       "isEstimated": true,
       "resaleRate": 69,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17-pro-max:256GB": {
       "keyword": "iPhone 17 Pro Max 256GB 中古",
@@ -9943,7 +9943,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17-pro-max:512GB": {
       "keyword": "iPhone 17 Pro Max 512GB 中古",
@@ -9975,7 +9975,7 @@
       "isEstimated": true,
       "resaleRate": 67,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17-pro-max:1TB": {
       "keyword": "iPhone 17 Pro Max 1TB 中古",
@@ -10007,7 +10007,7 @@
       "isEstimated": true,
       "resaleRate": 70,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17-pro-max:2TB": {
       "keyword": "iPhone 17 Pro Max 2TB 中古",
@@ -10039,7 +10039,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17e:256GB": {
       "keyword": "iPhone 17e 256GB 中古",
@@ -10071,7 +10071,7 @@
       "isEstimated": true,
       "resaleRate": 76,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-17e:512GB": {
       "keyword": "iPhone 17e 512GB 中古",
@@ -10103,7 +10103,7 @@
       "isEstimated": true,
       "resaleRate": 73,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-18-pro:256GB": {
       "keyword": "iPhone 18 Pro 256GB 中古",
@@ -10135,7 +10135,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-18-pro:512GB": {
       "keyword": "iPhone 18 Pro 512GB 中古",
@@ -10167,7 +10167,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-18-pro:1TB": {
       "keyword": "iPhone 18 Pro 1TB 中古",
@@ -10199,7 +10199,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-18-pro:2TB": {
       "keyword": "iPhone 18 Pro 2TB 中古",
@@ -10231,7 +10231,7 @@
       "isEstimated": true,
       "resaleRate": 84,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-18-pro-max:256GB": {
       "keyword": "iPhone 18 Pro Max 256GB 中古",
@@ -10263,7 +10263,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-18-pro-max:512GB": {
       "keyword": "iPhone 18 Pro Max 512GB 中古",
@@ -10295,7 +10295,7 @@
       "isEstimated": true,
       "resaleRate": 79,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-18-pro-max:1TB": {
       "keyword": "iPhone 18 Pro Max 1TB 中古",
@@ -10327,7 +10327,7 @@
       "isEstimated": true,
       "resaleRate": 83,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-18-pro-max:2TB": {
       "keyword": "iPhone 18 Pro Max 2TB 中古",
@@ -10359,7 +10359,7 @@
       "isEstimated": true,
       "resaleRate": 81,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-duo:256GB": {
       "keyword": "iPhone Duo 256GB 中古",
@@ -10391,18 +10391,18 @@
       "isEstimated": true,
       "resaleRate": 82,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-duo:512GB": {
       "keyword": "iPhone Duo 512GB 中古",
       "genreId": "560202",
       "usedPricing": {
-        "lowestPrice": 322800,
+        "lowestPrice": 321800,
         "lowestPlatform": "yahoo",
-        "resaleValuePercent": 81,
+        "resaleValuePercent": 80,
         "isEstimated": true,
         "rakuten": {
-          "price": 323800,
+          "price": 322800,
           "shopName": "",
           "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiPhone%2BDuo%2B512GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F560202%2F%3Fs%3D2%26min%3D59970%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
           "updatedAt": "2026-12-05",
@@ -10410,7 +10410,7 @@
           "source": "mock"
         },
         "yahoo": {
-          "price": 322800,
+          "price": 321800,
           "shopName": "",
           "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2BDuo%2B512GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D59970%26used%3D1%26X%3D2",
           "updatedAt": "2026-12-05",
@@ -10421,9 +10421,9 @@
       },
       "offers": [],
       "isEstimated": true,
-      "resaleRate": 81,
+      "resaleRate": 80,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-duo:1TB": {
       "keyword": "iPhone Duo 1TB 中古",
@@ -10455,7 +10455,7 @@
       "isEstimated": true,
       "resaleRate": 81,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "iphone-duo:2TB": {
       "keyword": "iPhone Duo 2TB 中古",
@@ -10487,7 +10487,7 @@
       "isEstimated": true,
       "resaleRate": 83,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-mini-6th-generation:64GB": {
       "keyword": "iPad mini (6th generation) 64GB 中古",
@@ -10519,7 +10519,7 @@
       "isEstimated": true,
       "resaleRate": 28,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-mini-6th-generation:256GB": {
       "keyword": "iPad mini (6th generation) 256GB 中古",
@@ -10551,7 +10551,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-5th-generation:64GB": {
       "keyword": "iPad Air (5th generation) 64GB 中古",
@@ -10583,7 +10583,7 @@
       "isEstimated": true,
       "resaleRate": 32,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-5th-generation:256GB": {
       "keyword": "iPad Air (5th generation) 256GB 中古",
@@ -10615,7 +10615,7 @@
       "isEstimated": true,
       "resaleRate": 31,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-10:256GB": {
       "keyword": "iPad (第10世代) 256GB 中古",
@@ -10647,7 +10647,7 @@
       "isEstimated": true,
       "resaleRate": 34,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-4th-generation:128GB": {
       "keyword": "iPad Pro 11-inch (4th generation) 128GB 中古",
@@ -10679,7 +10679,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-4th-generation:256GB": {
       "keyword": "iPad Pro 11-inch (4th generation) 256GB 中古",
@@ -10711,7 +10711,7 @@
       "isEstimated": true,
       "resaleRate": 34,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-4th-generation:512GB": {
       "keyword": "iPad Pro 11-inch (4th generation) 512GB 中古",
@@ -10743,7 +10743,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-4th-generation:1TB": {
       "keyword": "iPad Pro 11-inch (4th generation) 1TB 中古",
@@ -10775,7 +10775,7 @@
       "isEstimated": true,
       "resaleRate": 40,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-4th-generation:2TB": {
       "keyword": "iPad Pro 11-inch (4th generation) 2TB 中古",
@@ -10807,7 +10807,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-12-9-inch-6th-generation:128GB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 128GB 中古",
@@ -10839,7 +10839,7 @@
       "isEstimated": true,
       "resaleRate": 39,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-12-9-inch-6th-generation:256GB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 256GB 中古",
@@ -10871,7 +10871,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-12-9-inch-6th-generation:512GB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 512GB 中古",
@@ -10903,7 +10903,7 @@
       "isEstimated": true,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-12-9-inch-6th-generation:1TB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 1TB 中古",
@@ -10935,7 +10935,7 @@
       "isEstimated": true,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-12-9-inch-6th-generation:2TB": {
       "keyword": "iPad Pro 12.9-inch (6th generation) 2TB 中古",
@@ -10967,7 +10967,7 @@
       "isEstimated": true,
       "resaleRate": 40,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-m2:256GB": {
       "keyword": "iPad Air 11インチ (M2) 256GB 中古",
@@ -10999,7 +10999,7 @@
       "isEstimated": true,
       "resaleRate": 42,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-m2:512GB": {
       "keyword": "iPad Air 11インチ (M2) 512GB 中古",
@@ -11031,7 +11031,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-m2:1TB": {
       "keyword": "iPad Air 11インチ (M2) 1TB 中古",
@@ -11063,7 +11063,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m2:128GB": {
       "keyword": "iPad Air 13-inch (M2) 128GB 中古",
@@ -11095,7 +11095,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m2:256GB": {
       "keyword": "iPad Air 13-inch (M2) 256GB 中古",
@@ -11127,7 +11127,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m2:512GB": {
       "keyword": "iPad Air 13-inch (M2) 512GB 中古",
@@ -11159,7 +11159,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m2:1TB": {
       "keyword": "iPad Air 13-inch (M2) 1TB 中古",
@@ -11191,7 +11191,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-m4:256GB": {
       "keyword": "iPad Pro 11-inch (M4) 256GB 中古",
@@ -11223,7 +11223,7 @@
       "isEstimated": true,
       "resaleRate": 44,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-m4:512GB": {
       "keyword": "iPad Pro 11-inch (M4) 512GB 中古",
@@ -11255,7 +11255,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-m4:1TB": {
       "keyword": "iPad Pro 11-inch (M4) 1TB 中古",
@@ -11287,7 +11287,7 @@
       "isEstimated": true,
       "resaleRate": 45,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-m4:2TB": {
       "keyword": "iPad Pro 11-inch (M4) 2TB 中古",
@@ -11319,7 +11319,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-13-inch-m4:256GB": {
       "keyword": "iPad Pro 13-inch (M4) 256GB 中古",
@@ -11351,7 +11351,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-13-inch-m4:512GB": {
       "keyword": "iPad Pro 13-inch (M4) 512GB 中古",
@@ -11383,7 +11383,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-13-inch-m4:1TB": {
       "keyword": "iPad Pro 13-inch (M4) 1TB 中古",
@@ -11415,7 +11415,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-13-inch-m4:2TB": {
       "keyword": "iPad Pro 13-inch (M4) 2TB 中古",
@@ -11447,7 +11447,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-mini-a17-pro:128GB": {
       "keyword": "iPad mini (A17 Pro) 128GB 中古",
@@ -11479,7 +11479,7 @@
       "isEstimated": true,
       "resaleRate": 42,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-mini-a17-pro:256GB": {
       "keyword": "iPad mini (A17 Pro) 256GB 中古",
@@ -11511,7 +11511,7 @@
       "isEstimated": true,
       "resaleRate": 41,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-mini-a17-pro:512GB": {
       "keyword": "iPad mini (A17 Pro) 512GB 中古",
@@ -11543,7 +11543,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-a16:128GB": {
       "keyword": "iPad (A16) 128GB 中古",
@@ -11575,7 +11575,7 @@
       "isEstimated": true,
       "resaleRate": 40,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-a16:256GB": {
       "keyword": "iPad (A16) 256GB 中古",
@@ -11607,7 +11607,7 @@
       "isEstimated": true,
       "resaleRate": 45,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-a16:512GB": {
       "keyword": "iPad (A16) 512GB 中古",
@@ -11639,7 +11639,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-inch-m3:128GB": {
       "keyword": "iPad Air 11-inch (M3) 128GB 中古",
@@ -11671,7 +11671,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-inch-m3:256GB": {
       "keyword": "iPad Air 11-inch (M3) 256GB 中古",
@@ -11703,7 +11703,7 @@
       "isEstimated": true,
       "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-inch-m3:512GB": {
       "keyword": "iPad Air 11-inch (M3) 512GB 中古",
@@ -11735,7 +11735,7 @@
       "isEstimated": true,
       "resaleRate": 52,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-inch-m3:1TB": {
       "keyword": "iPad Air 11-inch (M3) 1TB 中古",
@@ -11767,7 +11767,7 @@
       "isEstimated": true,
       "resaleRate": 53,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m3:128GB": {
       "keyword": "iPad Air 13-inch (M3) 128GB 中古",
@@ -11799,7 +11799,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m3:256GB": {
       "keyword": "iPad Air 13-inch (M3) 256GB 中古",
@@ -11831,7 +11831,7 @@
       "isEstimated": true,
       "resaleRate": 52,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m3:512GB": {
       "keyword": "iPad Air 13-inch (M3) 512GB 中古",
@@ -11863,7 +11863,7 @@
       "isEstimated": true,
       "resaleRate": 54,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m3:1TB": {
       "keyword": "iPad Air 13-inch (M3) 1TB 中古",
@@ -11895,7 +11895,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-m5:256GB": {
       "keyword": "iPad Pro 11-inch (M5) 256GB 中古",
@@ -11927,7 +11927,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-m5:512GB": {
       "keyword": "iPad Pro 11-inch (M5) 512GB 中古",
@@ -11959,7 +11959,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-m5:1TB": {
       "keyword": "iPad Pro 11-inch (M5) 1TB 中古",
@@ -11991,7 +11991,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-11-inch-m5:2TB": {
       "keyword": "iPad Pro 11-inch (M5) 2TB 中古",
@@ -12023,7 +12023,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-13-inch-m5:256GB": {
       "keyword": "iPad Pro 13-inch (M5) 256GB 中古",
@@ -12055,7 +12055,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-13-inch-m5:512GB": {
       "keyword": "iPad Pro 13-inch (M5) 512GB 中古",
@@ -12087,7 +12087,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-13-inch-m5:1TB": {
       "keyword": "iPad Pro 13-inch (M5) 1TB 中古",
@@ -12119,7 +12119,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-pro-13-inch-m5:2TB": {
       "keyword": "iPad Pro 13-inch (M5) 2TB 中古",
@@ -12151,7 +12151,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-inch-m4:128GB": {
       "keyword": "iPad Air 11-inch (M4) 128GB 中古",
@@ -12183,7 +12183,7 @@
       "isEstimated": true,
       "resaleRate": 57,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-inch-m4:256GB": {
       "keyword": "iPad Air 11-inch (M4) 256GB 中古",
@@ -12215,7 +12215,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-inch-m4:512GB": {
       "keyword": "iPad Air 11-inch (M4) 512GB 中古",
@@ -12247,7 +12247,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-11-inch-m4:1TB": {
       "keyword": "iPad Air 11-inch (M4) 1TB 中古",
@@ -12279,7 +12279,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m4:128GB": {
       "keyword": "iPad Air 13-inch (M4) 128GB 中古",
@@ -12311,7 +12311,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m4:256GB": {
       "keyword": "iPad Air 13-inch (M4) 256GB 中古",
@@ -12343,7 +12343,7 @@
       "isEstimated": true,
       "resaleRate": 58,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m4:512GB": {
       "keyword": "iPad Air 13-inch (M4) 512GB 中古",
@@ -12375,7 +12375,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-air-13-inch-m4:1TB": {
       "keyword": "iPad Air 13-inch (M4) 1TB 中古",
@@ -12407,7 +12407,7 @@
       "isEstimated": true,
       "resaleRate": 60,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-mini-a20-pro:128GB": {
       "keyword": "iPad mini (A20 Pro) 128GB 中古",
@@ -12439,7 +12439,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-mini-a20-pro:256GB": {
       "keyword": "iPad mini (A20 Pro) 256GB 中古",
@@ -12471,7 +12471,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "ipad-mini-a20-pro:512GB": {
       "keyword": "iPad mini (A20 Pro) 512GB 中古",
@@ -12503,7 +12503,7 @@
       "isEstimated": true,
       "resaleRate": 67,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-se-2nd-generation:40mm GPS": {
       "keyword": "Apple Watch SE (2nd generation) 40mm GPS 中古",
@@ -12535,7 +12535,7 @@
       "isEstimated": true,
       "resaleRate": 31,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-se-2nd-generation:40mm GPS + Cellular": {
       "keyword": "Apple Watch SE (2nd generation) 40mm GPS + Cellular 中古",
@@ -12567,7 +12567,7 @@
       "isEstimated": true,
       "resaleRate": 26,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-se-2nd-generation:44mm GPS": {
       "keyword": "Apple Watch SE (2nd generation) 44mm GPS 中古",
@@ -12599,7 +12599,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-se-2nd-generation:44mm GPS + Cellular": {
       "keyword": "Apple Watch SE (2nd generation) 44mm GPS + Cellular 中古",
@@ -12631,7 +12631,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-8:41mm GPS": {
       "keyword": "Apple Watch Series 8 41mm GPS 中古",
@@ -12663,7 +12663,7 @@
       "isEstimated": true,
       "resaleRate": 36,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-8:41mm GPS + Cellular": {
       "keyword": "Apple Watch Series 8 41mm GPS + Cellular 中古",
@@ -12695,7 +12695,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-8:45mm GPS": {
       "keyword": "Apple Watch Series 8 45mm GPS 中古",
@@ -12727,7 +12727,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-8:45mm GPS + Cellular": {
       "keyword": "Apple Watch Series 8 45mm GPS + Cellular 中古",
@@ -12759,7 +12759,7 @@
       "isEstimated": true,
       "resaleRate": 30,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-ultra:49mm GPS + Cellular": {
       "keyword": "Apple Watch Ultra 49mm GPS + Cellular 中古",
@@ -12791,7 +12791,7 @@
       "isEstimated": true,
       "resaleRate": 33,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-9:41mm GPS": {
       "keyword": "Apple Watch Series 9 41mm GPS 中古",
@@ -12823,7 +12823,7 @@
       "isEstimated": true,
       "resaleRate": 40,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-9:41mm GPS + Cellular": {
       "keyword": "Apple Watch Series 9 41mm GPS + Cellular 中古",
@@ -12855,7 +12855,7 @@
       "isEstimated": true,
       "resaleRate": 31,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-9:45mm GPS": {
       "keyword": "Apple Watch Series 9 45mm GPS 中古",
@@ -12887,7 +12887,7 @@
       "isEstimated": true,
       "resaleRate": 40,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-9:45mm GPS + Cellular": {
       "keyword": "Apple Watch Series 9 45mm GPS + Cellular 中古",
@@ -12919,7 +12919,7 @@
       "isEstimated": true,
       "resaleRate": 32,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-ultra-2:49mm GPS + Cellular": {
       "keyword": "Apple Watch Ultra 2 49mm GPS + Cellular 中古",
@@ -12951,7 +12951,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "watch-s10:64GB": {
       "keyword": "Apple Watch Series 10 64GB 中古",
@@ -12983,7 +12983,7 @@
       "isEstimated": true,
       "resaleRate": 39,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "watch-s10:46mm GPS": {
       "keyword": "Apple Watch Series 10 46mm GPS 中古",
@@ -13015,7 +13015,7 @@
       "isEstimated": true,
       "resaleRate": 51,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "watch-s10:46mm GPS + Cellular": {
       "keyword": "Apple Watch Series 10 46mm GPS + Cellular 中古",
@@ -13047,7 +13047,7 @@
       "isEstimated": true,
       "resaleRate": 41,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-se-3:40mm GPS": {
       "keyword": "Apple Watch SE 3 40mm GPS 中古",
@@ -13079,7 +13079,7 @@
       "isEstimated": true,
       "resaleRate": 52,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-se-3:40mm GPS + Cellular": {
       "keyword": "Apple Watch SE 3 40mm GPS + Cellular 中古",
@@ -13111,7 +13111,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-se-3:44mm GPS": {
       "keyword": "Apple Watch SE 3 44mm GPS 中古",
@@ -13143,7 +13143,7 @@
       "isEstimated": true,
       "resaleRate": 53,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-se-3:44mm GPS + Cellular": {
       "keyword": "Apple Watch SE 3 44mm GPS + Cellular 中古",
@@ -13175,7 +13175,7 @@
       "isEstimated": true,
       "resaleRate": 45,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-11:42mm GPS": {
       "keyword": "Apple Watch Series 11 42mm GPS 中古",
@@ -13207,7 +13207,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-11:42mm GPS + Cellular": {
       "keyword": "Apple Watch Series 11 42mm GPS + Cellular 中古",
@@ -13239,7 +13239,7 @@
       "isEstimated": true,
       "resaleRate": 44,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-11:46mm GPS": {
       "keyword": "Apple Watch Series 11 46mm GPS 中古",
@@ -13271,7 +13271,7 @@
       "isEstimated": true,
       "resaleRate": 53,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-11:46mm GPS + Cellular": {
       "keyword": "Apple Watch Series 11 46mm GPS + Cellular 中古",
@@ -13303,7 +13303,7 @@
       "isEstimated": true,
       "resaleRate": 43,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-ultra-3:49mm GPS + Cellular": {
       "keyword": "Apple Watch Ultra 3 49mm GPS + Cellular 中古",
@@ -13335,7 +13335,7 @@
       "isEstimated": true,
       "resaleRate": 55,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-12:42mm GPS": {
       "keyword": "Apple Watch Series 12 42mm GPS 中古",
@@ -13367,7 +13367,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-12:42mm GPS + Cellular": {
       "keyword": "Apple Watch Series 12 42mm GPS + Cellular 中古",
@@ -13375,7 +13375,7 @@
       "usedPricing": {
         "lowestPrice": 45800,
         "lowestPlatform": "rakuten",
-        "resaleValuePercent": 51,
+        "resaleValuePercent": 36,
         "isEstimated": true,
         "rakuten": {
           "price": 45800,
@@ -13397,9 +13397,9 @@
       },
       "offers": [],
       "isEstimated": true,
-      "resaleRate": 51,
+      "resaleRate": 36,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-12:46mm GPS": {
       "keyword": "Apple Watch Series 12 46mm GPS 中古",
@@ -13431,7 +13431,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-series-12:46mm GPS + Cellular": {
       "keyword": "Apple Watch Series 12 46mm GPS + Cellular 中古",
@@ -13439,7 +13439,7 @@
       "usedPricing": {
         "lowestPrice": 48800,
         "lowestPlatform": "rakuten",
-        "resaleValuePercent": 51,
+        "resaleValuePercent": 36,
         "isEstimated": true,
         "rakuten": {
           "price": 48800,
@@ -13461,9 +13461,9 @@
       },
       "offers": [],
       "isEstimated": true,
-      "resaleRate": 51,
+      "resaleRate": 36,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "apple-watch-ultra-4:49mm GPS + Cellular": {
       "keyword": "Apple Watch Ultra 4 49mm GPS + Cellular 中古",
@@ -13495,7 +13495,7 @@
       "isEstimated": true,
       "resaleRate": 68,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "mba-13-m2:512GB": {
       "keyword": "MacBook Air 13インチ (M2) 512GB 中古",
@@ -13527,7 +13527,7 @@
       "isEstimated": true,
       "resaleRate": 38,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "mba-13-m2:16GB/256GB": {
       "keyword": "MacBook Air 13インチ (M2) 16GB/256GB 中古",
@@ -13559,7 +13559,7 @@
       "isEstimated": true,
       "resaleRate": 39,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-13-inch-m3-2024:8GB/256GB": {
       "keyword": "MacBook Air (13-inch, M3, 2024) 8GB/256GB 中古",
@@ -13591,7 +13591,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-13-inch-m3-2024:8GB/512GB": {
       "keyword": "MacBook Air (13-inch, M3, 2024) 8GB/512GB 中古",
@@ -13623,7 +13623,7 @@
       "isEstimated": true,
       "resaleRate": 39,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-13-inch-m3-2024:16GB/256GB": {
       "keyword": "MacBook Air (13-inch, M3, 2024) 16GB/256GB 中古",
@@ -13655,7 +13655,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-13-inch-m3-2024:16GB/512GB": {
       "keyword": "MacBook Air (13-inch, M3, 2024) 16GB/512GB 中古",
@@ -13687,7 +13687,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-15-inch-m3-2024:8GB/256GB": {
       "keyword": "MacBook Air (15-inch, M3, 2024) 8GB/256GB 中古",
@@ -13719,7 +13719,7 @@
       "isEstimated": true,
       "resaleRate": 47,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-15-inch-m3-2024:8GB/512GB": {
       "keyword": "MacBook Air (15-inch, M3, 2024) 8GB/512GB 中古",
@@ -13751,7 +13751,7 @@
       "isEstimated": true,
       "resaleRate": 41,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-15-inch-m3-2024:16GB/256GB": {
       "keyword": "MacBook Air (15-inch, M3, 2024) 16GB/256GB 中古",
@@ -13783,7 +13783,7 @@
       "isEstimated": true,
       "resaleRate": 49,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-15-inch-m3-2024:16GB/512GB": {
       "keyword": "MacBook Air (15-inch, M3, 2024) 16GB/512GB 中古",
@@ -13815,7 +13815,7 @@
       "isEstimated": true,
       "resaleRate": 37,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-13-inch-m4-2025:16GB/256GB": {
       "keyword": "MacBook Air (13-inch, M4, 2025) 16GB/256GB 中古",
@@ -13847,7 +13847,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-13-inch-m4-2025:16GB/512GB": {
       "keyword": "MacBook Air (13-inch, M4, 2025) 16GB/512GB 中古",
@@ -13879,7 +13879,7 @@
       "isEstimated": true,
       "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-13-inch-m4-2025:24GB/512GB": {
       "keyword": "MacBook Air (13-inch, M4, 2025) 24GB/512GB 中古",
@@ -13911,7 +13911,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-15-inch-m4-2025:16GB/256GB": {
       "keyword": "MacBook Air (15-inch, M4, 2025) 16GB/256GB 中古",
@@ -13943,7 +13943,7 @@
       "isEstimated": true,
       "resaleRate": 59,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-15-inch-m4-2025:16GB/512GB": {
       "keyword": "MacBook Air (15-inch, M4, 2025) 16GB/512GB 中古",
@@ -13975,7 +13975,7 @@
       "isEstimated": true,
       "resaleRate": 51,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-air-15-inch-m4-2025:24GB/512GB": {
       "keyword": "MacBook Air (15-inch, M4, 2025) 24GB/512GB 中古",
@@ -14007,7 +14007,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-neo:8GB/256GB": {
       "keyword": "MacBook Neo 8GB/256GB 中古",
@@ -14039,7 +14039,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-neo:8GB/512GB": {
       "keyword": "MacBook Neo 8GB/512GB 中古",
@@ -14071,7 +14071,7 @@
       "isEstimated": true,
       "resaleRate": 56,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-pro-14-inch-m6:16GB/1TB": {
       "keyword": "MacBook Pro 14-inch (M6) 16GB/1TB 中古",
@@ -14103,7 +14103,7 @@
       "isEstimated": true,
       "resaleRate": 72,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-pro-14-inch-proled-xdr-m5-pro:24GB/1TB": {
       "keyword": "MacBook Pro (14-inch PROLED XDR, M5 Pro) 24GB/1TB 中古",
@@ -14135,7 +14135,7 @@
       "isEstimated": true,
       "resaleRate": 71,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-pro-14-inch-proled-xdr-m5-max:36GB/2TB": {
       "keyword": "MacBook Pro (14-inch PROLED XDR, M5 Max) 36GB/2TB 中古",
@@ -14167,7 +14167,7 @@
       "isEstimated": true,
       "resaleRate": 72,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-pro-16-inch-proled-xdr-m5-pro:24GB/1TB": {
       "keyword": "MacBook Pro (16-inch PROLED XDR, M5 Pro) 24GB/1TB 中古",
@@ -14199,7 +14199,7 @@
       "isEstimated": true,
       "resaleRate": 75,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-pro-16-inch-proled-xdr-m5-max:36GB/2TB": {
       "keyword": "MacBook Pro (16-inch PROLED XDR, M5 Max) 36GB/2TB 中古",
@@ -14231,7 +14231,7 @@
       "isEstimated": true,
       "resaleRate": 77,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "macbook-pro-16-inch-proled-xdr-m5-max:48GB/2TB": {
       "keyword": "MacBook Pro (16-inch PROLED XDR, M5 Max) 48GB/2TB 中古",
@@ -14263,7 +14263,7 @@
       "isEstimated": true,
       "resaleRate": 75,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "imac-24-inch-m6-2026:16GB/256GB (2ポート)": {
       "keyword": "iMac (24-inch, M6, 2026) 16GB/256GB (2ポート) 中古",
@@ -14295,7 +14295,7 @@
       "isEstimated": true,
       "resaleRate": 71,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "imac-24-inch-m6-2026:16GB/256GB (4ポート)": {
       "keyword": "iMac (24-inch, M6, 2026) 16GB/256GB (4ポート) 中古",
@@ -14327,7 +14327,7 @@
       "isEstimated": true,
       "resaleRate": 61,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-2nd-generation:標準": {
       "keyword": "AirPods (2nd generation) 標準 中古",
@@ -14359,7 +14359,7 @@
       "isEstimated": true,
       "resaleRate": 26,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-pro-1st-generation:標準": {
       "keyword": "AirPods Pro (1st generation) 標準 中古",
@@ -14391,7 +14391,7 @@
       "isEstimated": true,
       "resaleRate": 22,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-max:標準": {
       "keyword": "AirPods Max 標準 中古",
@@ -14423,7 +14423,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-3rd-generation:標準": {
       "keyword": "AirPods (3rd generation) 標準 中古",
@@ -14455,7 +14455,7 @@
       "isEstimated": true,
       "resaleRate": 29,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-pro-2nd-generation:標準": {
       "keyword": "AirPods Pro (2nd generation) 標準 中古",
@@ -14487,7 +14487,7 @@
       "isEstimated": true,
       "resaleRate": 35,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-4:標準": {
       "keyword": "AirPods 4 標準 中古",
@@ -14519,7 +14519,7 @@
       "isEstimated": true,
       "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-4-with-active-noise-cancellation:標準": {
       "keyword": "AirPods 4 with Active Noise Cancellation 標準 中古",
@@ -14551,7 +14551,7 @@
       "isEstimated": true,
       "resaleRate": 46,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-max-with-usb-c:標準": {
       "keyword": "AirPods Max with USB-C 標準 中古",
@@ -14583,7 +14583,7 @@
       "isEstimated": true,
       "resaleRate": 48,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-pro-3:標準": {
       "keyword": "AirPods Pro 3 標準 中古",
@@ -14591,7 +14591,7 @@
       "usedPricing": {
         "lowestPrice": 22800,
         "lowestPlatform": "rakuten",
-        "resaleValuePercent": 57,
+        "resaleValuePercent": 50,
         "isEstimated": true,
         "rakuten": {
           "price": 22800,
@@ -14613,9 +14613,9 @@
       },
       "offers": [],
       "isEstimated": true,
-      "resaleRate": 57,
+      "resaleRate": 50,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-max-2:標準": {
       "keyword": "AirPods Max 2 標準 中古",
@@ -14647,7 +14647,7 @@
       "isEstimated": true,
       "resaleRate": 61,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-5:標準": {
       "keyword": "AirPods 5 標準 中古",
@@ -14679,7 +14679,7 @@
       "isEstimated": true,
       "resaleRate": 62,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     },
     "airpods-5-with-wireless-charging-case:標準": {
       "keyword": "AirPods 5 with Wireless Charging Case 標準 中古",
@@ -14711,7 +14711,7 @@
       "isEstimated": true,
       "resaleRate": 64,
       "source": "mock",
-      "fetchedAt": "2026-12-05T04:13:10.871Z"
+      "fetchedAt": "2026-12-05T05:01:04.887Z"
     }
   }
 }
