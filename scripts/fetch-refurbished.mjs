@@ -41,7 +41,8 @@ export const REFURB_TRACKER_FEEDS = [
   { category: 'iPhone', url: 'https://refurb-tracker.com/feeds/jp_iphone.xml' },
   { category: 'Apple Watch', url: 'https://refurb-tracker.com/feeds/jp_watch.xml' },
   { category: 'AirPods', url: 'https://refurb-tracker.com/feeds/jp_airpods.xml' },
-  { category: 'AirPods', url: 'https://refurb-tracker.com/feeds/jp_accessories.xml' },
+  { category: 'TV & Home', url: 'https://refurb-tracker.com/feeds/jp_appletv.xml' },
+  { category: 'アクセサリ', url: 'https://refurb-tracker.com/feeds/jp_accessories.xml' },
 ];
 
 export const APPLE_REFURBISHED_PAGES = [
@@ -50,6 +51,9 @@ export const APPLE_REFURBISHED_PAGES = [
   { category: 'iPhone', url: 'https://www.apple.com/jp/shop/refurbished/iphone' },
   { category: 'Apple Watch', url: 'https://www.apple.com/jp/shop/refurbished/watch' },
   { category: 'AirPods', url: 'https://www.apple.com/jp/shop/refurbished/airpods' },
+  { category: 'TV & Home', url: 'https://www.apple.com/jp/shop/refurbished/appletv' },
+  { category: 'TV & Home', url: 'https://www.apple.com/jp/shop/refurbished/homepod' },
+  { category: 'アクセサリ', url: 'https://www.apple.com/jp/shop/refurbished/accessories' },
 ];
 
 export const APPLE_REFURB_CATEGORY_URLS = {
@@ -57,7 +61,10 @@ export const APPLE_REFURB_CATEGORY_URLS = {
   iPad: 'https://www.apple.com/jp/shop/refurbished/ipad',
   iPhone: 'https://www.apple.com/jp/shop/refurbished/iphone',
   'Apple Watch': 'https://www.apple.com/jp/shop/refurbished/watch',
+  Vision: 'https://www.apple.com/jp/shop/refurbished',
   AirPods: 'https://www.apple.com/jp/shop/refurbished/airpods',
+  'TV & Home': 'https://www.apple.com/jp/shop/refurbished/appletv',
+  'アクセサリ': 'https://www.apple.com/jp/shop/refurbished/accessories',
 };
 
 /**
@@ -109,8 +116,9 @@ export function isEligibleForRefurbishedCatalog(product, sku = null, options = {
     if (nowMs - relMs < SIX_MONTHS_MS) {
       return false;
     }
-    // 古すぎるモデル（2021年以前）も除外
-    if (relStr < '2022-01-01') {
+    // 古すぎるモデルを除外（TV & Home / アクセサリはロングセラー現行機を含むため 2018年以降を許容）
+    const minRelDate = ['TV & Home', 'アクセサリ'].includes(product.category) ? '2018-01-01' : '2022-01-01';
+    if (relStr < minRelDate) {
       return false;
     }
 
@@ -119,7 +127,7 @@ export function isEligibleForRefurbishedCatalog(product, sku = null, options = {
       return false;
     }
 
-    // 3) SKU単位のハイエンドBTO構成（大容量RAM >= 36GB、大容量ストレージ >= 2TB、新品定価 >= 35万円）を除外
+    // 3) SKU単位のハイエンドBTO構成を除外（Vision Pro や 純正ディスプレイ XDR は高単価のため上限を別設定）
     if (sku) {
       const skuLabel = `${sku.label || ''} ${sku.storage || ''}`.normalize('NFKC');
       const macRamMatch = skuLabel.match(/\b(\d{1,3})\s*GB\s*[/／]/i);
@@ -140,7 +148,8 @@ export function isEligibleForRefurbishedCatalog(product, sku = null, options = {
         sku.priceHistory?.at(-1)?.appleStorePrice ??
         sku.carriers?.apple?.launchPrice ??
         0;
-      if (dbNewPrice >= 350000) {
+      const maxRefPrice = ['Vision', 'アクセサリ'].includes(product.category) ? 900000 : 350000;
+      if (dbNewPrice >= maxRefPrice) {
         return false;
       }
     }
@@ -261,7 +270,7 @@ export function extractYenPriceFromText(text) {
   for (const re of patterns) {
     for (const m of norm.matchAll(re)) {
       const val = Number(m[1].replace(/,/g, ''));
-      if (Number.isFinite(val) && val >= 10000 && val <= 1500000) {
+      if (Number.isFinite(val) && val >= 3000 && val <= 1500000) {
         candidates.push(val);
       }
     }
@@ -399,7 +408,7 @@ export function parseAppleRefurbishedHtml(htmlText, defaultCategory = 'Mac') {
           typeof rawAmount === 'number'
             ? rawAmount
             : Number(String(rawAmount).replace(/[^0-9.]/g, '')) || extractYenPriceFromText(String(rawAmount));
-        if (!price || price < 10000) continue;
+        if (!price || price < 3000) continue;
 
         // Apple公式ページ内に元価格（previousPrice / originalPrice / savings）があれば抽出
         const rawPrevAmount =
@@ -482,8 +491,8 @@ export function parseAppleRefurbishedHtml(htmlText, defaultCategory = 'Mac') {
     const title = stripHtmlTags(decodeXmlEntities(m[2]));
     const priceStr = m[3] || m[4];
     const price = Number(String(priceStr).replace(/,/g, ''));
-    if (!title || !Number.isFinite(price) || price < 10000) continue;
-    if (!/Mac|iPad|iPhone|Watch|AirPods|整備済/i.test(title)) continue;
+    if (!title || !Number.isFinite(price) || price < 3000) continue;
+    if (!/Mac|iPad|iPhone|Watch|AirPods|HomePod|Apple\s*TV|AirTag|Pencil|Display|Vision|整備済/i.test(title)) continue;
 
     let decodedSlug = '';
     try {
@@ -650,7 +659,10 @@ export function extractTitleFeaturesStepA(rawTitle, categoryHint = '') {
 
   // 1) カテゴリ判定
   let category = categoryHint;
-  if (/MACBOOK|IMAC|MAC\s*MINI|MAC\s*STUDIO|MAC\s*PRO/i.test(norm)) category = 'Mac';
+  if (/STUDIO\s*DISPLAY|PRO\s*DISPLAY\s*XDR|\bAIRTAG\b|APPLE\s*PENCIL/i.test(norm)) category = 'アクセサリ';
+  else if (/HOMEPOD|APPLE\s*TV|HOMEVIEW/i.test(norm)) category = 'TV & Home';
+  else if (/VISION\s*PRO/i.test(norm)) category = 'Vision';
+  else if (/MACBOOK|IMAC|MAC\s*MINI|MAC\s*STUDIO|MAC\s*PRO/i.test(norm)) category = 'Mac';
   else if (/\bIPAD\b/i.test(norm)) category = 'iPad';
   else if (/\bIPHONE\b/i.test(norm)) category = 'iPhone';
   else if (/APPLE\s*WATCH|\bWATCH\s*(?:SERIES|SE|ULTRA)\b/i.test(norm)) category = 'Apple Watch';
@@ -869,6 +881,91 @@ export function matchProductStepA(rawTitle, products, categoryHint = '', explici
         if (wantAnc === pHasAnc) score += 40;
         else score -= 40;
       }
+    } else if (p.category === 'TV & Home') {
+      const isHomePodTitle = /HomePod/i.test(feat.norm);
+      const isAppleTvTitle = /Apple\s*TV/i.test(feat.norm);
+      const isHomeViewTitle = /HomeView/i.test(feat.norm);
+      const isHomePodProd = /HomePod/i.test(pName);
+      const isAppleTvProd = /Apple\s*TV/i.test(pName);
+      const isHomeViewProd = /HomeView/i.test(pName);
+      if (isHomePodTitle !== isHomePodProd || isAppleTvTitle !== isAppleTvProd || isHomeViewTitle !== isHomeViewProd) {
+        continue;
+      }
+      if (isHomePodTitle) {
+        const wantMini = /\bmini\b/i.test(feat.norm);
+        const pMini = /\bmini\b/i.test(pName);
+        if (wantMini !== pMini) continue;
+        score += 120;
+        const wantGen2 = /第\s*2\s*世代|2nd|mini\s*2|2023|2026/i.test(feat.norm);
+        const pGen2 = /第2世代|2nd|mini\s*2/i.test(pName);
+        if (wantGen2 === pGen2) score += 50;
+        else score -= 40;
+      } else if (isAppleTvTitle) {
+        const want4k = /\b4K\b/i.test(feat.norm);
+        const p4k = /\b4K\b/i.test(pName);
+        if (want4k !== p4k) continue;
+        score += 120;
+        if (want4k) {
+          if (/Ethernet|128\s*GB/i.test(feat.norm) && /第3世代|第4世代/.test(pName)) {
+            score += 35;
+          }
+          if (!feat.genNumber && !feat.chip && /第3世代/.test(pName)) {
+            score += 20;
+          }
+        }
+      } else {
+        score += 120;
+      }
+    } else if (p.category === 'アクセサリ') {
+      const isAirTagT = /AirTag/i.test(feat.norm);
+      const isPencilT = /Apple\s*Pencil/i.test(feat.norm);
+      const isStudioT = /Studio\s*Display/i.test(feat.norm);
+      const isProDispT = /Pro\s*Display\s*XDR/i.test(feat.norm);
+      const isAirTagP = /AirTag/i.test(pName);
+      const isPencilP = /Apple\s*Pencil/i.test(pName);
+      const isStudioP = /Studio\s*Display/i.test(pName);
+      const isProDispP = /Pro\s*Display\s*XDR/i.test(pName);
+      if (isAirTagT !== isAirTagP || isPencilT !== isPencilP || isStudioT !== isStudioP || isProDispT !== isProDispP) {
+        continue;
+      }
+      if (isAirTagT) {
+        score += 130;
+        const wantG2 = /第\s*2\s*世代|2nd|AirTag\s*2/i.test(feat.norm);
+        const pG2 = /第2世代|2nd/i.test(pName);
+        if (wantG2 !== pG2) continue;
+      } else if (isPencilT) {
+        if (/Pencil\s*Pro/i.test(feat.norm)) {
+          if (!/Pencil\s*Pro/i.test(pName)) continue;
+          score += 140;
+        } else if (/USB-?C/i.test(feat.norm) && !/アダプタ|第\s*1\s*世代|1st/i.test(feat.norm)) {
+          if (!/USB-?C/i.test(pName)) continue;
+          score += 140;
+        } else if (/第\s*2\s*世代|2nd/i.test(feat.norm)) {
+          if (!/第2世代|2nd/i.test(pName)) continue;
+          score += 140;
+        } else if (/第\s*1\s*世代|1st/i.test(feat.norm)) {
+          if (!/第1世代|1st/i.test(pName)) continue;
+          score += 140;
+        } else {
+          continue;
+        }
+      } else if (isStudioT) {
+        const wantXdr = /\bXDR\b/i.test(feat.norm);
+        const pXdr = /\bXDR\b/i.test(pName);
+        if (wantXdr !== pXdr) continue;
+        const want2026 = /\b2026\b|A19/i.test(feat.norm);
+        const p2026 = /\b2026\b/i.test(pName);
+        if (!wantXdr && want2026 !== p2026) continue;
+        score += 140;
+      } else if (isProDispT) {
+        score += 140;
+      }
+    } else if (p.category === 'Vision') {
+      if (!/Vision\s*Pro/i.test(feat.norm) || !/Vision\s*Pro/i.test(pName)) continue;
+      const wantM5 = /\bM5\b/i.test(feat.norm);
+      const pM5 = /\bM5\b/i.test(pName);
+      if (wantM5 !== pM5) continue;
+      score += 140;
     }
 
     // --- チップ名（M1/M2/M3/M4/M5, A14〜A19 等）の一致判定 ---
@@ -923,8 +1020,16 @@ export function matchSkuStepB(rawTitle, product, refurbishedPrice = 0, explicitS
 
   const norm = normalizeRefurbTitle(rawTitle);
 
-  // 1) 通信方式の判定
+  // 1) 通信方式・素材・パック・ガラス仕様の判定
   const hasCellular = /Cellular|セルラー/i.test(norm);
+  const hasEthernet = /Ethernet|イーサネット/i.test(norm);
+  const wantNanoTexture = /Nano-?texture|ナノテクスチャ/i.test(norm);
+  const want4Pack = /4\s*個|4\s*パック|4\s*pack/i.test(norm);
+  let targetWatchMaterial = null;
+  if (/チタニウム|チタン|Titanium/i.test(norm)) targetWatchMaterial = 'チタニウム';
+  else if (/ステンレス|Stainless/i.test(norm)) targetWatchMaterial = 'ステンレススチール';
+  else if (/セラミック|Ceramic/i.test(norm)) targetWatchMaterial = 'セラミック';
+  else if (/アルミ|Aluminum|Aluminium/i.test(norm)) targetWatchMaterial = 'アルミニウム';
   let targetRamGb = null;
   let targetStorageToken = null;
   let targetMm = null;
@@ -972,11 +1077,29 @@ export function matchSkuStepB(rawTitle, product, refurbishedPrice = 0, explicitS
 
     if (skuApplePrice <= 0) continue;
 
-    // 通信方式の比較 (iPad / Apple Watch)
+    // 通信方式の比較 (iPad / Apple Watch / Apple TV)
     if (product.category === 'iPad' || product.category === 'Apple Watch') {
       const skuIsCell = /Cellular/i.test(skuConn) || /Cellular/i.test(skuLabel);
       if (hasCellular === skuIsCell) score += 60;
       else score -= 60;
+    } else if (product.category === 'TV & Home' && /Apple\s*TV/i.test(product.name)) {
+      const skuHasEth = /Ethernet/i.test(skuConn) || /Ethernet/i.test(skuLabel);
+      if (hasEthernet === skuHasEth) score += 55;
+      else if (hasEthernet && !skuHasEth) score -= 55;
+    }
+
+    // パック数比較 (AirTag)
+    if (typeof sku.packCount === 'number') {
+      const skuIs4 = sku.packCount === 4;
+      if (want4Pack === skuIs4) score += 80;
+      else score -= 80;
+    }
+
+    // ディスプレイ ガラス仕様比較 (Studio Display / Pro Display XDR)
+    if (sku.glassType) {
+      const skuIsNano = /Nano-?texture/i.test(sku.glassType);
+      if (wantNanoTexture === skuIsNano) score += 80;
+      else score -= 80;
     }
 
     // Mac の RAM / SSD 比較
@@ -997,6 +1120,14 @@ export function matchSkuStepB(rawTitle, product, refurbishedPrice = 0, explicitS
     } else if (product.category === 'Apple Watch') {
       if (targetMm && skuLabel.toLowerCase().includes(targetMm.toLowerCase())) {
         score += 70;
+      } else if (targetMm) {
+        score -= 50;
+      }
+      if (targetWatchMaterial && sku.caseMaterial) {
+        if (sku.caseMaterial === targetWatchMaterial) score += 90;
+        else score -= 90;
+      } else if (!targetWatchMaterial && sku.caseMaterial === 'アルミニウム') {
+        score += 20;
       }
     } else if (targetStorageToken) {
       const storRegex = new RegExp(`\\b${targetStorageToken}\\b`, 'i');
@@ -1164,7 +1295,7 @@ export function enrichRefurbishedItemStepC(rawItem, product, sku) {
     specs: {
       soc: product.specs?.soc || undefined,
       ram,
-      weight: product.specs?.weight || undefined,
+      weight: sku.weight || product.specs?.weight || undefined,
       releaseYear,
       releaseDate: product.releaseDate || undefined,
       display: product.specs?.display || undefined,
@@ -1405,6 +1536,18 @@ export const REFERENCE_CATALOG_SEEDS = [
   },
   {
     category: 'Apple Watch',
+    title: 'Apple Watch Series 10（GPS + Cellularモデル）- 42mmナチュラルチタニウムケース [整備済製品]',
+    refurbishedPrice: 92800,
+    url: 'https://www.apple.com/jp/shop/refurbished/watch/apple-watch-series-10',
+  },
+  {
+    category: 'Apple Watch',
+    title: 'Apple Watch Series 9（GPS + Cellularモデル）- 41mmシルバーステンレススチールケース [整備済製品]',
+    refurbishedPrice: 92800,
+    url: 'https://www.apple.com/jp/shop/refurbished/watch/apple-watch-series-9',
+  },
+  {
+    category: 'Apple Watch',
     title: 'Apple Watch Ultra 2（GPS + Cellularモデル）- 49mmナチュラルチタニウムケース [整備済製品]',
     refurbishedPrice: 108800,
     url: 'https://www.apple.com/jp/shop/refurbished/watch/apple-watch-ultra',
@@ -1428,6 +1571,54 @@ export const REFERENCE_CATALOG_SEEDS = [
     title: 'AirPods 4 アクティブノイズキャンセリング搭載 [整備済製品]',
     refurbishedPrice: 27800,
     url: 'https://www.apple.com/jp/shop/refurbished/airpods',
+  },
+
+  // ======================== TV & Home (定番構成のみ) ========================
+  {
+    category: 'TV & Home',
+    title: 'HomePod（第2世代）- ミッドナイト [整備済製品]',
+    refurbishedPrice: 37800,
+    url: 'https://www.apple.com/jp/shop/refurbished/homepod',
+  },
+  {
+    category: 'TV & Home',
+    title: 'Apple TV 4K Wi-Fi 64GB（第3世代）[整備済製品]',
+    refurbishedPrice: 16800,
+    url: 'https://www.apple.com/jp/shop/refurbished/appletv',
+  },
+  {
+    category: 'TV & Home',
+    title: 'Apple TV 4K Wi-Fi + Ethernet 128GB（第3世代）[整備済製品]',
+    refurbishedPrice: 19800,
+    url: 'https://www.apple.com/jp/shop/refurbished/appletv',
+  },
+
+  // ======================== アクセサリ・純正ディスプレイ ========================
+  {
+    category: 'アクセサリ',
+    title: 'Apple Studio Display - 標準ガラス - 傾きを調整できるスタンド [整備済製品]',
+    refurbishedPrice: 186800,
+    url: 'https://www.apple.com/jp/shop/refurbished/accessories',
+  },
+  {
+    category: 'アクセサリ',
+    title: 'Apple Studio Display - Nano-textureガラス - 傾きを調整できるスタンド [整備済製品]',
+    refurbishedPrice: 227800,
+    url: 'https://www.apple.com/jp/shop/refurbished/accessories',
+  },
+  {
+    category: 'アクセサリ',
+    title: 'Apple Pencil Pro [整備済製品]',
+    refurbishedPrice: 18500,
+    url: 'https://www.apple.com/jp/shop/refurbished/accessories',
+  },
+
+  // ======================== Vision ========================
+  {
+    category: 'Vision',
+    title: 'Apple Vision Pro 256GB (M2) [整備済製品]',
+    refurbishedPrice: 509800,
+    url: 'https://www.apple.com/jp/shop/refurbished',
   },
 ];
 

@@ -74,13 +74,25 @@ export async function onRequestGet(context) {
     const history = Array.isArray(sku.priceHistory) ? sku.priceHistory : [];
     const launchPoint = history[0] || null;
     const latestPoint = history.length > 0 ? history[history.length - 1] : null;
-    const mallSearchKeyword = [product.name, sku.storage !== '-' ? sku.storage : '', '中古']
+    const skuVariantSearchTerm = sku.caseMaterial
+      ? sku.label
+      : sku.glassType
+        ? sku.glassType
+        : sku.storage && sku.storage !== '-'
+          ? sku.storage
+          : '';
+    const mallSearchKeyword = [product.name, skuVariantSearchTerm, '中古']
       .filter(Boolean)
       .join(' ');
     const mallLinks = buildRawMallSearchUrls(mallSearchKeyword);
+    const unitPriceJpy =
+      typeof sku.packCount === 'number' && sku.packCount > 1 && latestPoint?.appleStorePrice
+        ? Math.round(latestPoint.appleStorePrice / sku.packCount)
+        : null;
 
     return {
       ...sku,
+      ...(unitPriceJpy != null ? { unitPriceJpy } : {}),
       carrierComparison: buildCarrierComparisonSummary(sku),
       fxAnalysis: {
         latestUsdJpy,

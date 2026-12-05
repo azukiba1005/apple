@@ -22,6 +22,7 @@ export const RAKUTEN_GENRE_IDS: Record<string, string> = {
   Mac: '100040',
   'Apple Watch': '564500',
   Watch: '564500',
+  AirPods: '502835',
 };
 
 export const YAHOO_GENRE_CATEGORY_IDS: Record<string, string> = {
@@ -30,6 +31,7 @@ export const YAHOO_GENRE_CATEGORY_IDS: Record<string, string> = {
   Mac: '2514',            // Macノート
   'Apple Watch': '49950', // スマートウォッチ
   Watch: '49950',
+  AirPods: '49014',       // イヤホン、ヘッドホン
 };
 
 /** 他社スマホ・アクセサリー・ジャンクの完全ブラックリスト */
@@ -252,9 +254,47 @@ export function isValidProductTitle(
   const normProd = String(productName).normalize('NFKC').trim();
   const upperProd = normProd.toUpperCase();
 
-  // [条件3] ブラックリスト文字列が1つでも含まれる場合は無条件で除外
+  const isWatchProd = /WATCH/i.test(normProd) || category === 'Apple Watch' || category === 'Watch';
+  const isAirPodsProd = /^AIRPODS/i.test(normProd) || category === 'AirPods';
+  const isAirTagProd = /AIRTAG/i.test(normProd);
+  const isPencilProd = /PENCIL/i.test(normProd);
+  const isDisplayProd = /STUDIO\s*DISPLAY|PRO\s*DISPLAY/i.test(normProd);
+  const isAppleTvProd = /APPLE\s*TV/i.test(normProd);
+  const isHomePodProd = /HOMEPOD/i.test(normProd);
+  const isHomeViewProd = /HOMEVIEW/i.test(normProd);
+  const isVisionProd = /VISION\s*PRO/i.test(normProd) || category === 'Vision';
+
+  // [条件3] ブラックリスト文字列が1つでも含まれる場合は無条件で除外（公式名称のケース・ガラス・アダプタ同梱等は文脈判定）
   for (const word of NORMALIZED_BLACKLIST) {
-    if (upperTitle.includes(word)) return false;
+    if (!upperTitle.includes(word)) continue;
+    if (word === '用') {
+      const strippedUse = upperTitle.replace(/未使用|使用感|使用少|使用済|使用品|使用期間|利用制限|自宅用|仕事用|業務用/g, '');
+      if (!strippedUse.includes('用')) continue;
+    }
+    if (isAirPodsProd && word === 'ケース') {
+      const hasOfficialChargingCase = /充電ケース|CHARGING\s*CASE/i.test(upperTitle);
+      const isCaseOnlyOrCover = /ケースのみ|ケース単体|充電ケースのみ|保護ケース|シリコン|レザー|クリア|カラビナ|カバー/i.test(upperTitle);
+      if (hasOfficialChargingCase && !isCaseOnlyOrCover) continue;
+    }
+    if (isWatchProd && (word === 'ケース' || word === 'バンド' || word === 'ベルト' || word === 'ガラス')) {
+      const hasWatchBodyTerm = /GPS|CELLULAR|セルラー|アルミニウムケース|チタニウムケース|ステンレススチールケース|セラミックケース|APPLE\s*WATCH本体|SERIES\s*\d+|ULTRA/i.test(upperTitle);
+      const isBandOrCaseOnly = /バンドのみ|ベルトのみ|ケースのみ|バンド単体|ベルト単体|交換バンド|交換ベルト|替えバンド|替えベルト|保護ケース|保護フィルム|ガラスフィルム|カバー|フィルム|充電器のみ/i.test(upperTitle);
+      if (hasWatchBodyTerm && !isBandOrCaseOnly) continue;
+    }
+    if (isDisplayProd && word === 'ガラス') {
+      if (!/保護ガラス|ガラスフィルム|強化ガラスフィルム/i.test(upperTitle)) continue;
+    }
+    if (isPencilProd && word === 'アダプタ') {
+      if (/アダプタ同梱|アダプタ付|MQLY3|MYQW3/i.test(upperTitle) && !/アダプタのみ|アダプタ単体|変換アダプタのみ/i.test(upperTitle)) continue;
+    }
+    if ((isPencilProd || isAppleTvProd || isHomePodProd || isDisplayProd || isVisionProd) && word === '対応') {
+      if (!/対応ケース|対応カバー|対応フィルム|対応ペン先|対応替芯|対応リモコンカバー|対応スタンド|対応ホルダー|対応マウント|対応バンド/i.test(upperTitle)) continue;
+    }
+    return false;
+  }
+
+  if (isAirPodsProd && /片耳|右耳のみ|左耳のみ|Lのみ|Rのみ|イヤーチップのみ|ダストガード/i.test(upperTitle)) {
+    return false;
   }
 
   // [条件1] 別モデル（上位/下位機種）の誤爆防止
@@ -345,6 +385,29 @@ export function isValidProductTitle(
       const sRe = new RegExp(`(SERIES\\s*${sNum}|S${sNum})(?![0-9])`, 'i');
       if (!sRe.test(upperTitle)) return false;
     }
+    const normWatchSpec = String(storage ?? '').normalize('NFKC');
+    const mmMatch = normWatchSpec.match(/(\d+)\s*mm/i);
+    if (mmMatch) {
+      const mmNum = mmMatch[1];
+      if (!new RegExp(`(?<!\\d)${mmNum}\\s*MM`, 'i').test(upperTitle)) return false;
+    }
+    if (!wantUltra) {
+      if (/チタニウム|TITANIUM/i.test(normWatchSpec)) {
+        if (!/チタニウム|チタン|TITANIUM/i.test(upperTitle)) return false;
+        if (/アルミ|ALUMINUM|ALUMINIUM|ステンレス|STAINLESS|セラミック|CERAMIC/i.test(upperTitle)) return false;
+      } else if (/ステンレス|STAINLESS/i.test(normWatchSpec)) {
+        if (!/ステンレス|STAINLESS/i.test(upperTitle)) return false;
+        if (/アルミ|ALUMINUM|ALUMINIUM|チタニウム|チタン|TITANIUM|セラミック|CERAMIC/i.test(upperTitle)) return false;
+      } else if (/セラミック|CERAMIC/i.test(normWatchSpec)) {
+        if (!/セラミック|CERAMIC/i.test(upperTitle)) return false;
+        if (/アルミ|ステンレス|チタニウム|チタン/i.test(upperTitle)) return false;
+      } else if (/18K|ゴールド/i.test(normWatchSpec)) {
+        if (!/18K|EDITION/i.test(upperTitle)) return false;
+        if (/アルミ|ステンレス|チタニウム|セラミック/i.test(upperTitle)) return false;
+      } else if (/アルミ|ALUMINUM/i.test(normWatchSpec)) {
+        if (/ステンレス|STAINLESS|チタニウム|チタン|TITANIUM|セラミック|CERAMIC|\b18K\b/i.test(upperTitle)) return false;
+      }
+    }
   } else if (/MAC/i.test(normProd) || category === 'Mac') {
     if (/MACBOOK\s*AIR/i.test(normProd)) {
       if (!/MACBOOK\s*AIR/i.test(upperTitle) || /MACBOOK\s*PRO/i.test(upperTitle)) return false;
@@ -362,6 +425,145 @@ export function isValidProductTitle(
       const chip = chipMatch[1].toUpperCase();
       if (!new RegExp(`\\b${chip}\\b`, 'i').test(upperTitle)) return false;
     }
+  } else if (isAirPodsProd) {
+    if (!upperTitle.includes('AIRPODS')) return false;
+    const wantPro = /\bPRO\b/i.test(normProd);
+    const wantMax = /\bMAX\b/i.test(normProd);
+    if (wantPro !== /\bPRO\b/i.test(upperTitle)) return false;
+    if (wantMax !== /\bMAX\b/i.test(upperTitle)) return false;
+  } else if (isAirTagProd) {
+    if (!/AIRTAG|エアタグ/i.test(upperTitle)) return false;
+    if (
+      /ケース|カバー|キーリング|キーホルダー|フィルム|保護|ホルダー|ループ|ストラップ|カラビナ|シリコン|レザー|PUレザー|本革|ステッカー|シール|マウント|首輪|財布|ウォレット|カード型|互換|サードパーティ|スマートタグ|紛失防止タグ|スマートトラッカー|エアタグ用|AIRTAG用/i.test(
+        upperTitle,
+      )
+    ) {
+      return false;
+    }
+    const wantGen2 = /第2世代|2nd|AirTag\s*2/i.test(normProd);
+    if (wantGen2) {
+      if (!/第\s*2\s*世代|2\s*世代|2ND|AIRTAG\s*2\b|A2937/i.test(upperTitle)) return false;
+    } else {
+      if (/第\s*2\s*世代|2\s*世代|2ND|AIRTAG\s*2\b|A2937/i.test(upperTitle)) return false;
+    }
+    const normStor = String(storage ?? '').normalize('NFKC');
+    if (/4\s*個|4pack/i.test(normStor)) {
+      if (!/4\s*個|4\s*パック|4\s*PACK|4入り|MX542/i.test(upperTitle)) return false;
+      if (/1\s*個(?:のみ|売り|入り)|バラ売り|単品/i.test(upperTitle)) return false;
+    } else {
+      const isSingleBreakout = /1\s*個|バラ売り|単品/i.test(upperTitle);
+      if (!isSingleBreakout && /[234]\s*個(?:入り|セット|パック)?|4\s*パック|4\s*PACK|MX542/i.test(upperTitle)) {
+        return false;
+      }
+    }
+  } else if (isAppleTvProd) {
+    if (!/APPLE\s*TV/i.test(upperTitle)) return false;
+    if (
+      /リモコン単体|リモコンのみ|SIRI\s*REMOTE\s*(?:単体|のみ)|リモコンカバー|リモコンケース|シリコンカバー|HDMI\s*ケーブル|電源ケーブルのみ|電源コードのみ|マウント|ブラケット|壁掛け|スタンドのみ|ホルダー/i.test(
+        upperTitle,
+      )
+    ) {
+      return false;
+    }
+    if (/SIRI\s*REMOTE/i.test(upperTitle) && !/APPLE\s*TV\s*(?:HD|4K)|(?:\b32|\b64|\b128)\s*GB/i.test(upperTitle)) {
+      return false;
+    }
+    const want4K = /\b4K\b/i.test(normProd);
+    if (want4K) {
+      if (!/\b4K\b/i.test(upperTitle)) return false;
+      if (/第1世代|1st/i.test(normProd)) {
+        if (!/第\s*1\s*世代|1\s*世代|1ST|2017|A1842|MQD22|MP7P2/i.test(upperTitle)) return false;
+        if (/第\s*[234]\s*世代|[234]\s*世代|2021|2022|2026|A2169|A2737|A2843|A3593/i.test(upperTitle)) return false;
+      } else if (/第2世代|2nd/i.test(normProd)) {
+        if (!/第\s*2\s*世代|2\s*世代|2ND|2021|A2169|MXGY2|MXH02/i.test(upperTitle)) return false;
+        if (/第\s*[134]\s*世代|[134]\s*世代|2017|2022|2026|A1842|A2737|A2843|A3593/i.test(upperTitle)) return false;
+      } else if (/第3世代|3rd/i.test(normProd)) {
+        if (!/第\s*3\s*世代|3\s*世代|3RD|2022|A2737|A2843|MN873|MN893/i.test(upperTitle)) return false;
+        if (/第\s*[124]\s*世代|[124]\s*世代|2017|2021|2026|A1842|A2169|A3593/i.test(upperTitle)) return false;
+      } else if (/第4世代|4th/i.test(normProd)) {
+        if (!/第\s*4\s*世代|4\s*世代|4TH|2026|A3593/i.test(upperTitle)) return false;
+      }
+      const normStor = String(storage ?? '').normalize('NFKC');
+      if (/第[34]世代|3rd|4th/i.test(normProd)) {
+        if (/Ethernet|128GB/i.test(normStor)) {
+          if (/64\s*GB|MN873|A2737/i.test(upperTitle)) return false;
+        } else if (/64GB|Wi-Fi/i.test(normStor)) {
+          if (/ETHERNET|イーサネット|128\s*GB|MN893|A2843/i.test(upperTitle)) return false;
+        }
+      }
+    } else {
+      if (/\b4K\b/i.test(upperTitle)) return false;
+      if (!/\bHD\b|第\s*4\s*世代|A1625|MGY52|MR912/i.test(upperTitle)) return false;
+    }
+  } else if (isHomePodProd) {
+    if (!/HOMEPOD/i.test(upperTitle)) return false;
+    if (/スタンド|マウント|ホルダー|カバー|ケース|電源アダプタのみ/i.test(upperTitle)) return false;
+    const wantMini = /\bMINI\b/i.test(normProd);
+    if (wantMini !== /\bMINI\b/i.test(upperTitle)) return false;
+    const wantGen2 = /第2世代|2nd|mini\s*2/i.test(normProd);
+    if (wantMini) {
+      if (wantGen2 && !/MINI\s*2|第\s*2\s*世代|2\s*世代|2ND|2026|A3374/i.test(upperTitle)) return false;
+      if (!wantGen2 && /MINI\s*2|第\s*2\s*世代|2\s*世代|2ND|2026|A3374/i.test(upperTitle)) return false;
+    } else {
+      if (wantGen2 && !/第\s*2\s*世代|2\s*世代|2ND|2023|MQJ73|MQJ83|A2825/i.test(upperTitle)) return false;
+      if (!wantGen2 && /第\s*2\s*世代|2\s*世代|2ND|2023|MQJ73|MQJ83|A2825/i.test(upperTitle)) return false;
+    }
+  } else if (isHomeViewProd) {
+    if (!/HOMEVIEW/i.test(upperTitle)) return false;
+  } else if (isPencilProd) {
+    if (!/APPLE\s*PENCIL|アップルペンシル/i.test(upperTitle)) return false;
+    if (
+      /ペン先|替芯|替え芯|チップ|交換ペン先|グリップ|カバー|ケース|キャップのみ|キャップ単体|ホルダー|シール|スキン|スリーブ|充電器のみ|アダプタのみ|変換アダプタ単体|互換|サードパーティ|タッチペン|スタイラスペン|PENCIL用|ペンシル用/i.test(
+        upperTitle,
+      )
+    ) {
+      return false;
+    }
+    if (/Pencil\s*Pro/i.test(normProd)) {
+      if (!/PENCIL\s*PRO\b|ペンシル\s*PRO\b|MX2D3|A2538/i.test(upperTitle)) return false;
+      if (/第\s*[12]\s*世代|[12]\s*世代|USB-?C|MK0C2|MQLY3|MU8F2|MUWA3|A1603|A2051|A3085/i.test(upperTitle)) return false;
+    } else if (/USB-?C/i.test(normProd)) {
+      if (!/USB-?C|MUWA3|A3085/i.test(upperTitle)) return false;
+      if (/第\s*[12]\s*世代|[12]\s*世代|PENCIL\s*PRO|アダプタ同梱|MK0C2|MQLY3|MYQW3|MU8F2|MX2D3|A1603|A2051|A2538/i.test(upperTitle)) return false;
+    } else if (/第2世代|2nd/i.test(normProd)) {
+      if (!/第\s*2\s*世代|2\s*世代|2ND|MU8F2|A2051/i.test(upperTitle)) return false;
+      if (/第\s*1\s*世代|1\s*世代|1ST|PENCIL\s*PRO|USB-?C|MK0C2|MQLY3|MUWA3|MX2D3|A1603|A3085|A2538/i.test(upperTitle)) return false;
+    } else if (/第1世代|1st/i.test(normProd)) {
+      if (!/第\s*1\s*世代|1\s*世代|1ST|MK0C2|MQLY3|MYQW3|A1603/i.test(upperTitle)) return false;
+      if (/第\s*2\s*世代|2\s*世代|2ND|PENCIL\s*PRO|MU8F2|MUWA3|MX2D3|A2051|A3085|A2538/i.test(upperTitle)) return false;
+    }
+  } else if (isDisplayProd) {
+    if (
+      /モニターアームのみ|スタンドのみ|PRO\s*STANDのみ|VESAマウントアダプタのみ|ポリッシングクロス|保護フィルム|カバー/i.test(
+        upperTitle,
+      )
+    ) {
+      return false;
+    }
+    if (/Pro\s*Display\s*XDR/i.test(normProd)) {
+      if (!/PRO\s*DISPLAY\s*XDR/i.test(upperTitle)) return false;
+    } else if (/Studio\s*Display\s*XDR/i.test(normProd)) {
+      if (!/STUDIO\s*DISPLAY\s*XDR/i.test(upperTitle)) return false;
+    } else if (/Studio\s*Display\s*\(2026\)/i.test(normProd)) {
+      if (!/STUDIO\s*DISPLAY/i.test(upperTitle) || /\bXDR\b/i.test(upperTitle)) return false;
+      if (!/2026|第\s*2\s*世代|A3350/i.test(upperTitle)) return false;
+    } else {
+      if (!/STUDIO\s*DISPLAY/i.test(upperTitle) || /\bXDR\b|2026|A3350/i.test(upperTitle)) return false;
+    }
+    const normStor = String(storage ?? '').normalize('NFKC');
+    if (/Nano-?texture/i.test(normStor)) {
+      if (!/NANO-?TEXTURE|ナノテクスチャ/i.test(upperTitle)) return false;
+    } else if (/標準ガラス/i.test(normStor)) {
+      if (/NANO-?TEXTURE|ナノテクスチャ/i.test(upperTitle)) return false;
+    }
+  } else if (isVisionProd) {
+    if (!/VISION\s*PRO/i.test(upperTitle)) return false;
+    if (/トラベルケースのみ|バンドのみ|バッテリーのみ|ライトシーリングのみ|レンズインサート|スタンド|ホルダー|保護カバー/i.test(upperTitle)) {
+      return false;
+    }
+    const wantM5 = /\bM5\b/i.test(normProd);
+    if (wantM5 && !/\bM5\b|2025|A3416/i.test(upperTitle)) return false;
+    if (!wantM5 && /\bM5\b|A3416/i.test(upperTitle)) return false;
   } else {
     if (!upperTitle.includes(upperProd)) return false;
   }
@@ -401,6 +603,8 @@ export function isValidProductTitle(
 /** カテゴリに応じた楽天ジャンルIDを返す */
 export function getRakutenGenreId(category: Category | string): string {
   if (category in RAKUTEN_GENRE_IDS) return RAKUTEN_GENRE_IDS[category];
+  if (/tv|home|アクセサリ|accessory|vision/i.test(category)) return '';
+  if (/airpods/i.test(category)) return RAKUTEN_GENRE_IDS.AirPods;
   if (/watch/i.test(category)) return RAKUTEN_GENRE_IDS.Watch;
   if (/ipad/i.test(category)) return RAKUTEN_GENRE_IDS.iPad;
   if (/mac/i.test(category)) return RAKUTEN_GENRE_IDS.Mac;
@@ -410,6 +614,8 @@ export function getRakutenGenreId(category: Category | string): string {
 /** カテゴリに応じたYahoo!ショッピング genre_category_id を返す */
 export function getYahooGenreCategoryId(category: Category | string): string {
   if (category in YAHOO_GENRE_CATEGORY_IDS) return YAHOO_GENRE_CATEGORY_IDS[category];
+  if (/tv|home|アクセサリ|accessory|vision/i.test(category)) return '';
+  if (/airpods/i.test(category)) return YAHOO_GENRE_CATEGORY_IDS.AirPods;
   if (/watch/i.test(category)) return YAHOO_GENRE_CATEGORY_IDS.Watch;
   if (/ipad/i.test(category)) return YAHOO_GENRE_CATEGORY_IDS.iPad;
   if (/mac/i.test(category)) return YAHOO_GENRE_CATEGORY_IDS.Mac;
@@ -435,6 +641,8 @@ export function getLaunchApplePrice(product: Product, sku: Sku): number | null {
 /** 発売時価格の15%（または最低5,000円）を下限に設定 */
 export function calcMinPrice(launchPrice: number | null | undefined): number {
   if (!launchPrice || !Number.isFinite(launchPrice) || launchPrice <= 0) return 5000;
+  if (launchPrice <= 8000) return Math.max(Math.round(launchPrice * 0.35), 1500);
+  if (launchPrice <= 25000) return Math.max(Math.round(launchPrice * 0.25), 3000);
   return Math.max(Math.round(launchPrice * 0.15), 5000);
 }
 
@@ -447,19 +655,38 @@ export function calcResaleRate(usedPrice: number | null | undefined, launchPrice
 export function cleanSearchProductName(productName: string): string {
   return String(productName ?? '')
     .normalize('NFKC')
-    .replace(/\((\d+)(?:st|nd|rd|th)\s+generation\)/i, '第$1世代')
+    .replace(/\((\d+)(?:st|nd|rd|th)\s+generation\)/gi, '第$1世代')
+    .replace(/\(M2\)/gi, '')
     .replace(/[()]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
 export function extractStorageToken(storage: string, category = ''): string {
+  const norm = String(storage ?? '').normalize('NFKC');
   if (/watch/i.test(category)) {
-    const mm = String(storage ?? '').match(/\b(\d+mm)\b/i);
-    return mm ? mm[1] : '';
+    const mm = norm.match(/\b(\d+mm)\b/i)?.[1] ?? '';
+    let mat = '';
+    if (/チタニウム/i.test(norm)) mat = 'チタニウム';
+    else if (/ステンレス/i.test(norm)) mat = 'ステンレス';
+    else if (/セラミック/i.test(norm)) mat = 'セラミック';
+    else if (/18K/i.test(norm)) mat = '18K';
+    return [mm, mat].filter(Boolean).join(' ');
   }
-  const m = String(storage ?? '').normalize('NFKC').match(/\b(\d+\s*(?:GB|TB))\b/i);
+  if (/4\s*個入り|4pack/i.test(norm)) return '4個入り';
+  if (/1\s*個入り|1pack/i.test(norm)) return '';
+  if (/Nano-?texture/i.test(norm)) return 'Nano-texture';
+  if (/標準ガラス/i.test(norm)) return '';
+  const m = norm.match(/\b(\d+\s*(?:GB|TB))\b/i);
   return m ? m[1].replace(/\s+/g, '') : '';
+}
+
+function resolveSkuSearchStorage(sku: Sku): string {
+  if (sku.caseMaterial) return sku.label;
+  if (sku.glassType) return sku.glassType;
+  if (typeof sku.packCount === 'number') return sku.label;
+  if (sku.connectivity && /Ethernet/i.test(sku.connectivity)) return `${sku.storage} Ethernet`.trim();
+  return sku.storage || sku.label;
 }
 
 /** 楽天検索用キーワード `${製品名} ${容量} 中古` (または `未使用`) を組み立てる */
@@ -497,7 +724,7 @@ export function buildYahooSearchParams(opts: {
     appid: opts.yahooAppId,
     query,
     condition: 'used',
-    genre_category_id: genreCategoryId,
+    ...(genreCategoryId ? { genre_category_id: genreCategoryId } : {}),
     price_from: String(priceFrom),
     sort: '+price',
     results: '20',
@@ -521,7 +748,10 @@ export function buildRakutenWebUrl(opts: {
     nitem: RAKUTEN_NG_KEYWORD,
     s: '2',
   });
-  return `https://search.rakuten.co.jp/search/mall/${encodedKw}/${genreId}/?${qs.toString()}`;
+  if (genreId) {
+    return `https://search.rakuten.co.jp/search/mall/${encodedKw}/${genreId}/?${qs.toString()}`;
+  }
+  return `https://search.rakuten.co.jp/search/mall/${encodedKw}/?${qs.toString()}`;
 }
 
 /** Yahoo!ショッピングのWeb検索URL */
@@ -538,7 +768,7 @@ export function buildYahooWebUrl(opts: {
   const pf = calcMinPrice(opts.launchPrice);
   const qs = new URLSearchParams({
     p,
-    cid,
+    ...(cid ? { cid } : {}),
     pf: String(pf),
     used: '1',
     X: '2',
@@ -561,7 +791,7 @@ export function buildMallSearchUrlsForSku(product: Product, sku: Sku): {
   amazon: string;
 } {
   const launchPrice = getLaunchApplePrice(product, sku);
-  const storage = sku.storage || sku.label;
+  const storage = resolveSkuSearchStorage(sku);
   const base = { productName: product.name, storage, category: product.category };
   return {
     rakuten: moshimoFor(buildRakutenWebUrl({ ...base, launchPrice, condition: '中古' }), 'rakuten'),
@@ -860,7 +1090,7 @@ function estimateUsedMarketDataRaw(product: Product, sku: Sku): UsedMarketData {
   const basePrice = launchPrice ?? latestPrice;
   const minPrice = calcMinPrice(launchPrice);
   const genreId = getRakutenGenreId(product.category);
-  const storageLabel = sku.storage || sku.label;
+  const storageLabel = resolveSkuSearchStorage(sku);
   const keyword = buildSearchKeyword(product.name, storageLabel, '中古', product.category);
   const today = new Date().toISOString().slice(0, 10);
   const seed = hashCode(`${product.id}:${sku.id}`);
@@ -1052,7 +1282,7 @@ export async function fetchUsedMarketPrice(
   const launchPrice = getLaunchApplePrice(product, sku);
   const minPrice = calcMinPrice(launchPrice);
   const genreId = getRakutenGenreId(product.category);
-  const storageTerm = sku.storage || sku.label;
+  const storageTerm = resolveSkuSearchStorage(sku);
   const keyword = buildSearchKeyword(product.name, storageTerm, '中古', product.category);
   const yahooAppId = options?.yahooAppId?.trim() || resolveYahooAppId();
   const fallback = estimateUsedMarketData(product, sku);

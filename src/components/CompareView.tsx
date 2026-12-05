@@ -43,14 +43,20 @@ import {
   excelBtnCls,
   findProductByQueryToken,
   findSiblingCellularSku,
+  findSiblingSkuByCaseMaterial,
   findSiblingSkuByConnectivity,
+  findSiblingSkuByWatchSize,
   findSkuByQueryToken,
   formatFxComparisonText,
   FxRatePairChip,
   getCarrierUnavailableInfo,
   getColSpecDisplayValue,
+  getDisplayGlassOptions,
+  getPackOptions,
   getProductConnectivityOptions,
   getSkuDiscontinuedInfo,
+  getWatchCaseMaterialOptions,
+  getWatchSizeOptions,
   hasDetail,
   hasPrice,
   impliedRate,
@@ -335,8 +341,8 @@ function computeUpgradeDiffBadges(
     const m = String(w ?? '').normalize('NFKC').match(/(\d+(?:\.\d+)?)\s*g\b/i);
     return m ? parseFloat(m[1]) : null;
   };
-  const fromG = parseGrams(fromP.specs.weight);
-  const toG = parseGrams(toP.specs.weight);
+  const fromG = parseGrams(fromSku.weight ?? fromP.specs.weight);
+  const toG = parseGrams(toSku.weight ?? toP.specs.weight);
   if (fromG != null && toG != null) {
     const diffG = Math.round(toG - fromG);
     if (diffG < 0) {
@@ -887,6 +893,299 @@ function buildCompareImageFilename(
   return `apple-compare-${joined}${suffix}.png`;
 }
 
+const STORE_CATEGORY_TABS: { value: string; label: string }[] = [
+  { value: '', label: 'すべて' },
+  { value: 'iPhone', label: 'iPhone' },
+  { value: 'iPad', label: 'iPad' },
+  { value: 'Mac', label: 'Mac' },
+  { value: 'Apple Watch', label: 'Watch' },
+  { value: 'Vision', label: 'Vision' },
+  { value: 'AirPods', label: 'AirPods' },
+  { value: 'TV & Home', label: 'TV & Home' },
+  { value: 'アクセサリ', label: 'アクセサリ' },
+];
+
+type SubCategoryId = 'all' | 'homepod' | 'apple-tv' | 'airtag' | 'apple-pencil' | 'display';
+
+const SUBCATEGORY_CHIPS: Record<string, { id: SubCategoryId; label: string }[]> = {
+  'TV & Home': [
+    { id: 'all', label: 'すべて' },
+    { id: 'homepod', label: 'HomePod / スマートホーム' },
+    { id: 'apple-tv', label: 'Apple TV' },
+  ],
+  'アクセサリ': [
+    { id: 'all', label: 'すべて' },
+    { id: 'airtag', label: 'AirTag' },
+    { id: 'apple-pencil', label: 'Apple Pencil' },
+    { id: 'display', label: '純正ディスプレイ' },
+  ],
+};
+
+function matchesSubCategory(p: Product, sub: SubCategoryId): boolean {
+  if (sub === 'all') return true;
+  const n = p.name;
+  switch (sub) {
+    case 'homepod':
+      return /HomePod|HomeView/i.test(n);
+    case 'apple-tv':
+      return /Apple\s*TV/i.test(n);
+    case 'airtag':
+      return /AirTag/i.test(n);
+    case 'apple-pencil':
+      return /Pencil/i.test(n);
+    case 'display':
+      return /Display/i.test(n);
+    default:
+      return true;
+  }
+}
+
+const CATEGORY_PRESET_IDS: Record<string, string[]> = {
+  iPhone: ['iphone-17', 'iphone-air', 'iphone-17-pro'],
+  iPad: ['ipad-a16', 'ipad-air-11-inch-m4', 'ipad-pro-11-inch-m5'],
+  Mac: ['macbook-air-13-inch-m4-2025', 'macbook-pro-14-inch-m5-2025', 'mac-mini-2024'],
+  'Apple Watch': ['apple-watch-se-3', 'apple-watch-series-12', 'apple-watch-ultra-4'],
+  Vision: ['apple-vision-pro', 'apple-vision-pro-m5'],
+  AirPods: ['airpods-4', 'airpods-4-with-active-noise-cancellation', 'airpods-pro-3'],
+  'TV & Home': ['homepod-mini-2', 'homepod-2nd-generation', 'apple-tv-4k-4th-generation'],
+  'TV & Home:homepod': ['homepod-mini', 'homepod-mini-2', 'homepod-2nd-generation'],
+  'TV & Home:apple-tv': ['apple-tv-4k-2nd-generation', 'apple-tv-4k-3rd-generation', 'apple-tv-4k-4th-generation'],
+  'アクセサリ': ['airtag-2nd-generation', 'apple-pencil-pro', 'studio-display-2026'],
+  'アクセサリ:airtag': ['airtag-1st-generation', 'airtag-2nd-generation'],
+  'アクセサリ:apple-pencil': ['apple-pencil-1st-generation', 'apple-pencil-2nd-generation', 'apple-pencil-usb-c', 'apple-pencil-pro'],
+  'アクセサリ:display': ['studio-display', 'studio-display-2026', 'studio-display-xdr', 'pro-display-xdr'],
+};
+
+function shortWatchMaterialLabel(mat: string, compact = false): string {
+  if (!compact) {
+    if (mat === 'ステンレススチール') return 'ステンレス';
+    return mat;
+  }
+  switch (mat) {
+    case 'アルミニウム':
+      return 'アルミ';
+    case 'ステンレススチール':
+      return 'ステンレス';
+    case 'チタニウム':
+      return 'チタニウム';
+    case 'セラミック':
+      return 'セラミック';
+    case '18Kゴールド':
+      return '18K';
+    default:
+      return mat;
+  }
+}
+
+function SkuVariantSelector({
+  p,
+  sku,
+  onSelectSku,
+  compact = false,
+}: {
+  p: Product;
+  sku: Sku;
+  onSelectSku: (sid: string) => void;
+  compact?: boolean;
+}) {
+  const matOpts = getWatchCaseMaterialOptions(p);
+  const packOpts = getPackOptions(p);
+  const glassOpts = getDisplayGlassOptions(p);
+  const connOpts = getProductConnectivityOptions(p, sku);
+
+  const pillCls = (active: boolean) =>
+    `rounded-full px-2.5 py-1 text-xs font-medium transition whitespace-nowrap ${
+      active ? 'bg-[#1d1d1f] text-white shadow-sm' : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
+    }`;
+
+  // 1. Apple Watch: ケース素材 + サイズ + 通信方式セレクター
+  if (p.category === 'Apple Watch' && matOpts.length >= 1) {
+    const sizeOpts = getWatchSizeOptions(p, sku.caseMaterial);
+    const curMm = sku.label.match(/(\d+mm)/i)?.[1] ?? '';
+    const crystalShort = sku.frontGlass?.includes('サファイア') ? 'サファイアクリスタル' : 'Ion-Xガラス';
+    return (
+      <div data-export-ignore="true" className="space-y-1.5">
+        {matOpts.length >= 2 ? (
+          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} のケース素材`}>
+            {matOpts.map((mat) => {
+              const active = sku.caseMaterial === mat;
+              return (
+                <button
+                  key={mat}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => {
+                    const next = findSiblingSkuByCaseMaterial(p, sku, mat);
+                    if (next) onSelectSku(next.id);
+                  }}
+                  className={pillCls(active)}
+                >
+                  {shortWatchMaterialLabel(mat, compact)}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="inline-flex items-center rounded-full bg-[#f5f5f7] px-2.5 py-0.5 text-[11px] font-medium text-[#424245]">
+            {sku.caseMaterial}ケース標準
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {sizeOpts.length >= 2 && (
+            <div className="inline-flex rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={`${p.name} のサイズ`}>
+              {sizeOpts.map((sz) => {
+                const active = curMm === sz;
+                return (
+                  <button
+                    key={sz}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => {
+                      const next = findSiblingSkuByWatchSize(p, sku, sz);
+                      if (next) onSelectSku(next.id);
+                    }}
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums transition ${
+                      active ? 'bg-white text-[#1d1d1f] shadow-sm' : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                    }`}
+                  >
+                    {sz}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {connOpts.length >= 2 ? (
+            <div className="inline-flex rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={`${p.name} の通信方式`}>
+              {connOpts.map((conn) => {
+                const active = sku.connectivity === conn;
+                return (
+                  <button
+                    key={conn}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => {
+                      const next = findSiblingSkuByConnectivity(p, sku, conn);
+                      if (next) onSelectSku(next.id);
+                    }}
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition ${
+                      active ? 'bg-white text-[#1d1d1f] shadow-sm' : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                    }`}
+                  >
+                    {conn === 'GPS + Cellular' && compact ? 'Cellular' : conn}
+                  </button>
+                );
+              })}
+            </div>
+          ) : sku.connectivity && sku.connectivity !== '-' ? (
+            <span className="rounded-full bg-[#f5f5f7] px-2.5 py-0.5 text-[11px] font-medium text-[#6e6e73]">
+              {sku.connectivity}
+            </span>
+          ) : null}
+        </div>
+        <div className="text-[11px] text-[#6e6e73]">
+          {crystalShort}
+          {sku.weight ? ` ・ ケース重量 ${sku.weight}` : ''}
+        </div>
+      </div>
+    );
+  }
+
+  // 2. AirTag 等: パック数セレクター（1個入り / 4個入り）
+  if (packOpts.length >= 2) {
+    return (
+      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} の入り数`}>
+        {packOpts.map((k) => (
+          <button
+            key={k.id}
+            type="button"
+            role="radio"
+            aria-checked={k.id === sku.id}
+            onClick={() => onSelectSku(k.id)}
+            className={pillCls(k.id === sku.id)}
+          >
+            {k.label}
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  // 3. 純正ディスプレイ: 標準ガラス / Nano-textureガラス
+  if (glassOpts.length >= 2) {
+    return (
+      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} のガラス仕様`}>
+        {glassOpts.map((k) => (
+          <button
+            key={k.id}
+            type="button"
+            role="radio"
+            aria-checked={k.id === sku.id}
+            onClick={() => onSelectSku(k.id)}
+            className={pillCls(k.id === sku.id)}
+          >
+            {compact && k.label === 'Nano-textureガラス' ? 'Nano-texture' : k.label}
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  // 4. Apple TV 4K (第3世代/第4世代): Wi-Fiモデル / Wi-Fi + Ethernetモデル
+  if (p.category === 'TV & Home' && connOpts.length >= 2) {
+    const skusSorted = [...p.skus].sort(compareSkus);
+    return (
+      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} の通信・容量モデル`}>
+        {skusSorted.map((k) => {
+          const shortLabel = compact
+            ? (k.connectivity === 'Wi-Fi + Ethernet' ? `Ethernet (${k.storage})` : `Wi-Fi (${k.storage})`)
+            : k.label;
+          return (
+            <button
+              key={k.id}
+              type="button"
+              role="radio"
+              aria-checked={k.id === sku.id}
+              onClick={() => onSelectSku(k.id)}
+              className={pillCls(k.id === sku.id)}
+            >
+              {shortLabel}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
+  // 5. 単一SKU機種（Apple Pencil / HomePod 等）
+  if (p.skus.length <= 1) {
+    return (
+      <span className="inline-flex items-center rounded-full bg-[#f5f5f7] px-3 py-1 text-xs font-medium text-[#6e6e73]">
+        {sku.label}
+      </span>
+    );
+  }
+
+  // 6. iPhone / iPad / Mac / Vision 等: 標準プルダウン
+  return (
+    <select
+      data-export-ignore="true"
+      className={`${selectCls} shrink-0 !rounded-full !px-3 !py-1.5 !text-xs`}
+      value={sku.id}
+      aria-label={`${p.name} の容量・通信方式`}
+      onChange={(e) => onSelectSku(e.target.value)}
+    >
+      {[...p.skus].sort(compareSkus).map((k) => (
+        <option key={k.id} value={k.id}>
+          {k.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 function formatCurrentYearMonthLabel(): string {
   const now = new Date();
   return `${now.getFullYear()}年${now.getMonth() + 1}月時点`;
@@ -949,6 +1248,7 @@ export const CompareView = React.memo(function CompareView({
   const [adding, setAdding] = useState('');
   const [q, setQ] = useState('');
   const [catF, setCatF] = useState('');
+  const [subCatF, setSubCatF] = useState<SubCategoryId>('all');
   const [usedMap, setUsedMap] = useState<Record<string, UsedMarketData>>({});
   const [activeShopModal, setActiveShopModal] = useState<{ p: Product; sku: Sku } | null>(null);
   const [loadingModalKey, setLoadingModalKey] = useState<string | null>(null);
@@ -1034,6 +1334,7 @@ export const CompareView = React.memo(function CompareView({
         .filter(
           (p) =>
             (!catF || p.category === catF) &&
+            matchesSubCategory(p, subCatF) &&
             (!q.trim() ||
               p.name.toLowerCase().includes(q.trim().toLowerCase()) ||
               String(p.specs.identifier ?? '')
@@ -1041,7 +1342,7 @@ export const CompareView = React.memo(function CompareView({
                 .includes(q.trim().toLowerCase())),
         )
         .sort(compareProducts),
-    [available, catF, q],
+    [available, catF, subCatF, q],
   );
 
   // 選択中の各機種・容量（＋下取り対象機種）に対して楽天市場API（未設定時は推定フォールバック）から中古・未使用品最安値を取得
@@ -1361,6 +1662,42 @@ export const CompareView = React.memo(function CompareView({
   const setSkuFor = (pid: string, sid: string) =>
     setSels(sels.map((s) => (s.pid === pid ? { ...s, sid } : s)));
 
+  const applyCategoryNavigation = (nextCat: string, nextSub: SubCategoryId = 'all') => {
+    setCatF(nextCat);
+    setSubCatF(nextSub);
+    if (!nextCat) return;
+    const presetKey = nextSub !== 'all' ? `${nextCat}:${nextSub}` : nextCat;
+    const presetIds = CATEGORY_PRESET_IDS[presetKey] ?? CATEGORY_PRESET_IDS[nextCat] ?? [];
+    const presetProducts = presetIds
+      .map((id) => all.find((x) => x.id === id))
+      .filter((x): x is Product => Boolean(x));
+    const fallbackProducts = sortedAllProducts
+      .filter((x) => x.category === nextCat && matchesSubCategory(x, nextSub))
+      .slice(-3);
+    const chosen = presetProducts.length >= 2 ? presetProducts : fallbackProducts;
+    if (chosen.length > 0) {
+      setSels(chosen.map((p) => ({ pid: p.id, sid: defaultSkuIdOf(p) })));
+      setMobilePair([0, 1]);
+    }
+  };
+
+  const categoryQuickModels = useMemo(() => {
+    if (!catF) return [];
+    return sortedAllProducts
+      .filter((x) => x.category === catF && matchesSubCategory(x, subCatF))
+      .slice(-12);
+  }, [sortedAllProducts, catF, subCatF]);
+
+  const toggleProductInCompare = (p: Product) => {
+    const exists = sels.some((s) => s.pid === p.id);
+    if (exists) {
+      if (sels.length <= 1) return;
+      setSels(sels.filter((s) => s.pid !== p.id));
+    } else {
+      setSels([...sels, { pid: p.id, sid: defaultSkuIdOf(p) }]);
+    }
+  };
+
   /* ---------------- スクロール追従（Sticky）Liquid Glass 機種バー ---------------- */
   const stickySentinelRef = useRef<HTMLDivElement>(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
@@ -1451,6 +1788,11 @@ export const CompareView = React.memo(function CompareView({
             <span className="whitespace-nowrap text-xs tabular-nums text-[#86868b]">({signedYen(v - ch.min)})</span>
           ) : null}
         </div>
+        {c.sku.packCount && c.sku.packCount > 1 && (
+          <div className="text-xs font-medium tabular-nums text-[#0071e3]">
+            1個あたり {yen(Math.round(v / c.sku.packCount))}（{c.sku.packCount}個入り実質単価）
+          </div>
+        )}
         {subParts.length > 0 && (
           <div className="break-words text-xs tabular-nums text-[#6e6e73]">{subParts.join(' ｜ ')}</div>
         )}
@@ -1476,6 +1818,90 @@ export const CompareView = React.memo(function CompareView({
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      {/* ===== Apple公式ストア準拠 カテゴリナビゲーション ＆ サブカテゴリ絞り込み ===== */}
+      <div className={`${card} p-3 sm:p-4`} data-export-ignore="true">
+        <div
+          className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 py-0.5"
+          role="tablist"
+          aria-label="Apple製品カテゴリ切り替え"
+        >
+          {STORE_CATEGORY_TABS.map((tabItem) => {
+            const active = catF === tabItem.value;
+            return (
+              <button
+                key={tabItem.value || 'all'}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => applyCategoryNavigation(tabItem.value, 'all')}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-tight transition sm:px-4 sm:text-sm ${
+                  active
+                    ? 'bg-[#1d1d1f] text-white shadow-[0_2px_8px_rgba(0,0,0,0.12)]'
+                    : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
+                }`}
+              >
+                {tabItem.value ? (
+                  <CatIcon
+                    cat={tabItem.value}
+                    className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-white' : 'text-[#6e6e73]'}`}
+                  />
+                ) : (
+                  <Scale className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-white' : 'text-[#6e6e73]'}`} />
+                )}
+                <span>{tabItem.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {SUBCATEGORY_CHIPS[catF] && (
+          <div className="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-[#e5e5ea] pt-2.5">
+            <span className="shrink-0 pl-1 text-[11px] font-medium text-[#86868b]">サブカテゴリ:</span>
+            {SUBCATEGORY_CHIPS[catF].map((chip) => {
+              const active = subCatF === chip.id;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => applyCategoryNavigation(catF, chip.id)}
+                  className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition ${
+                    active
+                      ? 'bg-[#0071e3] text-white'
+                      : 'bg-[#f5f5f7] text-[#424245] hover:bg-[#e8e8ed]'
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {catF && categoryQuickModels.length > 0 && (
+          <div className="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-[#e5e5ea] pt-2.5">
+            <span className="shrink-0 pl-1 text-[11px] font-medium text-[#86868b]">ラインナップ:</span>
+            {categoryQuickModels.map((m) => {
+              const selected = sels.some((s) => s.pid === m.id);
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => toggleProductInCompare(m)}
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition ${
+                    selected
+                      ? 'border border-[#1d1d1f] bg-white text-[#1d1d1f] shadow-sm'
+                      : 'bg-[#f5f5f7] text-[#6e6e73] hover:bg-[#e8e8ed] hover:text-[#1d1d1f]'
+                  }`}
+                >
+                  {selected && <Check className="h-3 w-3 text-[#0071e3]" />}
+                  <span>{m.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
       {/* ===== 条件バー（スマホは「条件・ツール ▾」に補助ツールを格納） ===== */}
       <div className={`${card} p-4 sm:p-6`}>
         <SectionTitle
@@ -1739,20 +2165,19 @@ export const CompareView = React.memo(function CompareView({
                             </span>
                           )}
                         </div>
-                        {isExporting ? (
+                        {isExporting && (
                           <span className="shrink-0 text-sm font-medium text-[#424245]">{c.sku.label}</span>
-                        ) : (
-                          <select
-                            data-export-ignore="true"
-                            className={`${selectCls} shrink-0 !rounded-full !px-3 !py-1.5 !text-xs`}
-                            value={c.sku.id}
-                            aria-label={`${c.p.name} の容量・通信方式`}
-                            onChange={(e) => setSkuFor(c.sel.pid, e.target.value)}
-                          >
-                            {[...c.p.skus].sort(compareSkus).map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
-                          </select>
                         )}
                       </div>
+                      {!isExporting && (
+                        <div className="mt-3">
+                          <SkuVariantSelector
+                            p={c.p}
+                            sku={c.sku}
+                            onSelectSku={(sid) => setSkuFor(c.sel.pid, sid)}
+                          />
+                        </div>
+                      )}
 
                       {ch.min == null ? (
                         (() => {
@@ -1784,6 +2209,11 @@ export const CompareView = React.memo(function CompareView({
                             value={ch.min}
                             className={`text-3xl font-semibold ${isDisc ? 'text-[#424245]' : 'text-[#1d1d1f]'}`}
                           />
+                          {c.sku.packCount && c.sku.packCount > 1 && (
+                            <div className="mt-1 text-sm font-medium tabular-nums text-[#0071e3]">
+                              1個あたり {yen(Math.round(ch.min / c.sku.packCount))}（{c.sku.packCount}個入り）
+                            </div>
+                          )}
                           {apple != null && !ch.ids.includes('apple') && (
                             <div className="mt-1 text-sm tabular-nums text-[#1f7a3a]">
                               Apple Store比 {signedYen(ch.min - apple)}
@@ -1873,8 +2303,13 @@ export const CompareView = React.memo(function CompareView({
                     );
                   }
                   const skus = [...(pricedSkus(c.p).length ? pricedSkus(c.p) : c.p.skus)].sort(compareSkus);
-                  const connOpts = getProductConnectivityOptions(c.p);
+                  const connOpts = getProductConnectivityOptions(c.p, c.sku);
                   const skusForConn = connOpts.length >= 2 ? skus.filter((k) => k.connectivity === c.sku.connectivity) : skus;
+                  const hasCustomVariantUI =
+                    c.p.category === 'Apple Watch' ||
+                    getPackOptions(c.p).length >= 2 ||
+                    getDisplayGlassOptions(c.p).length >= 2 ||
+                    (c.p.category === 'TV & Home' && connOpts.length >= 2);
                   const price = mainPriceOf(c);
                   const discInfo = getSkuDiscontinuedInfo(c.p, c.sku);
                   return (
@@ -1905,58 +2340,76 @@ export const CompareView = React.memo(function CompareView({
                         <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#86868b]" />
                       </div>
 
-                      {connOpts.length >= 2 && (
-                        <Segmented<string>
-                          size="sm"
-                          fullWidth
-                          value={c.sku.connectivity}
-                          ariaLabel={`${c.p.name} の通信方式`}
-                          onChange={(conn) => {
-                            const t = findSiblingSkuByConnectivity(c.p, c.sku, conn as ConnectivityType);
-                            if (t) setSkuFor(c.sel.pid, t.id);
-                          }}
-                          options={connOpts.map((conn) => ({ value: conn, label: conn }))}
-                        />
-                      )}
-
-                      {skusForConn.length > 6 ? (
-                        <select
-                          className={`${selectCls} w-full !rounded-full !py-1.5 !text-xs`}
-                          value={c.sku.id}
-                          aria-label={`${c.p.name} の容量`}
-                          onChange={(e) => setSkuFor(c.sel.pid, e.target.value)}
-                        >
-                          {skusForConn.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
-                        </select>
-                      ) : (
-                        <div className="flex flex-wrap justify-center gap-1.5" role="radiogroup" aria-label={`${c.p.name} の容量`}>
-                          {skusForConn.map((k) => {
-                            const active = k.id === c.sku.id;
-                            const short = connOpts.length >= 2 ? (k.storage || k.label) : k.label;
-                            return (
-                              <button
-                                key={k.id}
-                                type="button"
-                                role="radio"
-                                aria-checked={active}
-                                onClick={() => setSkuFor(c.sel.pid, k.id)}
-                                className={`rounded-full px-2.5 py-1 text-xs font-medium tabular-nums transition ${
-                                  active
-                                    ? 'bg-[#1d1d1f] text-white'
-                                    : 'bg-[#f5f5f7] text-[#1d1d1f]'
-                                }`}
-                              >
-                                {short}
-                              </button>
-                            );
-                          })}
+                      {hasCustomVariantUI ? (
+                        <div className="flex justify-center">
+                          <SkuVariantSelector
+                            p={c.p}
+                            sku={c.sku}
+                            onSelectSku={(sid) => setSkuFor(c.sel.pid, sid)}
+                            compact
+                          />
                         </div>
+                      ) : (
+                        <>
+                          {connOpts.length >= 2 && (
+                            <Segmented<string>
+                              size="sm"
+                              fullWidth
+                              value={c.sku.connectivity}
+                              ariaLabel={`${c.p.name} の通信方式`}
+                              onChange={(conn) => {
+                                const t = findSiblingSkuByConnectivity(c.p, c.sku, conn as ConnectivityType);
+                                if (t) setSkuFor(c.sel.pid, t.id);
+                              }}
+                              options={connOpts.map((conn) => ({ value: conn, label: conn }))}
+                            />
+                          )}
+
+                          {skusForConn.length > 6 ? (
+                            <select
+                              className={`${selectCls} w-full !rounded-full !py-1.5 !text-xs`}
+                              value={c.sku.id}
+                              aria-label={`${c.p.name} の容量`}
+                              onChange={(e) => setSkuFor(c.sel.pid, e.target.value)}
+                            >
+                              {skusForConn.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
+                            </select>
+                          ) : (
+                            <div className="flex flex-wrap justify-center gap-1.5" role="radiogroup" aria-label={`${c.p.name} の容量`}>
+                              {skusForConn.map((k) => {
+                                const active = k.id === c.sku.id;
+                                const short = connOpts.length >= 2 ? (k.storage || k.label) : k.label;
+                                return (
+                                  <button
+                                    key={k.id}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={active}
+                                    onClick={() => setSkuFor(c.sel.pid, k.id)}
+                                    className={`rounded-full px-2.5 py-1 text-xs font-medium tabular-nums transition ${
+                                      active
+                                        ? 'bg-[#1d1d1f] text-white'
+                                        : 'bg-[#f5f5f7] text-[#1d1d1f]'
+                                    }`}
+                                  >
+                                    {short}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </>
                       )}
 
                       <div className="text-center">
                         <div className="text-xl font-semibold tracking-tight tabular-nums text-[#1d1d1f]">
                           {price != null ? yen(price) : '—'}
                         </div>
+                        {price != null && c.sku.packCount && c.sku.packCount > 1 && (
+                          <div className="mt-0.5 text-[11px] font-medium tabular-nums text-[#0071e3]">
+                            1個あたり {yen(Math.round(price / c.sku.packCount))}
+                          </div>
+                        )}
                         <div className="mt-0.5 text-[11px] text-[#6e6e73]">
                           {discInfo.isDiscontinued ? '販売終了・最終価格' : `${mode === 'bulk' ? '一括' : '実質'}最安`}
                         </div>
@@ -2125,7 +2578,12 @@ export const CompareView = React.memo(function CompareView({
                     <th className="px-5 py-4 text-left align-bottom text-xs font-medium text-[#6e6e73]">項目</th>
                     {cols.map((c) => {
                       const discInfo = getSkuDiscontinuedInfo(c.p, c.sku);
-                      const connOpts = getProductConnectivityOptions(c.p);
+                      const connOpts = getProductConnectivityOptions(c.p, c.sku);
+                      const hasCustomTableVariant =
+                        c.p.category === 'Apple Watch' ||
+                        getPackOptions(c.p).length >= 2 ||
+                        getDisplayGlassOptions(c.p).length >= 2 ||
+                        (c.p.category === 'TV & Home' && connOpts.length >= 2);
                       return (
                         <th key={c.sel.pid} className="px-5 py-4 text-left align-top">
                           <div className="flex items-center gap-1.5 text-base font-semibold tracking-tight text-[#1d1d1f]">
@@ -2144,6 +2602,12 @@ export const CompareView = React.memo(function CompareView({
                             <div className="inline-flex items-center rounded-full bg-[#f5f5f7] px-3 py-1 text-xs font-semibold text-[#1d1d1f]">
                               容量・仕様: {c.sku.label}
                             </div>
+                          ) : hasCustomTableVariant ? (
+                            <SkuVariantSelector
+                              p={c.p}
+                              sku={c.sku}
+                              onSelectSku={(sid) => setSkuFor(c.sel.pid, sid)}
+                            />
                           ) : (
                             <div data-export-ignore="true" className="space-y-2">
                               <select

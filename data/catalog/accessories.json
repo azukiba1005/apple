@@ -1,0 +1,657 @@
+{
+  "meta": {
+    "title": "Apple 純正アクセサリ (AirTag / Apple Pencil / 純正ディスプレイ) 価格履歴マスター",
+    "currency": "JPY",
+    "taxIncluded": true,
+    "updatedAt": "2026-12-05",
+    "notes": "日本 Apple Store 税込価格。AirTag はパック数（1個入り/4個入り）、純正ディスプレイは標準ガラス/Nano-textureガラスを SKU で区別。"
+  },
+  "families": {
+    "AirTag": {
+      "releaseDate": "2021-04-30",
+      "detail": {
+        "id": "airtag-1st-generation",
+        "category": "アクセサリ",
+        "name": "AirTag (第1世代)",
+        "generation": "第1世代 (2021)",
+        "releaseDate": "2021-04-30",
+        "specs": {
+          "soc": "Apple U1 + Bluetooth LE (nRF52832)",
+          "identifier": "AirTag1,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "1pack",
+          "label": "1個入り",
+          "storage": "1個入り",
+          "packCount": 1,
+          "connectivity": "-",
+          "history": [
+            {
+              "date": "2021-04-30",
+              "event": "発売時",
+              "jpy": 3800,
+              "usd": 29,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2021-04-20"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 4780,
+              "usd": 29,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2024-03-05",
+              "event": "価格改定",
+              "jpy": 4980,
+              "usd": 29,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp 2024-03"
+            },
+            {
+              "date": "2026-01-26",
+              "event": "販売終了",
+              "jpy": 4980,
+              "usd": 29,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AirTag (第2世代) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "4pack",
+          "label": "4個入り",
+          "storage": "4個入り",
+          "packCount": 4,
+          "connectivity": "-",
+          "history": [
+            {
+              "date": "2021-04-30",
+              "event": "発売時",
+              "jpy": 12800,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "発売時は1個あたり3,200円",
+              "source": "apple.com/jp/newsroom 2021-04-20"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 15980,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "1個あたり3,995円",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2024-03-05",
+              "event": "価格改定",
+              "jpy": 16980,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "1個あたり4,245円",
+              "source": "apple.com/jp 2024-03"
+            },
+            {
+              "date": "2026-01-26",
+              "event": "販売終了",
+              "jpy": 16980,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AirTag (第2世代) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "AirTag (2nd generation)": {
+      "releaseDate": "2026-01-26",
+      "detail": {
+        "id": "airtag-2nd-generation",
+        "category": "アクセサリ",
+        "name": "AirTag (第2世代)",
+        "generation": "第2世代 (2026)",
+        "releaseDate": "2026-01-26",
+        "specs": {
+          "soc": "第2世代超広帯域チップ (Apple U2) + Bluetooth 5.3",
+          "identifier": "afw2,4"
+        }
+      },
+      "skus": [
+        {
+          "id": "1pack",
+          "label": "1個入り",
+          "storage": "1個入り",
+          "packCount": 1,
+          "connectivity": "-",
+          "history": [
+            {
+              "confidence": "high",
+              "date": "2026-01-26",
+              "event": "発売時",
+              "jpy": 4980,
+              "note": "2026-12-05時点で apple.com/jp の購入ページでは5,480円に値上がりしていることを確認",
+              "source": "apple.com/jp/newsroom 2026-01-26",
+              "taxRate": 0.1,
+              "usd": 29
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "4pack",
+          "label": "4個入り",
+          "storage": "4個入り",
+          "packCount": 4,
+          "connectivity": "-",
+          "history": [
+            {
+              "confidence": "high",
+              "date": "2026-01-26",
+              "event": "発売時",
+              "jpy": 16980,
+              "note": "1個あたり4,245円。2026-12-05時点で apple.com/jp では18,400円（1個あたり4,600円）",
+              "source": "apple.com/jp/newsroom 2026-01-26",
+              "taxRate": 0.1,
+              "usd": 99
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple Pencil (1st generation)": {
+      "releaseDate": "2015-11-11",
+      "detail": {
+        "id": "apple-pencil-1st-generation",
+        "category": "アクセサリ",
+        "name": "Apple Pencil (第1世代)",
+        "generation": "第1世代 (2015)",
+        "releaseDate": "2015-11-11",
+        "specs": {
+          "soc": "ARM Cortex-M3 (STML151UCY6)",
+          "identifier": "A1603"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "標準（USB-Cアダプタ同梱版含む）",
+          "connectivity": "Bluetooth / Lightning",
+          "history": [
+            {
+              "date": "2015-11-11",
+              "event": "発売時",
+              "jpy": 12744,
+              "usd": 99,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別11,800円（税込12,744円）",
+              "source": "apple.com/jp/newsroom 2015-09"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 12980,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp (税別11,800円 × 1.10)"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 14880,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2024-05-07",
+              "event": "価格改定",
+              "jpy": 16800,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "USB-C - Apple Pencilアダプタ同梱パッケージ",
+              "source": "apple.com/jp 2024-05"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple Pencil (2nd generation)": {
+      "releaseDate": "2018-11-07",
+      "detail": {
+        "id": "apple-pencil-2nd-generation",
+        "category": "アクセサリ",
+        "name": "Apple Pencil (第2世代)",
+        "generation": "第2世代 (2018)",
+        "releaseDate": "2018-11-07",
+        "specs": {
+          "soc": "Apple 専用コントローラ",
+          "identifier": "A2051"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "標準",
+          "connectivity": "Bluetooth / 磁気コネクタ",
+          "history": [
+            {
+              "date": "2018-11-07",
+              "event": "発売時",
+              "jpy": 15660,
+              "usd": 129,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別14,500円（税込15,660円）",
+              "source": "apple.com/jp/newsroom 2018-10-30"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 15950,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp (税別14,500円 × 1.10)"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 19880,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2024-05-07",
+              "event": "価格改定",
+              "jpy": 21800,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp 2024-05"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple Pencil (USB-C)": {
+      "releaseDate": "2023-11-03",
+      "detail": {
+        "id": "apple-pencil-usb-c",
+        "category": "アクセサリ",
+        "name": "Apple Pencil (USB-C)",
+        "generation": "USB-Cモデル (2023)",
+        "releaseDate": "2023-11-03",
+        "specs": {
+          "soc": "Apple 専用コントローラ",
+          "identifier": "A3085"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "標準",
+          "connectivity": "Bluetooth / USB-C",
+          "history": [
+            {
+              "date": "2023-11-03",
+              "event": "発売時",
+              "jpy": 12880,
+              "usd": 79,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2023-10-17"
+            },
+            {
+              "date": "2024-05-07",
+              "event": "価格改定",
+              "jpy": 13800,
+              "usd": 79,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp 2024-05"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple Pencil Pro": {
+      "releaseDate": "2024-05-15",
+      "detail": {
+        "id": "apple-pencil-pro",
+        "category": "アクセサリ",
+        "name": "Apple Pencil Pro",
+        "generation": "Proモデル (2024)",
+        "releaseDate": "2024-05-15",
+        "specs": {
+          "soc": "Apple 専用コントローラ + 触覚エンジン + ジャイロスコープ",
+          "identifier": "A2538"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "標準",
+          "connectivity": "Bluetooth / 磁気ワイヤレス充電",
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 21800,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2024-05-07"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Studio Display": {
+      "releaseDate": "2022-03-18",
+      "detail": {
+        "id": "studio-display",
+        "category": "アクセサリ",
+        "name": "Studio Display",
+        "generation": "27インチ 5K Retina (2022)",
+        "releaseDate": "2022-03-18",
+        "specs": {
+          "soc": "Apple A13 Bionic",
+          "identifier": "AppleDisplay2,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard-glass",
+          "label": "標準ガラス",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "frontGlass": "標準ガラス（反射防止コーティング）",
+          "connectivity": "Thunderbolt 3 (USB-C)",
+          "history": [
+            {
+              "date": "2022-03-18",
+              "event": "発売時",
+              "jpy": 199800,
+              "usd": 1599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "傾きを調整できるスタンド（またはVESAマウントアダプタ）構成",
+              "source": "apple.com/jp/newsroom 2022-03-08"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 219800,
+              "usd": 1599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-03-11",
+              "event": "販売終了",
+              "jpy": 219800,
+              "usd": 1599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Studio Display (2026) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass",
+          "label": "Nano-textureガラス",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "connectivity": "Thunderbolt 3 (USB-C)",
+          "history": [
+            {
+              "date": "2022-03-18",
+              "event": "発売時",
+              "jpy": 242800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2022-03-08"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 267800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-03-11",
+              "event": "販売終了",
+              "jpy": 267800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Studio Display (2026) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Studio Display (2026)": {
+      "releaseDate": "2026-03-11",
+      "detail": {
+        "id": "studio-display-2026",
+        "category": "アクセサリ",
+        "name": "Studio Display (2026)",
+        "generation": "27インチ 5K Retina 第2世代 (2026)",
+        "releaseDate": "2026-03-11",
+        "specs": {
+          "soc": "Apple A19",
+          "identifier": "AppleDisplay18,2"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard-glass",
+          "label": "標準ガラス",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "frontGlass": "標準ガラス（反射防止コーティング）",
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 249800,
+              "usd": 1599,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "AppleDB AppleDisplay18,2 / 2026-03 新型ディスプレイ発表"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass",
+          "label": "Nano-textureガラス",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 298800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "AppleDB AppleDisplay18,2 / 2026-03 新型ディスプレイ発表"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Studio Display XDR": {
+      "releaseDate": "2026-03-11",
+      "detail": {
+        "id": "studio-display-xdr",
+        "category": "アクセサリ",
+        "name": "Studio Display XDR",
+        "generation": "27インチ 5K Retina XDR ミニLED (2026)",
+        "releaseDate": "2026-03-11",
+        "specs": {
+          "soc": "Apple A19 Pro",
+          "identifier": "AppleDisplay18,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard-glass",
+          "label": "標準ガラス",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "frontGlass": "標準ガラス（反射防止コーティング）",
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 369800,
+              "usd": 2299,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "AppleDB AppleDisplay18,1 / 2026-03 新型ディスプレイ発表"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass",
+          "label": "Nano-textureガラス",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 418800,
+              "usd": 2599,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "AppleDB AppleDisplay18,1 / 2026-03 新型ディスプレイ発表"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Pro Display XDR": {
+      "releaseDate": "2019-12-10",
+      "detail": {
+        "id": "pro-display-xdr",
+        "category": "アクセサリ",
+        "name": "Pro Display XDR",
+        "generation": "32インチ 6K Retina XDR (2019)",
+        "releaseDate": "2019-12-10",
+        "specs": {
+          "soc": "Apple TCON (タイミングコントローラ)",
+          "identifier": "A1999"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard-glass",
+          "label": "標準ガラス",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "frontGlass": "標準ガラス（低反射コーティング）",
+          "connectivity": "Thunderbolt 3 (USB-C)",
+          "history": [
+            {
+              "date": "2019-12-10",
+              "event": "発売時",
+              "jpy": 582780,
+              "usd": 4999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "Pro Stand（¥117,480〜¥159,800）・VESAマウントアダプタ別売。税別529,800円（税込582,780円）",
+              "source": "apple.com/jp/newsroom 2019-12"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 728400,
+              "usd": 4999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass",
+          "label": "Nano-textureガラス",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング極低反射仕様）",
+          "connectivity": "Thunderbolt 3 (USB-C)",
+          "history": [
+            {
+              "date": "2019-12-10",
+              "event": "発売時",
+              "jpy": 659780,
+              "usd": 5999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "税別599,800円（税込659,780円）。Pro Stand別売",
+              "source": "apple.com/jp/newsroom 2019-12"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 868400,
+              "usd": 5999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    }
+  }
+}

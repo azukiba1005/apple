@@ -54,8 +54,11 @@ const BUDGET_CAT_OPTIONS: { value: BudgetCategoryFilter; label: string }[] = [
   { value: 'iPhone', label: 'iPhone' },
   { value: 'iPad', label: 'iPad' },
   { value: 'Mac', label: 'Mac' },
-  { value: 'Apple Watch', label: 'Apple Watch' },
+  { value: 'Apple Watch', label: 'Watch' },
+  { value: 'Vision', label: 'Vision' },
   { value: 'AirPods', label: 'AirPods' },
+  { value: 'TV & Home', label: 'TV & Home' },
+  { value: 'アクセサリ', label: 'アクセサリ' },
 ];
 
 interface BudgetCandidate {

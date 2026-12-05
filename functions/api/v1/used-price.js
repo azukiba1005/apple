@@ -36,11 +36,29 @@ function inferStorageFromKeyword(q) {
 
 function inferCategoryFromKeyword(q) {
   const s = String(q ?? '').toLowerCase();
+  if (s.includes('vision pro')) return 'Vision';
+  if (s.includes('airtag') || s.includes('pencil') || s.includes('studio display') || s.includes('pro display')) {
+    return 'アクセサリ';
+  }
+  if (s.includes('homepod') || s.includes('apple tv') || s.includes('homeview')) {
+    return 'TV & Home';
+  }
   if (s.includes('ipad')) return 'iPad';
   if (s.includes('macbook') || s.includes('imac') || s.includes('mac mini') || s.includes('mac studio')) return 'Mac';
   if (s.includes('watch')) return 'Apple Watch';
   if (s.includes('airpods')) return 'AirPods';
   return 'iPhone';
+}
+
+function normalizeMaterialQuery(raw) {
+  const s = String(raw ?? '').trim().toLowerCase();
+  if (!s) return '';
+  if (s === 'aluminum' || s === 'aluminium' || s.includes('アルミ')) return 'アルミニウム';
+  if (s === 'titanium' || s.includes('チタニウム') || s.includes('チタン')) return 'チタニウム';
+  if (s === 'stainless' || s === 'stainless-steel' || s.includes('ステンレス')) return 'ステンレススチール';
+  if (s === 'ceramic' || s.includes('セラミック')) return 'セラミック';
+  if (s === 'gold' || s === '18k' || s.includes('18k')) return '18Kゴールド';
+  return raw.trim();
 }
 
 export function onRequestOptions() {
@@ -58,6 +76,9 @@ export async function onRequestGet(context) {
   const rawId = (url.searchParams.get('id') || url.searchParams.get('productId') || '').trim();
   const rawQuery = (url.searchParams.get('q') || url.searchParams.get('productName') || '').trim();
   let storage = (url.searchParams.get('storage') || url.searchParams.get('sku') || '').trim();
+  const caseMaterialParam = normalizeMaterialQuery(
+    url.searchParams.get('caseMaterial') || url.searchParams.get('material') || '',
+  );
   let category = normalizeCategoryQuery(url.searchParams.get('category')) || '';
   const limitParam = Number(url.searchParams.get('limit') || 15);
   const offerLimit = Number.isFinite(limitParam) && limitParam > 0 ? Math.min(50, Math.floor(limitParam)) : 15;
@@ -90,17 +111,28 @@ export async function onRequestGet(context) {
     category = category || matchedProduct.category;
     releaseDate = matchedProduct.releaseDate || releaseDate;
     const skus = Array.isArray(matchedProduct.skus) ? matchedProduct.skus : [];
+    const pool = caseMaterialParam
+      ? skus.filter((k) => k.caseMaterial === caseMaterialParam)
+      : skus;
+    const effectivePool = pool.length > 0 ? pool : skus;
     const targetSku = storage
-      ? skus.find(
+      ? effectivePool.find(
           (k) =>
             String(k.storage ?? '').toLowerCase() === storage.toLowerCase() ||
             String(k.id ?? '').toLowerCase() === storage.toLowerCase() ||
-            String(k.label ?? '').toLowerCase() === storage.toLowerCase(),
-        ) || skus[0]
-      : skus[0];
+            String(k.label ?? '').toLowerCase() === storage.toLowerCase() ||
+            String(k.label ?? '').toLowerCase().includes(storage.toLowerCase()),
+        ) || effectivePool[0]
+      : effectivePool[0];
 
     if (targetSku) {
-      if (!storage && targetSku.storage && targetSku.storage !== '-') {
+      if (targetSku.caseMaterial) {
+        storage = targetSku.label;
+      } else if (targetSku.glassType) {
+        storage = targetSku.glassType;
+      } else if (typeof targetSku.packCount === 'number') {
+        storage = targetSku.label;
+      } else if (!storage && targetSku.storage && targetSku.storage !== '-') {
         storage = targetSku.storage;
       }
       const firstPrice = targetSku.priceHistory?.[0]?.appleStorePrice;

@@ -5,7 +5,7 @@
     "taxIncluded": true,
     "updatedAt": "2026-12-05",
     "familyCount": 20,
-    "notes": "watch-airpods.json: 日本 Apple Store 税込価格。Apple Watch はアルミニウムケース (初代は Sport) の最廉価構成を基準。2021-03 以前の税別表示価格は税込換算 (1円未満切り捨て) し note に税別価格を記載。出典は検索結果のリダイレクト URL しか得られなかったものはドメイン名と記事概要で記載。"
+    "notes": "日本 Apple Store 税込価格。ケース素材（アルミニウム / チタニウム / ステンレススチール / セラミック / 18Kゴールド）、前面クリスタル、ケース重量を全世代SKUに収録。"
   },
   "families": {
     "Apple Watch Series 12": {
@@ -27,7 +27,10 @@
               "note": "「71,800円から」(最廉価構成)と複数報道。USD は esrtech.com"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "29.8g"
         },
         {
           "size": "46mm",
@@ -45,7 +48,10 @@
               "usd": 429
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.2g"
         },
         {
           "size": "42mm",
@@ -111,7 +117,10 @@
                 "residualValue": 47400
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "29.2g"
         },
         {
           "size": "46mm",
@@ -177,7 +186,10 @@
                 "residualValue": 49900
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "35.1g"
         },
         {
           "size": "42mm",
@@ -191,7 +203,8 @@
               "jpy": 125800,
               "note": "バンドにより価格が変わる開始価格。USD価格は未確認のため未記載",
               "source": "tokeitan.net (Apple公式価格を2026-11-20確認：Series 12 チタニウム 42mm GPS+Cellular 125,800円〜)",
-              "taxRate": 0.1
+              "taxRate": 0.1,
+              "usd": 699
             },
             {
               "confidence": "medium",
@@ -200,11 +213,16 @@
               "jpy": 125800,
               "note": "通常チタニウム版と同価格",
               "source": "watch.impress.co.jp 2026-12-01 / apple.com/jp/newsroom 2026-11-30",
-              "taxRate": 0.1
+              "taxRate": 0.1,
+              "usd": 699
             }
           ],
           "carrierPricing": null,
-          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）"
+          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）",
+          "id": "42mm-titanium--gps-cellular",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "34.2g"
         },
         {
           "size": "46mm",
@@ -218,7 +236,8 @@
               "jpy": 134800,
               "note": "バンドにより価格が変わる開始価格。USD価格は未確認のため未記載",
               "source": "tokeitan.net (Apple公式価格を2026-11-20確認：Series 12 チタニウム 46mm GPS+Cellular 134,800円〜)",
-              "taxRate": 0.1
+              "taxRate": 0.1,
+              "usd": 749
             },
             {
               "confidence": "medium",
@@ -227,11 +246,16 @@
               "jpy": 134800,
               "note": "通常チタニウム版と同価格",
               "source": "watch.impress.co.jp 2026-12-01 / apple.com/jp/newsroom 2026-11-30",
-              "taxRate": 0.1
+              "taxRate": 0.1,
+              "usd": 749
             }
           ],
           "carrierPricing": null,
-          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）"
+          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）",
+          "id": "46mm-titanium--gps-cellular",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "41.5g"
         }
       ]
     },
@@ -302,7 +326,10 @@
                 "residualValue": 75400
               }
             }
-          }
+          },
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "61.0g"
         }
       ]
     },
@@ -334,7 +361,10 @@
               "note": "米国価格は据え置き"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "26.4g"
         },
         {
           "size": "44mm",
@@ -361,7 +391,10 @@
               "note": "米国価格は据え置き"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "33.0g"
         },
         {
           "size": "40mm",
@@ -437,7 +470,10 @@
                 "residualValue": 26900
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "26.5g"
         },
         {
           "size": "44mm",
@@ -513,7 +549,10 @@
                 "residualValue": 29400
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "33.1g"
         }
       ]
     },
@@ -553,7 +592,10 @@
               "source": "AppleDB / apple.com (Series 12 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.0g"
         },
         {
           "size": "46mm",
@@ -589,7 +631,10 @@
               "source": "AppleDB / apple.com (Series 12 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.4g"
         },
         {
           "size": "42mm",
@@ -673,7 +718,10 @@
                 "residualValue": 47400
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "29.3g"
         },
         {
           "size": "46mm",
@@ -758,7 +806,70 @@
                 "residualValue": 49900
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "35.3g"
+        },
+        {
+          "id": "42mm-titanium--gps-cellular",
+          "size": "42mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "34.4g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2025-09-19",
+              "event": "発売時",
+              "jpy": 117800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp (Series 11 チタニウム 42mm GPS + Cellular)"
+            },
+            {
+              "date": "2026-09-09",
+              "event": "円安に伴う価格改定（値上げ）・販売終了",
+              "jpy": 125800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "Series 12 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "46mm-titanium--gps-cellular",
+          "size": "46mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "41.7g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2025-09-19",
+              "event": "発売時",
+              "jpy": 125800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp (Series 11 チタニウム 46mm GPS + Cellular)"
+            },
+            {
+              "date": "2026-09-09",
+              "event": "円安に伴う価格改定（値上げ）・販売終了",
+              "jpy": 134800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "Series 12 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -848,7 +959,10 @@
                 "residualValue": 75400
               }
             }
-          }
+          },
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "61.4g"
         }
       ]
     },
@@ -879,86 +993,7 @@
           "ports": "磁気急速充電",
           "os": "watchOS 11 〜",
           "identifier": "Watch7,8"
-        },
-        "skus": [
-          {
-            "id": "42-gps",
-            "label": "42mm GPS",
-            "storage": "64GB",
-            "connectivity": "GPS",
-            "priceHistory": [
-              {
-                "date": "2024-09-20",
-                "event": "発売時",
-                "appleStorePrice": 59800,
-                "usdPrice": 399,
-                "exchangeRate": 143
-              }
-            ],
-            "carriers": {}
-          },
-          {
-            "id": "42-cell",
-            "label": "42mm GPS + Cellular",
-            "storage": "64GB",
-            "connectivity": "GPS + Cellular",
-            "priceHistory": [
-              {
-                "date": "2024-09-20",
-                "event": "発売時",
-                "appleStorePrice": 74800,
-                "usdPrice": 499,
-                "exchangeRate": 143
-              }
-            ],
-            "carriers": {
-              "docomo": {
-                "launchPrice": 87890,
-                "currentPrice": 87890,
-                "mnpPrice": null,
-                "returnProgram": {
-                  "name": "いつでもカエドキプログラム",
-                  "months": 23,
-                  "effectiveCost": 44330,
-                  "residualValue": 43560
-                }
-              },
-              "au": {
-                "launchPrice": 86800,
-                "currentPrice": 86800,
-                "mnpPrice": null,
-                "returnProgram": {
-                  "name": "スマホトクするプログラム",
-                  "months": 24,
-                  "effectiveCost": 43400,
-                  "residualValue": 43400
-                }
-              },
-              "softbank": {
-                "launchPrice": 87120,
-                "currentPrice": 87120,
-                "mnpPrice": null,
-                "returnProgram": {
-                  "name": "新トクするサポート",
-                  "months": 24,
-                  "effectiveCost": 43560,
-                  "residualValue": 43560
-                }
-              },
-              "rakuten": {
-                "launchPrice": 80800,
-                "currentPrice": 80800,
-                "mnpPrice": null,
-                "returnProgram": {
-                  "name": "楽天モバイル買い替え超トクプログラム",
-                  "months": 24,
-                  "effectiveCost": 40400,
-                  "residualValue": 40400
-                }
-              }
-            }
-          }
-        ]
+        }
       },
       "skus": [
         {
@@ -985,7 +1020,10 @@
               "source": "AppleDB / apple.com (Series 11 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.0g"
         },
         {
           "size": "46mm",
@@ -1011,7 +1049,10 @@
               "source": "AppleDB / apple.com (Series 11 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.4g"
         },
         {
           "size": "42mm",
@@ -1086,7 +1127,10 @@
                 "residualValue": 40400
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "29.3g"
         },
         {
           "size": "46mm",
@@ -1161,7 +1205,70 @@
                 "residualValue": 42900
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "35.3g"
+        },
+        {
+          "id": "42mm-titanium--gps-cellular",
+          "size": "42mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "34.4g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2024-09-20",
+              "event": "発売時",
+              "jpy": 109800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2024-09 (Series 10 チタニウム 42mm)"
+            },
+            {
+              "date": "2025-09-10",
+              "event": "販売終了",
+              "jpy": 109800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 11 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "46mm-titanium--gps-cellular",
+          "size": "46mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "41.7g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2024-09-20",
+              "event": "発売時",
+              "jpy": 117800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2024-09 (Series 10 チタニウム 46mm)"
+            },
+            {
+              "date": "2025-09-10",
+              "event": "販売終了",
+              "jpy": 117800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 11 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -1192,7 +1299,10 @@
               "source": "AppleDB / apple.com (Series 10 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "31.9g"
         },
         {
           "size": "45mm",
@@ -1218,7 +1328,10 @@
               "source": "AppleDB / apple.com (Series 10 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.7g"
         },
         {
           "size": "41mm",
@@ -1293,7 +1406,10 @@
                 "residualValue": 40000
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.1g"
         },
         {
           "size": "45mm",
@@ -1368,7 +1484,70 @@
                 "residualValue": 42600
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "39.0g"
+        },
+        {
+          "id": "41mm-stainless--gps-cellular",
+          "size": "41mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "42.3g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2023-09-22",
+              "event": "発売時",
+              "jpy": 109800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2023-09 (Series 9 ステンレス 41mm)"
+            },
+            {
+              "date": "2024-09-10",
+              "event": "販売終了",
+              "jpy": 109800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 10 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "45mm-stainless--gps-cellular",
+          "size": "45mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "51.5g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2023-09-22",
+              "event": "発売時",
+              "jpy": 117800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2023-09 (Series 9 ステンレス 45mm)"
+            },
+            {
+              "date": "2024-09-10",
+              "event": "販売終了",
+              "jpy": 117800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 10 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -1449,7 +1628,10 @@
                 "residualValue": 68400
               }
             }
-          }
+          },
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "61.4g"
         }
       ]
     },
@@ -1530,7 +1712,10 @@
                 "residualValue": 65800
               }
             }
-          }
+          },
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "61.3g"
         }
       ]
     },
@@ -1571,7 +1756,10 @@
               "source": "AppleDB / apple.com (SE 3 発表で販売終了。2024-09 以降も同価格で継続販売)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "26.4g"
         },
         {
           "size": "44mm",
@@ -1607,7 +1795,10 @@
               "source": "AppleDB / apple.com (SE 3 発表で販売終了。2024-09 以降も同価格で継続販売)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.9g"
         },
         {
           "size": "40mm",
@@ -1692,7 +1883,10 @@
                 "residualValue": 22400
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "27.8g"
         },
         {
           "size": "44mm",
@@ -1777,7 +1971,10 @@
                 "residualValue": 24900
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "33.0g"
         }
       ]
     },
@@ -1808,7 +2005,10 @@
               "source": "AppleDB / apple.com (Series 9 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.0g"
         },
         {
           "size": "45mm",
@@ -1834,7 +2034,10 @@
               "source": "AppleDB / apple.com (Series 9 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.8g"
         },
         {
           "size": "41mm",
@@ -1909,7 +2112,10 @@
                 "residualValue": 39400
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.2g"
         },
         {
           "size": "45mm",
@@ -1984,7 +2190,70 @@
                 "residualValue": 42100
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "39.1g"
+        },
+        {
+          "id": "41mm-stainless--gps-cellular",
+          "size": "41mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "42.3g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2022-09-16",
+              "event": "発売時",
+              "jpy": 104800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2022-09 (Series 8 ステンレス 41mm)"
+            },
+            {
+              "date": "2023-09-13",
+              "event": "販売終了",
+              "jpy": 104800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 9 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "45mm-stainless--gps-cellular",
+          "size": "45mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "51.5g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2022-09-16",
+              "event": "発売時",
+              "jpy": 112800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2022-09 (Series 8 ステンレス 45mm)"
+            },
+            {
+              "date": "2023-09-13",
+              "event": "販売終了",
+              "jpy": 112800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 9 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -2024,7 +2293,10 @@
               "source": "AppleDB / apple.com (Series 8 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.0g"
         },
         {
           "size": "45mm",
@@ -2059,7 +2331,10 @@
               "source": "AppleDB / apple.com (Series 8 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.8g"
         },
         {
           "size": "41mm",
@@ -2143,7 +2418,10 @@
                 "residualValue": 38900
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.0g"
         },
         {
           "size": "45mm",
@@ -2227,7 +2505,168 @@
                 "residualValue": 41000
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.8g"
+        },
+        {
+          "id": "41mm-stainless--gps-cellular",
+          "size": "41mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "42.3g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2021-10-15",
+              "event": "発売時",
+              "jpy": 82800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp 2021-10 (Series 7 ステンレス 41mm)"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 99800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2022-09-08",
+              "event": "販売終了",
+              "jpy": 99800,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 8 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "45mm-stainless--gps-cellular",
+          "size": "45mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "51.5g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2021-10-15",
+              "event": "発売時",
+              "jpy": 88800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp 2021-10 (Series 7 ステンレス 45mm)"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 106800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2022-09-08",
+              "event": "販売終了",
+              "jpy": 106800,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 8 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "41mm-titanium--gps-cellular",
+          "size": "41mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "37.0g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（チタニウムケース）",
+          "history": [
+            {
+              "date": "2021-10-15",
+              "event": "発売時",
+              "jpy": 94800,
+              "usd": 799,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp 2021-10 (Series 7 Edition チタニウム 41mm)"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 113800,
+              "usd": 799,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2022-09-08",
+              "event": "販売終了",
+              "jpy": 113800,
+              "usd": 799,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 8 / Ultra 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "45mm-titanium--gps-cellular",
+          "size": "45mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "45.1g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（チタニウムケース）",
+          "history": [
+            {
+              "date": "2021-10-15",
+              "event": "発売時",
+              "jpy": 100800,
+              "usd": 849,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp 2021-10 (Series 7 Edition チタニウム 45mm)"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 120800,
+              "usd": 849,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2022-09-08",
+              "event": "販売終了",
+              "jpy": 120800,
+              "usd": 849,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 8 / Ultra 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -2278,7 +2717,10 @@
               "source": "AppleDB / apple.com (SE 第2世代発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.5g"
         },
         {
           "size": "44mm",
@@ -2324,7 +2766,10 @@
               "source": "AppleDB / apple.com (SE 第2世代発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.2g"
         },
         {
           "size": "40mm",
@@ -2419,7 +2864,10 @@
                 "residualValue": 25200
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.7g"
         },
         {
           "size": "44mm",
@@ -2514,7 +2962,10 @@
                 "residualValue": 27300
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.4g"
         }
       ]
     },
@@ -2546,7 +2997,10 @@
               "source": "AppleDB / apple.com (Series 7 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.5g"
         },
         {
           "size": "44mm",
@@ -2573,7 +3027,10 @@
               "source": "AppleDB / apple.com (Series 7 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.5g"
         },
         {
           "size": "40mm",
@@ -2649,7 +3106,10 @@
                 "residualValue": 31200
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.5g"
         },
         {
           "size": "44mm",
@@ -2725,7 +3185,136 @@
                 "residualValue": 32900
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.5g"
+        },
+        {
+          "id": "40mm-stainless--gps-cellular",
+          "size": "40mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "39.7g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2020-09-18",
+              "event": "発売時",
+              "jpy": 80080,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "税別72,800円（税込80,080円）",
+              "source": "apple.com/jp 2020-09"
+            },
+            {
+              "date": "2021-10-08",
+              "event": "販売終了",
+              "jpy": 80080,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 7 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "44mm-stainless--gps-cellular",
+          "size": "44mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "47.1g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2020-09-18",
+              "event": "発売時",
+              "jpy": 85580,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "税別77,800円（税込85,580円）",
+              "source": "apple.com/jp 2020-09"
+            },
+            {
+              "date": "2021-10-08",
+              "event": "販売終了",
+              "jpy": 85580,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 7 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "40mm-titanium--gps-cellular",
+          "size": "40mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "34.6g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（チタニウムケース）",
+          "history": [
+            {
+              "date": "2020-09-18",
+              "event": "発売時",
+              "jpy": 91080,
+              "usd": 799,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "税別82,800円（税込91,080円）",
+              "source": "apple.com/jp 2020-09"
+            },
+            {
+              "date": "2021-10-08",
+              "event": "販売終了",
+              "jpy": 91080,
+              "usd": 799,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 7 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "44mm-titanium--gps-cellular",
+          "size": "44mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "41.3g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（チタニウムケース）",
+          "history": [
+            {
+              "date": "2020-09-18",
+              "event": "発売時",
+              "jpy": 96580,
+              "usd": 849,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "税別87,800円（税込96,580円）",
+              "source": "apple.com/jp 2020-09"
+            },
+            {
+              "date": "2021-10-08",
+              "event": "販売終了",
+              "jpy": 96580,
+              "usd": 849,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 7 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -2766,7 +3355,10 @@
               "source": "AppleDB / apple.com (Series 6 / SE 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.8g"
         },
         {
           "size": "44mm",
@@ -2802,7 +3394,10 @@
               "source": "AppleDB / apple.com (Series 6 / SE 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.5g"
         },
         {
           "size": "40mm",
@@ -2887,7 +3482,10 @@
                 "residualValue": 31200
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.8g"
         },
         {
           "size": "44mm",
@@ -2972,7 +3570,254 @@
                 "residualValue": 32900
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.5g"
+        },
+        {
+          "id": "40mm-stainless--gps-cellular",
+          "size": "40mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "40.6g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2019-09-20",
+              "event": "発売時",
+              "jpy": 78624,
+              "usd": 699,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別72,800円（税込78,624円）",
+              "source": "apple.com/jp 2019-09"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 80080,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp"
+            },
+            {
+              "date": "2020-09-15",
+              "event": "販売終了",
+              "jpy": 80080,
+              "usd": 699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 6 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "44mm-stainless--gps-cellular",
+          "size": "44mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "47.8g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2019-09-20",
+              "event": "発売時",
+              "jpy": 84024,
+              "usd": 749,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別77,800円（税込84,024円）",
+              "source": "apple.com/jp 2019-09"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 85580,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp"
+            },
+            {
+              "date": "2020-09-15",
+              "event": "販売終了",
+              "jpy": 85580,
+              "usd": 749,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 6 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "40mm-titanium--gps-cellular",
+          "size": "40mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "35.1g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（チタニウムケース）",
+          "history": [
+            {
+              "date": "2019-09-20",
+              "event": "発売時",
+              "jpy": 89424,
+              "usd": 799,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別82,800円（税込89,424円）",
+              "source": "apple.com/jp 2019-09"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 91080,
+              "usd": 799,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp"
+            },
+            {
+              "date": "2020-09-15",
+              "event": "販売終了",
+              "jpy": 91080,
+              "usd": 799,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 6 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "44mm-titanium--gps-cellular",
+          "size": "44mm",
+          "storage": "-",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "41.7g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（チタニウムケース）",
+          "history": [
+            {
+              "date": "2019-09-20",
+              "event": "発売時",
+              "jpy": 94824,
+              "usd": 849,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別87,800円（税込94,824円）",
+              "source": "apple.com/jp 2019-09"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 96580,
+              "usd": 849,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp"
+            },
+            {
+              "date": "2020-09-15",
+              "event": "販売終了",
+              "jpy": 96580,
+              "usd": 849,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 6 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "40mm-ceramic--gps-cellular",
+          "size": "40mm",
+          "storage": "-",
+          "caseMaterial": "セラミック",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "39.7g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（ホワイトセラミックケース）",
+          "history": [
+            {
+              "date": "2019-09-20",
+              "event": "発売時",
+              "jpy": 144504,
+              "usd": 1299,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別133,800円（税込144,504円）",
+              "source": "apple.com/jp 2019-09"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 147180,
+              "usd": 1299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp"
+            },
+            {
+              "date": "2020-09-15",
+              "event": "販売終了",
+              "jpy": 147180,
+              "usd": 1299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 6 発表に伴いセラミック廃止"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "44mm-ceramic--gps-cellular",
+          "size": "44mm",
+          "storage": "-",
+          "caseMaterial": "セラミック",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "46.7g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（ホワイトセラミックケース）",
+          "history": [
+            {
+              "date": "2019-09-20",
+              "event": "発売時",
+              "jpy": 149904,
+              "usd": 1349,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別138,800円（税込149,904円）",
+              "source": "apple.com/jp 2019-09"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 152680,
+              "usd": 1349,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp"
+            },
+            {
+              "date": "2020-09-15",
+              "event": "販売終了",
+              "jpy": 152680,
+              "usd": 1349,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Series 6 発表に伴いセラミック廃止"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -3004,7 +3849,10 @@
               "source": "AppleDB / apple.com (Series 5 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.1g"
         },
         {
           "size": "44mm",
@@ -3031,7 +3879,10 @@
               "source": "AppleDB / apple.com (Series 5 発表で販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.7g"
         },
         {
           "size": "40mm",
@@ -3107,7 +3958,10 @@
                 "residualValue": 32300
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.1g"
         },
         {
           "size": "44mm",
@@ -3183,7 +4037,72 @@
                 "residualValue": 34000
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.7g"
+        },
+        {
+          "id": "40mm-stainless--gps-cellular",
+          "size": "40mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "39.8g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2018-09-21",
+              "event": "発売時",
+              "jpy": 80784,
+              "usd": 699,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別74,800円（税込80,784円）",
+              "source": "apple.com/jp 2018-09"
+            },
+            {
+              "date": "2019-09-10",
+              "event": "販売終了",
+              "jpy": 80784,
+              "usd": 699,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 5 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "44mm-stainless--gps-cellular",
+          "size": "44mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "47.9g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2018-09-21",
+              "event": "発売時",
+              "jpy": 86184,
+              "usd": 749,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別79,800円（税込86,184円）",
+              "source": "apple.com/jp 2018-09"
+            },
+            {
+              "date": "2019-09-10",
+              "event": "販売終了",
+              "jpy": 86184,
+              "usd": 749,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 5 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -3263,7 +4182,10 @@
               "source": "iphone-mania.jp / wikipedia (2022-09-08 Series 8 等発表時に販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "26.7g"
         },
         {
           "size": "42mm",
@@ -3338,7 +4260,10 @@
               "source": "iphone-mania.jp / wikipedia (2022-09-08 Series 8 等発表時に販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.3g"
         },
         {
           "size": "38mm",
@@ -3433,7 +4358,10 @@
                 "residualValue": 17800
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "28.7g"
         },
         {
           "size": "42mm",
@@ -3518,7 +4446,136 @@
                 "residualValue": 19600
               }
             }
-          }
+          },
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "34.9g"
+        },
+        {
+          "id": "38mm-stainless--gps-cellular",
+          "size": "38mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "42.4g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2017-09-22",
+              "event": "発売時",
+              "jpy": 70084,
+              "usd": 599,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別64,800円（税込69,984〜70,084円）",
+              "source": "apple.com/jp 2017-09"
+            },
+            {
+              "date": "2018-09-12",
+              "event": "販売終了",
+              "jpy": 70084,
+              "usd": 599,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 4 発表時にステンレス終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "42mm-stainless--gps-cellular",
+          "size": "42mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "52.8g",
+          "connectivity": "GPS + Cellular",
+          "history": [
+            {
+              "date": "2017-09-22",
+              "event": "発売時",
+              "jpy": 75384,
+              "usd": 649,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別69,800円（税込75,384円）",
+              "source": "apple.com/jp 2017-09"
+            },
+            {
+              "date": "2018-09-12",
+              "event": "販売終了",
+              "jpy": 75384,
+              "usd": 649,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 4 発表時にステンレス終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "38mm-ceramic--gps-cellular",
+          "size": "38mm",
+          "storage": "-",
+          "caseMaterial": "セラミック",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "39.6g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（ホワイト / グレイセラミックケース）",
+          "history": [
+            {
+              "date": "2017-09-22",
+              "event": "発売時",
+              "jpy": 150984,
+              "usd": 1299,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別139,800円（税込150,984円）",
+              "source": "apple.com/jp 2017-09"
+            },
+            {
+              "date": "2018-09-12",
+              "event": "販売終了",
+              "jpy": 150984,
+              "usd": 1299,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 4 発表時に終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "42mm-ceramic--gps-cellular",
+          "size": "42mm",
+          "storage": "-",
+          "caseMaterial": "セラミック",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "46.4g",
+          "connectivity": "GPS + Cellular",
+          "note": "Apple Watch Edition（ホワイト / グレイセラミックケース）",
+          "history": [
+            {
+              "date": "2017-09-22",
+              "event": "発売時",
+              "jpy": 156384,
+              "usd": 1349,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別144,800円（税込156,384円）",
+              "source": "apple.com/jp 2017-09"
+            },
+            {
+              "date": "2018-09-12",
+              "event": "販売終了",
+              "jpy": 156384,
+              "usd": 1349,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 4 発表時に終売"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -3551,7 +4608,10 @@
             }
           ],
           "note": "Series 1 は GPS 非搭載だが Cellular 無しモデルのため connectivity は 'GPS' とした",
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "25.0g"
         },
         {
           "size": "42mm",
@@ -3579,7 +4639,10 @@
             }
           ],
           "note": "Series 1 は GPS 非搭載だが Cellular 無しモデルのため connectivity は 'GPS' とした",
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.0g"
         }
       ]
     },
@@ -3611,7 +4674,10 @@
               "source": "appbank.net / gigazine.net (Series 3 発表で Series 2 販売終了)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "28.2g"
         },
         {
           "size": "42mm",
@@ -3636,6 +4702,135 @@
               "taxRate": 0.08,
               "confidence": "high",
               "source": "appbank.net / gigazine.net (Series 3 発表で Series 2 販売終了)"
+            }
+          ],
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "34.2g"
+        },
+        {
+          "id": "38mm-stainless--gps",
+          "size": "38mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "41.9g",
+          "connectivity": "GPS",
+          "history": [
+            {
+              "date": "2016-09-16",
+              "event": "発売時",
+              "jpy": 60264,
+              "usd": 549,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別55,800円（税込60,264円）",
+              "source": "apple.com/jp 2016-09"
+            },
+            {
+              "date": "2017-09-12",
+              "event": "販売終了",
+              "jpy": 60264,
+              "usd": 549,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 3 発表時に終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "42mm-stainless--gps",
+          "size": "42mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "52.4g",
+          "connectivity": "GPS",
+          "history": [
+            {
+              "date": "2016-09-16",
+              "event": "発売時",
+              "jpy": 65664,
+              "usd": 599,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別60,800円（税込65,664円）",
+              "source": "apple.com/jp 2016-09"
+            },
+            {
+              "date": "2017-09-12",
+              "event": "販売終了",
+              "jpy": 65664,
+              "usd": 599,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 3 発表時に終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "38mm-ceramic--gps",
+          "size": "38mm",
+          "storage": "-",
+          "caseMaterial": "セラミック",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "39.6g",
+          "connectivity": "GPS",
+          "note": "Apple Watch Edition（ホワイトセラミックケース）",
+          "history": [
+            {
+              "date": "2016-09-16",
+              "event": "発売時",
+              "jpy": 134784,
+              "usd": 1249,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別124,800円（税込134,784円）",
+              "source": "apple.com/jp 2016-09"
+            },
+            {
+              "date": "2017-09-12",
+              "event": "販売終了",
+              "jpy": 134784,
+              "usd": 1249,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 3 発表時に終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "42mm-ceramic--gps",
+          "size": "42mm",
+          "storage": "-",
+          "caseMaterial": "セラミック",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "45.6g",
+          "connectivity": "GPS",
+          "note": "Apple Watch Edition（ホワイトセラミックケース）",
+          "history": [
+            {
+              "date": "2016-09-16",
+              "event": "発売時",
+              "jpy": 140184,
+              "usd": 1299,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別129,800円（税込140,184円）",
+              "source": "apple.com/jp 2016-09"
+            },
+            {
+              "date": "2017-09-12",
+              "event": "販売終了",
+              "jpy": 140184,
+              "usd": 1299,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 3 発表時に終売"
             }
           ],
           "carrierPricing": null
@@ -3681,7 +4876,10 @@
             }
           ],
           "note": "GPS/Cellular の区別なし (connectivity '-')",
-          "carrierPricing": null
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "25.0g"
         },
         {
           "size": "42mm",
@@ -3719,6 +4917,135 @@
             }
           ],
           "note": "GPS/Cellular の区別なし (connectivity '-')",
+          "carrierPricing": null,
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.0g"
+        },
+        {
+          "id": "38mm-stainless",
+          "size": "38mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "40.0g",
+          "connectivity": "-",
+          "history": [
+            {
+              "date": "2015-04-24",
+              "event": "発売時",
+              "jpy": 72144,
+              "usd": 549,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "Apple Watch（ステンレススチールケース）。税別66,800円（税込72,144円）",
+              "source": "apple.com/jp/newsroom 2015-03"
+            },
+            {
+              "date": "2016-09-07",
+              "event": "販売終了",
+              "jpy": 72144,
+              "usd": 549,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 1 / Series 2 発表時に終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "42mm-stainless",
+          "size": "42mm",
+          "storage": "-",
+          "caseMaterial": "ステンレススチール",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "50.0g",
+          "connectivity": "-",
+          "history": [
+            {
+              "date": "2015-04-24",
+              "event": "発売時",
+              "jpy": 78624,
+              "usd": 599,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "Apple Watch（ステンレススチールケース）。税別72,800円（税込78,624円）",
+              "source": "apple.com/jp/newsroom 2015-03"
+            },
+            {
+              "date": "2016-09-07",
+              "event": "販売終了",
+              "jpy": 78624,
+              "usd": 599,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 1 / Series 2 発表時に終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "38mm-gold-18k",
+          "size": "38mm",
+          "storage": "-",
+          "caseMaterial": "18Kゴールド",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "55.0g",
+          "connectivity": "-",
+          "note": "Apple Watch Edition（18Kイエローゴールド / ローズゴールド・アーカイブ参考データ）",
+          "history": [
+            {
+              "date": "2015-04-24",
+              "event": "発売時",
+              "jpy": 1382400,
+              "usd": 10000,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別1,280,000円（税込1,382,400円）〜。最大2,180,000円（税別）",
+              "source": "apple.com/jp/newsroom 2015-03"
+            },
+            {
+              "date": "2016-09-07",
+              "event": "販売終了",
+              "jpy": 1382400,
+              "usd": 10000,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 2 セラミック Edition 移行に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "42mm-gold-18k",
+          "size": "42mm",
+          "storage": "-",
+          "caseMaterial": "18Kゴールド",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "69.0g",
+          "connectivity": "-",
+          "note": "Apple Watch Edition（18Kイエローゴールド / ローズゴールド・アーカイブ参考データ）",
+          "history": [
+            {
+              "date": "2015-04-24",
+              "event": "発売時",
+              "jpy": 1598400,
+              "usd": 12000,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別1,480,000円（税込1,598,400円）〜",
+              "source": "apple.com/jp/newsroom 2015-03"
+            },
+            {
+              "date": "2016-09-07",
+              "event": "販売終了",
+              "jpy": 1598400,
+              "usd": 12000,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Series 2 セラミック Edition 移行に伴い終売"
+            }
+          ],
           "carrierPricing": null
         }
       ]

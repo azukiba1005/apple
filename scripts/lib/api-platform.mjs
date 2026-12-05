@@ -73,7 +73,8 @@ export const PRODUCT_SPEC_GROUPS = Object.freeze([
       { key: 'brightness', label: '最大輝度' },
       { key: 'alwaysOn', label: '常時表示ディスプレイ' },
       { key: 'frontBio', label: 'フロント仕様・生体認証' },
-      { key: 'material', label: '筐体素材' },
+      { key: 'material', label: 'ケース / フレーム素材' },
+      { key: 'frontGlass', label: '前面ガラス / カバー素材' },
       { key: 'pencil', label: 'Apple Pencil 対応' },
     ],
   },
@@ -87,6 +88,36 @@ export const PRODUCT_SPEC_GROUPS = Object.freeze([
       { key: 'frontCamera', label: 'フロントカメラ' },
       { key: 'controls', label: '物理ボタン・操作系' },
       { key: 'audio', label: 'オーディオ・マイク' },
+    ],
+  },
+  {
+    id: 'tv_audio',
+    title: 'TV & Home・スマートホーム・音響仕様',
+    rows: [
+      { key: 'speakerConfig', label: 'スピーカー構成（ウーファー・ツイーター）' },
+      { key: 'spatialAudio', label: '空間オーディオ / Dolby Atmos' },
+      { key: 'smartHomeHub', label: 'スマートホームハブ（Thread / Matter）' },
+      { key: 'envSensor', label: '温湿度センサー' },
+      { key: 'hdmiEthernet', label: 'HDMI規格・有線LAN' },
+      { key: 'remoteSpec', label: '付属リモコン仕様' },
+    ],
+  },
+  {
+    id: 'accessory_spec',
+    title: 'アクセサリ・ディスプレイ専用仕様',
+    rows: [
+      { key: 'uwbPrecision', label: '超広帯域（UWB）・精密探索範囲' },
+      { key: 'speakerSpec', label: '内蔵スピーカー音量仕様' },
+      { key: 'waterResistance', label: '防塵耐水等級' },
+      { key: 'batteryType', label: 'バッテリー規格' },
+      { key: 'pressureSensitivity', label: '筆圧検知' },
+      { key: 'tiltSensitivity', label: '傾き検知' },
+      { key: 'hoverSupport', label: 'Apple Pencil ホバー機能' },
+      { key: 'pencilGestures', label: 'スクイーズ・バレルロール・触覚' },
+      { key: 'chargingPairing', label: '充電・ペアリング方式' },
+      { key: 'compatibleIpads', label: '対応iPadシリーズ' },
+      { key: 'displayCameraAudio', label: '内蔵カメラ・スピーカー（センターフレーム）' },
+      { key: 'thunderboltPower', label: 'Thunderboltポート出力（給電W数）' },
     ],
   },
   {
@@ -1004,7 +1035,33 @@ export function normalizeCategoryQuery(raw) {
   if (s === 'watch' || s === 'apple watch' || s === 'apple-watch' || s === 'apple_watch') {
     return 'Apple Watch';
   }
+  if (s === 'vision' || s === 'vision-pro' || s === 'vision_pro' || s === 'apple vision pro') {
+    return 'Vision';
+  }
   if (s === 'airpods') return 'AirPods';
+  if (
+    s === 'tv-home' ||
+    s === 'tv_home' ||
+    s === 'tv & home' ||
+    s === 'tv&home' ||
+    s === 'tv' ||
+    s === 'homepod' ||
+    s === 'apple-tv' ||
+    s === 'appletv'
+  ) {
+    return 'TV & Home';
+  }
+  if (
+    s === 'accessories' ||
+    s === 'accessory' ||
+    s === 'アクセサリ' ||
+    s === 'airtag' ||
+    s === 'pencil' ||
+    s === 'apple-pencil' ||
+    s === 'display'
+  ) {
+    return 'アクセサリ';
+  }
   return raw.trim();
 }
 
@@ -1021,8 +1078,9 @@ export function findProductInCatalog(products, rawIdOrQuery) {
   if (!q) return null;
   const qLower = q.toLowerCase();
   const qSlug = toSlug(q);
+  const aliasId = qSlug === 'apple-watch-series-10' ? 'watch-s10' : '';
   return (
-    products.find((p) => p.id === q) ||
+    products.find((p) => p.id === q || (aliasId && p.id === aliasId)) ||
     products.find((p) => p.id.toLowerCase() === qLower) ||
     products.find((p) => String(p.name ?? '').normalize('NFKC').toLowerCase() === qLower) ||
     products.find((p) => toSlug(p.id) === qSlug || toSlug(p.name) === qSlug) ||

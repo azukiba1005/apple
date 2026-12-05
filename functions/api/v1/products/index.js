@@ -53,9 +53,12 @@ export async function onRequestGet(context) {
         p.generation,
         p.releaseDate,
         p.specs?.soc,
+        p.specs?.material,
+        p.specs?.frontGlass,
         p.specs?.identifier,
         p.specs?.modelNumbers,
         p.specs?.colors,
+        ...(Array.isArray(p.skus) ? p.skus.map((s) => `${s.label || ''} ${s.caseMaterial || ''}`) : []),
       ]
         .filter(Boolean)
         .join(' ')

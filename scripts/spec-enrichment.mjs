@@ -3,9 +3,13 @@
 //
 // 追加される specs キー（すべて文字列。値が無い項目は付与しない → フロントで自動非表示）
 //   チップ・AI・OS : process / cpuCores / gpuCores / neuralEngine / ramBandwidth / appleIntelligence / osInitial / osLatest
-//   ディスプレイ   : displaySize / resolution / refreshRate / brightness / alwaysOn / frontBio / material / pencil
+//   ディスプレイ   : displaySize / resolution / refreshRate / brightness / alwaysOn / frontBio / material / frontGlass / pencil
 //   カメラ・操作系 : rearCamera / zoom / video / frontCamera / controls / audio
 //   端子・通信     : portSpeed / externalDisplay / charging / simSpec / wireless / extras
+//   TV & Home      : speakerConfig / spatialAudio / smartHomeHub / envSensor / hdmiEthernet / remoteSpec
+//   AirTag         : uwbPrecision / speakerSpec / waterResistance / batteryType
+//   Apple Pencil   : pressureSensitivity / tiltSensitivity / hoverSupport / pencilGestures / chargingPairing / compatibleIpads
+//   Display        : displayCameraAudio / thunderboltPower
 //   サイズ・電池   : dimensions / batteryLife
 //   技術仕様       : board / arch / releaseDate （identifier / modelNumbers は既存）
 import { CHIPS, resolveChipKey } from '../data/specs/chips.mjs';
@@ -13,13 +17,23 @@ import { IPHONE_SPECS } from '../data/specs/iphone.mjs';
 import { MAC_SPECS } from '../data/specs/mac.mjs';
 import { IPAD_SPECS } from '../data/specs/ipad.mjs';
 import { WATCH_SPECS, AIRPODS_SPECS } from '../data/specs/watch-airpods.mjs';
+import { TV_HOME_SPECS, ACCESSORIES_SPECS, VISION_SPECS } from '../data/specs/tv-home-accessories.mjs';
 
 /** マスター辞書の短縮キー → specs の正式キー */
 const KEYMAP = {
-  sz: 'displaySize', res: 'resolution', hz: 'refreshRate', nit: 'brightness', aod: 'alwaysOn', front: 'frontBio', mat: 'material', pen: 'pencil',
+  sz: 'displaySize', res: 'resolution', hz: 'refreshRate', nit: 'brightness', aod: 'alwaysOn', front: 'frontBio',
+  mat: 'material', fg: 'frontGlass', pen: 'pencil',
   cam: 'rearCamera', zoom: 'zoom', vid: 'video', fcam: 'frontCamera', ctl: 'controls', aud: 'audio',
   port: 'portSpeed', ext: 'externalDisplay', chg: 'charging', sim: 'simSpec', wl: 'wireless', ex: 'extras',
-  dim: 'dimensions', gpu: 'gpuCores', bl: 'batteryLife', os0: 'osInitial', os1: 'osLatest', ai: 'appleIntelligence',
+  dim: 'dimensions', wt: 'weight', gpu: 'gpuCores', bl: 'batteryLife', os0: 'osInitial', os1: 'osLatest', ai: 'appleIntelligence',
+  // TV & Home
+  spk: 'speakerConfig', spat: 'spatialAudio', hub: 'smartHomeHub', sens: 'envSensor', hdmi: 'hdmiEthernet', rem: 'remoteSpec',
+  // AirTag
+  uwb: 'uwbPrecision', aspeaker: 'speakerSpec', ipr: 'waterResistance', btype: 'batteryType',
+  // Apple Pencil
+  pres: 'pressureSensitivity', tilt: 'tiltSensitivity', hov: 'hoverSupport', pgest: 'pencilGestures', pcharg: 'chargingPairing', pipad: 'compatibleIpads',
+  // Display
+  dcam: 'displayCameraAudio', tbpow: 'thunderboltPower',
 };
 
 const MASTER = {
@@ -28,6 +42,9 @@ const MASTER = {
   iPad: IPAD_SPECS,
   'Apple Watch': WATCH_SPECS,
   AirPods: AIRPODS_SPECS,
+  'TV & Home': TV_HOME_SPECS,
+  'アクセサリ': ACCESSORIES_SPECS,
+  Vision: VISION_SPECS,
 };
 
 const unique = (arr) => [...new Set(arr.filter(Boolean))];
@@ -44,7 +61,57 @@ function findDevices(product, db) {
   const ids = String(product.specs.identifier ?? '').split(';').map((s) => s.trim()).filter(Boolean);
   const byId = db.filter((d) => d.identifier?.length && ids.some((i) => d.identifier.includes(i)));
   if (byId.length) return byId;
+  const byModel = db.filter((d) => d.model?.length && ids.some((i) => d.model.includes(i)));
+  if (byModel.length) return byModel;
   return db.filter((d) => d.identifier?.length && d.name === product.name);
+}
+
+function inferMaterialAndFrontGlass(product, s) {
+  const id = product.id;
+  const name = product.name || '';
+  const rel = product.releaseDate || '';
+
+  if (product.category === 'iPhone') {
+    if (!s.frontGlass) {
+      if (/^iphone-(17|air)/.test(id)) s.frontGlass = 'Ceramic Shield 2（耐擦傷性能3倍・反射低減コーティング）';
+      else if (/^iphone-(12|13|14|15|16)/.test(id) && !/se/.test(id)) s.frontGlass = 'Ceramic Shield 前面';
+      else if (rel >= '2014-09-01') s.frontGlass = 'Ion-X強化ガラス（耐指紋性撥油コーティング）';
+      else s.frontGlass = 'アルミノケイ酸強化ガラス';
+    }
+    if (!s.material) {
+      if (/^iphone-(15-pro|16-pro|air)/.test(id)) s.material = 'チタニウムフレーム + ガラス';
+      else if (/^iphone-(x|xs|11-pro|12-pro|13-pro|14-pro)/.test(id)) s.material = 'ステンレススチールフレーム + ガラス';
+      else if (/^iphone-5c$/.test(id) || /^iphone-3g/.test(id)) s.material = 'ポリカーボネート筐体';
+      else if (/^iphone-4/.test(id)) s.material = 'ステンレススチールフレーム + 前背面ガラス';
+      else s.material = 'アルミニウム筐体';
+    }
+  } else if (product.category === 'iPad') {
+    if (!s.material) s.material = 'アルミニウムユニボディ筐体';
+    if (!s.frontGlass) {
+      if (/ipad-pro.*(m4|m5)/i.test(id)) s.frontGlass = '標準ガラス（反射防止コーティング）/ 1TB・2TBはNano-textureガラス選択可';
+      else if (/ipad-(pro|air)/i.test(id) && rel >= '2014-10-01') s.frontGlass = 'フルラミネーション・反射防止コーティングガラス';
+      else s.frontGlass = '耐指紋性撥油コーティング前面ガラス';
+    }
+  } else if (product.category === 'Mac') {
+    if (!s.material && rel >= '2008-10-01') {
+      s.material = 'アルミニウムエンクロージャ';
+    }
+    if (!s.frontGlass && /^(MacBook|iMac)/i.test(name) && rel >= '2022-01-01') {
+      s.frontGlass = /MacBook Pro|iMac \(24-inch, M4/i.test(name) && rel >= '2024-10-01'
+        ? '標準ディスプレイ（Nano-textureディスプレイ選択可）'
+        : '反射防止コーティングディスプレイ';
+    }
+  } else if (product.category === 'Apple Watch') {
+    const mats = unique((product.skus ?? []).map((k) => k.caseMaterial).filter(Boolean));
+    if (mats.length && !s.material) {
+      s.material = mats.join(' / ');
+    }
+    if (!s.frontGlass) {
+      if (mats.length === 1 && mats[0] === 'アルミニウム') s.frontGlass = 'Ion-X前面ガラス';
+      else if (mats.length === 1) s.frontGlass = 'サファイアクリスタル前面ディスプレイ';
+      else if (mats.length > 1) s.frontGlass = 'Ion-X前面ガラス（アルミ）/ サファイアクリスタル（上位素材）';
+    }
+  }
 }
 
 export function enrichProductSpecs(product, db) {
@@ -62,12 +129,17 @@ export function enrichProductSpecs(product, db) {
     const models = unique(devs.flatMap((d) => d.model ?? []));
     if (models.length) put('modelNumbers', models.slice(0, 8).join(', '));
     if (!s.identifier) put('identifier', unique(devs.flatMap((d) => d.identifier ?? [])).join(';'));
-    if (!s.soc) put('soc', devs.find((d) => d.soc)?.soc);
+    if (!s.soc) {
+      const devSoc = devs.find((d) => d.soc)?.soc;
+      put('soc', Array.isArray(devSoc) ? devSoc.join(' + ') : devSoc);
+    }
   }
   put('releaseDate', product.releaseDate);
 
   // ② チップ辞書（製造プロセス・コア数・Neural Engine・メモリ帯域・Apple Intelligence）
-  const chipKey = resolveChipKey(s.soc) ?? resolveChipKey(devs.find((d) => d.soc)?.soc);
+  const rawSocForResolve = Array.isArray(s.soc) ? s.soc[0] : s.soc;
+  const devSocRaw = devs.find((d) => d.soc)?.soc;
+  const chipKey = resolveChipKey(rawSocForResolve) ?? resolveChipKey(Array.isArray(devSocRaw) ? devSocRaw[0] : devSocRaw);
   const chip = chipKey ? CHIPS[chipKey] : null;
   if (chip) {
     const cpuN = String(s.soc ?? '').match(/(\d+)(?:,\d+)*コアCPU/)?.[1];
@@ -78,7 +150,7 @@ export function enrichProductSpecs(product, db) {
     put('neuralEngine', chip.ne);
     put('ramBandwidth', chip.bw ? `ユニファイドメモリ ${chip.bw}` : undefined);
   }
-  if (['iPhone', 'iPad', 'Mac'].includes(product.category)) {
+  if (['iPhone', 'iPad', 'Mac', 'Vision'].includes(product.category)) {
     if (chip) put('appleIntelligence', chip.ai === true ? '対応' : '非対応');
     else if (/Intel|PowerPC/i.test(String(s.soc ?? ''))) put('appleIntelligence', '非対応');
   }
@@ -93,10 +165,18 @@ export function enrichProductSpecs(product, db) {
         s.appleIntelligence = String(value);
         continue;
       }
+      if (key === 'weight' && s.weight) continue;
       put(key, String(value));
     }
-    // 体重・電池容量・RAM は既存値を尊重（辞書では上書きしない）
   }
+
+  // ④ 筐体素材・前面ガラスの自動補完
+  inferMaterialAndFrontGlass(product, s);
+  if (!s.display && s.displaySize) s.display = s.displaySize;
+  if (!s.ports && (s.portSpeed || s.chargingPairing || s.charging)) s.ports = s.portSpeed || s.chargingPairing || s.charging;
+  if (!s.battery && (s.batteryLife || s.batteryType)) s.battery = s.batteryLife || s.batteryType;
+  if (product.category === 'Vision' && !s.ram) s.ram = '16GB';
+
   return product;
 }
 

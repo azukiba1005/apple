@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "Apple Vision Pro 日本 Apple Store 価格履歴マスター",
+    "currency": "JPY",
+    "taxIncluded": true,
+    "updatedAt": "2026-12-05",
+    "notes": "日本 Apple Store 税込価格。"
+  },
+  "families": {
+    "Apple Vision Pro": {
+      "releaseDate": "2024-02-02",
+      "detail": {
+        "id": "apple-vision-pro",
+        "category": "Vision",
+        "name": "Apple Vision Pro (M2)",
+        "generation": "第1世代 M2 + R1 (2024)",
+        "releaseDate": "2024-02-02",
+        "specs": {
+          "soc": "Apple M2 + Apple R1",
+          "identifier": "RealityDevice14,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "256gb",
+          "storage": "256GB",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2024-06-28",
+              "event": "日本発売時",
+              "jpy": 599800,
+              "usd": 3499,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "米国発売は2024-02-02",
+              "source": "apple.com/jp/newsroom 2024-06-11"
+            },
+            {
+              "date": "2025-10-22",
+              "event": "販売終了",
+              "jpy": 599800,
+              "usd": 3499,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple Vision Pro (M5) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "512gb",
+          "storage": "512GB",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2024-06-28",
+              "event": "日本発売時",
+              "jpy": 634800,
+              "usd": 3699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2024-06-11"
+            },
+            {
+              "date": "2025-10-22",
+              "event": "販売終了",
+              "jpy": 634800,
+              "usd": 3699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple Vision Pro (M5) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "1tb",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2024-06-28",
+              "event": "日本発売時",
+              "jpy": 669800,
+              "usd": 3899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2024-06-11"
+            },
+            {
+              "date": "2025-10-22",
+              "event": "販売終了",
+              "jpy": 669800,
+              "usd": 3899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple Vision Pro (M5) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple Vision Pro (M5)": {
+      "releaseDate": "2025-10-22",
+      "detail": {
+        "id": "apple-vision-pro-m5",
+        "category": "Vision",
+        "name": "Apple Vision Pro (M5)",
+        "generation": "第2世代 M5 + R1 (2025)",
+        "releaseDate": "2025-10-22",
+        "specs": {
+          "soc": "Apple M5 + Apple R1",
+          "identifier": "RealityDevice17,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "256gb",
+          "storage": "256GB",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 599800,
+              "usd": 3499,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "デュアルニットバンド同梱・M5チップ搭載",
+              "source": "apple.com/jp/newsroom 2025-10-15"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "512gb",
+          "storage": "512GB",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 634800,
+              "usd": 3699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2025-10-15"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "1tb",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 669800,
+              "usd": 3899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2025-10-15"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    }
+  }
+}

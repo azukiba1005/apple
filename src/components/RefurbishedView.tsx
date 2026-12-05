@@ -28,7 +28,16 @@ import { estimateUsedMarketData } from '../usedPrice';
 import { toMoshimoUrl } from '../utils/moshimo';
 
 export type RefurbStockStatus = 'Live' | 'Reference';
-export type RefurbCategoryFilter = 'all' | 'Mac' | 'iPad' | 'iPhone' | 'Apple Watch' | 'AirPods';
+export type RefurbCategoryFilter =
+  | 'all'
+  | 'Mac'
+  | 'iPad'
+  | 'iPhone'
+  | 'Apple Watch'
+  | 'Vision'
+  | 'AirPods'
+  | 'TV & Home'
+  | 'アクセサリ';
 export type RefurbSortKey = 'price-asc' | 'discount-desc' | 'used-gap-asc';
 
 export interface RefurbishedSpecs {
@@ -95,7 +104,10 @@ export const APPLE_REFURB_CATEGORY_URLS: Record<string, string> = {
   iPad: 'https://www.apple.com/jp/shop/refurbished/ipad',
   iPhone: 'https://www.apple.com/jp/shop/refurbished/iphone',
   'Apple Watch': 'https://www.apple.com/jp/shop/refurbished/watch',
+  Vision: 'https://www.apple.com/jp/shop/refurbished',
   AirPods: 'https://www.apple.com/jp/shop/refurbished/airpods',
+  'TV & Home': 'https://www.apple.com/jp/shop/refurbished/appletv',
+  'アクセサリ': 'https://www.apple.com/jp/shop/refurbished/accessories',
 };
 
 export function isItemLiveStock(item: RefurbishedItem): boolean {
@@ -151,7 +163,8 @@ function isEligibleClientReferenceSku(p: Product, sku: Sku): boolean {
   const dbNewPrice =
     sku.carriers.apple?.currentPrice ??
     (sku.priceHistory.length ? lastOf(sku.priceHistory).appleStorePrice : 0);
-  if (!dbNewPrice || dbNewPrice <= 0 || dbNewPrice >= 350000) return false;
+  if (!dbNewPrice || dbNewPrice <= 0 || dbNewPrice >= 900000) return false;
+  if (p.category === 'Mac' && dbNewPrice >= 350000) return false;
 
   return true;
 }
@@ -164,7 +177,9 @@ export function buildClientFallbackRefurbishedItems(products: Product[]): Refurb
   const targetProducts = products.filter(
     (p) =>
       hasPrice(p) &&
-      ['Mac', 'iPad', 'iPhone', 'Apple Watch', 'AirPods'].includes(p.category),
+      ['Mac', 'iPad', 'iPhone', 'Apple Watch', 'Vision', 'AirPods', 'TV & Home', 'アクセサリ'].includes(
+        p.category,
+      ),
   );
 
   const items: RefurbishedItem[] = [];
@@ -369,7 +384,10 @@ export const RefurbishedView = React.memo(function RefurbishedView({
       iPad: 0,
       iPhone: 0,
       'Apple Watch': 0,
+      Vision: 0,
       AirPods: 0,
+      'TV & Home': 0,
+      'アクセサリ': 0,
     };
     for (const it of activePool) {
       if (it.category in counts) {
@@ -443,8 +461,11 @@ export const RefurbishedView = React.memo(function RefurbishedView({
     { id: 'Mac', label: 'Mac' },
     { id: 'iPad', label: 'iPad' },
     { id: 'iPhone', label: 'iPhone' },
-    { id: 'Apple Watch', label: 'Apple Watch' },
+    { id: 'Apple Watch', label: 'Watch' },
+    { id: 'Vision', label: 'Vision' },
     { id: 'AirPods', label: 'AirPods' },
+    { id: 'TV & Home', label: 'TV & Home' },
+    { id: 'アクセサリ', label: 'アクセサリ' },
   ];
 
   const sortOptions: { id: RefurbSortKey; label: string }[] = [

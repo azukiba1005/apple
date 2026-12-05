@@ -23,6 +23,7 @@ import {
   Smartphone, Tablet, Watch, Laptop, Sun, Moon, TrendingUp, TrendingDown, Minus, Copy, Download,
   Check, Scale, LineChart as LineIcon, Coins, X, Link2, FileSpreadsheet,
   Info, Trophy, Apple, Headphones, Search, ExternalLink, Sparkles, ChevronDown, ChevronUp, Code2,
+  Tv, Glasses, Cable,
 } from 'lucide-react';
 import { toBlob, toPng } from 'html-to-image';
 import {
@@ -41,8 +42,8 @@ import {
  * ===================================================================================== */
 
 export type CarrierId = 'apple' | 'docomo' | 'au' | 'softbank' | 'rakuten';
-export type Category = 'iPhone' | 'iPad' | 'Apple Watch' | 'Mac' | (string & {});
-export type ConnectivityType = 'Wi-Fi' | 'Wi-Fi + Cellular' | 'GPS' | 'GPS + Cellular' | 'Cellular' | '-';
+export type Category = 'iPhone' | 'iPad' | 'Mac' | 'Apple Watch' | 'Vision' | 'AirPods' | 'TV & Home' | 'アクセサリ' | (string & {});
+export type ConnectivityType = 'Wi-Fi' | 'Wi-Fi + Cellular' | 'Wi-Fi + Ethernet' | 'GPS' | 'GPS + Cellular' | 'Cellular' | '-' | (string & {});
 
 /** 価格改定履歴の1点 (Apple Store 直販価格 / 税込円) */
 export interface PricePoint {
@@ -87,6 +88,12 @@ export interface Sku {
   label: string;                  // 例: "128GB" / "256GB Wi-Fi + Cellular"
   storage: string;
   connectivity: ConnectivityType;
+  caseMaterial?: string;          // Apple Watch ケース素材（アルミニウム / チタニウム / ステンレススチール / セラミック / 18Kゴールド）
+  frontGlass?: string;            // 前面ガラス・クリスタル（Ion-X前面ガラス / サファイアクリスタル / 標準ガラス / Nano-textureガラス）
+  weight?: string;                // 素材・サイズ別の本体重量
+  packCount?: number;             // AirTag 等の入り数（1 / 4）
+  glassType?: string;             // Studio Display / Pro Display XDR ガラス仕様
+  note?: string;
   priceHistory: PricePoint[];
   carriers: Partial<Record<CarrierId, CarrierPrice>>;
   usedPricing?: UsedPricing;      // 楽天市場・Yahoo!ショッピング横断中古最安値データ
@@ -605,7 +612,7 @@ const hasPrice = (p: Product) => p.skus.some(skuPriced);
 /** 詳細価格データ(複数回の改定 or キャリア価格)があるか */
 const hasDetail = (p: Product) => hasPrice(p) && (!!p.detail || !!p.priceResearched) || p.skus.some((s) => new Set(s.priceHistory.map((h) => h.appleStorePrice)).size > 1 || Object.keys(s.carriers).some((k) => k !== 'apple'));
 
-const CATEGORY_ORDER = ['iPhone', 'iPad', 'Apple Watch', 'Mac', 'AirPods'] as const;
+const CATEGORY_ORDER = ['iPhone', 'iPad', 'Mac', 'Apple Watch', 'Vision', 'AirPods', 'TV & Home', 'アクセサリ'] as const;
 const catRank = (c: string): number => {
   const idx = (CATEGORY_ORDER as readonly string[]).indexOf(c);
   return idx >= 0 ? idx : CATEGORY_ORDER.length;
@@ -613,11 +620,29 @@ const catRank = (c: string): number => {
 const sortCategories = (cats: string[]): string[] =>
   [...cats].sort((a, b) => catRank(a) - catRank(b) || a.localeCompare(b, 'ja'));
 
+function skuMaterialRank(mat = ''): number {
+  switch (mat) {
+    case 'アルミニウム': return 1;
+    case 'ステンレススチール': return 2;
+    case 'チタニウム': return 3;
+    case 'セラミック': return 4;
+    case '18Kゴールド': return 5;
+    default: return 0;
+  }
+}
+
+function skuGlassRank(glass = '', storage = ''): number {
+  const g = `${glass} ${storage}`;
+  if (/Nano-texture/i.test(g)) return 2;
+  if (/標準ガラス/.test(g)) return 1;
+  return 0;
+}
+
 function skuConnRank(conn = ''): number {
   const c = String(conn).toUpperCase();
   if (!c || c === '-') return 0;
   if (c === 'WI-FI' || c === 'GPS') return 1;
-  if (c.includes('CELLULAR')) return 2;
+  if (c.includes('ETHERNET') || c.includes('CELLULAR')) return 2;
   return 3;
 }
 
@@ -642,7 +667,10 @@ function skuMmRank(label = ''): number {
 
 function compareSkus(a: Sku, b: Sku): number {
   return (
+    skuMaterialRank(a.caseMaterial) - skuMaterialRank(b.caseMaterial) ||
     skuMmRank(a.label) - skuMmRank(b.label) ||
+    (a.packCount ?? 0) - (b.packCount ?? 0) ||
+    skuGlassRank(a.glassType, a.storage) - skuGlassRank(b.glassType, b.storage) ||
     skuConnRank(a.connectivity) - skuConnRank(b.connectivity) ||
     skuRamRank(a.label, a.storage) - skuRamRank(b.label, b.storage) ||
     skuStorRank(a.label, a.storage) - skuStorRank(b.label, b.storage) ||
@@ -687,6 +715,18 @@ function deviceSubfamilyRank(p: Product): number {
       if (/\bPro\b/i.test(n)) return 3;
       if (/Noise|Wireless/i.test(n)) return 2;
       return 1;
+    case 'TV & Home':
+      if (/HomePod\s*mini/i.test(n)) return 1;
+      if (/HomePod/i.test(n)) return 2;
+      if (/HomeView/i.test(n)) return 3;
+      if (/Apple\s*TV\s*HD/i.test(n)) return 4;
+      return 5;
+    case 'アクセサリ':
+      if (/AirTag/i.test(n)) return 1;
+      if (/Pencil/i.test(n)) return 2;
+      if (/Studio\s*Display/i.test(n)) return 3;
+      if (/Pro\s*Display/i.test(n)) return 4;
+      return 5;
     default:
       return 5;
   }
@@ -727,7 +767,14 @@ function compareProducts(a: Product, b: Product): number {
 }
 
 const CATEGORY_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
-  iPhone: Smartphone, iPad: Tablet, 'Apple Watch': Watch, Mac: Laptop, AirPods: Headphones,
+  iPhone: Smartphone,
+  iPad: Tablet,
+  'Apple Watch': Watch,
+  Mac: Laptop,
+  Vision: Glasses,
+  AirPods: Headphones,
+  'TV & Home': Tv,
+  'アクセサリ': Cable,
 };
 const CatIcon = ({ cat, className }: { cat: string; className?: string }) => {
   const I = CATEGORY_ICON[cat] ?? Apple;
@@ -783,7 +830,7 @@ export function getSkuDiscontinuedInfo(
   }
 
   // iPad / Mac / Apple Watch / AirPods: 後継世代が出た旧世代 (2024年以前のモデル) は終売
-  if (p.category !== 'iPhone' && rel < '2025-01-01') {
+  if (!['iPhone', 'TV & Home', 'アクセサリ', 'Vision'].includes(p.category) && rel < '2025-01-01') {
     return { isDiscontinued: true, discontinuedDate: `${Math.min(2026, relYear + 2)}-09-01` };
   }
 
@@ -917,6 +964,12 @@ function normalizeDataset(raw: unknown): { products: Product[]; errors: string[]
         label: s.label ?? s.storage ?? String(s.id),
         storage: s.storage ?? '',
         connectivity: s.connectivity ?? '-',
+        ...(s.caseMaterial ? { caseMaterial: s.caseMaterial } : {}),
+        ...(s.frontGlass ? { frontGlass: s.frontGlass } : {}),
+        ...(s.weight ? { weight: s.weight } : {}),
+        ...(typeof s.packCount === 'number' ? { packCount: s.packCount } : {}),
+        ...(s.glassType ? { glassType: s.glassType } : {}),
+        ...(s.note ? { note: s.note } : {}),
         priceHistory,
         carriers,
         isDiscontinued: discInfo.isDiscontinued,
@@ -965,28 +1018,114 @@ function carrierValue(cp: CarrierPrice | undefined, mode: Mode, mnp: boolean): n
 }
 
 /**
- * iPad (Wi-Fi / Wi-Fi + Cellular) や Apple Watch (GPS / GPS + Cellular) で
+ * Apple Watch のケース素材候補（その世代に実在する素材のみ・標準順）を返す
+ */
+function getWatchCaseMaterialOptions(p: Product): string[] {
+  if (p.category !== 'Apple Watch') return [];
+  const mats = Array.from(
+    new Set(p.skus.map((s) => s.caseMaterial).filter((m): m is string => Boolean(m))),
+  );
+  return mats.sort((a, b) => skuMaterialRank(a) - skuMaterialRank(b));
+}
+
+/**
+ * Apple Watch でケース素材を切り替えた際に、現在のケースサイズ・通信方式に最も近いSKUを返す
+ */
+function findSiblingSkuByCaseMaterial(p: Product, currentSku: Sku, targetMaterial: string): Sku | undefined {
+  if (currentSku.caseMaterial === targetMaterial) return currentSku;
+  const curMm = currentSku.label.match(/(\d+mm)/i)?.[1] ?? '';
+  const candidates = p.skus.filter((s) => s.caseMaterial === targetMaterial);
+  if (!candidates.length) return undefined;
+  return (
+    candidates.find((s) => curMm && s.label.includes(curMm) && s.connectivity === currentSku.connectivity) ??
+    candidates.find((s) => curMm && s.label.includes(curMm)) ??
+    candidates.find((s) => s.connectivity === currentSku.connectivity) ??
+    candidates[0]
+  );
+}
+
+/**
+ * Apple Watch のケースサイズ候補（選択中の素材に存在するサイズ）を返す
+ */
+function getWatchSizeOptions(p: Product, caseMaterial?: string): string[] {
+  if (p.category !== 'Apple Watch') return [];
+  const pool = caseMaterial ? p.skus.filter((s) => s.caseMaterial === caseMaterial) : p.skus;
+  const sizes = Array.from(
+    new Set(
+      pool
+        .map((s) => s.label.match(/(\d+mm)/i)?.[1])
+        .filter((v): v is string => Boolean(v)),
+    ),
+  );
+  return sizes.sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+}
+
+function findSiblingSkuByWatchSize(p: Product, currentSku: Sku, targetSize: string): Sku | undefined {
+  const pool = currentSku.caseMaterial
+    ? p.skus.filter((s) => s.caseMaterial === currentSku.caseMaterial)
+    : p.skus;
+  return (
+    pool.find((s) => s.label.includes(targetSize) && s.connectivity === currentSku.connectivity) ??
+    pool.find((s) => s.label.includes(targetSize)) ??
+    p.skus.find((s) => s.label.includes(targetSize))
+  );
+}
+
+function getPackOptions(p: Product): Sku[] {
+  if (!p.skus.some((s) => typeof s.packCount === 'number')) return [];
+  const skus = [...p.skus].filter((s) => typeof s.packCount === 'number').sort(compareSkus);
+  return skus.length >= 2 ? skus : [];
+}
+
+function getDisplayGlassOptions(p: Product): Sku[] {
+  if (!p.skus.some((s) => Boolean(s.glassType))) return [];
+  const skus = [...p.skus].filter((s) => Boolean(s.glassType)).sort(compareSkus);
+  return skus.length >= 2 ? skus : [];
+}
+
+/**
+ * iPad (Wi-Fi / Wi-Fi + Cellular)、Apple Watch (GPS / GPS + Cellular)、Apple TV 4K (Wi-Fi / Wi-Fi + Ethernet) で
  * 1クリックで通信方式を切り替えられる候補リストを返す
  */
-function getProductConnectivityOptions(p: Product): ConnectivityType[] {
+function getProductConnectivityOptions(p: Product, currentSku?: Sku): ConnectivityType[] {
   if (p.category === 'iPad') {
     const hasWifi = p.skus.some((s) => s.connectivity === 'Wi-Fi');
     const hasCell = p.skus.some((s) => s.connectivity === 'Wi-Fi + Cellular');
     return hasWifi && hasCell ? ['Wi-Fi', 'Wi-Fi + Cellular'] : [];
   }
   if (p.category === 'Apple Watch') {
-    const hasGps = p.skus.some((s) => s.connectivity === 'GPS');
-    const hasCell = p.skus.some((s) => s.connectivity === 'GPS + Cellular');
+    const pool = currentSku?.caseMaterial
+      ? p.skus.filter((s) => s.caseMaterial === currentSku.caseMaterial)
+      : p.skus;
+    const hasGps = pool.some((s) => s.connectivity === 'GPS');
+    const hasCell = pool.some((s) => s.connectivity === 'GPS + Cellular');
     return hasGps && hasCell ? ['GPS', 'GPS + Cellular'] : [];
+  }
+  if (p.category === 'TV & Home') {
+    const hasWifi = p.skus.some((s) => s.connectivity === 'Wi-Fi');
+    const hasEth = p.skus.some((s) => s.connectivity === 'Wi-Fi + Ethernet');
+    return hasWifi && hasEth ? ['Wi-Fi', 'Wi-Fi + Ethernet'] : [];
   }
   return [];
 }
 
 /**
- * 同じ容量/ケースサイズで指定した通信方式のペアSKUを検索する
+ * 同じ容量/ケースサイズ・ケース素材で指定した通信方式のペアSKUを検索する
  */
 function findSiblingSkuByConnectivity(p: Product, currentSku: Sku, targetConn: ConnectivityType): Sku | undefined {
   if (currentSku.connectivity === targetConn) return currentSku;
+  if (p.category === 'Apple Watch') {
+    const curMm = currentSku.label.match(/(\d+mm)/i)?.[1] ?? '';
+    const sameMat = currentSku.caseMaterial
+      ? p.skus.filter((s) => s.caseMaterial === currentSku.caseMaterial && s.connectivity === targetConn)
+      : p.skus.filter((s) => s.connectivity === targetConn);
+    return (
+      sameMat.find((s) => curMm && s.label.includes(curMm)) ??
+      sameMat[0] ??
+      p.skus.find((s) => curMm && s.label.includes(curMm) && s.connectivity === targetConn) ??
+      p.skus.find((s) => s.connectivity === targetConn)
+    );
+  }
   return (
     p.skus.find((s) => s.connectivity === targetConn && s.storage === currentSku.storage) ??
     p.skus.find((s) => s.connectivity === targetConn)
@@ -1077,9 +1216,14 @@ function getCarrierUnavailableInfo(
     return { badge: 'ー（Cellularモデルのみ取扱）', cellularSku: cellSku };
   }
 
-  // 6. Mac シリーズ
-  if (p.category === 'Mac') {
+  // 6. Mac / Vision / TV & Home / アクセサリ シリーズ
+  if (['Mac', 'Vision', 'TV & Home', 'アクセサリ'].includes(p.category)) {
     return { badge: '取扱なし（直販・量販店のみ）' };
+  }
+
+  // 7. Apple Watch セラミック / 18Kゴールド Edition
+  if (p.category === 'Apple Watch' && (sku.caseMaterial === 'セラミック' || sku.caseMaterial === '18Kゴールド')) {
+    return { badge: '取扱なし（Apple直販Edition限定）' };
   }
 
   return { badge: '取扱なし' };
@@ -1132,7 +1276,8 @@ const SPEC_GROUPS: SpecGroupDef[] = [
       { key: 'brightness', label: '最大輝度' },
       { key: 'alwaysOn', label: '常時表示ディスプレイ' },
       { key: 'frontBio', label: 'フロント仕様・生体認証' },
-      { key: 'material', label: '筐体素材' },
+      { key: 'material', label: 'ケース / フレーム素材' },
+      { key: 'frontGlass', label: '前面ガラス / カバー素材' },
       { key: 'pencil', label: 'Apple Pencil 対応' },
     ],
   },
@@ -1146,6 +1291,36 @@ const SPEC_GROUPS: SpecGroupDef[] = [
       { key: 'frontCamera', label: 'フロントカメラ' },
       { key: 'controls', label: '物理ボタン・操作系' },
       { key: 'audio', label: 'オーディオ・マイク' },
+    ],
+  },
+  {
+    id: 'tv_audio',
+    title: 'TV & Home・スマートホーム・音響仕様',
+    rows: [
+      { key: 'speakerConfig', label: 'スピーカー構成（ウーファー・ツイーター）' },
+      { key: 'spatialAudio', label: '空間オーディオ / Dolby Atmos' },
+      { key: 'smartHomeHub', label: 'スマートホームハブ（Thread / Matter）' },
+      { key: 'envSensor', label: '温湿度センサー' },
+      { key: 'hdmiEthernet', label: 'HDMI規格・有線LAN' },
+      { key: 'remoteSpec', label: '付属リモコン仕様' },
+    ],
+  },
+  {
+    id: 'accessory_spec',
+    title: 'アクセサリ・ディスプレイ専用仕様',
+    rows: [
+      { key: 'uwbPrecision', label: '超広帯域（UWB）・精密探索範囲' },
+      { key: 'speakerSpec', label: '内蔵スピーカー音量仕様' },
+      { key: 'waterResistance', label: '防塵耐水等級' },
+      { key: 'batteryType', label: 'バッテリー規格' },
+      { key: 'pressureSensitivity', label: '筆圧検知' },
+      { key: 'tiltSensitivity', label: '傾き検知' },
+      { key: 'hoverSupport', label: 'Apple Pencil ホバー機能' },
+      { key: 'pencilGestures', label: 'スクイーズ・バレルロール・触覚' },
+      { key: 'chargingPairing', label: '充電・ペアリング方式' },
+      { key: 'compatibleIpads', label: '対応iPadシリーズ' },
+      { key: 'displayCameraAudio', label: '内蔵カメラ・スピーカー（センターフレーム）' },
+      { key: 'thunderboltPower', label: 'Thunderboltポート出力（給電W数）' },
     ],
   },
   {
@@ -1315,6 +1490,16 @@ export function normalizeSpecForCompare(raw: unknown): string {
   return compact;
 }
 
+function resolveColDynamicSpecRaw(
+  c: { p: Product; sku: Sku },
+  row: SpecRowDef,
+): string | string[] | undefined {
+  if (row.key === 'material' && c.sku.caseMaterial) return c.sku.caseMaterial;
+  if (row.key === 'frontGlass' && c.sku.frontGlass) return c.sku.frontGlass;
+  if (row.key === 'weight' && c.sku.weight) return c.sku.weight;
+  return resolveSpecRaw(c.p, row);
+}
+
 function getColSpecDisplayValue(
   c: { p: Product; sku: Sku },
   row: SpecRowDef,
@@ -1322,7 +1507,7 @@ function getColSpecDisplayValue(
   if (row.key === '__conn') {
     return c.sku.connectivity === '-' ? '共通 (本体仕様参照)' : c.sku.connectivity;
   }
-  return specText(resolveSpecRaw(c.p, row));
+  return specText(resolveColDynamicSpecRaw(c, row));
 }
 
 export interface EvaluatedSpecRow {
@@ -1343,7 +1528,7 @@ function evaluateSpecRows(
       if (row.key === '__conn') {
         return c.sku.connectivity === '-' ? '' : normalizeSpecForCompare(c.sku.connectivity);
       }
-      return normalizeSpecForCompare(resolveSpecRaw(c.p, row));
+      return normalizeSpecForCompare(resolveColDynamicSpecRaw(c, row));
     });
     const allEmpty = normValues.every((v) => v === '');
     const uniqueCount = new Set(normValues).size;
@@ -2292,8 +2477,14 @@ function appleStoreUrlForCategory(cat: string): string {
       return 'https://www.apple.com/jp/shop/goto/buy_mac';
     case 'Apple Watch':
       return 'https://www.apple.com/jp/shop/goto/buy_watch';
+    case 'Vision':
+      return 'https://www.apple.com/jp/apple-vision-pro/';
     case 'AirPods':
       return 'https://www.apple.com/jp/airpods/';
+    case 'TV & Home':
+      return 'https://www.apple.com/jp/tv-home/';
+    case 'アクセサリ':
+      return 'https://www.apple.com/jp/shop/accessories/all';
     default:
       return 'https://www.apple.com/jp/shop/goto/buy_iphone';
   }
@@ -2526,7 +2717,16 @@ function buildDefaultSels(catalog: Product[]): Sel[] {
   return catalog.slice(-3).map((p) => ({ pid: p.id, sid: p.skus[0]?.id ?? '128' }));
 }
 
-export type BudgetCategoryFilter = 'all' | 'iPhone' | 'iPad' | 'Mac' | 'Apple Watch' | 'AirPods';
+export type BudgetCategoryFilter =
+  | 'all'
+  | 'iPhone'
+  | 'iPad'
+  | 'Mac'
+  | 'Apple Watch'
+  | 'Vision'
+  | 'AirPods'
+  | 'TV & Home'
+  | 'アクセサリ';
 
 function parseBudgetCategoryParam(raw: string | null): BudgetCategoryFilter {
   const v = (raw ?? '').trim().toLowerCase();
@@ -2534,7 +2734,10 @@ function parseBudgetCategoryParam(raw: string | null): BudgetCategoryFilter {
   if (v === 'ipad') return 'iPad';
   if (v === 'mac') return 'Mac';
   if (v === 'watch' || v === 'apple watch' || v === 'apple-watch') return 'Apple Watch';
+  if (v === 'vision' || v === 'vision-pro') return 'Vision';
   if (v === 'airpods') return 'AirPods';
+  if (v === 'tv-home' || v === 'tv' || v === 'homepod') return 'TV & Home';
+  if (v === 'accessories' || v === 'accessory' || v === 'アクセサリ') return 'アクセサリ';
   return 'all';
 }
 
@@ -2548,8 +2751,14 @@ function encodeBudgetCategoryParam(cat: BudgetCategoryFilter): string {
       return 'mac';
     case 'Apple Watch':
       return 'watch';
+    case 'Vision':
+      return 'vision';
     case 'AirPods':
       return 'airpods';
+    case 'TV & Home':
+      return 'tv-home';
+    case 'アクセサリ':
+      return 'accessories';
     default:
       return 'all';
   }
@@ -2923,6 +3132,12 @@ export {
   CARRIER_STORE_URLS,
   appleStoreUrlForCategory,
   computePerformanceScore,
+  getWatchCaseMaterialOptions,
+  findSiblingSkuByCaseMaterial,
+  getWatchSizeOptions,
+  findSiblingSkuByWatchSize,
+  getPackOptions,
+  getDisplayGlassOptions,
   toSlug,
   encodeSkuToken,
   findProductByQueryToken,
@@ -2964,7 +3179,7 @@ export type {
  * 8. App
  * ===================================================================================== */
 
-const LS_DATA = 'apple-price-atlas:data:v3';
+const LS_DATA = 'apple-price-atlas:data:v4';
 const LS_EXT = 'apple-price-atlas:ext-version';
 const LS_AUTODB = 'apple-price-atlas:appledb-auto';
 

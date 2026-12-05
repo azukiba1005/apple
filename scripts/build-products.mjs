@@ -205,6 +205,32 @@ function classify(x) {
     case 'MacBook': case 'MacBook Air': case 'MacBook Pro': case 'iMac': case 'Mac mini': case 'Mac Pro': case 'Mac Studio': case 'MacBook Neo':
       if (/Developer Transition Kit/.test(n)) return null;
       return { cat: 'Mac', family: n, macType: x.type };
+    case 'HomePod':
+      if (/Unknown Model|China Mainland/i.test(n)) return null;
+      return { cat: 'TV & Home', family: n };
+    case 'Apple HomeView':
+      return { cat: 'TV & Home', family: 'Apple HomeView' };
+    case 'Apple TV': {
+      if (/Unreleased|^Apple TV \((1st|2nd|3rd) generation/i.test(n)) return null;
+      if (/^Apple TV 4K \(3rd generation\)/i.test(n)) {
+        return {
+          cat: 'TV & Home',
+          family: 'Apple TV 4K (3rd generation)',
+          conn: /Ethernet/i.test(n) ? 'Wi-Fi + Ethernet' : 'Wi-Fi',
+        };
+      }
+      return { cat: 'TV & Home', family: n };
+    }
+    case 'AirTag':
+      return { cat: 'アクセサリ', family: n };
+    case 'Apple Pencil':
+      return { cat: 'アクセサリ', family: n };
+    case 'Display':
+      if (!/^(Studio Display|Pro Display XDR)/i.test(n)) return null;
+      return { cat: 'アクセサリ', family: n };
+    case 'Headset':
+      if (!/Vision Pro/i.test(n)) return null;
+      return { cat: 'Vision', family: n };
     default: return null;
   }
 }
@@ -350,7 +376,8 @@ function buildProduct(g) {
   const specs = {};
   const put = (k, v) => { if (v !== undefined && v !== null && v !== '') specs[k] = v; };
 
-  const socRaw = devs.find((d) => d.soc)?.soc ?? (g.cat === 'Mac' ? macSocFallback(g.family, rel) : undefined);
+  const rawSoc = devs.find((d) => d.soc)?.soc ?? (g.cat === 'Mac' ? macSocFallback(g.family, rel) : undefined);
+  const socRaw = Array.isArray(rawSoc) ? rawSoc.join(' + ') : rawSoc;
   put('soc', socRaw ? (cores.CPU_Core_Count ? `${socRaw} (${cores.CPU_Core_Count}コアCPU${cores.GPU_Core_Count ? ` / ${cores.GPU_Core_Count}コアGPU` : ''}${cores.Neural_Engine_Core_Count ? ` / Neural Engine ${cores.Neural_Engine_Core_Count}コア` : ''})` : socRaw) : undefined);
   const inch = g.family.match(/(\d+(?:\.\d+)?)-inch/)?.[1];
   const disp = pre?.[0] ? (/インチ|"/.test(pre[0]) ? pre[0].replace('"', 'インチ').replace('インチ ', 'インチ ') : pre[0]) : inch ? `${inch}インチ` : undefined;
@@ -366,6 +393,13 @@ function buildProduct(g) {
   if (g.cat === 'Apple Watch') conns.push(g.variants.some((v) => /Cellular/.test(v.conn)) ? 'GPS / LTE (Cellularモデル)' : 'GPS');
   if (g.cat === 'AirPods') conns.push('Bluetooth');
   if (g.cat === 'Mac') conns.push('Wi-Fi / Bluetooth');
+  if (g.cat === 'TV & Home') conns.push(/Apple TV/i.test(g.family) ? 'Wi-Fi / HDMI / Bluetooth' : 'Wi-Fi / AirPlay 2 / Bluetooth');
+  if (g.cat === 'Vision') conns.push('Wi-Fi / Bluetooth');
+  if (g.cat === 'アクセサリ') {
+    if (/AirTag/i.test(g.family)) conns.push('Bluetooth LE / 超広帯域 (UWB) / NFC');
+    else if (/Pencil/i.test(g.family)) conns.push('Bluetooth');
+    else conns.push('Thunderbolt / USB-C');
+  }
   if (con.Cellular?.length) conns[0] = String(con.Cellular[0]);
   if (con['Wi-Fi']) conns.push(con['Wi-Fi']);
   if (con.Bluetooth) conns.push(`Bluetooth ${con.Bluetooth}`);
@@ -422,7 +456,38 @@ const CATALOG_DIR = 'data/catalog';
 const DETAIL_MATCH = { 'ipad-air-11-m2': 'iPad Air 11-inch (M2)', 'mba-13-m2': 'MacBook Air (M2, 2022)', 'ipad-10': 'iPad (10th generation)', 'watch-s10': 'Apple Watch Series 10' };
 const report = [];
 const storBytes = (s) => { const m = String(s).match(/([\d.]+)\s*(TB|GB|MB)/i); return m ? parseFloat(m[1]) * ({ TB: 1e6, GB: 1e3, MB: 1 }[m[2].toUpperCase()]) : 0; };
-const skuLabel = (r) => [r.size, r.storage && r.storage !== '-' ? r.storage : '', r.connectivity && r.connectivity !== '-' ? r.connectivity : ''].filter(Boolean).join(' ') || '標準';
+const skuLabel = (r) =>
+  r.label ||
+  [
+    r.size,
+    r.caseMaterial || '',
+    r.storage && r.storage !== '-' ? r.storage : '',
+    r.connectivity && r.connectivity !== '-' ? r.connectivity : '',
+  ]
+    .filter(Boolean)
+    .join(' ') ||
+  '標準';
+const MATERIAL_SLUG = {
+  アルミニウム: 'aluminum',
+  チタニウム: 'titanium',
+  ステンレススチール: 'stainless',
+  セラミック: 'ceramic',
+  '18Kゴールド': 'gold-18k',
+};
+function buildSkuId(r, prodName = '') {
+  if (r.id) return r.id;
+  const isUltra = /^Apple Watch Ultra/i.test(prodName);
+  const matSlug =
+    r.caseMaterial && r.caseMaterial !== 'アルミニウム' && !(isUltra && r.caseMaterial === 'チタニウム')
+      ? MATERIAL_SLUG[r.caseMaterial] || slug(r.caseMaterial)
+      : '';
+  const storPart = String(r.storage ?? '')
+    .replace(/標準ガラス/g, 'standard-glass')
+    .replace(/Nano-textureガラス/gi, 'nano-texture-glass')
+    .replace(/1個入り/g, '1pack')
+    .replace(/4個入り/g, '4pack');
+  return slug(`${r.size ?? ''}${matSlug ? `-${matSlug}` : ''}-${storPart}-${r.connectivity ?? ''}`) || 'base';
+}
 const EVENT_ALIAS = [
   [/^部材(コスト)?高騰に伴う価格改定（値上げ）$/, '部品コスト高騰に伴う価格改定（値上げ）'],
   [/^Apple ?Store ?(で )?SIM ?フリー(版)?販売開始$/, 'Apple Store で SIM フリー版販売開始'],
@@ -470,10 +535,21 @@ for (const f of catalogFiles) {
     if (idx < 0) idx = products.findIndex((p) => p.name === d.name);
     if (idx >= 0) {
       const g = products[idx];
-      products[idx] = { ...g, ...d, id: d.id, specs: { ...g.specs, ...d.specs }, skus: d.skus, detail: true, _family: g._family };
+      const hasDetailSkus = Array.isArray(d.skus) && d.skus.length > 0;
+      products[idx] = {
+        ...g,
+        ...d,
+        id: d.id,
+        specs: { ...g.specs, ...d.specs },
+        skus: hasDetailSkus ? d.skus : g.skus,
+        detail: true,
+        _hasDetailSkus: hasDetailSkus,
+        _family: g._family,
+      };
       report.push(`✓ 詳細統合 ${f}: ${d.name} ← ${g.name}`);
     } else {
-      products.push({ ...d, detail: true, _family: fam });
+      const hasDetailSkus = Array.isArray(d.skus) && d.skus.length > 0;
+      products.push({ ...d, skus: hasDetailSkus ? d.skus : [], detail: true, _hasDetailSkus: hasDetailSkus, _family: fam });
       report.push(`＋ 詳細追加 ${f}: ${d.name} (AppleDB に対応なし)`);
     }
   }
@@ -490,18 +566,38 @@ for (const f of catalogFiles) {
     if (!rs.length) continue;
     priceStats.families++;
     const sorted = rs.slice().sort((a, b) => parseInt(a.size ?? 0) - parseInt(b.size ?? 0) || String(a.connectivity).localeCompare(String(b.connectivity)) || storBytes(a.storage) - storBytes(b.storage));
+    const usedSkuIds = new Set();
     const newSkus = sorted.map((r) => {
       const priceHistory = toPoints(r.history);
       priceStats.skus++; priceStats.points += priceHistory.length;
       const usdOnly = r.history.filter((h) => h.jpy == null && typeof h.usd === 'number');
+      let rawSkuId = buildSkuId(r, p.name);
+      let rawLabel = skuLabel(r);
+      if (usedSkuIds.has(rawSkuId) && /PRODUCT\)?RED/i.test(String(r.note || ''))) {
+        rawSkuId = `${rawSkuId}-product-red`;
+        rawLabel = `${rawLabel} (PRODUCT)RED`;
+      }
+      let finalSkuId = rawSkuId;
+      let dupIdx = 2;
+      while (usedSkuIds.has(finalSkuId)) finalSkuId = `${rawSkuId}-${dupIdx++}`;
+      usedSkuIds.add(finalSkuId);
       return {
-        id: slug(`${r.size ?? ''}-${r.storage ?? ''}-${r.connectivity ?? ''}`) || 'base', label: skuLabel(r), storage: r.storage === '-' ? '' : (r.storage ?? ''),
-        connectivity: r.connectivity ?? '-', priceHistory, carriers: {},
+        id: finalSkuId,
+        label: rawLabel,
+        storage: r.storage === '-' ? '' : (r.storage ?? ''),
+        connectivity: r.connectivity ?? '-',
+        ...(r.caseMaterial ? { caseMaterial: r.caseMaterial } : {}),
+        ...(r.frontGlass ? { frontGlass: r.frontGlass } : {}),
+        ...(r.weight ? { weight: r.weight } : {}),
+        ...(typeof r.packCount === 'number' ? { packCount: r.packCount } : {}),
+        ...(r.glassType ? { glassType: r.glassType } : {}),
+        priceHistory,
+        carriers: {},
         ...(r.carrierPricing !== undefined ? { carrierPricing: r.carrierPricing } : {}),
-        ...(usdOnly.length && !priceHistory.length ? { note: `日本 Apple Store 未販売。米国価格 $${usdOnly[0].usd}` } : {}),
+        ...(usdOnly.length && !priceHistory.length ? { note: `日本 Apple Store 未販売。米国価格 $${usdOnly[0].usd}` } : r.note ? { note: r.note } : {}),
       };
     });
-    if (p.detail) {
+    if (p._hasDetailSkus) {
       const matchDetailSku = (n, s) => {
         if (n.label && s.label && n.label === s.label) return true;
         const nNorm = String(n.label ?? '').replace(/\s+|SSD/gi, '').toUpperCase();
@@ -703,6 +799,7 @@ function getEligibleCarriersForProduct(p, s) {
   if (p.category === 'Apple Watch') {
     if (!/Cellular/i.test(s.connectivity || '')) return [];
     if (rel < '2017-09-01') return [];
+    if (s.caseMaterial === 'セラミック' || s.caseMaterial === '18Kゴールド') return [];
     return ['docomo', 'au', 'softbank', 'rakuten'];
   }
   if (p.category === 'AirPods') {
@@ -741,11 +838,18 @@ function synthesizeCarriersForSku(p, s) {
   if (!profs) return out;
 
   const r10 = (n) => Math.round(n / 10) * 10;
+  const isDefaultWatchMaterial =
+    p.category !== 'Apple Watch' ||
+    !s.caseMaterial ||
+    s.caseMaterial === 'アルミニウム' ||
+    (/^Apple Watch Ultra/i.test(p.name) && s.caseMaterial === 'チタニウム');
   const sizeOrStor =
     p.category === 'Apple Watch'
       ? (s.label.match(/(\d+mm)/i)?.[1] ?? s.storage)
       : (s.storage || s.label);
-  const researched = RESEARCHED_CARRIER_PRICES[`${p.name}|${sizeOrStor}`] ?? null;
+  const researched = isDefaultWatchMaterial
+    ? (RESEARCHED_CARRIER_PRICES[`${p.name}|${sizeOrStor}`] ?? null)
+    : (RESEARCHED_CARRIER_PRICES[`${p.name}|${sizeOrStor}|${s.caseMaterial}`] ?? null);
   const isLegacyDirectPrice =
     /^iPhone (3G|3GS|4|4S|5)$/.test(p.name) ||
     (p.category === 'iPad' && p.releaseDate < '2013-10-01');
@@ -854,10 +958,18 @@ function synthesizeCarriersForSku(p, s) {
 function findCachedSku(cachedProd, sku) {
   if (!cachedProd?.skus) return null;
   if (cachedProd.skus[sku.id]) return cachedProd.skus[sku.id];
+  const isSecondaryWatchMat =
+    sku.caseMaterial &&
+    sku.caseMaterial !== 'アルミニウム' &&
+    !(/^Apple Watch Ultra/i.test(cachedProd.name ?? '') && sku.caseMaterial === 'チタニウム');
+  if (isSecondaryWatchMat) {
+    return Object.values(cachedProd.skus).find((cs) => cs.caseMaterial === sku.caseMaterial && cs.label === sku.label) ?? null;
+  }
   const skuEntries = Object.values(cachedProd.skus);
   return (
     skuEntries.find(
       (cs) =>
+        (!cs.caseMaterial || cs.caseMaterial === sku.caseMaterial) &&
         cs.storage === sku.storage &&
         (cs.connectivity === sku.connectivity || cs.connectivity === '-' || sku.connectivity === '-'),
     ) ??
@@ -911,7 +1023,10 @@ function inferSkuDiscontinuedStatus(p, s) {
     }
   }
 
-  if (p.category !== 'iPhone' && rel < '2025-01-01') {
+  if (
+    !['iPhone', 'TV & Home', 'アクセサリ', 'Vision'].includes(p.category) &&
+    rel < '2025-01-01'
+  ) {
     return { isDiscontinued: true, discontinuedDate: `${Math.min(2026, relYear + 2)}-09-01` };
   }
 
@@ -920,6 +1035,7 @@ function inferSkuDiscontinuedStatus(p, s) {
 
 products.forEach((p) => {
   delete p._family;
+  delete p._hasDetailSkus;
   const cachedProd =
     liveCache?.products?.[p.id] ??
     Object.values(liveCache?.products ?? {}).find((cp) => cp.name === p.name) ??
@@ -1070,17 +1186,35 @@ products.forEach((p) => {
 });
 
 /* ---------- ⑥ デバイス種別・発売日・グレード・容量順ソート ---------- */
-const CATEGORY_ORDER = ['iPhone', 'iPad', 'Apple Watch', 'Mac', 'AirPods'];
+const CATEGORY_ORDER = ['iPhone', 'iPad', 'Mac', 'Apple Watch', 'Vision', 'AirPods', 'TV & Home', 'アクセサリ'];
 const catRank = (c) => {
   const idx = CATEGORY_ORDER.indexOf(c);
   return idx >= 0 ? idx : CATEGORY_ORDER.length;
 };
 
+function skuMaterialRank(mat = '') {
+  switch (mat) {
+    case 'アルミニウム': return 1;
+    case 'ステンレススチール': return 2;
+    case 'チタニウム': return 3;
+    case 'セラミック': return 4;
+    case '18Kゴールド': return 5;
+    default: return 0;
+  }
+}
+
+function skuGlassRank(glass = '', storage = '') {
+  const g = `${glass} ${storage}`;
+  if (/Nano-texture/i.test(g)) return 2;
+  if (/標準ガラス/.test(g)) return 1;
+  return 0;
+}
+
 function skuConnRank(conn = '') {
   const c = String(conn).toUpperCase();
   if (!c || c === '-') return 0;
   if (c === 'WI-FI' || c === 'GPS') return 1;
-  if (c.includes('CELLULAR')) return 2;
+  if (c.includes('ETHERNET') || c.includes('CELLULAR')) return 2;
   return 3;
 }
 
@@ -1104,7 +1238,10 @@ function skuMmRank(label = '') {
 
 function compareSkus(a, b) {
   return (
+    skuMaterialRank(a.caseMaterial) - skuMaterialRank(b.caseMaterial) ||
     skuMmRank(a.label) - skuMmRank(b.label) ||
+    (a.packCount ?? 0) - (b.packCount ?? 0) ||
+    skuGlassRank(a.glassType, a.storage) - skuGlassRank(b.glassType, b.storage) ||
     skuConnRank(a.connectivity) - skuConnRank(b.connectivity) ||
     skuRamRank(a.label, a.storage) - skuRamRank(b.label, b.storage) ||
     skuStorRank(a.label, a.storage) - skuStorRank(b.label, b.storage) ||
@@ -1149,6 +1286,18 @@ function deviceSubfamilyRank(p) {
       if (/\bPro\b/i.test(n)) return 3;
       if (/Noise|Wireless/i.test(n)) return 2;
       return 1;
+    case 'TV & Home':
+      if (/HomePod\s*mini/i.test(n)) return 1;
+      if (/HomePod/i.test(n)) return 2;
+      if (/HomeView/i.test(n)) return 3;
+      if (/Apple\s*TV\s*HD/i.test(n)) return 4;
+      return 5;
+    case 'アクセサリ':
+      if (/AirTag/i.test(n)) return 1;
+      if (/Pencil/i.test(n)) return 2;
+      if (/Studio\s*Display/i.test(n)) return 3;
+      if (/Pro\s*Display/i.test(n)) return 4;
+      return 5;
     default:
       return 5;
   }

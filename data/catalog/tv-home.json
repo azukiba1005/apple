@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "title": "TV & Home (HomePod / Apple TV) 全世代 日本 Apple Store 価格履歴マスター",
+    "currency": "JPY",
+    "taxIncluded": true,
+    "updatedAt": "2026-12-05",
+    "notes": "日本 Apple Store 税込価格。Apple TV 4K (第3世代/第4世代) は Wi-Fiモデル / Wi-Fi + Ethernetモデルを SKU で区別。"
+  },
+  "families": {
+    "HomePod (1st generation)": {
+      "releaseDate": "2018-02-09",
+      "detail": {
+        "id": "homepod-1st-generation",
+        "category": "TV & Home",
+        "name": "HomePod (第1世代)",
+        "generation": "第1世代 (2018 / 日本発売 2019)",
+        "releaseDate": "2018-02-09",
+        "specs": {
+          "soc": "Apple A8",
+          "identifier": "AudioAccessory1,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "-",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2019-08-23",
+              "event": "日本発売時",
+              "jpy": 35424,
+              "usd": 299,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "米国は2018-02-09に$349で発売、2019-04に$299改定。日本は税別32,800円（税込35,424円）で発売",
+              "source": "apple.com/jp/newsroom 2019-08"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 36080,
+              "usd": 299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp (税別32,800円 × 1.10)"
+            },
+            {
+              "date": "2021-03-13",
+              "event": "販売終了",
+              "jpy": 36080,
+              "usd": 299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "TechCrunch / ITmedia 2021-03-13"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "HomePod (2nd generation)": {
+      "releaseDate": "2023-02-03",
+      "detail": {
+        "id": "homepod-2nd-generation",
+        "category": "TV & Home",
+        "name": "HomePod (第2世代)",
+        "generation": "第2世代 (2023)",
+        "releaseDate": "2023-02-03",
+        "specs": {
+          "soc": "Apple S7",
+          "identifier": "AudioAccessory6,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "-",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2023-02-03",
+              "event": "発売時",
+              "jpy": 44800,
+              "usd": 299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2023-01-18"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "HomePod mini": {
+      "releaseDate": "2020-11-16",
+      "detail": {
+        "id": "homepod-mini",
+        "category": "TV & Home",
+        "name": "HomePod mini (第1世代)",
+        "generation": "第1世代 (2020)",
+        "releaseDate": "2020-11-16",
+        "specs": {
+          "soc": "Apple S5",
+          "identifier": "AudioAccessory5,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "-",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2020-11-16",
+              "event": "発売時",
+              "jpy": 11880,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "税別10,800円（税込11,880円）",
+              "source": "apple.com/jp/newsroom 2020-10-13"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 14800,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-10-30",
+              "event": "販売終了",
+              "jpy": 14800,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "HomePod mini 2 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "HomePod mini 2": {
+      "releaseDate": "2026-10-30",
+      "detail": {
+        "id": "homepod-mini-2",
+        "category": "TV & Home",
+        "name": "HomePod mini (第2世代)",
+        "generation": "第2世代 (2026)",
+        "releaseDate": "2026-10-30",
+        "specs": {
+          "soc": "Apple S10",
+          "identifier": "AudioAccessory11,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "-",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "confidence": "high",
+              "date": "2026-10-30",
+              "event": "発売時",
+              "jpy": 24800,
+              "usd": 129,
+              "note": "カラーはピンク/グリーン/ブルー/ホワイト/ミッドナイトの5色",
+              "source": "apple.com/jp/newsroom 2026-10-13 / k-tai.watch.impress.co.jp 2026-10-13",
+              "taxRate": 0.1
+            },
+            {
+              "confidence": "high",
+              "date": "2026-12-01",
+              "event": "(PRODUCT)RED発売",
+              "jpy": 24800,
+              "usd": 129,
+              "note": "赤いメッシュ生地と編み込み電源コード。通常版と同価格",
+              "source": "watch.impress.co.jp 2026-12-01 / apple.com/jp/newsroom 2026-11-30",
+              "taxRate": 0.1
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple HomeView": {
+      "releaseDate": "2026-11-13",
+      "detail": {
+        "id": "apple-homeview",
+        "category": "TV & Home",
+        "name": "Apple HomeView",
+        "generation": "第1世代 スマートホームディスプレイ (2026)",
+        "releaseDate": "2026-11-13",
+        "specs": {
+          "soc": "Apple A18",
+          "identifier": "HomeAccessory17,1;HomeAccessory17,2"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "storage": "標準ベースモデル",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2026-11-13",
+              "event": "発売時",
+              "jpy": 39800,
+              "usd": 249,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "note": "卓上スピーカーベースモデル / 壁掛け対応モデル",
+              "source": "AppleDB HomeAccessory17,1 / 2026-11 スマートホームラインナップ"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple TV HD (4th generation)": {
+      "releaseDate": "2015-10-30",
+      "detail": {
+        "id": "apple-tv-hd",
+        "category": "TV & Home",
+        "name": "Apple TV HD",
+        "generation": "HD / 第4世代 (2015)",
+        "releaseDate": "2015-10-30",
+        "specs": {
+          "soc": "Apple A8",
+          "identifier": "AppleTV5,3"
+        }
+      },
+      "skus": [
+        {
+          "id": "32gb-wi-fi-ethernet",
+          "storage": "32GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2015-10-30",
+              "event": "発売時",
+              "jpy": 19872,
+              "usd": 149,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "発売時名称は Apple TV (第4世代)。税別18,400円（税込19,872円）",
+              "source": "apple.com/jp/newsroom 2015-10"
+            },
+            {
+              "date": "2017-09-22",
+              "event": "Apple TV HD へ改称・価格改定",
+              "jpy": 17064,
+              "usd": 149,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別15,800円（税込17,064円）",
+              "source": "apple.com/jp 2017-09"
+            },
+            {
+              "date": "2021-05-21",
+              "event": "第2世代Siri Remote同梱改定",
+              "jpy": 17800,
+              "usd": 149,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp 2021-04"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 21800,
+              "usd": 149,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2022-10-19",
+              "event": "販売終了",
+              "jpy": 21800,
+              "usd": 149,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第3世代) 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "64gb-wi-fi-ethernet",
+          "storage": "64GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2015-10-30",
+              "event": "発売時",
+              "jpy": 26784,
+              "usd": 199,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別24,800円（税込26,784円）",
+              "source": "apple.com/jp/newsroom 2015-10"
+            },
+            {
+              "date": "2017-09-13",
+              "event": "販売終了",
+              "jpy": 26784,
+              "usd": 199,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "Apple TV 4K 発売時に32GBモデルへ一本化"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple TV 4K (1st generation)": {
+      "releaseDate": "2017-09-22",
+      "detail": {
+        "id": "apple-tv-4k-1st-generation",
+        "category": "TV & Home",
+        "name": "Apple TV 4K (第1世代)",
+        "generation": "4K 第1世代 (2017)",
+        "releaseDate": "2017-09-22",
+        "specs": {
+          "soc": "Apple A10X Fusion",
+          "identifier": "AppleTV6,2"
+        }
+      },
+      "skus": [
+        {
+          "id": "32gb-wi-fi-ethernet",
+          "storage": "32GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2017-09-22",
+              "event": "発売時",
+              "jpy": 21384,
+              "usd": 179,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別19,800円（税込21,384円）",
+              "source": "apple.com/jp/newsroom 2017-09-12"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 21780,
+              "usd": 179,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp (税別19,800円 × 1.10)"
+            },
+            {
+              "date": "2021-04-21",
+              "event": "販売終了",
+              "jpy": 21780,
+              "usd": 179,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第2世代) 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "64gb-wi-fi-ethernet",
+          "storage": "64GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2017-09-22",
+              "event": "発売時",
+              "jpy": 23544,
+              "usd": 199,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別21,800円（税込23,544円）",
+              "source": "apple.com/jp/newsroom 2017-09-12"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税10%改定",
+              "jpy": 23980,
+              "usd": 199,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp (税別21,800円 × 1.10)"
+            },
+            {
+              "date": "2021-04-21",
+              "event": "販売終了",
+              "jpy": 23980,
+              "usd": 199,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第2世代) 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple TV 4K (2nd generation)": {
+      "releaseDate": "2021-05-21",
+      "detail": {
+        "id": "apple-tv-4k-2nd-generation",
+        "category": "TV & Home",
+        "name": "Apple TV 4K (第2世代)",
+        "generation": "4K 第2世代 (2021)",
+        "releaseDate": "2021-05-21",
+        "specs": {
+          "soc": "Apple A12 Bionic",
+          "identifier": "AppleTV11,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "32gb-wi-fi-ethernet",
+          "storage": "32GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2021-05-21",
+              "event": "発売時",
+              "jpy": 21800,
+              "usd": 179,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2021-04-20"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 25800,
+              "usd": 179,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2022-10-19",
+              "event": "販売終了",
+              "jpy": 25800,
+              "usd": 179,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第3世代) 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "64gb-wi-fi-ethernet",
+          "storage": "64GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2021-05-21",
+              "event": "発売時",
+              "jpy": 23800,
+              "usd": 199,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2021-04-20"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 28800,
+              "usd": 199,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2022-10-19",
+              "event": "販売終了",
+              "jpy": 28800,
+              "usd": 199,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第3世代) 発表に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple TV 4K (3rd generation)": {
+      "releaseDate": "2022-11-04",
+      "detail": {
+        "id": "apple-tv-4k-3rd-generation",
+        "category": "TV & Home",
+        "name": "Apple TV 4K (第3世代)",
+        "generation": "4K 第3世代 (2022)",
+        "releaseDate": "2022-11-04",
+        "specs": {
+          "soc": "Apple A15 Bionic",
+          "identifier": "AppleTV14,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fiモデル",
+          "storage": "64GB",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2022-11-04",
+              "event": "発売時",
+              "jpy": 19800,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "Wi-Fiモデル（有線LAN・Thread非搭載）",
+              "source": "apple.com/jp/newsroom 2022-10-18"
+            },
+            {
+              "date": "2026-11-13",
+              "event": "販売終了",
+              "jpy": 19800,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第4世代) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "128gb-wi-fi-ethernet",
+          "label": "128GB Wi-Fi + Ethernetモデル",
+          "storage": "128GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2022-11-04",
+              "event": "発売時",
+              "jpy": 23800,
+              "usd": 149,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "ギガビットEthernet + Threadボーダールーター対応モデル",
+              "source": "apple.com/jp/newsroom 2022-10-18"
+            },
+            {
+              "date": "2026-11-13",
+              "event": "販売終了",
+              "jpy": 23800,
+              "usd": 149,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第4世代) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple TV 4K (4th generation)": {
+      "releaseDate": "2026-11-13",
+      "detail": {
+        "id": "apple-tv-4k-4th-generation",
+        "category": "TV & Home",
+        "name": "Apple TV 4K (第4世代)",
+        "generation": "4K 第4世代 (2026)",
+        "releaseDate": "2026-11-13",
+        "specs": {
+          "soc": "Apple A19",
+          "identifier": "AppleTV18,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fiモデル",
+          "storage": "64GB",
+          "connectivity": "Wi-Fi",
+          "history": [
+            {
+              "date": "2026-11-13",
+              "event": "発売時",
+              "jpy": 21800,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "note": "Wi-Fi 7・Apple Intelligence対応のWi-Fiモデル",
+              "source": "AppleDB AppleTV18,1 / 2026-11 発表"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "128gb-wi-fi-ethernet",
+          "label": "128GB Wi-Fi + Ethernetモデル",
+          "storage": "128GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2026-11-13",
+              "event": "発売時",
+              "jpy": 25800,
+              "usd": 149,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "note": "ギガビットEthernet・Thread・Wi-Fi 7・Apple Intelligence対応",
+              "source": "AppleDB AppleTV18,1 / 2026-11 発表"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    }
+  }
+}
