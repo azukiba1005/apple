@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T13:37:37.243Z",
+  "updatedAt": "2026-12-05T14:00:22.312Z",
   "sources": {
     "refurbTrackerRss": "fallback",
     "appleOfficialWeb": "live",
@@ -1554,49 +1554,6 @@
       }
     },
     {
-      "id": "refurb-ipad-pro-13-inch-m4-512gb-wi-fi-cellular-512gb-wi-fi-cellular",
-      "title": "13インチiPad Pro（M4）Wi-Fi + Cellular 512GB（標準ガラス搭載）- スペースブラック [整備済製品]",
-      "category": "iPad",
-      "productId": "ipad-pro-13-inch-m4",
-      "productName": "iPad Pro 13-inch (M4)",
-      "skuId": "512gb-wi-fi-cellular",
-      "skuLabel": "512GB Wi-Fi + Cellular",
-      "storage": "512GB",
-      "connectivity": "Wi-Fi + Cellular",
-      "refurbishedPrice": 270800,
-      "originalNewPrice": 318600,
-      "isOriginalDiscontinued": true,
-      "discountAmount": 47800,
-      "discountPercent": 15,
-      "usedLowestPrice": 134800,
-      "usedShopName": "楽天市場（イオシス・じゃんぱら・ゲオ等）最安相場",
-      "usedUrl": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiPad%2BPro%2B13%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2BM4%2B512GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F560029%2F%3Fs%3D2%26min%3D38220%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
-      "usedPlatform": "rakuten",
-      "usedIsEstimated": true,
-      "rakutenUsedPrice": 134800,
-      "rakutenUsedUrl": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiPad%2BPro%2B13%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2BM4%2B512GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F560029%2F%3Fs%3D2%26min%3D38220%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
-      "yahooUsedPrice": 135800,
-      "yahooUsedUrl": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPad%2BPro%2B13%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2BM4%2B512GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38340%26pf%3D38220%26used%3D1%26X%3D2",
-      "priceGapVsUsed": 136000,
-      "url": "https://www.apple.com/jp/shop/product/fvxu3j/a/13%E3%82%A4%E3%83%B3%E3%83%81iPad-ProM4Wi-Fi-Cellular-512GB%E6%A8%99%E6%BA%96%E3%82%AC%E3%83%A9%E3%82%B9%E6%90%AD%E8%BC%89-%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF-%E6%95%B4%E5%82%99%E6%B8%88%E8%A3%BD%E5%93%81?fnode=3b3d5ad60b551272d2b390cf6e24d20e934a1190e9034057afcec6affb904b154f1b1c517c5cd81431efeffc6d3b8cca7879fc3b22afeaa21f3ce95eeb2c6c6c02c042dd8810b1b4f9af6a6f62f8d839",
-      "isLiveStock": true,
-      "stockStatus": "Live",
-      "stockLabel": "Apple公式 在庫あり",
-      "source": "apple_official_web",
-      "publishedAt": "2026-12-05T06:05:59.903Z",
-      "specs": {
-        "soc": "M4",
-        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
-        "ram": "8GB",
-        "weight": "579g",
-        "releaseYear": 2024,
-        "releaseDate": "2024-05-15",
-        "display": "13インチ",
-        "battery": "38.99Wh",
-        "ports": "USB-C"
-      }
-    },
-    {
       "id": "refurb-macbook-air-15-inch-m5-16gb-512gb-16gb-1tb",
       "title": "15インチMacBook Air [整備済製品] 10コアCPUと10コアGPUを搭載したApple M5チップ - シルバー (16GB/1TB)",
       "category": "Mac",
@@ -1672,6 +1629,7 @@
       "publishedAt": "2026-12-05T13:13:34.267Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "579g",
         "releaseYear": 2024,
@@ -2112,49 +2070,6 @@
       }
     },
     {
-      "id": "refurb-ipad-pro-12-9-inch-6th-generation-2tb-wi-fi-2tb-wi-fi",
-      "title": "12.9インチiPad Pro Wi-Fi 2TB - スペースグレイ（第6世代）[整備済製品]",
-      "category": "iPad",
-      "productId": "ipad-pro-12-9-inch-6th-generation",
-      "productName": "iPad Pro 12.9-inch (6th generation)",
-      "skuId": "2tb-wi-fi",
-      "skuLabel": "2TB Wi-Fi",
-      "storage": "2TB",
-      "connectivity": "Wi-Fi",
-      "refurbishedPrice": 329800,
-      "originalNewPrice": 388000,
-      "isOriginalDiscontinued": true,
-      "discountAmount": 58200,
-      "discountPercent": 15,
-      "usedLowestPrice": 148800,
-      "usedShopName": "楽天市場（イオシス・じゃんぱら・ゲオ等）最安相場",
-      "usedUrl": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiPad%2BPro%2B12.9%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B%25E7%25AC%25AC6%25E4%25B8%2596%25E4%25BB%25A3%2B2TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F560029%2F%3Fs%3D2%26min%3D52320%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
-      "usedPlatform": "rakuten",
-      "usedIsEstimated": true,
-      "rakutenUsedPrice": 148800,
-      "rakutenUsedUrl": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiPad%2BPro%2B12.9%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B%25E7%25AC%25AC6%25E4%25B8%2596%25E4%25BB%25A3%2B2TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F560029%2F%3Fs%3D2%26min%3D52320%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
-      "yahooUsedPrice": 149800,
-      "yahooUsedUrl": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPad%2BPro%2B12.9%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B%25E7%25AC%25AC6%25E4%25B8%2596%25E4%25BB%25A3%2B2TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38340%26pf%3D52320%26used%3D1%26X%3D2",
-      "priceGapVsUsed": 181000,
-      "url": "https://www.apple.com/jp/shop/product/fnxy3j/a/129%E3%82%A4%E3%83%B3%E3%83%81ipad-pro-wi-fi-2tb-%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E3%82%B0%E3%83%AC%E3%82%A4-%E7%AC%AC6%E4%B8%96%E4%BB%A3-%E6%95%B4%E5%82%99%E6%B8%88%E8%A3%BD%E5%93%81?fnode=3b3d5ad60b551272d2b390cf6e24d20e934a1190e9034057afcec6affb904b154f1b1c517c5cd81431efeffc6d3b8cca7879fc3b22afeaa21f3ce95eeb2c6c6c02c042dd8810b1b4f9af6a6f62f8d839",
-      "isLiveStock": true,
-      "stockStatus": "Live",
-      "stockLabel": "Apple公式 在庫あり",
-      "source": "apple_official_web",
-      "publishedAt": "2026-12-05T06:05:59.903Z",
-      "specs": {
-        "soc": "M2",
-        "gpu": "8コア / 10コアGPU",
-        "ram": "8GB",
-        "weight": "682g",
-        "releaseYear": 2022,
-        "releaseDate": "2022-10-26",
-        "display": "12.9インチ",
-        "battery": "40.88Wh",
-        "ports": "USB-C"
-      }
-    },
-    {
       "id": "refurb-studio-display-2026-nano-texture-glass-nano-texture",
       "title": "Studio Display [整備済製品] - Nano-textureガラス - 傾きと高さを調整できるスタンド",
       "category": "アクセサリ",
@@ -2227,6 +2142,7 @@
       "publishedAt": "2026-12-05T13:13:34.267Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "682g",
         "releaseYear": 2022,
@@ -4238,7 +4154,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.243Z",
+      "publishedAt": "2026-12-05T14:00:22.311Z",
       "specs": {
         "soc": "Apple A15 Bionic",
         "gpu": "Apple 4コア / 5コアGPU",
@@ -4278,7 +4194,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.243Z",
+      "publishedAt": "2026-12-05T14:00:22.312Z",
       "specs": {
         "soc": "Apple 専用コントローラ + 触覚エンジン + ジャイロスコープ",
         "weight": "19.15g",
@@ -4317,7 +4233,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.242Z",
+      "publishedAt": "2026-12-05T14:00:22.311Z",
       "specs": {
         "soc": "H2",
         "weight": "4.3g",
@@ -4358,7 +4274,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.243Z",
+      "publishedAt": "2026-12-05T14:00:22.312Z",
       "specs": {
         "soc": "Apple A15 Bionic",
         "gpu": "Apple 4コア / 5コアGPU",
@@ -4398,7 +4314,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.242Z",
+      "publishedAt": "2026-12-05T14:00:22.311Z",
       "specs": {
         "soc": "H2",
         "weight": "4.3g",
@@ -4439,7 +4355,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.310Z",
       "specs": {
         "soc": "S8",
         "gpu": "Apple設計 内蔵GPU",
@@ -4482,7 +4398,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.242Z",
+      "publishedAt": "2026-12-05T14:00:22.310Z",
       "specs": {
         "soc": "H2",
         "weight": "5.3g",
@@ -4491,45 +4407,6 @@
         "display": "—",
         "battery": "最大6時間",
         "ports": "Lightning"
-      }
-    },
-    {
-      "id": "refurb-homepod-2nd-generation-standard-wi-fi",
-      "title": "HomePod（第2世代）- ミッドナイト [整備済製品]",
-      "category": "TV & Home",
-      "productId": "homepod-2nd-generation",
-      "productName": "HomePod (第2世代)",
-      "skuId": "standard",
-      "skuLabel": "Wi-Fi",
-      "storage": "Wi-Fi",
-      "connectivity": "Wi-Fi",
-      "refurbishedPrice": 37800,
-      "originalNewPrice": 44800,
-      "isOriginalDiscontinued": false,
-      "discountAmount": 7000,
-      "discountPercent": 15.6,
-      "usedLowestPrice": 16800,
-      "usedShopName": "Yahoo!ショッピング（じゃんぱら・イオシス・ソフマップ等）最安相場",
-      "usedUrl": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DHomePod%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D6720%26used%3D1%26X%3D2",
-      "usedPlatform": "yahoo",
-      "usedIsEstimated": true,
-      "rakutenUsedPrice": 17800,
-      "rakutenUsedUrl": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FHomePod%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2F%3Fs%3D2%26min%3D6720%26nitem%3D%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E4%25BF%25AE%25E7%2590%2586%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC",
-      "yahooUsedPrice": 16800,
-      "yahooUsedUrl": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DHomePod%2B%25E7%25AC%25AC2%25E4%25B8%2596%25E4%25BB%25A3%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26pf%3D6720%26used%3D1%26X%3D2",
-      "priceGapVsUsed": 21000,
-      "url": "https://www.apple.com/jp/shop/refurbished/homepod",
-      "isLiveStock": false,
-      "stockStatus": "Reference",
-      "stockLabel": "参考整備済相場（在庫なし）",
-      "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.243Z",
-      "specs": {
-        "soc": "Apple S7",
-        "weight": "2.3kg",
-        "releaseYear": 2023,
-        "releaseDate": "2023-02-03",
-        "ports": "着脱式編み込み電源ケーブル（メガネ型端子）"
       }
     },
     {
@@ -4562,7 +4439,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.240Z",
+      "publishedAt": "2026-12-05T14:00:22.308Z",
       "specs": {
         "soc": "A14 Bionic",
         "gpu": "Apple 4コアGPU",
@@ -4606,7 +4483,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.310Z",
       "specs": {
         "soc": "S10 SiP (64bit デュアルコア)",
         "gpu": "Apple設計 内蔵GPU",
@@ -4650,7 +4527,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.310Z",
       "specs": {
         "soc": "S9",
         "gpu": "Apple設計 内蔵GPU",
@@ -4693,7 +4570,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.310Z",
       "specs": {
         "soc": "A15 (6コアCPU / 4コアGPU / Neural Engine 16コア)",
         "gpu": "Apple 4コアGPU",
@@ -4736,7 +4613,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.240Z",
+      "publishedAt": "2026-12-05T14:00:22.308Z",
       "specs": {
         "soc": "A16",
         "gpu": "Apple 5コアGPU",
@@ -4779,7 +4656,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.239Z",
+      "publishedAt": "2026-12-05T14:00:22.308Z",
       "specs": {
         "soc": "M2 (8コアCPU / 10コアGPU / Neural Engine 16コア)",
         "gpu": "10コアGPU",
@@ -4822,7 +4699,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "A15 Bionic (6コアCPU / 5コアGPU)",
         "gpu": "Apple 5コアGPU",
@@ -4866,7 +4743,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.240Z",
+      "publishedAt": "2026-12-05T14:00:22.308Z",
       "specs": {
         "soc": "M3",
         "gpu": "8コア / 10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -4909,7 +4786,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.240Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "Apple M2 (8コアCPU / 10コアGPU)",
         "gpu": "10コアGPU",
@@ -4953,7 +4830,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.240Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "A17 Pro",
         "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -4996,7 +4873,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.310Z",
       "specs": {
         "soc": "S10 SiP (64bit デュアルコア)",
         "gpu": "Apple設計 内蔵GPU",
@@ -5040,7 +4917,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.310Z",
       "specs": {
         "soc": "S9",
         "gpu": "Apple設計 内蔵GPU",
@@ -5083,7 +4960,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "A16 Bionic (6コアCPU / 5コアGPU)",
         "gpu": "Apple 5コアGPU",
@@ -5127,7 +5004,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "A16 (6コアCPU / 5コアGPU / Neural Engine 16コア)",
         "gpu": "Apple 5コアGPU",
@@ -5170,7 +5047,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.240Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "M2",
         "gpu": "8コア / 10コアGPU",
@@ -5213,7 +5090,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.239Z",
+      "publishedAt": "2026-12-05T14:00:22.307Z",
       "specs": {
         "soc": "M4",
         "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5256,7 +5133,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.240Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "A18 (6コアCPU / 5コアGPU)",
         "gpu": "Apple 5コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5300,7 +5177,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.238Z",
+      "publishedAt": "2026-12-05T14:00:22.305Z",
       "specs": {
         "soc": "Apple M2 (8コアCPU / 8コアGPU)",
         "gpu": "8コアGPU",
@@ -5344,7 +5221,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.237Z",
+      "publishedAt": "2026-12-05T14:00:22.305Z",
       "specs": {
         "soc": "M3",
         "gpu": "8コア / 10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5387,7 +5264,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "A18 Pro",
         "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5430,7 +5307,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.241Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "A17 Pro",
         "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5473,7 +5350,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.236Z",
+      "publishedAt": "2026-12-05T14:00:22.301Z",
       "specs": {
         "soc": "M4",
         "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5516,7 +5393,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.240Z",
+      "publishedAt": "2026-12-05T14:00:22.309Z",
       "specs": {
         "soc": "M4",
         "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5559,7 +5436,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.238Z",
+      "publishedAt": "2026-12-05T14:00:22.305Z",
       "specs": {
         "soc": "M3",
         "gpu": "8コア / 10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5602,7 +5479,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.237Z",
+      "publishedAt": "2026-12-05T14:00:22.304Z",
       "specs": {
         "soc": "M4",
         "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5645,7 +5522,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.243Z",
+      "publishedAt": "2026-12-05T14:00:22.312Z",
       "specs": {
         "soc": "Apple A13 Bionic",
         "ram": "4GB",
@@ -5686,7 +5563,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.238Z",
+      "publishedAt": "2026-12-05T14:00:22.306Z",
       "specs": {
         "soc": "M4",
         "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
@@ -5729,7 +5606,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.243Z",
+      "publishedAt": "2026-12-05T14:00:22.312Z",
       "specs": {
         "soc": "Apple A13 Bionic",
         "ram": "4GB",
@@ -5770,7 +5647,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:37:37.243Z",
+      "publishedAt": "2026-12-05T14:00:22.312Z",
       "specs": {
         "soc": "Apple M2 + Apple R1",
         "gpu": "10コアGPU",
