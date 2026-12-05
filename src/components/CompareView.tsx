@@ -219,19 +219,21 @@ function computeUpgradeDiffBadges(
   }
 
   const badges: UpgradeDiffBadgeItem[] = [];
-  const fromSocRaw = String(fromP.specs.soc ?? '').normalize('NFKC');
-  const toSocRaw = String(toP.specs.soc ?? '').normalize('NFKC');
-  const fromSocShort = fromSocRaw.split(' (')[0].trim();
-  const toSocShort = toSocRaw.split(' (')[0].trim();
+  const fromSocRaw = String(fromP.specs.soc ?? fromP.specs.cpu ?? '').normalize('NFKC');
+  const toSocRaw = String(toP.specs.soc ?? toP.specs.cpu ?? '').normalize('NFKC');
+  const fromSocShort = fromSocRaw.split(/\s*[/／]/)[0].split(' (')[0].trim();
+  const toSocShort = toSocRaw.split(/\s*[/／]/)[0].split(' (')[0].trim();
+  const fromIsDiscrete = Boolean(fromP.specs.cpu && !fromP.specs.soc);
+  const toIsDiscrete = Boolean(toP.specs.cpu && !toP.specs.soc);
 
-  // 1. チップ世代の進化
+  // 1. チップ / プロセッサ世代の進化
   if (fromSocShort && toSocShort && fromSocShort !== toSocShort) {
-    const aFrom = fromSocShort.match(/\bA(\d+)\b/i);
-    const aTo = toSocShort.match(/\bA(\d+)\b/i);
-    const mFrom = fromSocShort.match(/\bM(\d+)\b/i);
-    const mTo = toSocShort.match(/\bM(\d+)\b/i);
-    const sFrom = fromSocShort.match(/\bS(\d+)\b/i);
-    const sTo = toSocShort.match(/\bS(\d+)\b/i);
+    const aFrom = !fromIsDiscrete ? fromSocShort.match(/\bA(\d+)\b/i) : null;
+    const aTo = !toIsDiscrete ? toSocShort.match(/\bA(\d+)\b/i) : null;
+    const mFrom = !fromIsDiscrete ? fromSocShort.match(/\bM(\d+)\b/) : null;
+    const mTo = !toIsDiscrete ? toSocShort.match(/\bM(\d+)\b/) : null;
+    const sFrom = !fromIsDiscrete ? fromSocShort.match(/\bS(\d+)\b/i) : null;
+    const sTo = !toIsDiscrete ? toSocShort.match(/\bS(\d+)\b/i) : null;
 
     if (aFrom && aTo) {
       const diff = parseInt(aTo[1], 10) - parseInt(aFrom[1], 10);
@@ -272,10 +274,16 @@ function computeUpgradeDiffBadges(
           tone: 'sky',
         });
       }
-    } else if (/Intel|Core/i.test(fromSocShort) && /\bM\d/i.test(toSocShort)) {
+    } else if (fromIsDiscrete && !toIsDiscrete) {
       badges.push({
         key: 'soc',
-        label: `Intel → ${toSocShort}（Apple Silicon化）`,
+        label: `${fromSocShort} → ${toSocShort}（Apple Silicon化）`,
+        tone: 'sky',
+      });
+    } else if (fromIsDiscrete && toIsDiscrete) {
+      badges.push({
+        key: 'cpu',
+        label: `CPU: ${fromSocShort} → ${toSocShort}`,
         tone: 'sky',
       });
     } else {
@@ -2156,6 +2164,17 @@ export const CompareView = React.memo(function CompareView({
                             <CatIcon cat={c.p.category} className="h-4 w-4 shrink-0 text-[#86868b]" />
                             <span className="truncate text-lg font-semibold tracking-tight text-[#1d1d1f]">{c.p.name}</span>
                           </div>
+                          {c.p.category !== 'アクセサリ' && (c.p.specs.soc || c.p.specs.cpu) && (
+                            <span
+                              className="mt-0.5 truncate pl-6 text-xs text-[#6e6e73]"
+                              title={String(c.p.specs.soc ?? c.p.specs.cpu ?? '')}
+                            >
+                              <span className="text-[#86868b]">{c.p.specs.soc ? 'SoC:' : 'CPU:'}</span>{' '}
+                              {c.p.specs.soc
+                                ? String(c.p.specs.soc).split(' (')[0]
+                                : String(c.p.specs.cpu).split(/\s*[/／]/)[0]}
+                            </span>
+                          )}
                           {isDisc && (
                             <span
                               className="mt-0.5 pl-6 text-xs text-[#6e6e73]"
@@ -2339,6 +2358,17 @@ export const CompareView = React.memo(function CompareView({
                         </select>
                         <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#86868b]" />
                       </div>
+                      {c.p.category !== 'アクセサリ' && (c.p.specs.soc || c.p.specs.cpu) && (
+                        <div
+                          className="truncate text-center text-[11px] text-[#6e6e73]"
+                          title={String(c.p.specs.soc ?? c.p.specs.cpu ?? '')}
+                        >
+                          <span className="text-[#86868b]">{c.p.specs.soc ? 'SoC:' : 'CPU:'}</span>{' '}
+                          {c.p.specs.soc
+                            ? String(c.p.specs.soc).split(' (')[0]
+                            : String(c.p.specs.cpu).split(/\s*[/／]/)[0].split(' (')[0]}
+                        </div>
+                      )}
 
                       {hasCustomVariantUI ? (
                         <div className="flex justify-center">

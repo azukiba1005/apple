@@ -94,7 +94,7 @@ export function isEligibleForRefurbishedCatalog(product, sku = null, options = {
 
   const pName = String(product.name ?? '').normalize('NFKC');
   const pId = String(product.id ?? '').toLowerCase();
-  const pSoc = String(product.specs?.soc ?? '').normalize('NFKC');
+  const pSoc = String(product.specs?.soc ?? product.specs?.cpu ?? '').normalize('NFKC');
   const combinedText = `${pName} ${pId} ${pSoc}`;
   const relStr = String(product.releaseDate ?? '').trim();
 
@@ -746,7 +746,7 @@ export function matchProductStepA(rawTitle, products, categoryHint = '', explici
     let score = 0;
     const pName = String(p.name ?? '').normalize('NFKC');
     const pId = String(p.id ?? '').toLowerCase();
-    const pSoc = String(p.specs?.soc ?? '').normalize('NFKC');
+    const pSoc = String(p.specs?.soc ?? p.specs?.cpu ?? '').normalize('NFKC');
     const pYear = parseInt(String(p.releaseDate ?? '').slice(0, 4), 10) || 0;
 
     // --- カテゴリ別のモデルファミリー厳密判定 ---
@@ -1294,6 +1294,8 @@ export function enrichRefurbishedItemStepC(rawItem, product, sku) {
     publishedAt: rawItem.publishedAt || new Date().toISOString(),
     specs: {
       soc: product.specs?.soc || undefined,
+      cpu: product.specs?.cpu || undefined,
+      gpu: product.specs?.gpu || undefined,
       ram,
       weight: sku.weight || product.specs?.weight || undefined,
       releaseYear,

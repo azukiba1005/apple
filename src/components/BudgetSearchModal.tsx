@@ -615,7 +615,7 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
                   </div>
                 </div>
                 <p className="mt-3 text-xs sm:text-sm leading-relaxed text-zinc-600">
-                  搭載チップ「{topUsed1.score.socLabel}」{topUsed1.score.ramGb ? `・RAM ${topUsed1.score.ramGb}GB` : ''}
+                  {topUsed1.p.specs.soc ? '搭載チップ' : 'プロセッサ'}「{topUsed1.score.socLabel}」{topUsed1.score.ramGb ? `・RAM ${topUsed1.score.ramGb}GB` : ''}
                   ・{topUsed1.score.releaseYear}年発売（想定サポート残約
                   {topUsed1.score.remainingSupportYears}年）。
                 </p>

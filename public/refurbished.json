@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T13:04:32.764Z",
+  "updatedAt": "2026-12-05T13:37:37.243Z",
   "sources": {
     "refurbTrackerRss": "fallback",
     "appleOfficialWeb": "live",
@@ -81,6 +81,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S10",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "2GB",
         "weight": "26.4g",
         "releaseYear": 2025,
@@ -123,6 +124,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S10",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "2GB",
         "weight": "33.0g",
         "releaseYear": 2025,
@@ -165,6 +167,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S10",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "2GB",
         "weight": "33.1g",
         "releaseYear": 2025,
@@ -207,6 +210,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S10",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "2GB",
         "weight": "29.3g",
         "releaseYear": 2025,
@@ -249,6 +253,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S10",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "2GB",
         "weight": "35.3g",
         "releaseYear": 2025,
@@ -291,6 +296,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S9",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "1GB",
         "weight": "61.4g",
         "releaseYear": 2023,
@@ -333,6 +339,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S10",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "2GB",
         "weight": "34.4g",
         "releaseYear": 2025,
@@ -375,6 +382,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S10",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "2GB",
         "weight": "41.7g",
         "releaseYear": 2025,
@@ -417,6 +425,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "A18 Pro",
+        "gpu": "Apple 5コア / 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "1,180g",
         "releaseYear": 2026,
@@ -459,6 +468,7 @@
       "publishedAt": "2026-12-05T06:05:59.989Z",
       "specs": {
         "soc": "S10",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "2GB",
         "weight": "61.4g",
         "releaseYear": 2025,
@@ -501,6 +511,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -543,6 +554,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -585,6 +597,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -627,6 +640,7 @@
       "publishedAt": "2026-12-05T06:05:59.893Z",
       "specs": {
         "soc": "A17 Pro",
+        "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "221g",
         "releaseYear": 2023,
@@ -669,6 +683,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -711,6 +726,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -753,6 +769,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "682g",
         "releaseYear": 2022,
@@ -795,6 +812,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "670g",
         "releaseYear": 2024,
@@ -837,6 +855,7 @@
       "publishedAt": "2026-12-05T06:05:59.893Z",
       "specs": {
         "soc": "A17 Pro",
+        "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "221g",
         "releaseYear": 2023,
@@ -879,6 +898,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "682g",
         "releaseYear": 2022,
@@ -921,6 +941,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "444g",
         "releaseYear": 2024,
@@ -963,6 +984,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -1005,6 +1027,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "682g",
         "releaseYear": 2022,
@@ -1047,6 +1070,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "579g",
         "releaseYear": 2024,
@@ -1089,6 +1113,7 @@
       "publishedAt": "2026-12-05T06:05:59.893Z",
       "specs": {
         "soc": "A17 Pro",
+        "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "221g",
         "releaseYear": 2023,
@@ -1131,6 +1156,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "682g",
         "releaseYear": 2022,
@@ -1173,6 +1199,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "444g",
         "releaseYear": 2024,
@@ -1215,6 +1242,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -1257,6 +1285,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -1299,6 +1328,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Pro",
+        "gpu": "16コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "730g",
         "releaseYear": 2024,
@@ -1341,6 +1371,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "579g",
         "releaseYear": 2024,
@@ -1383,6 +1414,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -1425,6 +1457,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "1,510g",
         "releaseYear": 2025,
@@ -1467,6 +1500,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -1509,6 +1543,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -1551,6 +1586,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "579g",
         "releaseYear": 2024,
@@ -1593,6 +1629,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "1,510g",
         "releaseYear": 2026,
@@ -1635,6 +1672,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "1,550g",
         "releaseYear": 2025,
@@ -1677,6 +1715,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -1719,6 +1758,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "682g",
         "releaseYear": 2022,
@@ -1761,6 +1801,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "444g",
         "releaseYear": 2024,
@@ -1803,6 +1844,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -1845,6 +1887,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -1887,6 +1930,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "579g",
         "releaseYear": 2024,
@@ -1929,6 +1973,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "466g",
         "releaseYear": 2022,
@@ -1971,6 +2016,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -2013,6 +2059,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "579g",
         "releaseYear": 2024,
@@ -2055,6 +2102,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "682g",
         "releaseYear": 2022,
@@ -2137,6 +2185,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "444g",
         "releaseYear": 2024,
@@ -2179,6 +2228,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -2221,6 +2271,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "682g",
         "releaseYear": 2022,
@@ -2263,6 +2314,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "579g",
         "releaseYear": 2024,
@@ -2305,6 +2357,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "32GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -2347,6 +2400,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Pro",
+        "gpu": "20コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "2,140g",
         "releaseYear": 2024,
@@ -2389,6 +2443,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -2431,6 +2486,7 @@
       "publishedAt": "2026-12-05T06:05:59.903Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "579g",
         "releaseYear": 2024,
@@ -2473,6 +2529,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -2515,6 +2572,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Pro",
+        "gpu": "16コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "1,600g",
         "releaseYear": 2026,
@@ -2557,6 +2615,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "32GB",
         "weight": "4,430g",
         "releaseYear": 2024,
@@ -2599,6 +2658,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Pro",
+        "gpu": "20コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "2,140g",
         "releaseYear": 2026,
@@ -2681,6 +2741,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Pro",
+        "gpu": "20コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,140g",
         "releaseYear": 2024,
@@ -2723,6 +2784,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M3 Max",
+        "gpu": "30コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "36GB",
         "weight": "2,140g",
         "releaseYear": 2023,
@@ -2765,6 +2827,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "36GB",
         "weight": "1,620g",
         "releaseYear": 2024,
@@ -2847,6 +2910,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Pro",
+        "gpu": "20コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,140g",
         "releaseYear": 2026,
@@ -2889,6 +2953,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コア / 40コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "36GB",
         "weight": "2,150g",
         "releaseYear": 2024,
@@ -2931,6 +2996,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "32GB",
         "weight": "1,550g",
         "releaseYear": 2025,
@@ -2973,6 +3039,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Pro",
+        "gpu": "16コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "24GB",
         "weight": "1,600g",
         "releaseYear": 2026,
@@ -3015,6 +3082,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "36GB",
         "weight": "1,620g",
         "releaseYear": 2026,
@@ -3057,6 +3125,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コア / 40コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,150g",
         "releaseYear": 2024,
@@ -3099,6 +3168,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "36GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -3141,6 +3211,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Pro",
+        "gpu": "20コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "64GB",
         "weight": "2,140g",
         "releaseYear": 2026,
@@ -3183,6 +3254,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Pro",
+        "gpu": "16コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "1,600g",
         "releaseYear": 2026,
@@ -3225,6 +3297,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Pro",
+        "gpu": "16コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "1,600g",
         "releaseYear": 2024,
@@ -3267,6 +3340,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -3309,6 +3383,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Pro",
+        "gpu": "20コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,140g",
         "releaseYear": 2024,
@@ -3351,6 +3426,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コア / 40コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "36GB",
         "weight": "2,150g",
         "releaseYear": 2024,
@@ -3393,6 +3469,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Pro",
+        "gpu": "20コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,140g",
         "releaseYear": 2026,
@@ -3435,6 +3512,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Pro",
+        "gpu": "20コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "64GB",
         "weight": "2,140g",
         "releaseYear": 2026,
@@ -3477,6 +3555,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -3519,6 +3598,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "64GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -3561,6 +3641,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "128GB",
         "weight": "1,620g",
         "releaseYear": 2026,
@@ -3603,6 +3684,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コア / 40コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "128GB",
         "weight": "2,150g",
         "releaseYear": 2024,
@@ -3645,6 +3727,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "128GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -3687,6 +3770,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "36GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -3729,6 +3813,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "128GB",
         "weight": "1,620g",
         "releaseYear": 2024,
@@ -3771,6 +3856,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コア / 40コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,150g",
         "releaseYear": 2024,
@@ -3813,6 +3899,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "48GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -3855,6 +3942,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コア / 40コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "128GB",
         "weight": "2,150g",
         "releaseYear": 2024,
@@ -3897,6 +3985,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "128GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -3939,6 +4028,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M4 Max",
+        "gpu": "32コア / 40コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "64GB",
         "weight": "2,150g",
         "releaseYear": 2024,
@@ -3981,6 +4071,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "64GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -4023,6 +4114,7 @@
       "publishedAt": "2026-12-05T06:05:59.986Z",
       "specs": {
         "soc": "M5 Max",
+        "gpu": "32コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "128GB",
         "weight": "2,150g",
         "releaseYear": 2026,
@@ -4062,9 +4154,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.764Z",
+      "publishedAt": "2026-12-05T13:37:37.243Z",
       "specs": {
         "soc": "Apple A15 Bionic",
+        "gpu": "Apple 4コア / 5コアGPU",
         "weight": "Wi-Fi: 208g / Wi-Fi + Ethernet: 214g",
         "releaseYear": 2022,
         "releaseDate": "2022-11-04",
@@ -4101,7 +4194,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.764Z",
+      "publishedAt": "2026-12-05T13:37:37.243Z",
       "specs": {
         "soc": "Apple 専用コントローラ + 触覚エンジン + ジャイロスコープ",
         "weight": "19.15g",
@@ -4140,7 +4233,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.763Z",
+      "publishedAt": "2026-12-05T13:37:37.242Z",
       "specs": {
         "soc": "H2",
         "weight": "4.3g",
@@ -4181,9 +4274,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.764Z",
+      "publishedAt": "2026-12-05T13:37:37.243Z",
       "specs": {
         "soc": "Apple A15 Bionic",
+        "gpu": "Apple 4コア / 5コアGPU",
         "weight": "Wi-Fi: 208g / Wi-Fi + Ethernet: 214g",
         "releaseYear": 2022,
         "releaseDate": "2022-11-04",
@@ -4220,7 +4314,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.763Z",
+      "publishedAt": "2026-12-05T13:37:37.242Z",
       "specs": {
         "soc": "H2",
         "weight": "4.3g",
@@ -4261,9 +4355,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "S8",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "1GB",
         "weight": "26.4g",
         "releaseYear": 2022,
@@ -4303,7 +4398,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.763Z",
+      "publishedAt": "2026-12-05T13:37:37.242Z",
       "specs": {
         "soc": "H2",
         "weight": "5.3g",
@@ -4344,7 +4439,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.764Z",
+      "publishedAt": "2026-12-05T13:37:37.243Z",
       "specs": {
         "soc": "Apple S7",
         "weight": "2.3kg",
@@ -4383,9 +4478,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.240Z",
       "specs": {
         "soc": "A14 Bionic",
+        "gpu": "Apple 4コアGPU",
         "ram": "4GB",
         "weight": "477g (Wi-Fi) / 481g (Cellular)",
         "releaseYear": 2022,
@@ -4426,9 +4522,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "S10 SiP (64bit デュアルコア)",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "非公開",
         "weight": "30.0g",
         "releaseYear": 2024,
@@ -4469,9 +4566,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "S9",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "1GB",
         "weight": "31.9g",
         "releaseYear": 2023,
@@ -4511,9 +4609,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "A15 (6コアCPU / 4コアGPU / Neural Engine 16コア)",
+        "gpu": "Apple 4コアGPU",
         "ram": "4GB",
         "weight": "144g",
         "releaseYear": 2022,
@@ -4553,9 +4652,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.240Z",
       "specs": {
         "soc": "A16",
+        "gpu": "Apple 5コアGPU",
         "ram": "6GB",
         "weight": "477g",
         "releaseYear": 2025,
@@ -4595,9 +4695,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.760Z",
+      "publishedAt": "2026-12-05T13:37:37.239Z",
       "specs": {
         "soc": "M2 (8コアCPU / 10コアGPU / Neural Engine 16コア)",
+        "gpu": "10コアGPU",
         "ram": "8GB",
         "weight": "1,180g",
         "releaseYear": 2023,
@@ -4637,9 +4738,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "A15 Bionic (6コアCPU / 5コアGPU)",
+        "gpu": "Apple 5コアGPU",
         "ram": "6GB",
         "weight": "172g",
         "releaseYear": 2022,
@@ -4680,9 +4782,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.240Z",
       "specs": {
         "soc": "M3",
+        "gpu": "8コア / 10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "460g",
         "releaseYear": 2025,
@@ -4722,9 +4825,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.240Z",
       "specs": {
         "soc": "Apple M2 (8コアCPU / 10コアGPU)",
+        "gpu": "10コアGPU",
         "ram": "8GB",
         "weight": "462g (Wi-Fi) / 462g (Cellular)",
         "releaseYear": 2024,
@@ -4765,9 +4869,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.240Z",
       "specs": {
         "soc": "A17 Pro",
+        "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "293g",
         "releaseYear": 2024,
@@ -4807,9 +4912,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "S10 SiP (64bit デュアルコア)",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "非公開",
         "weight": "34.4g",
         "releaseYear": 2024,
@@ -4850,9 +4956,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "S9",
+        "gpu": "Apple設計 内蔵GPU",
         "ram": "1GB",
         "weight": "42.3g",
         "releaseYear": 2023,
@@ -4892,9 +4999,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "A16 Bionic (6コアCPU / 5コアGPU)",
+        "gpu": "Apple 5コアGPU",
         "ram": "6GB",
         "weight": "171g",
         "releaseYear": 2023,
@@ -4935,9 +5043,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "A16 (6コアCPU / 5コアGPU / Neural Engine 16コア)",
+        "gpu": "Apple 5コアGPU",
         "ram": "6GB",
         "weight": "201g",
         "releaseYear": 2023,
@@ -4977,9 +5086,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.240Z",
       "specs": {
         "soc": "M2",
+        "gpu": "8コア / 10コアGPU",
         "ram": "8GB",
         "weight": "617g",
         "releaseYear": 2024,
@@ -5019,9 +5129,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.760Z",
+      "publishedAt": "2026-12-05T13:37:37.239Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "670g",
         "releaseYear": 2024,
@@ -5061,9 +5172,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.240Z",
       "specs": {
         "soc": "A18 (6コアCPU / 5コアGPU)",
+        "gpu": "Apple 5コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "170g",
         "releaseYear": 2024,
@@ -5104,9 +5216,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.759Z",
+      "publishedAt": "2026-12-05T13:37:37.238Z",
       "specs": {
         "soc": "Apple M2 (8コアCPU / 8コアGPU)",
+        "gpu": "8コアGPU",
         "ram": "8GB",
         "weight": "1.24kg",
         "releaseYear": 2022,
@@ -5147,9 +5260,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.758Z",
+      "publishedAt": "2026-12-05T13:37:37.237Z",
       "specs": {
         "soc": "M3",
+        "gpu": "8コア / 10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "1,240g",
         "releaseYear": 2024,
@@ -5189,9 +5303,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "A18 Pro",
+        "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "199g",
         "releaseYear": 2024,
@@ -5231,9 +5346,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.762Z",
+      "publishedAt": "2026-12-05T13:37:37.241Z",
       "specs": {
         "soc": "A17 Pro",
+        "gpu": "Apple 6コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "187g",
         "releaseYear": 2023,
@@ -5273,9 +5389,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.756Z",
+      "publishedAt": "2026-12-05T13:37:37.236Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "1,240g",
         "releaseYear": 2025,
@@ -5315,9 +5432,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.761Z",
+      "publishedAt": "2026-12-05T13:37:37.240Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "8GB",
         "weight": "444g",
         "releaseYear": 2024,
@@ -5357,9 +5475,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.758Z",
+      "publishedAt": "2026-12-05T13:37:37.238Z",
       "specs": {
         "soc": "M3",
+        "gpu": "8コア / 10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "1,240g",
         "releaseYear": 2024,
@@ -5399,9 +5518,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.757Z",
+      "publishedAt": "2026-12-05T13:37:37.237Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "1,240g",
         "releaseYear": 2025,
@@ -5441,7 +5561,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.764Z",
+      "publishedAt": "2026-12-05T13:37:37.243Z",
       "specs": {
         "soc": "Apple A13 Bionic",
         "ram": "4GB",
@@ -5482,9 +5602,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.759Z",
+      "publishedAt": "2026-12-05T13:37:37.238Z",
       "specs": {
         "soc": "M4",
+        "gpu": "10コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
         "ram": "16GB",
         "weight": "1,550g",
         "releaseYear": 2024,
@@ -5524,7 +5645,7 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.764Z",
+      "publishedAt": "2026-12-05T13:37:37.243Z",
       "specs": {
         "soc": "Apple A13 Bionic",
         "ram": "4GB",
@@ -5565,9 +5686,10 @@
       "stockStatus": "Reference",
       "stockLabel": "参考整備済相場（在庫なし）",
       "source": "catalog_reference",
-      "publishedAt": "2026-12-05T13:04:32.764Z",
+      "publishedAt": "2026-12-05T13:37:37.243Z",
       "specs": {
         "soc": "Apple M2 + Apple R1",
+        "gpu": "10コアGPU",
         "ram": "16GB",
         "weight": "600〜650g（ライトシーリング・バンド構成による / 外付けバッテリー 353g別）",
         "releaseYear": 2024,

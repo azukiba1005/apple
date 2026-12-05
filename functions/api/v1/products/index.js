@@ -53,6 +53,8 @@ export async function onRequestGet(context) {
         p.generation,
         p.releaseDate,
         p.specs?.soc,
+        p.specs?.cpu,
+        p.specs?.gpu,
         p.specs?.material,
         p.specs?.frontGlass,
         p.specs?.identifier,

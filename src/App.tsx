@@ -106,7 +106,7 @@ export interface Sku {
 }
 
 export interface Specs {
-  soc?: string; ram?: string; display?: string; battery?: string; weight?: string;
+  soc?: string; cpu?: string; gpu?: string; ram?: string; display?: string; battery?: string; weight?: string;
   connectivity?: string[]; bands?: string; camera?: string; ports?: string; os?: string;
   [extra: string]: string | string[] | undefined;
 }
@@ -1255,9 +1255,10 @@ const SPEC_GROUPS: SpecGroupDef[] = [
     title: 'チップ・AI・OS',
     rows: [
       { key: 'soc', label: 'SoC（チップ名・構成）' },
+      { key: 'cpu', label: 'CPU（プロセッサ・型番）' },
+      { key: 'gpu', label: 'GPU（グラフィックス）', fallback: ['gpuCores'] },
       { key: 'process', label: '製造プロセス' },
       { key: 'cpuCores', label: 'CPUコア数' },
-      { key: 'gpuCores', label: 'GPUコア数' },
       { key: 'neuralEngine', label: 'Neural Engine' },
       { key: 'ram', label: 'メモリ（RAM）' },
       { key: 'ramBandwidth', label: 'メモリ帯域幅' },
@@ -1420,7 +1421,9 @@ function applyAppleDb(products: Product[], raw: unknown): { products: Product[];
     const set = (k: string, v: string | string[] | undefined) => { if (v && JSON.stringify(s[k]) !== JSON.stringify(v)) { s[k] = v; changed.push(k); } };
 
     const socBase = typeof s.soc === 'string' && dev.soc && s.soc.includes(dev.soc) ? s.soc.split(' (')[0] : dev.soc;
-    if (socBase && cores.CPU_Core_Count) set('soc', `${socBase} (${cores.CPU_Core_Count}コアCPU${cores.GPU_Core_Count ? ` / ${cores.GPU_Core_Count}コアGPU` : ''}${cores.Neural_Engine_Core_Count ? ` / Neural Engine ${cores.Neural_Engine_Core_Count}コア` : ''}${soc.Manufacturing_Process ? `, ${soc.Manufacturing_Process}` : ''})`);
+    if (socBase && !/Intel|Pentium|PowerPC/i.test(socBase) && cores.CPU_Core_Count) {
+      set('soc', `${socBase} (${cores.CPU_Core_Count}コアCPU${cores.GPU_Core_Count ? ` / ${cores.GPU_Core_Count}コアGPU` : ''}${cores.Neural_Engine_Core_Count ? ` / Neural Engine ${cores.Neural_Engine_Core_Count}コア` : ''}${soc.Manufacturing_Process ? `, ${soc.Manufacturing_Process}` : ''})`);
+    }
     if (mem.RAM) set('ram', String(mem.RAM).split(' ')[0]);
     if (pow.Battery_Capacity) set('battery', `${pow.Battery_Capacity}${pow.Battery_Life ? ` (${dev.type === 'iPhone' ? 'ビデオ再生 ' : ''}最大${parseInt(pow.Battery_Life)}時間)` : ''}`);
     if (con.Ports) set('ports', String(con.Ports).replace(/^1x /, ''));
@@ -1490,24 +1493,53 @@ export function normalizeSpecForCompare(raw: unknown): string {
   return compact;
 }
 
+/**
+ * Intel / PowerPC 等のディスクリートCPU機と Apple Silicon 機を横並び比較する際、
+ * Apple Silicon 側の「CPU（プロセッサ・型番）」行に表示する統合CPU構成文字列を生成する。
+ */
+function formatIntegratedSoCCpuText(p: { specs: Specs }): string | undefined {
+  if (!p.specs.soc) return undefined;
+  const coresRaw = typeof p.specs.cpuCores === 'string' ? p.specs.cpuCores.trim() : '';
+  if (coresRaw && coresRaw !== '—') {
+    const withCpuWord = coresRaw
+      .replace(/(\d+コア)(?!CPU)/g, '$1CPU')
+      .replace(/^(シングルコア|デュアルコア)(?!CPU)/, '$1CPU');
+    return `${withCpuWord} ※SoC統合`;
+  }
+  const chipShort = String(p.specs.soc).split(' (')[0].trim();
+  return chipShort ? `${chipShort} 内蔵CPU ※SoC統合` : undefined;
+}
+
 function resolveColDynamicSpecRaw(
   c: { p: Product; sku: Sku },
   row: SpecRowDef,
+  hasDiscreteCpuInCompare = false,
 ): string | string[] | undefined {
   if (row.key === 'material' && c.sku.caseMaterial) return c.sku.caseMaterial;
   if (row.key === 'frontGlass' && c.sku.frontGlass) return c.sku.frontGlass;
   if (row.key === 'weight' && c.sku.weight) return c.sku.weight;
+  if (row.key === 'cpu') {
+    if (!hasDiscreteCpuInCompare) return undefined;
+    if (c.p.specs.cpu && String(c.p.specs.cpu).trim() !== '' && String(c.p.specs.cpu).trim() !== '—') {
+      return c.p.specs.cpu;
+    }
+    return formatIntegratedSoCCpuText(c.p);
+  }
+  if (row.key === 'cpuCores' && hasDiscreteCpuInCompare) {
+    return undefined;
+  }
   return resolveSpecRaw(c.p, row);
 }
 
 function getColSpecDisplayValue(
   c: { p: Product; sku: Sku },
   row: SpecRowDef,
+  hasDiscreteCpuInCompare = false,
 ): string {
   if (row.key === '__conn') {
     return c.sku.connectivity === '-' ? '共通 (本体仕様参照)' : c.sku.connectivity;
   }
-  return specText(resolveColDynamicSpecRaw(c, row));
+  return specText(resolveColDynamicSpecRaw(c, row, hasDiscreteCpuInCompare));
 }
 
 export interface EvaluatedSpecRow {
@@ -1522,13 +1554,17 @@ function evaluateSpecRows(
   cols: { p: Product; sku: Sku }[],
   rows: SpecRowDef[],
 ): EvaluatedSpecRow[] {
+  const hasDiscreteCpuInCompare = cols.some((c) => {
+    const v = c.p.specs.cpu;
+    return v != null && String(v).trim() !== '' && String(v).trim() !== '—';
+  });
   return rows.map((row) => {
-    const values = cols.map((c) => getColSpecDisplayValue(c, row));
+    const values = cols.map((c) => getColSpecDisplayValue(c, row, hasDiscreteCpuInCompare));
     const normValues = cols.map((c) => {
       if (row.key === '__conn') {
         return c.sku.connectivity === '-' ? '' : normalizeSpecForCompare(c.sku.connectivity);
       }
-      return normalizeSpecForCompare(resolveColDynamicSpecRaw(c, row));
+      return normalizeSpecForCompare(resolveColDynamicSpecRaw(c, row, hasDiscreteCpuInCompare));
     });
     const allEmpty = normValues.every((v) => v === '');
     const uniqueCount = new Set(normValues).size;
@@ -1641,7 +1677,9 @@ function buildCompareTable(
     const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
     return evaluateCurrentFxFairness(curPt).summaryText;
   })]);
-  SPEC_ROWS.forEach((r) => rows.push([r.label, ...cols.map((c) => specText(resolveSpecRaw(c.p, r)))]));
+  evaluateSpecRows(cols, SPEC_ROWS)
+    .filter((ev) => !ev.allEmpty)
+    .forEach((ev) => rows.push([ev.row.label, ...ev.values]));
   const modeLabel = mode === 'bulk' ? `一括${mnp ? '(MNP/新規割引後)' : ''}` : `2年返却 実質${mnp ? '(MNP/新規割引後)' : ''}`;
   CARRIER_ORDER.forEach((id) =>
     rows.push([
@@ -2060,9 +2098,11 @@ function buildCompareExcelSheets(products: Product[], sel: Sel[], mode: Mode, mn
   })]);
 
   compareRows.push(secRow('スペック'));
-  SPEC_ROWS.forEach((r) => {
-    compareRows.push([r.label, ...cols.map((c) => specText(resolveSpecRaw(c.p, r)))]);
-  });
+  evaluateSpecRows(cols, SPEC_ROWS)
+    .filter((ev) => !ev.allEmpty)
+    .forEach((ev) => {
+      compareRows.push([ev.row.label, ...ev.values]);
+    });
 
   const carrierRows: XlsCell[][] = [[
     '機種', 'カテゴリ', 'SKU', 'キャリア', '発売時一括(円)', '現在一括(円)', 'MNP/新規割引後(円)',
@@ -2513,24 +2553,28 @@ export interface PerformanceScoreBreakdown {
 
 function computePerformanceScore(p: Product, sku: Sku): PerformanceScoreBreakdown {
   const socRaw = String(p.specs.soc ?? '').normalize('NFKC');
+  const cpuRaw = String(p.specs.cpu ?? '').normalize('NFKC');
   const nameRaw = String(p.name ?? '').normalize('NFKC');
-  const combined = `${socRaw} ${nameRaw}`;
+  const combined = `${socRaw} ${cpuRaw} ${nameRaw}`;
 
   let socScore = 40;
-  // Mシリーズ判定
-  if (/\bM5\s*(Ultra|Max)\b/i.test(combined)) socScore = 104;
-  else if (/\bM5\s*Pro\b/i.test(combined)) socScore = 99;
-  else if (/\bM5\b/i.test(combined)) socScore = 94;
-  else if (/\bM4\s*(Ultra|Max)\b/i.test(combined)) socScore = 100;
-  else if (/\bM4\s*Pro\b/i.test(combined)) socScore = 95;
-  else if (/\bM4\b/i.test(combined)) socScore = 90;
-  else if (/\bM3\s*(Ultra|Max|Pro)\b/i.test(combined)) socScore = 88;
-  else if (/\bM3\b/i.test(combined)) socScore = 82;
-  else if (/\bM2\s*(Ultra|Max|Pro)\b/i.test(combined)) socScore = 79;
-  else if (/\bM2\b/i.test(combined)) socScore = 75;
-  else if (/\bM1\s*(Ultra|Max|Pro)\b/i.test(combined)) socScore = 72;
-  else if (/\bM1\b/i.test(combined)) socScore = 68;
+  // Mシリーズ判定（Core m3/m5/m7 との誤判定を防ぐため Apple Silicon 系または大文字 M を優先）
+  if (!cpuRaw && /\bM6\b/.test(combined)) socScore = 102;
+  else if (!cpuRaw && /\bM5\s*(Ultra|Max)\b/i.test(combined)) socScore = 104;
+  else if (!cpuRaw && /\bM5\s*Pro\b/i.test(combined)) socScore = 99;
+  else if (!cpuRaw && /\bM5\b/.test(combined)) socScore = 94;
+  else if (!cpuRaw && /\bM4\s*(Ultra|Max)\b/i.test(combined)) socScore = 100;
+  else if (!cpuRaw && /\bM4\s*Pro\b/i.test(combined)) socScore = 95;
+  else if (!cpuRaw && /\bM4\b/.test(combined)) socScore = 90;
+  else if (!cpuRaw && /\bM3\s*(Ultra|Max|Pro)\b/i.test(combined)) socScore = 88;
+  else if (!cpuRaw && /\bM3\b/.test(combined)) socScore = 82;
+  else if (!cpuRaw && /\bM2\s*(Ultra|Max|Pro)\b/i.test(combined)) socScore = 79;
+  else if (!cpuRaw && /\bM2\b/.test(combined)) socScore = 75;
+  else if (!cpuRaw && /\bM1\s*(Ultra|Max|Pro)\b/i.test(combined)) socScore = 72;
+  else if (!cpuRaw && /\bM1\b/.test(combined)) socScore = 68;
   // Aシリーズ判定
+  else if (/\bA20\s*Pro\b/i.test(combined)) socScore = 98;
+  else if (/\bA20\b/i.test(combined)) socScore = 93;
   else if (/\bA19\s*Pro\b/i.test(combined)) socScore = 94;
   else if (/\bA19\b/i.test(combined)) socScore = 89;
   else if (/\bA18\s*Pro\b/i.test(combined)) socScore = 90;
@@ -2548,6 +2592,16 @@ function computePerformanceScore(p: Product, sku: Sku): PerformanceScoreBreakdow
   else if (/\bS(5|4|3)\b/i.test(combined)) socScore = 48;
   else if (/\bH2\b/i.test(combined)) socScore = 78;
   else if (/\bH1\b/i.test(combined)) socScore = 62;
+  // Intel / PowerPC プロセッサ判定
+  else if (/\bXeon\s*W-3/i.test(cpuRaw)) socScore = 52;
+  else if (/\bXeon\b/i.test(cpuRaw)) socScore = 45;
+  else if (/\bCore\s*i9\b/i.test(cpuRaw)) socScore = 46;
+  else if (/\bCore\s*i7\b/i.test(cpuRaw)) socScore = 38;
+  else if (/\bCore\s*i5\b/i.test(cpuRaw)) socScore = 34;
+  else if (/\bCore\s*i3\b/i.test(cpuRaw)) socScore = 28;
+  else if (/\bCore\s*m[357]?\b/i.test(cpuRaw)) socScore = 26;
+  else if (/\bCore\s*2\s*Duo\b/i.test(cpuRaw)) socScore = 20;
+  else if (/\b(?:Core\s*(?:Duo|Solo)|Pentium|PowerPC)\b/i.test(cpuRaw)) socScore = 15;
 
   const releaseYear = parseInt(String(p.releaseDate ?? '').slice(0, 4), 10) || 2020;
   const yearBonus = Math.max(0, (releaseYear - 2015) * 2);
@@ -2583,7 +2637,11 @@ function computePerformanceScore(p: Product, sku: Sku): PerformanceScoreBreakdow
                 : 0;
 
   const total = round1(socScore + yearBonus + ramBonus + proBonus + storageBonus);
-  const socLabel = socRaw ? socRaw.split(' (')[0] : 'Apple Silicon';
+  const socLabel = socRaw
+    ? socRaw.split(' (')[0].trim()
+    : cpuRaw
+      ? cpuRaw.split(/\s*[/／]/)[0].split(' (')[0].trim()
+      : '専用チップ';
 
   return {
     total,
@@ -3179,7 +3237,7 @@ export type {
  * 8. App
  * ===================================================================================== */
 
-const LS_DATA = 'apple-price-atlas:data:v4';
+const LS_DATA = 'apple-price-atlas:data:v5';
 const LS_EXT = 'apple-price-atlas:ext-version';
 const LS_AUTODB = 'apple-price-atlas:appledb-auto';
 

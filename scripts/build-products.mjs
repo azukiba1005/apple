@@ -211,7 +211,10 @@ function classify(x) {
     case 'Apple HomeView':
       return { cat: 'TV & Home', family: 'Apple HomeView' };
     case 'Apple TV': {
-      if (/Unreleased|^Apple TV \((1st|2nd|3rd) generation/i.test(n)) return null;
+      if (/Unreleased/i.test(n)) return null;
+      if (/^Apple TV \(3rd generation/i.test(n)) {
+        return { cat: 'TV & Home', family: 'Apple TV (3rd generation)' };
+      }
       if (/^Apple TV 4K \(3rd generation\)/i.test(n)) {
         return {
           cat: 'TV & Home',
@@ -251,38 +254,6 @@ for (const x of db) {
 }
 
 /* ---------- スペック構築 ---------- */
-function macSocFallback(n, rel = '') {
-  if (/PowerBook G4|iBook G4|Power Mac G4|iMac G4|eMac/.test(n) || (/Mac mini/.test(n) && rel < '2006-01-01')) return 'PowerPC G4 (7400 / 7450 / 7447A)';
-  if (/Power Mac G5|iMac G5/.test(n)) return 'PowerPC G5 (970 / 970FX / 970MP)';
-  if (/iBook|PowerBook G3|Power Mac G3|iMac/.test(n) && rel < '2002-01-01') return 'PowerPC G3 (750 / 750FX)';
-  if (/iMac Pro/.test(n)) return 'Intel Xeon W (8〜18コア Skylake-W)';
-  if (/Mac Pro/.test(n)) {
-    if (rel >= '2019-01-01') return 'Intel Xeon W (8〜28コア Cascade Lake)';
-    if (rel >= '2013-01-01') return 'Intel Xeon E5 v2 (4〜12コア Ivy Bridge-EP)';
-    if (rel >= '2009-01-01') return 'Intel Xeon (Nehalem / Westmere 4〜12コア)';
-    return 'Intel Xeon (Woodcrest / Harpertown 4〜8コア)';
-  }
-  if (/MacBook \(Retina, 12-inch/.test(n)) {
-    if (/2017/.test(n)) return 'Intel Core m3 / i5 / i7 (第7世代 Kaby Lake)';
-    if (/2016/.test(n)) return 'Intel Core m3 / m5 / m7 (第6世代 Skylake)';
-    return 'Intel Core M (第5世代 Broadwell)';
-  }
-  if (rel < '2006-08-01') return 'Intel Core Duo (Yonah)';
-  if (rel < '2009-10-01') return 'Intel Core 2 Duo (Merom / Penryn)';
-  if (rel < '2011-01-01') {
-    if (/MacBook Air|Mac mini|MacBook \(|13-inch/.test(n)) return 'Intel Core 2 Duo (Penryn)';
-    return 'Intel Core i3 / i5 / i7 (第1世代 Nehalem / Arrandale)';
-  }
-  if (rel < '2012-06-01') return 'Intel Core i5 / i7 (第2世代 Sandy Bridge)';
-  if (rel < '2013-06-01') return 'Intel Core i5 / i7 (第3世代 Ivy Bridge)';
-  if (rel < '2015-03-01') return 'Intel Core i5 / i7 (第4世代 Haswell)';
-  if (rel < '2016-10-01') return 'Intel Core i5 / i7 (第5世代 Broadwell / 第4世代 Haswell)';
-  if (rel < '2017-06-01') return 'Intel Core i5 / i7 (第6世代 Skylake)';
-  if (rel < '2018-07-01') return 'Intel Core i5 / i7 (第7世代 Kaby Lake)';
-  if (rel < '2020-03-01') return 'Intel Core i5 / i7 / i9 (第8/9世代 Coffee Lake / Amber Lake)';
-  return 'Intel Core i5 / i7 / i9 (第10世代 Ice Lake / Comet Lake)';
-}
-
 function macFallback(n, rel = '') {
   const mbp = (d, w, bat) => [d, null, w, 'Thunderbolt ×3 / HDMI / SDXC / MagSafe 3', bat, null, null, null];
   if (/^MacBook Pro.*14-inch.*(M[3-9]|Pro|Max)/.test(n) && /M\d/.test(n)) return mbp('14.2"', '1,600g', '70Wh (最大18〜22時間)');
@@ -376,9 +347,16 @@ function buildProduct(g) {
   const specs = {};
   const put = (k, v) => { if (v !== undefined && v !== null && v !== '') specs[k] = v; };
 
-  const rawSoc = devs.find((d) => d.soc)?.soc ?? (g.cat === 'Mac' ? macSocFallback(g.family, rel) : undefined);
+  const rawSoc = devs.find((d) => d.soc)?.soc;
   const socRaw = Array.isArray(rawSoc) ? rawSoc.join(' + ') : rawSoc;
-  put('soc', socRaw ? (cores.CPU_Core_Count ? `${socRaw} (${cores.CPU_Core_Count}コアCPU${cores.GPU_Core_Count ? ` / ${cores.GPU_Core_Count}コアGPU` : ''}${cores.Neural_Engine_Core_Count ? ` / Neural Engine ${cores.Neural_Engine_Core_Count}コア` : ''})` : socRaw) : undefined);
+  if (socRaw && !/Intel|Pentium|PowerPC/i.test(socRaw)) {
+    put(
+      'soc',
+      cores.CPU_Core_Count
+        ? `${socRaw} (${cores.CPU_Core_Count}コアCPU${cores.GPU_Core_Count ? ` / ${cores.GPU_Core_Count}コアGPU` : ''}${cores.Neural_Engine_Core_Count ? ` / Neural Engine ${cores.Neural_Engine_Core_Count}コア` : ''})`
+        : socRaw,
+    );
+  }
   const inch = g.family.match(/(\d+(?:\.\d+)?)-inch/)?.[1];
   const disp = pre?.[0] ? (/インチ|"/.test(pre[0]) ? pre[0].replace('"', 'インチ').replace('インチ ', 'インチ ') : pre[0]) : inch ? `${inch}インチ` : undefined;
   put('display', disp);
@@ -1290,8 +1268,9 @@ function deviceSubfamilyRank(p) {
       if (/HomePod\s*mini/i.test(n)) return 1;
       if (/HomePod/i.test(n)) return 2;
       if (/HomeView/i.test(n)) return 3;
-      if (/Apple\s*TV\s*HD/i.test(n)) return 4;
-      return 5;
+      if (/Apple\s*TV/i.test(n) && !/\b(?:4K|HD)\b/i.test(n)) return 4;
+      if (/Apple\s*TV\s*HD/i.test(n)) return 5;
+      return 6;
     case 'アクセサリ':
       if (/AirTag/i.test(n)) return 1;
       if (/Pencil/i.test(n)) return 2;
@@ -1372,7 +1351,7 @@ const out = {
 writeFileSync('public/products.json', JSON.stringify(out));
 
 /* ---------- カバレッジレポート ---------- */
-const fields = ['soc', 'display', 'ram', 'weight', 'ports', 'battery'];
+const fields = ['soc', 'cpu', 'gpu', 'display', 'ram', 'weight', 'ports', 'battery'];
 const cats = [...new Set(products.map((p) => p.category))];
 console.log(report.join('\n'));
 console.log(`\n価格リサーチ: ${priceStats.families}機種 / ${priceStats.skus} SKU / ${priceStats.points}価格点${priceStats.unmatched.length ? ` / 未対応キー: ${priceStats.unmatched.join(', ')}` : ''}`);

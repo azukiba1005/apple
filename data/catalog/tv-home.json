@@ -222,6 +222,229 @@
         }
       ]
     },
+    "Apple TV (1st generation)": {
+      "releaseDate": "2007-03-21",
+      "detail": {
+        "id": "apple-tv-1st-generation",
+        "category": "TV & Home",
+        "name": "Apple TV (第1世代)",
+        "generation": "第1世代 (2007)",
+        "releaseDate": "2007-03-21",
+        "specs": {
+          "identifier": "AppleTV1,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "40gb-hdd",
+          "label": "40GB HDD",
+          "storage": "40GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2007-03-21",
+              "event": "発売時",
+              "jpy": 36800,
+              "usd": 299,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "型番 MA711J/A（40GB HDDモデル）",
+              "source": "apple.com/jp/newsroom 2007-01 / PC Watch 2007-03"
+            },
+            {
+              "date": "2008-01-16",
+              "event": "価格改定（値下げ）",
+              "jpy": 29800,
+              "usd": 229,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "Apple TV Take 2 発表に伴う値下げ",
+              "source": "AV Watch 2008-01-16"
+            },
+            {
+              "date": "2009-09-14",
+              "event": "販売終了",
+              "jpy": 29800,
+              "usd": 229,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "160GBモデルへ一本化に伴い販売終了",
+              "source": "AV Watch 2009-09-15"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "160gb-hdd",
+          "label": "160GB HDD",
+          "storage": "160GB",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2007-05-31",
+              "event": "発売時",
+              "jpy": 49800,
+              "usd": 399,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "型番 MB189J/A（160GB HDDモデル追加）",
+              "source": "AV Watch 2007-05-31"
+            },
+            {
+              "date": "2008-01-16",
+              "event": "価格改定（値下げ）",
+              "jpy": 39800,
+              "usd": 329,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "Apple TV Take 2 発表に伴う値下げ",
+              "source": "AV Watch 2008-01-16"
+            },
+            {
+              "date": "2009-09-14",
+              "event": "160GBモデル一本化・値下げ",
+              "jpy": 26800,
+              "usd": 229,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "40GBモデル廃止・160GBモデルへ集約値下げ",
+              "source": "AV Watch 2009-09-15"
+            },
+            {
+              "date": "2010-09-02",
+              "event": "販売終了",
+              "jpy": 26800,
+              "usd": 229,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "Apple TV (第2世代) 発表に伴い終売",
+              "source": "apple.com/jp 2010-09"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple TV (2nd generation)": {
+      "releaseDate": "2010-09-28",
+      "detail": {
+        "id": "apple-tv-2nd-generation",
+        "category": "TV & Home",
+        "name": "Apple TV (第2世代)",
+        "generation": "第2世代 720p (2010)",
+        "releaseDate": "2010-09-28",
+        "specs": {
+          "soc": "Apple A4",
+          "identifier": "AppleTV2,1"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "label": "8GB (キャッシュ用)",
+          "storage": "-",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2010-11-11",
+              "event": "日本発売時",
+              "jpy": 8800,
+              "usd": 99,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "型番 MC572J/A（米国発売は2010-09-28、日本発売は2010-11-11）",
+              "source": "apple.com/jp/newsroom 2010-11-11 / AV Watch"
+            },
+            {
+              "date": "2012-03-08",
+              "event": "販売終了",
+              "jpy": 8800,
+              "usd": 99,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "Apple TV (第3世代) 発表に伴い終売",
+              "source": "apple.com/jp 2012-03-08"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
+    "Apple TV (3rd generation)": {
+      "releaseDate": "2012-03-16",
+      "detail": {
+        "id": "apple-tv-3rd-generation",
+        "category": "TV & Home",
+        "name": "Apple TV (第3世代)",
+        "generation": "第3世代 1080p / Rev A含む (2012)",
+        "releaseDate": "2012-03-16",
+        "specs": {
+          "soc": "Apple A5（シングルコア）",
+          "identifier": "AppleTV3,1;AppleTV3,2"
+        }
+      },
+      "skus": [
+        {
+          "id": "standard",
+          "label": "8GB (キャッシュ用)",
+          "storage": "-",
+          "connectivity": "Wi-Fi + Ethernet",
+          "history": [
+            {
+              "date": "2012-03-16",
+              "event": "発売時",
+              "jpy": 8800,
+              "usd": 99,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "型番 MD199J/A（A1427 / 2013年3月以降はRev A: A1469）",
+              "source": "apple.com/jp/newsroom 2012-03-08"
+            },
+            {
+              "date": "2013-05-31",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 10400,
+              "usd": 99,
+              "taxRate": 0.05,
+              "confidence": "high",
+              "note": "円安に伴うApple製品一斉価格改定",
+              "source": "AV Watch 2013-05-31"
+            },
+            {
+              "date": "2014-04-01",
+              "event": "消費税8%改定",
+              "jpy": 10584,
+              "usd": 99,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別9,800円（税込10,584円）",
+              "source": "apple.com/jp 2014-04"
+            },
+            {
+              "date": "2015-03-10",
+              "event": "価格改定（値下げ）",
+              "jpy": 8856,
+              "usd": 69,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "米国$99→$69値下げに伴い税別8,200円（税込8,856円）へ改定",
+              "source": "AV Watch 2015-03-10"
+            },
+            {
+              "date": "2016-10-05",
+              "event": "販売終了",
+              "jpy": 8856,
+              "usd": 69,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "Apple Online Store 販売終了",
+              "source": "MacRumors / AV Watch 2016-10"
+            }
+          ],
+          "carrierPricing": null
+        }
+      ]
+    },
     "Apple TV HD (4th generation)": {
       "releaseDate": "2015-10-30",
       "detail": {

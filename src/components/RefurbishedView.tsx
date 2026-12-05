@@ -42,6 +42,8 @@ export type RefurbSortKey = 'price-asc' | 'discount-desc' | 'used-gap-asc';
 
 export interface RefurbishedSpecs {
   soc?: string;
+  cpu?: string;
+  gpu?: string;
   ram?: string;
   weight?: string;
   releaseYear?: number;
@@ -137,7 +139,7 @@ function isEligibleClientReferenceSku(p: Product, sku: Sku): boolean {
   const SIX_MONTHS_MS = 180 * 24 * 60 * 60 * 1000;
   if (Date.now() - relMs < SIX_MONTHS_MS) return false;
 
-  const combinedText = `${p.name} ${p.id} ${p.specs.soc ?? ''}`.normalize('NFKC');
+  const combinedText = `${p.name} ${p.id} ${p.specs.soc ?? ''} ${p.specs.cpu ?? ''}`.normalize('NFKC');
   if (
     /\b(M6|M5\s*(?:Pro|Max|Ultra)|A20|iPhone\s*(?:17|18|Duo|Air)|Series\s*(?:11|12)|SE\s*3|AirPods\s*(?:Pro\s*3|5|Max\s*2)|PROLED|MacBook\s*Neo)\b/i.test(
       combinedText,
@@ -248,6 +250,8 @@ export function buildClientFallbackRefurbishedItems(products: Product[]): Refurb
         source: 'catalog_reference',
         specs: {
           soc: p.specs.soc,
+          cpu: p.specs.cpu,
+          gpu: p.specs.gpu,
           ram: p.specs.ram,
           weight: p.specs.weight,
           releaseYear,
@@ -356,6 +360,8 @@ export const RefurbishedView = React.memo(function RefurbishedView({
         priceGapVsUsed,
         specs: {
           soc: it.specs?.soc ?? matchedProd.specs.soc,
+          cpu: it.specs?.cpu ?? matchedProd.specs.cpu,
+          gpu: it.specs?.gpu ?? matchedProd.specs.gpu,
           ram: it.specs?.ram ?? matchedProd.specs.ram,
           weight: it.specs?.weight ?? matchedProd.specs.weight,
           releaseYear:
@@ -406,7 +412,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
         return false;
       }
       if (q) {
-        const hay = `${it.title} ${it.productName} ${it.skuLabel} ${it.specs.soc ?? ''} ${it.specs.ram ?? ''}`
+        const hay = `${it.title} ${it.productName} ${it.skuLabel} ${it.specs.soc ?? ''} ${it.specs.cpu ?? ''} ${it.specs.gpu ?? ''} ${it.specs.ram ?? ''}`
           .normalize('NFKC')
           .toLowerCase();
         if (!hay.includes(q)) return false;
@@ -768,12 +774,17 @@ export const RefurbishedView = React.memo(function RefurbishedView({
 
                   {/* 既存DB (products.json) から注入された詳細スペック */}
                   <div className="mt-3 flex flex-wrap gap-2 text-xs text-zinc-600">
-                    {item.specs.soc && (
+                    {item.specs.soc ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
                         <span className="text-zinc-400">SoC:</span>
                         <strong className="font-semibold">{item.specs.soc.split(' (')[0]}</strong>
                       </span>
-                    )}
+                    ) : item.specs.cpu ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
+                        <span className="text-zinc-400">CPU:</span>
+                        <strong className="font-semibold">{item.specs.cpu.split(/\s*[/／]/)[0]}</strong>
+                      </span>
+                    ) : null}
                     {item.specs.ram && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
                         <span className="text-zinc-400">RAM:</span>

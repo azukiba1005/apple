@@ -181,7 +181,16 @@ export async function onRequestGet(context) {
   if (qRaw) {
     const terms = qRaw.split(/\s+/).filter(Boolean);
     items = items.filter((it) => {
-      const hay = [it.title, it.productName, it.productId, it.skuLabel, it.category, it.specs?.soc]
+      const hay = [
+        it.title,
+        it.productName,
+        it.productId,
+        it.skuLabel,
+        it.category,
+        it.specs?.soc,
+        it.specs?.cpu,
+        it.specs?.gpu,
+      ]
         .filter(Boolean)
         .join(' ')
         .normalize('NFKC')

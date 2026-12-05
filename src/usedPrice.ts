@@ -468,9 +468,17 @@ export function isValidProductTitle(
     if (/SIRI\s*REMOTE/i.test(upperTitle) && !/APPLE\s*TV\s*(?:HD|4K)|(?:\b32|\b64|\b128)\s*GB/i.test(upperTitle)) {
       return false;
     }
+    if (/APPLE\s*REMOTE\s*(?:単体|のみ)|純正リモコンのみ/i.test(upperTitle)) {
+      return false;
+    }
     const want4K = /\b4K\b/i.test(normProd);
+    const wantHD = /\bHD\b/i.test(normProd);
+    const normStor = String(storage ?? '').normalize('NFKC');
     if (want4K) {
-      if (!/\b4K\b/i.test(upperTitle)) return false;
+      if (!/\b4K\b|A1842|A2169|A2737|A2843|A3593/i.test(upperTitle)) return false;
+      if (/\b(?:A1218|A1378|A1427|A1469|A1625)\b|MA711|MB189|MC572|MD199|MGY52|MR912|\b(?:40|160)\s*GB\b/i.test(upperTitle)) {
+        return false;
+      }
       if (/第1世代|1st/i.test(normProd)) {
         if (!/第\s*1\s*世代|1\s*世代|1ST|2017|A1842|MQD22|MP7P2/i.test(upperTitle)) return false;
         if (/第\s*[234]\s*世代|[234]\s*世代|2021|2022|2026|A2169|A2737|A2843|A3593/i.test(upperTitle)) return false;
@@ -483,7 +491,6 @@ export function isValidProductTitle(
       } else if (/第4世代|4th/i.test(normProd)) {
         if (!/第\s*4\s*世代|4\s*世代|4TH|2026|A3593/i.test(upperTitle)) return false;
       }
-      const normStor = String(storage ?? '').normalize('NFKC');
       if (/第[34]世代|3rd|4th/i.test(normProd)) {
         if (/Ethernet|128GB/i.test(normStor)) {
           if (/64\s*GB|MN873|A2737/i.test(upperTitle)) return false;
@@ -491,9 +498,57 @@ export function isValidProductTitle(
           if (/ETHERNET|イーサネット|128\s*GB|MN893|A2843/i.test(upperTitle)) return false;
         }
       }
+    } else if (wantHD) {
+      if (
+        /\b4K\b|\b(?:A1218|A1378|A1427|A1469|A1842|A2169|A2737|A2843|A3593)\b|MA711|MB189|MC572|MD199|MQD22|MP7P2|MXGY2|MXH02|MN873|MN893|\b(?:40|128|160)\s*GB\b/i.test(
+          upperTitle,
+        )
+      ) {
+        return false;
+      }
+      if (!/\bHD\b|第\s*4\s*世代|4\s*世代|4TH|A1625|MGY52|MR912|MHY93/i.test(upperTitle)) return false;
     } else {
-      if (/\b4K\b/i.test(upperTitle)) return false;
-      if (!/\bHD\b|第\s*4\s*世代|A1625|MGY52|MR912/i.test(upperTitle)) return false;
+      // 無印 Apple TV (第1世代 / 第2世代 / 第3世代)
+      if (
+        /\b4K\b|\bHD\b|SIRI\s*REMOTE|TVOS|第\s*4\s*世代|4\s*世代|4TH|\b(?:32|64|128)\s*GB\b|\b(?:A1625|A1842|A2169|A2737|A2843|A3593)\b|MGY52|MR912|MHY93|MQD22|MP7P2|MXGY2|MXH02|MN873|MN893/i.test(
+          upperTitle,
+        )
+      ) {
+        return false;
+      }
+      if (/第1世代|1st/i.test(normProd)) {
+        if (/第\s*[23]\s*世代|[23]\s*世代|2ND|3RD|\b(?:A1378|A1427|A1469)\b|MC572|MD199/i.test(upperTitle)) {
+          return false;
+        }
+        if (!/第\s*1\s*世代|1\s*世代|1ST|初代|2007|\bA1218\b|MA711|MB189|\b(?:40|160)\s*GB\b/i.test(upperTitle)) {
+          return false;
+        }
+        if (/160\s*GB/i.test(normStor)) {
+          if (/\b40\s*GB\b|MA711/i.test(upperTitle)) return false;
+          if (!/\b160\s*GB\b|MB189/i.test(upperTitle)) return false;
+        } else if (/40\s*GB/i.test(normStor)) {
+          if (/\b160\s*GB\b|MB189/i.test(upperTitle)) return false;
+          if (!/\b40\s*GB\b|MA711/i.test(upperTitle)) return false;
+        }
+      } else if (/第2世代|2nd/i.test(normProd)) {
+        if (
+          /第\s*[13]\s*世代|[13]\s*世代|1ST|3RD|初代|\b(?:A1218|A1427|A1469)\b|MA711|MB189|MD199|\b(?:40|160)\s*GB\b/i.test(
+            upperTitle,
+          )
+        ) {
+          return false;
+        }
+        if (!/第\s*2\s*世代|2\s*世代|2ND|2010|\bA1378\b|MC572/i.test(upperTitle)) return false;
+      } else if (/第3世代|3rd/i.test(normProd)) {
+        if (
+          /第\s*[12]\s*世代|[12]\s*世代|1ST|2ND|初代|\b(?:A1218|A1378)\b|MA711|MB189|MC572|\b(?:40|160)\s*GB\b/i.test(
+            upperTitle,
+          )
+        ) {
+          return false;
+        }
+        if (!/第\s*3\s*世代|3\s*世代|3RD|2012|2013|REV\s*A|\b(?:A1427|A1469)\b|MD199/i.test(upperTitle)) return false;
+      }
     }
   } else if (isHomePodProd) {
     if (!/HOMEPOD/i.test(upperTitle)) return false;
@@ -568,10 +623,14 @@ export function isValidProductTitle(
     if (!upperTitle.includes(upperProd)) return false;
   }
 
-  // [条件2] ストレージ容量の一致確認（Watch以外の容量指定SKU）
+  // [条件2] ストレージ容量の一致確認（Watch・キャッシュ表記・無印Apple TV第1世代型番一致は専用処理）
   const isWatch = /WATCH/i.test(normProd) || category === 'Apple Watch' || category === 'Watch';
-  const storMatch = String(storage ?? '').normalize('NFKC').toUpperCase().match(/\b(\d+)\s*(GB|TB)\b/);
-  if (storMatch && !isWatch) {
+  const normStorageRaw = String(storage ?? '').normalize('NFKC');
+  const isCacheOnlyStorage = /キャッシュ/.test(normStorageRaw);
+  const isClassicAtv1PartMatched =
+    isAppleTvProd && !/\b(?:4K|HD)\b/i.test(normProd) && /MA711|MB189/i.test(upperTitle);
+  const storMatch = normStorageRaw.toUpperCase().match(/\b(\d+)\s*(GB|TB)\b/);
+  if (storMatch && !isWatch && !isCacheOnlyStorage && !isClassicAtv1PartMatched) {
     const targetNum = storMatch[1];
     const targetUnit = storMatch[2];
     const targetCap = `${targetNum}${targetUnit}`;
@@ -641,7 +700,7 @@ export function getLaunchApplePrice(product: Product, sku: Sku): number | null {
 /** 発売時価格の15%（または最低5,000円）を下限に設定 */
 export function calcMinPrice(launchPrice: number | null | undefined): number {
   if (!launchPrice || !Number.isFinite(launchPrice) || launchPrice <= 0) return 5000;
-  if (launchPrice <= 8000) return Math.max(Math.round(launchPrice * 0.35), 1500);
+  if (launchPrice <= 12000) return Math.max(Math.round(launchPrice * 0.2), 1500);
   if (launchPrice <= 25000) return Math.max(Math.round(launchPrice * 0.25), 3000);
   return Math.max(Math.round(launchPrice * 0.15), 5000);
 }
@@ -673,6 +732,7 @@ export function extractStorageToken(storage: string, category = ''): string {
     else if (/18K/i.test(norm)) mat = '18K';
     return [mm, mat].filter(Boolean).join(' ');
   }
+  if (/キャッシュ/.test(norm)) return '';
   if (/4\s*個入り|4pack/i.test(norm)) return '4個入り';
   if (/1\s*個入り|1pack/i.test(norm)) return '';
   if (/Nano-?texture/i.test(norm)) return 'Nano-texture';
@@ -685,7 +745,9 @@ function resolveSkuSearchStorage(sku: Sku): string {
   if (sku.caseMaterial) return sku.label;
   if (sku.glassType) return sku.glassType;
   if (typeof sku.packCount === 'number') return sku.label;
-  if (sku.connectivity && /Ethernet/i.test(sku.connectivity)) return `${sku.storage} Ethernet`.trim();
+  if (sku.connectivity && /Ethernet/i.test(sku.connectivity) && /128\s*GB/i.test(sku.storage)) {
+    return `${sku.storage} Ethernet`.trim();
+  }
   return sku.storage || sku.label;
 }
 
@@ -705,7 +767,13 @@ export function buildSearchKeyword(
 export function buildYahooSearchQuery(productName: string, storage: string, category = ''): string {
   const cleanName = cleanSearchProductName(productName);
   const cleanStorage = extractStorageToken(storage, category);
-  return [`"${cleanName}"`, cleanStorage, YAHOO_NEGATIVE_TERMS].filter(Boolean).join(' ');
+  const extraNeg =
+    /Apple\s*TV/i.test(productName) && !/\b4K\b/i.test(productName)
+      ? /\bHD\b/i.test(productName)
+        ? '-4K'
+        : '-4K -HD'
+      : '';
+  return [`"${cleanName}"`, cleanStorage, YAHOO_NEGATIVE_TERMS, extraNeg].filter(Boolean).join(' ');
 }
 
 /** Yahoo!ショッピングAPI (v3) のリクエストパラメータを生成する (results=20) */
@@ -743,9 +811,15 @@ export function buildRakutenWebUrl(opts: {
   const genreId = getRakutenGenreId(opts.category);
   const minPrice = calcMinPrice(opts.launchPrice);
   const encodedKw = encodeURIComponent(keyword);
+  const extraNg =
+    /Apple\s*TV/i.test(opts.productName) && !/\b4K\b/i.test(opts.productName)
+      ? /\bHD\b/i.test(opts.productName)
+        ? ' 4K'
+        : ' 4K HD'
+      : '';
   const qs = new URLSearchParams({
     min: String(minPrice),
-    nitem: RAKUTEN_NG_KEYWORD,
+    nitem: `${RAKUTEN_NG_KEYWORD}${extraNg}`,
     s: '2',
   });
   if (genreId) {
@@ -763,7 +837,13 @@ export function buildYahooWebUrl(opts: {
 }): string {
   const cleanName = cleanSearchProductName(opts.productName);
   const cleanStorage = extractStorageToken(opts.storage, opts.category);
-  const p = [cleanName, cleanStorage, '中古', '-ケース', '-フィルム', '-ジャンク'].filter(Boolean).join(' ');
+  const extraNeg =
+    /Apple\s*TV/i.test(opts.productName) && !/\b4K\b/i.test(opts.productName)
+      ? /\bHD\b/i.test(opts.productName)
+        ? '-4K'
+        : '-4K -HD'
+      : '';
+  const p = [cleanName, cleanStorage, '中古', '-ケース', '-フィルム', '-ジャンク', extraNeg].filter(Boolean).join(' ');
   const cid = getYahooGenreCategoryId(opts.category);
   const pf = calcMinPrice(opts.launchPrice);
   const qs = new URLSearchParams({

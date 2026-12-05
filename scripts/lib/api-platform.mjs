@@ -52,9 +52,10 @@ export const PRODUCT_SPEC_GROUPS = Object.freeze([
     title: 'チップ・AI・OS',
     rows: [
       { key: 'soc', label: 'SoC（チップ名・構成）' },
+      { key: 'cpu', label: 'CPU（プロセッサ・型番）' },
+      { key: 'gpu', label: 'GPU（グラフィックス）', fallback: ['gpuCores'] },
       { key: 'process', label: '製造プロセス' },
       { key: 'cpuCores', label: 'CPUコア数' },
-      { key: 'gpuCores', label: 'GPUコア数' },
       { key: 'neuralEngine', label: 'Neural Engine' },
       { key: 'ram', label: 'メモリ（RAM）' },
       { key: 'ramBandwidth', label: 'メモリ帯域幅' },

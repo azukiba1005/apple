@@ -2,7 +2,7 @@
 // products の各製品 specs へ統合する（ビルド時に scripts/build-products.mjs から呼び出し）。
 //
 // 追加される specs キー（すべて文字列。値が無い項目は付与しない → フロントで自動非表示）
-//   チップ・AI・OS : process / cpuCores / gpuCores / neuralEngine / ramBandwidth / appleIntelligence / osInitial / osLatest
+//   チップ・AI・OS : soc / cpu / gpu / process / cpuCores / gpuCores / neuralEngine / ramBandwidth / appleIntelligence / osInitial / osLatest
 //   ディスプレイ   : displaySize / resolution / refreshRate / brightness / alwaysOn / frontBio / material / frontGlass / pencil
 //   カメラ・操作系 : rearCamera / zoom / video / frontCamera / controls / audio
 //   端子・通信     : portSpeed / externalDisplay / charging / simSpec / wireless / extras
@@ -16,6 +16,7 @@ import { CHIPS, resolveChipKey } from '../data/specs/chips.mjs';
 import { IPHONE_SPECS } from '../data/specs/iphone.mjs';
 import { MAC_SPECS } from '../data/specs/mac.mjs';
 import { IPAD_SPECS } from '../data/specs/ipad.mjs';
+import { INTEL_POWERPC_MAC_SPECS } from '../data/specs/intel-mac.mjs';
 import { WATCH_SPECS, AIRPODS_SPECS } from '../data/specs/watch-airpods.mjs';
 import { TV_HOME_SPECS, ACCESSORIES_SPECS, VISION_SPECS } from '../data/specs/tv-home-accessories.mjs';
 
@@ -26,6 +27,7 @@ const KEYMAP = {
   cam: 'rearCamera', zoom: 'zoom', vid: 'video', fcam: 'frontCamera', ctl: 'controls', aud: 'audio',
   port: 'portSpeed', ext: 'externalDisplay', chg: 'charging', sim: 'simSpec', wl: 'wireless', ex: 'extras',
   dim: 'dimensions', wt: 'weight', gpu: 'gpuCores', bl: 'batteryLife', os0: 'osInitial', os1: 'osLatest', ai: 'appleIntelligence',
+  cpuSpec: 'cpu', gpuSpec: 'gpu', proc: 'process', cpuCoresSpec: 'cpuCores', ramSpec: 'ram',
   // TV & Home
   spk: 'speakerConfig', spat: 'spatialAudio', hub: 'smartHomeHub', sens: 'envSensor', hdmi: 'hdmiEthernet', rem: 'remoteSpec',
   // AirTag
@@ -114,6 +116,35 @@ function inferMaterialAndFrontGlass(product, s) {
   }
 }
 
+function extractSingleCoreHint(product, kind) {
+  const re = kind === 'cpu' ? /(?<![,\d])(\d+)コアCPU/ : /(?<![,\d])(\d+)コアGPU/;
+  const fromSoc = String(product.specs?.soc ?? '').match(re)?.[1];
+  if (fromSoc) return fromSoc;
+  const skuNotes = (product.skus ?? [])
+    .flatMap((sk) => [sk.note, ...(sk.priceHistory ?? []).map((h) => h.note)])
+    .filter(Boolean);
+  const counts = unique(skuNotes.map((n) => String(n).match(re)?.[1]).filter(Boolean));
+  return counts.length === 1 ? counts[0] : undefined;
+}
+
+function formatSoCGpu(rawGpuCores, chipKey, chip) {
+  if (!rawGpuCores) return undefined;
+  const raw = String(rawGpuCores).trim();
+  if (/PowerVR|内蔵GPU|GeForce|Radeon|Intel/i.test(raw)) return raw;
+  const cleaned = raw.replace(/（Apple設計）/g, '').trim();
+  const withGpuWord = cleaned.includes('GPU') ? cleaned : `${cleaned}GPU`;
+  if (chip?.gpuArch) {
+    return `${withGpuWord}（${chip.gpuArch}）`;
+  }
+  if (/^M\d/i.test(chipKey || '')) {
+    return chip?.rt ? `${withGpuWord}（ハードウェアアクセラレーテッドレイトレーシング対応）` : withGpuWord;
+  }
+  if (/^A\d/i.test(chipKey || '')) {
+    return chip?.rt ? `Apple ${withGpuWord}（ハードウェアアクセラレーテッドレイトレーシング対応）` : `Apple ${withGpuWord}`;
+  }
+  return withGpuWord;
+}
+
 export function enrichProductSpecs(product, db) {
   const s = product.specs;
   const put = (k, v) => {
@@ -131,28 +162,49 @@ export function enrichProductSpecs(product, db) {
     if (!s.identifier) put('identifier', unique(devs.flatMap((d) => d.identifier ?? [])).join(';'));
     if (!s.soc) {
       const devSoc = devs.find((d) => d.soc)?.soc;
-      put('soc', Array.isArray(devSoc) ? devSoc.join(' + ') : devSoc);
+      const devSocStr = Array.isArray(devSoc) ? devSoc.join(' + ') : devSoc;
+      if (devSocStr && !/Intel|Pentium|PowerPC/i.test(devSocStr)) {
+        put('soc', devSocStr);
+      }
     }
   }
   put('releaseDate', product.releaseDate);
 
-  // ② チップ辞書（製造プロセス・コア数・Neural Engine・メモリ帯域・Apple Intelligence）
+  // ①-b Intel / PowerPC Mac 専用マスター（SoC は非該当とし、正式 CPU 型番・GPU・プロセスを設定）
+  const discreteMac = product.category === 'Mac' ? INTEL_POWERPC_MAC_SPECS[product.id] : null;
+  if (discreteMac) {
+    delete s.soc;
+    put('cpu', discreteMac.cpu);
+    put('gpu', discreteMac.gpu);
+    put('process', discreteMac.proc);
+    put('appleIntelligence', '非対応');
+  }
+
+  // ② チップ辞書（Apple Silicon / SoC 搭載機の製造プロセス・コア数・Neural Engine・メモリ帯域・Apple Intelligence）
   const rawSocForResolve = Array.isArray(s.soc) ? s.soc[0] : s.soc;
   const devSocRaw = devs.find((d) => d.soc)?.soc;
-  const chipKey = resolveChipKey(rawSocForResolve) ?? resolveChipKey(Array.isArray(devSocRaw) ? devSocRaw[0] : devSocRaw);
+  const devSocCandidate = Array.isArray(devSocRaw) ? devSocRaw[0] : devSocRaw;
+  const chipKey = !discreteMac
+    ? resolveChipKey(rawSocForResolve) ??
+      (devSocCandidate && !/Intel|Pentium|PowerPC/i.test(String(devSocCandidate)) ? resolveChipKey(devSocCandidate) : null)
+    : null;
   const chip = chipKey ? CHIPS[chipKey] : null;
   if (chip) {
-    const cpuN = String(s.soc ?? '').match(/(\d+)(?:,\d+)*コアCPU/)?.[1];
-    const gpuN = String(s.soc ?? '').match(/(\d+)コアGPU/)?.[1];
+    const cpuN = extractSingleCoreHint(product, 'cpu');
+    const gpuN = extractSingleCoreHint(product, 'gpu');
     put('process', chip.process && chip.process !== '—' ? chip.process : undefined);
-    put('cpuCores', pickVariant(chip.cpu, cpuN));
-    put('gpuCores', pickVariant(chip.gpu, gpuN));
-    put('neuralEngine', chip.ne);
-    put('ramBandwidth', chip.bw ? `ユニファイドメモリ ${chip.bw}` : undefined);
+    if (product.category !== 'アクセサリ') {
+      put('cpuCores', pickVariant(chip.cpu, cpuN));
+      if (!/HomePod/i.test(product.name || '')) {
+        put('gpuCores', pickVariant(chip.gpu, gpuN));
+      }
+      put('neuralEngine', chip.ne);
+      put('ramBandwidth', chip.bw ? `ユニファイドメモリ ${chip.bw}` : undefined);
+    }
   }
   if (['iPhone', 'iPad', 'Mac', 'Vision'].includes(product.category)) {
     if (chip) put('appleIntelligence', chip.ai === true ? '対応' : '非対応');
-    else if (/Intel|PowerPC/i.test(String(s.soc ?? ''))) put('appleIntelligence', '非対応');
+    else if (discreteMac || /Intel|Pentium|PowerPC/i.test(String(s.cpu ?? s.soc ?? ''))) put('appleIntelligence', '非対応');
   }
 
   // ③ マスター辞書（実用スペック。辞書の値が最優先）
@@ -168,6 +220,23 @@ export function enrichProductSpecs(product, db) {
       if (key === 'weight' && s.weight) continue;
       put(key, String(value));
     }
+  }
+
+  // Intel Pentium M 等のディスクリート CPU 搭載機（Apple TV 第1世代など）は SoC を空に保つ
+  if (s.cpu && /Intel|Pentium|PowerPC/i.test(String(s.cpu))) {
+    delete s.soc;
+  }
+
+  // ②-b Apple Silicon / SoC 機の GPU（グラフィックス）表記を生成
+  if (
+    !s.gpu &&
+    s.soc &&
+    product.category !== 'アクセサリ' &&
+    product.category !== 'AirPods' &&
+    !/HomePod/i.test(product.name || '')
+  ) {
+    const formattedGpu = formatSoCGpu(s.gpuCores, chipKey, chip);
+    put('gpu', formattedGpu);
   }
 
   // ④ 筐体素材・前面ガラスの自動補完
