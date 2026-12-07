@@ -15,6 +15,7 @@ import {
 
 export const DEFAULT_AZARIN_CMS_INTERACTIONS_URL = 'https://azarin.me/api/discord/interactions';
 export const AZARIN_PROXY_TIMEOUT_MS = 2600;
+export const AZARIN_RELAY_USER_AGENT = 'AzarinSecretaryRelay/1.0';
 export const AZARIN_CUSTOM_ID_PREFIXES = Object.freeze(['az_inq:', 'az_cms:']);
 export const AZARIN_COMMAND_NAME = 'azarin';
 
@@ -82,6 +83,124 @@ function isSameCanonicalSite(hostA, hostB) {
   return Boolean(cleanA) && cleanA === cleanB;
 }
 
+function extractShortJsonReason(bodyText) {
+  const trimmed = String(bodyText ?? '').trim();
+  if (!trimmed || !trimmed.startsWith('{')) return '';
+  try {
+    const parsed = JSON.parse(trimmed);
+    const raw =
+      typeof parsed?.error === 'string'
+        ? parsed.error
+        : typeof parsed?.error?.message === 'string'
+          ? parsed.error.message
+          : typeof parsed?.message === 'string'
+            ? parsed.message
+            : '';
+    return raw.replace(/\s+/g, ' ').trim().slice(0, 80);
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * 転送先から非200応答が返った際に、オーナー向け Ephemeral メッセージへ添える短い診断理由を組み立てる。
+ */
+export function summarizeAzarinRelayHttpReason(upstreamRes, bodyText = '') {
+  const status = upstreamRes.status;
+  const location = upstreamRes.headers.get('Location') || '';
+  const cfMitigated = upstreamRes.headers.get('cf-mitigated') || '';
+  const jsonReason = extractShortJsonReason(bodyText);
+
+  if ([301, 302, 303, 307, 308].includes(status)) {
+    if (/cloudflareaccess\.com/i.test(location)) {
+      return 'Cloudflare Access 認証リダイレクト（Access除外またはサービストークン要確認）';
+    }
+    if (location) {
+      let locShort = location;
+      try {
+        const u = new URL(location, DEFAULT_AZARIN_CMS_INTERACTIONS_URL);
+        locShort = `${u.host}${u.pathname}`;
+      } catch {
+        /* keep raw */
+      }
+      return `リダイレクト応答 -> ${locShort.slice(0, 60)}`;
+    }
+    return 'リダイレクト応答（転送先URL要確認）';
+  }
+
+  if (status === 401) {
+    if (/not configured|missing|env/i.test(jsonReason)) {
+      return `転送先の環境変数未設定 (${jsonReason})`;
+    }
+    if (/signature/i.test(jsonReason)) {
+      return '転送先での署名検証失敗 (DISCORD_PUBLIC_KEY / RELAY_SECRET 要確認)';
+    }
+    return jsonReason ? `認証エラー (${jsonReason})` : '認証エラー・転送先の環境変数未設定';
+  }
+
+  if (status === 403) {
+    if (
+      /challenge/i.test(cfMitigated) ||
+      /Just a moment|cf-chl|Attention Required|Bot Fight/i.test(bodyText)
+    ) {
+      return 'Cloudflare WAF / Bot Fight Mode ブロック';
+    }
+    if (/cloudflareaccess/i.test(bodyText)) {
+      return 'Cloudflare Access ブロック';
+    }
+    return jsonReason
+      ? `アクセス拒否 (${jsonReason})`
+      : 'Cloudflare WAF / Access ブロックまたは権限拒否';
+  }
+
+  if (status === 404) {
+    return '転送先エンドポイント未検出 (URLパス要確認)';
+  }
+
+  if (status === 405) {
+    return 'HTTPメソッド不許可 (POST非対応)';
+  }
+
+  if (status === 429) {
+    return '転送先レート制限 (Too Many Requests)';
+  }
+
+  if (status >= 500) {
+    return jsonReason
+      ? `転送先サーバーエラー (${jsonReason})`
+      : `転送先サーバーエラー (${upstreamRes.statusText || 'Server Error'})`;
+  }
+
+  return jsonReason || upstreamRes.statusText || '非200応答';
+}
+
+function buildRelayErrorResponse(interaction, diagnosticText) {
+  if (interaction?.type === INTERACTION_APPLICATION_COMMAND_AUTOCOMPLETE) {
+    return discordJson({
+      type: RESPONSE_APPLICATION_COMMAND_AUTOCOMPLETE_RESULT,
+      data: { choices: [] },
+    });
+  }
+
+  return discordJson({
+    type: RESPONSE_CHANNEL_MESSAGE_WITH_SOURCE,
+    data: {
+      flags: EPHEMERAL_FLAG,
+      content: `⚠️ azarin.me CMS へのインタラクション中継に失敗しました。${diagnosticText}`,
+    },
+  });
+}
+
+function createTimeoutSignal(timeoutMs) {
+  const controller = new AbortController();
+  const reason =
+    typeof DOMException === 'function'
+      ? new DOMException(`Relay timed out after ${timeoutMs}ms`, 'TimeoutError')
+      : new Error(`TimeoutError: Relay timed out after ${timeoutMs}ms`);
+  const timerId = setTimeout(() => controller.abort(reason), timeoutMs);
+  return { signal: controller.signal, cleanup: () => clearTimeout(timerId) };
+}
+
 /**
  * azarin.me 統合CMS 側の Interactions エンドポイントへ生ボディ・Ed25519署名ヘッダーを保ったまま透過転送する。
  */
@@ -95,7 +214,7 @@ export async function forwardInteractionToAzarinCms({
   timeoutMs = AZARIN_PROXY_TIMEOUT_MS,
 }) {
   if (request.headers.get('X-Discord-Forwarded-By') === 'apple-price-atlas') {
-    return discordJson({ error: 'Forwarding loop detected' }, 508);
+    return buildRelayErrorResponse(interaction, '（診断: HTTP 508 / 自己転送ループ検出）');
   }
 
   const targetUrl = resolveAzarinInteractionsUrl(env);
@@ -107,22 +226,29 @@ export async function forwardInteractionToAzarinCms({
       targetUrlObj.origin === currentUrlObj.origin &&
       targetUrlObj.pathname.replace(/\/+$/, '') === currentUrlObj.pathname.replace(/\/+$/, '')
     ) {
-      return discordJson({ error: 'AZARIN_CMS_INTERACTIONS_URL points to self' }, 508);
+      return buildRelayErrorResponse(
+        interaction,
+        '（診断: HTTP 508 / AZARIN_CMS_INTERACTIONS_URL が自サイトを指しています）',
+      );
     }
   } catch {
-    return discordJson({ error: 'Invalid AZARIN_CMS_INTERACTIONS_URL' }, 500);
+    return buildRelayErrorResponse(
+      interaction,
+      '（診断: HTTP 500 / AZARIN_CMS_INTERACTIONS_URL のURL形式が不正です）',
+    );
   }
 
   const forwardHeaders = new Headers({
     'Content-Type': request.headers.get('Content-Type') || 'application/json',
+    'User-Agent': AZARIN_RELAY_USER_AGENT,
     'X-Signature-Ed25519': signatureHex,
     'X-Signature-Timestamp': timestamp,
     'X-Discord-Forwarded-By': 'apple-price-atlas',
   });
 
-  const userAgent = request.headers.get('User-Agent');
-  if (userAgent) {
-    forwardHeaders.set('User-Agent', userAgent);
+  const relaySecret = readEnv(env, 'DISCORD_INTERNAL_RELAY_SECRET');
+  if (!isPlaceholderConfigValue(relaySecret)) {
+    forwardHeaders.set('X-Azarin-Relay-Secret', relaySecret);
   }
 
   const accessClientId = readEnv(env, 'AZARIN_CF_ACCESS_CLIENT_ID');
@@ -135,8 +261,9 @@ export async function forwardInteractionToAzarinCms({
     forwardHeaders.set('CF-Access-Client-Secret', accessClientSecret);
   }
 
-  const controller = new AbortController();
-  const timerId = setTimeout(() => controller.abort(), timeoutMs);
+  const effectiveTimeoutMs =
+    Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : AZARIN_PROXY_TIMEOUT_MS;
+  const { signal, cleanup } = createTimeoutSignal(effectiveTimeoutMs);
 
   try {
     let upstreamRes = await fetch(targetUrl, {
@@ -144,11 +271,11 @@ export async function forwardInteractionToAzarinCms({
       headers: forwardHeaders,
       body: rawBody,
       redirect: 'manual',
-      signal: controller.signal,
+      signal,
     });
 
-    // azarin.me <-> www.azarin.me 等の正規化リダイレクトのみ POST + rawBody + 署名ヘッダーを維持して1回追跡
-    // （外部の *.cloudflareaccess.com 等へは認証ヘッダー漏洩防止のためリダイレクトしない）
+    // azarin.me <-> www.azarin.me 等の同一サイト正規化リダイレクトのみ POST + rawBody + 署名ヘッダーを維持して1回追跡
+    // （外部の *.cloudflareaccess.com 等へは認証ヘッダー漏洩・POST消失事故防止のため追跡せず診断表示へ回す）
     if ([301, 302, 307, 308].includes(upstreamRes.status)) {
       const location = upstreamRes.headers.get('Location');
       if (location) {
@@ -162,19 +289,29 @@ export async function forwardInteractionToAzarinCms({
             headers: forwardHeaders,
             body: rawBody,
             redirect: 'manual',
-            signal: controller.signal,
+            signal,
           });
-        } else {
-          console.error(
-            JSON.stringify({
-              level: 'error',
-              event: 'azarin_discord_proxy_cross_origin_redirect_blocked',
-              status: upstreamRes.status,
-              redirectHost: nextUrlObj.hostname,
-            }),
-          );
         }
       }
+    }
+
+    if (upstreamRes.status !== 200) {
+      const errSnippet = (await upstreamRes.text().catch(() => '')).slice(0, 1024);
+      const shortReason = summarizeAzarinRelayHttpReason(upstreamRes, errSnippet);
+      console.error(
+        JSON.stringify({
+          level: 'error',
+          event: 'azarin_discord_proxy_non200',
+          targetUrl,
+          status: upstreamRes.status,
+          reason: shortReason,
+          interactionType: interaction?.type ?? null,
+        }),
+      );
+      return buildRelayErrorResponse(
+        interaction,
+        `（診断: HTTP ${upstreamRes.status} / ${shortReason}）`,
+      );
     }
 
     const resHeaders = new Headers();
@@ -185,37 +322,41 @@ export async function forwardInteractionToAzarinCms({
     resHeaders.set('Cache-Control', 'no-store');
 
     return new Response(upstreamRes.body, {
-      status: upstreamRes.status,
+      status: 200,
       headers: resHeaders,
     });
   } catch (err) {
+    const errName = String(err?.name ?? '');
+    const errMsg = String(err?.message ?? err ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const isTimeout =
+      errName === 'TimeoutError' ||
+      errName === 'AbortError' ||
+      /timed?\s*out|aborted/i.test(errMsg);
+
+    const statusLabel = isTimeout ? 'TIMEOUT' : 'FETCH_ERROR';
+    const shortReason = isTimeout
+      ? `${effectiveTimeoutMs}ms 応答タイムアウト`
+      : errMsg.slice(0, 60) || '通信例外';
+
     console.error(
       JSON.stringify({
         level: 'error',
-        event: 'azarin_discord_proxy_failed',
+        event: 'azarin_discord_proxy_exception',
         targetUrl,
+        status: statusLabel,
+        reason: shortReason,
         interactionType: interaction?.type ?? null,
-        message: String(err?.message ?? err),
       }),
     );
 
-    if (interaction?.type === INTERACTION_APPLICATION_COMMAND_AUTOCOMPLETE) {
-      return discordJson({
-        type: RESPONSE_APPLICATION_COMMAND_AUTOCOMPLETE_RESULT,
-        data: { choices: [] },
-      });
-    }
-
-    return discordJson({
-      type: RESPONSE_CHANNEL_MESSAGE_WITH_SOURCE,
-      data: {
-        flags: EPHEMERAL_FLAG,
-        content:
-          '⚠️ azarin.me CMS へのインタラクション転送がタイムアウトまたは失敗しました。しばらくしてから再度お試しください。',
-      },
-    });
+    return buildRelayErrorResponse(
+      interaction,
+      `（診断: HTTP ${statusLabel} / ${shortReason}）`,
+    );
   } finally {
-    clearTimeout(timerId);
+    cleanup();
   }
 }
 
