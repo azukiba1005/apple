@@ -1,22 +1,34 @@
 // Cloudflare Pages Function: POST /api/discord/interactions（※Cloudflare Access 保護外の公開パス）
-// Discord Developer Portal の Interactions Endpoint URL として登録し、
-// 1) Web Crypto API (Ed25519) による厳密な署名検証
+// Discord Developer Portal の Interactions Endpoint URL として登録し、1つの Discord Application で
+// Apple Price Atlas と azarin.me 統合CMS の双方を処理する：
+// 1) Web Crypto API (Ed25519) による厳密な署名検証（rawBody を保持）
 // 2) PING (type=1) への即時 PONG 応答
-// 3) ［承認してAccessに追加］［却下する］ボタン (type=3) 押下時の D1更新＋Cloudflare Access同期＋メッセージ即時更新
-// を行う。
+// 3) azarin.me 統合CMS 宛てインタラクション（custom_id が az_inq: / az_cms:、または /azarin コマンド）の
+//    署名ヘッダー付き透過プロキシ転送（3秒制限対応）
+// 4) Apple Price Atlas の［承認してAccessに追加］［却下する］ボタン (type=3) 押下時の
+//    D1更新＋Cloudflare Access同期＋承認メール送信＋メッセージ即時更新
 import { isPlaceholderConfigValue, readEnv } from '../../../scripts/lib/api-platform.mjs';
 import {
   reviewApiApplication,
   verifyDiscordEd25519Signature,
 } from '../../../scripts/lib/approval.mjs';
 
+export const DEFAULT_AZARIN_CMS_INTERACTIONS_URL = 'https://azarin.me/api/discord/interactions';
+export const AZARIN_PROXY_TIMEOUT_MS = 2600;
+export const AZARIN_CUSTOM_ID_PREFIXES = Object.freeze(['az_inq:', 'az_cms:']);
+export const AZARIN_COMMAND_NAME = 'azarin';
+
 const INTERACTION_PING = 1;
+const INTERACTION_APPLICATION_COMMAND = 2;
 const INTERACTION_MESSAGE_COMPONENT = 3;
+const INTERACTION_APPLICATION_COMMAND_AUTOCOMPLETE = 4;
+const INTERACTION_MODAL_SUBMIT = 5;
 
 const RESPONSE_PONG = 1;
 const RESPONSE_CHANNEL_MESSAGE_WITH_SOURCE = 4;
 const RESPONSE_DEFERRED_UPDATE_MESSAGE = 6;
 const RESPONSE_UPDATE_MESSAGE = 7;
+const RESPONSE_APPLICATION_COMMAND_AUTOCOMPLETE_RESULT = 8;
 const EPHEMERAL_FLAG = 64;
 
 function discordJson(body, status = 200) {
@@ -27,6 +39,184 @@ function discordJson(body, status = 200) {
       'Cache-Control': 'no-store',
     },
   });
+}
+
+/**
+ * azarin.me 統合CMS 側が担当する Discord インタラクションかどうかを判定する。
+ * - ボタン / セレクトメニュー (type=3) または モーダル送信 (type=5) で custom_id が az_inq: / az_cms: で始まるもの
+ * - スラッシュコマンド (type=2) または オートコンプリート (type=4) で data.name === 'azarin' のもの
+ */
+export function isAzarinCmsInteraction(interaction) {
+  const type = interaction?.type;
+  if (type === INTERACTION_MESSAGE_COMPONENT || type === INTERACTION_MODAL_SUBMIT) {
+    const customId = typeof interaction?.data?.custom_id === 'string' ? interaction.data.custom_id : '';
+    return AZARIN_CUSTOM_ID_PREFIXES.some((prefix) => customId.startsWith(prefix));
+  }
+  if (
+    type === INTERACTION_APPLICATION_COMMAND ||
+    type === INTERACTION_APPLICATION_COMMAND_AUTOCOMPLETE
+  ) {
+    return interaction?.data?.name === AZARIN_COMMAND_NAME;
+  }
+  return false;
+}
+
+export function resolveAzarinInteractionsUrl(env) {
+  const configured = readEnv(env, 'AZARIN_CMS_INTERACTIONS_URL');
+  if (!isPlaceholderConfigValue(configured)) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.toString();
+      }
+    } catch {
+      /* invalid URL -> fallback to default */
+    }
+  }
+  return DEFAULT_AZARIN_CMS_INTERACTIONS_URL;
+}
+
+function isSameCanonicalSite(hostA, hostB) {
+  const cleanA = String(hostA ?? '').toLowerCase().replace(/^www\./, '');
+  const cleanB = String(hostB ?? '').toLowerCase().replace(/^www\./, '');
+  return Boolean(cleanA) && cleanA === cleanB;
+}
+
+/**
+ * azarin.me 統合CMS 側の Interactions エンドポイントへ生ボディ・Ed25519署名ヘッダーを保ったまま透過転送する。
+ */
+export async function forwardInteractionToAzarinCms({
+  request,
+  env,
+  rawBody,
+  signatureHex,
+  timestamp,
+  interaction,
+  timeoutMs = AZARIN_PROXY_TIMEOUT_MS,
+}) {
+  if (request.headers.get('X-Discord-Forwarded-By') === 'apple-price-atlas') {
+    return discordJson({ error: 'Forwarding loop detected' }, 508);
+  }
+
+  const targetUrl = resolveAzarinInteractionsUrl(env);
+  let targetUrlObj;
+  try {
+    targetUrlObj = new URL(targetUrl);
+    const currentUrlObj = new URL(request.url);
+    if (
+      targetUrlObj.origin === currentUrlObj.origin &&
+      targetUrlObj.pathname.replace(/\/+$/, '') === currentUrlObj.pathname.replace(/\/+$/, '')
+    ) {
+      return discordJson({ error: 'AZARIN_CMS_INTERACTIONS_URL points to self' }, 508);
+    }
+  } catch {
+    return discordJson({ error: 'Invalid AZARIN_CMS_INTERACTIONS_URL' }, 500);
+  }
+
+  const forwardHeaders = new Headers({
+    'Content-Type': request.headers.get('Content-Type') || 'application/json',
+    'X-Signature-Ed25519': signatureHex,
+    'X-Signature-Timestamp': timestamp,
+    'X-Discord-Forwarded-By': 'apple-price-atlas',
+  });
+
+  const userAgent = request.headers.get('User-Agent');
+  if (userAgent) {
+    forwardHeaders.set('User-Agent', userAgent);
+  }
+
+  const accessClientId = readEnv(env, 'AZARIN_CF_ACCESS_CLIENT_ID');
+  const accessClientSecret = readEnv(env, 'AZARIN_CF_ACCESS_CLIENT_SECRET');
+  if (
+    !isPlaceholderConfigValue(accessClientId) &&
+    !isPlaceholderConfigValue(accessClientSecret)
+  ) {
+    forwardHeaders.set('CF-Access-Client-Id', accessClientId);
+    forwardHeaders.set('CF-Access-Client-Secret', accessClientSecret);
+  }
+
+  const controller = new AbortController();
+  const timerId = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    let upstreamRes = await fetch(targetUrl, {
+      method: 'POST',
+      headers: forwardHeaders,
+      body: rawBody,
+      redirect: 'manual',
+      signal: controller.signal,
+    });
+
+    // azarin.me <-> www.azarin.me 等の正規化リダイレクトのみ POST + rawBody + 署名ヘッダーを維持して1回追跡
+    // （外部の *.cloudflareaccess.com 等へは認証ヘッダー漏洩防止のためリダイレクトしない）
+    if ([301, 302, 307, 308].includes(upstreamRes.status)) {
+      const location = upstreamRes.headers.get('Location');
+      if (location) {
+        const nextUrlObj = new URL(location, targetUrl);
+        if (
+          (nextUrlObj.protocol === 'https:' || nextUrlObj.protocol === 'http:') &&
+          isSameCanonicalSite(targetUrlObj.hostname, nextUrlObj.hostname)
+        ) {
+          upstreamRes = await fetch(nextUrlObj.toString(), {
+            method: 'POST',
+            headers: forwardHeaders,
+            body: rawBody,
+            redirect: 'manual',
+            signal: controller.signal,
+          });
+        } else {
+          console.error(
+            JSON.stringify({
+              level: 'error',
+              event: 'azarin_discord_proxy_cross_origin_redirect_blocked',
+              status: upstreamRes.status,
+              redirectHost: nextUrlObj.hostname,
+            }),
+          );
+        }
+      }
+    }
+
+    const resHeaders = new Headers();
+    resHeaders.set(
+      'Content-Type',
+      upstreamRes.headers.get('Content-Type') || 'application/json; charset=utf-8',
+    );
+    resHeaders.set('Cache-Control', 'no-store');
+
+    return new Response(upstreamRes.body, {
+      status: upstreamRes.status,
+      headers: resHeaders,
+    });
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        event: 'azarin_discord_proxy_failed',
+        targetUrl,
+        interactionType: interaction?.type ?? null,
+        message: String(err?.message ?? err),
+      }),
+    );
+
+    if (interaction?.type === INTERACTION_APPLICATION_COMMAND_AUTOCOMPLETE) {
+      return discordJson({
+        type: RESPONSE_APPLICATION_COMMAND_AUTOCOMPLETE_RESULT,
+        data: { choices: [] },
+      });
+    }
+
+    return discordJson({
+      type: RESPONSE_CHANNEL_MESSAGE_WITH_SOURCE,
+      data: {
+        flags: EPHEMERAL_FLAG,
+        content:
+          '⚠️ azarin.me CMS へのインタラクション転送がタイムアウトまたは失敗しました。しばらくしてから再度お試しください。',
+      },
+    });
+  } finally {
+    clearTimeout(timerId);
+  }
 }
 
 function parseIdSet(raw) {
@@ -94,7 +284,19 @@ export async function onRequestPost(context) {
     return discordJson({ type: RESPONSE_PONG });
   }
 
-  // 2) インタラクティブボタン押下 (MESSAGE_COMPONENT)
+  // 2) azarin.me 統合CMS 担当インタラクション（az_inq:* / az_cms:* / /azarin）は生ボディ＋署名ヘッダーのまま透過転送
+  if (isAzarinCmsInteraction(interaction)) {
+    return forwardInteractionToAzarinCms({
+      request,
+      env,
+      rawBody,
+      signatureHex,
+      timestamp,
+      interaction,
+    });
+  }
+
+  // 3) Apple Price Atlas 用 インタラクティブボタン押下 (MESSAGE_COMPONENT)
   if (interaction?.type === INTERACTION_MESSAGE_COMPONENT) {
     if (!env?.DB) {
       return discordJson({
