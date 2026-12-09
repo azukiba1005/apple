@@ -3,7 +3,7 @@
     "title": "Apple 純正アクセサリ (AirTag / Apple Pencil / 純正ディスプレイ) 価格履歴マスター",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-09",
     "notes": "日本 Apple Store 税込価格。AirTag はパック数（1個入り/4個入り）、純正ディスプレイは標準ガラス/Nano-textureガラスを SKU で区別。"
   },
   "families": {
@@ -140,14 +140,22 @@
           "connectivity": "-",
           "history": [
             {
-              "confidence": "high",
               "date": "2026-01-26",
               "event": "発売時",
               "jpy": 4980,
-              "note": "2026-12-05時点で apple.com/jp の購入ページでは5,480円に値上がりしていることを確認",
-              "source": "apple.com/jp/newsroom 2026-01-26",
+              "usd": 29,
               "taxRate": 0.1,
-              "usd": 29
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2026-01-26"
+            },
+            {
+              "date": "2026-07-18",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 5480,
+              "usd": 29,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp / impress.co.jp / applech2.com 2026-07-18"
             }
           ],
           "carrierPricing": null
@@ -160,14 +168,24 @@
           "connectivity": "-",
           "history": [
             {
-              "confidence": "high",
               "date": "2026-01-26",
               "event": "発売時",
               "jpy": 16980,
-              "note": "1個あたり4,245円。2026-12-05時点で apple.com/jp では18,400円（1個あたり4,600円）",
-              "source": "apple.com/jp/newsroom 2026-01-26",
+              "usd": 99,
               "taxRate": 0.1,
-              "usd": 99
+              "confidence": "high",
+              "note": "1個あたり4,245円",
+              "source": "apple.com/jp/newsroom 2026-01-26"
+            },
+            {
+              "date": "2026-07-18",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 18400,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "1個あたり4,600円",
+              "source": "apple.com/jp / impress.co.jp / applech2.com 2026-07-18"
             }
           ],
           "carrierPricing": null
@@ -201,16 +219,27 @@
               "taxRate": 0.08,
               "confidence": "high",
               "note": "税別11,800円（税込12,744円）",
-              "source": "apple.com/jp/newsroom 2015-09"
+              "source": "apple.com/jp/newsroom 2015-09 / gigazine.net"
+            },
+            {
+              "date": "2016-09-08",
+              "event": "円高に伴う価格改定（値下げ）",
+              "jpy": 11664,
+              "usd": 99,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "note": "税別10,800円（税込11,664円）へ改定",
+              "source": "apple.com/jp 2016-09"
             },
             {
               "date": "2019-10-01",
               "event": "消費税10%改定",
-              "jpy": 12980,
+              "jpy": 11880,
               "usd": 99,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "apple.com/jp (税別11,800円 × 1.10)"
+              "note": "税別10,800円（税込11,880円）",
+              "source": "apple.com/jp (税別10,800円 × 1.10)"
             },
             {
               "date": "2022-07-01",
@@ -230,6 +259,15 @@
               "confidence": "high",
               "note": "USB-C - Apple Pencilアダプタ同梱パッケージ",
               "source": "apple.com/jp 2024-05"
+            },
+            {
+              "date": "2026-07-18",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 18400,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp / iphone-mania.jp / applech2.com 2026-07-18"
             }
           ],
           "carrierPricing": null
@@ -291,6 +329,16 @@
               "taxRate": 0.1,
               "confidence": "high",
               "source": "apple.com/jp 2024-05"
+            },
+            {
+              "date": "2026-07-18",
+              "event": "販売終了",
+              "jpy": 21800,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "対応iPadの終売およびApple Pencil Pro / USB-Cへの移行に伴いApple Store販売終了",
+              "source": "apple.com/jp 2026-07"
             }
           ],
           "carrierPricing": null
@@ -333,6 +381,15 @@
               "taxRate": 0.1,
               "confidence": "high",
               "source": "apple.com/jp 2024-05"
+            },
+            {
+              "date": "2026-07-18",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 14800,
+              "usd": 79,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp / applech2.com 2026-07-18"
             }
           ],
           "carrierPricing": null
@@ -366,6 +423,15 @@
               "taxRate": 0.1,
               "confidence": "high",
               "source": "apple.com/jp/newsroom 2024-05-07"
+            },
+            {
+              "date": "2026-07-18",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 23800,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp / iphone-mania.jp / applech2.com 2026-07-18"
             }
           ],
           "carrierPricing": null
@@ -414,7 +480,7 @@
               "source": "watch.impress.co.jp 2022-07-01"
             },
             {
-              "date": "2026-03-11",
+              "date": "2026-03-04",
               "event": "販売終了",
               "jpy": 219800,
               "usd": 1599,
@@ -452,7 +518,7 @@
               "source": "watch.impress.co.jp 2022-07-01"
             },
             {
-              "date": "2026-03-11",
+              "date": "2026-03-04",
               "event": "販売終了",
               "jpy": 267800,
               "usd": 1899,
@@ -490,11 +556,11 @@
             {
               "date": "2026-03-11",
               "event": "発売時",
-              "jpy": 249800,
+              "jpy": 269800,
               "usd": 1599,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "source": "AppleDB AppleDisplay18,2 / 2026-03 新型ディスプレイ発表"
+              "confidence": "high",
+              "source": "apple.com/jp / impress.co.jp / gigazine.net 2026-03"
             }
           ],
           "carrierPricing": null
@@ -510,11 +576,11 @@
             {
               "date": "2026-03-11",
               "event": "発売時",
-              "jpy": 298800,
+              "jpy": 319800,
               "usd": 1899,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "source": "AppleDB AppleDisplay18,2 / 2026-03 新型ディスプレイ発表"
+              "confidence": "high",
+              "source": "apple.com/jp / impress.co.jp 2026-03"
             }
           ],
           "carrierPricing": null
@@ -546,11 +612,12 @@
             {
               "date": "2026-03-11",
               "event": "発売時",
-              "jpy": 369800,
-              "usd": 2299,
+              "jpy": 549800,
+              "usd": 3299,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "source": "AppleDB AppleDisplay18,1 / 2026-03 新型ディスプレイ発表"
+              "confidence": "high",
+              "note": "傾きと高さを調整できるスタンド標準付属",
+              "source": "apple.com/jp / impress.co.jp / gigazine.net 2026-03"
             }
           ],
           "carrierPricing": null
@@ -566,11 +633,12 @@
             {
               "date": "2026-03-11",
               "event": "発売時",
-              "jpy": 418800,
-              "usd": 2599,
+              "jpy": 599800,
+              "usd": 3599,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "source": "AppleDB AppleDisplay18,1 / 2026-03 新型ディスプレイ発表"
+              "confidence": "high",
+              "note": "傾きと高さを調整できるスタンド標準付属",
+              "source": "apple.com/jp / impress.co.jp 2026-03"
             }
           ],
           "carrierPricing": null
@@ -617,6 +685,15 @@
               "taxRate": 0.1,
               "confidence": "high",
               "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-03-04",
+              "event": "販売終了",
+              "jpy": 728400,
+              "usd": 4999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Studio Display XDR 発表に伴い終売 (AppleDB 2026-03-03)"
             }
           ],
           "carrierPricing": null
@@ -647,6 +724,15 @@
               "taxRate": 0.1,
               "confidence": "high",
               "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-03-04",
+              "event": "販売終了",
+              "jpy": 868400,
+              "usd": 5999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Studio Display XDR 発表に伴い終売 (AppleDB 2026-03-03)"
             }
           ],
           "carrierPricing": null

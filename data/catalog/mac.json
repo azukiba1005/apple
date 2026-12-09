@@ -3,7 +3,7 @@
     "title": "Mac 全世代 日本 Apple Store 価格履歴マスター (1998〜2026: PowerPC / Intel / Apple Silicon)",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-11-06",
+    "updatedAt": "2026-12-09",
     "familyCount": 248,
     "notes": "mac-ppc-1998-2005.json: PowerPC搭載コンシューマMac（iMac G3 / iMac G4 Flat Panel / iMac G5 / Mac mini G4、1998〜2005年）の日本Apple Store・Apple Japan標準価格（5%税込換算）および米国発表時MSRP履歴。1998年〜2004年3月までは税別発表のため5%消費税を加算した税込価格をjpyに記録し、税別価格をnoteに併記。2004年4月の総額表示義務化以降はApple Store税込表示価格を記録。販売終了日は後継モデルの発表・発売日を基準に記載。 / mac-intel-2006-2008.json: Intel移行初期（2006〜2008年）のMac 37モデルの日本Apple Store税込価格（消費税率5%総額表示）および米国Apple Store税抜MSRP履歴。当時のPC Watch / ITmedia / ASCII.jp報道およびApple公式プレスリリースに基づく。2008年7月の初代MacBook Air SSDモデルの大幅値下げ（388,400円→325,400円）や2008年10月のMacBook White（MB402J/B）の値下げ（129,800円→114,800円）、MacBook Pro 17インチの仕様強化・価格改定（329,800円→318,800円）も反映。 / mac-intel-2009-2011.json: Intel搭載Mac (2009年〜2011年発売) 46モデルの日本Apple Store税込価格履歴（当時消費税5%総額表示）。PC Watch / ASCII.jp / ITmedia / Apple Japan公式ニュースリリースに基づく。2009年10月21日のMacBook Air値下げ、2010年10月21日のMacBook値下げ、2010年11月3日のiMac・Mac mini円高還元値下げを反映。 / mac-intel-2012-2015.json: Intel搭載Mac (2012〜2015年発売、計43モデル) の日本Apple Store税込価格履歴および米国発売時MSRP(税抜USD)。2014-03-31以前は消費税5%税込表示(taxRate: 0.05)、2014-04-01以降は消費税8%税別表示への移行に伴い税込価格(exTax * 1.08)を算出しnoteに税別価格を併記(Mac Pro Late 2013のみ2019-10-01の消費税10%改定も反映)。2013-02-14、2013-06-11、2014-04-01、2014-06-18、2014-10-17、2015-03-10、2015-05-20、2016-10-28等の主要な価格改定を収録。 / mac-intel-2016-2020.json: 2016〜2020年発売のIntel搭載Mac全34モデルの日本Apple Store税込価格履歴および米国MSRP(税抜USD)。2019-09-30以前は消費税8%(taxRate: 0.08)、2019-10-01以降は消費税10%(taxRate: 0.1)を適用。2019-10-01を跨いで継続販売されたモデルには消費税率変更イベントを記録。また2020-03-18のMac mini標準SSD倍増・値下げ、2020-08-04の21.5インチiMac標準SSD化、2022-06-07(WWDC22)の円安改定も反映。 / mac-apple-silicon.json: Apple Silicon搭載Macの日本Apple Store税込価格履歴。SKUは標準構成(RAM/SSD)単位、多い場合は最廉価＋代表上位構成のみ。チップのコア数違いはnoteに記載。2022年の円安改定はMacについては2022-06-07(WWDC22)に実施。発表日と発売日が異なる場合、発売時のdateは発売日、販売終了は後継発表日(日本時間)。usdは米国Apple Store税抜価格(標準的な既知値)。"
   },
@@ -521,7 +521,7 @@
             },
             {
               "date": "2026-03-04",
-              "event": "容量ラインナップ変更",
+              "event": "容量ラインナップ変更（販売終了）",
               "jpy": 248800,
               "taxRate": 0.1,
               "confidence": "medium",
@@ -873,13 +873,24 @@
               "note": "10コアCPU/10コアGPU"
             },
             {
+              "date": "2026-06-25",
+              "event": "部材高騰に伴う価格改定（値上げ）",
+              "jpy": 325800,
+              "usd": 1699,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "applech2.com / applelinkage.com (2026年6月25日 iMac M4 価格改定)",
+              "note": "2026-06-25 生成AI需要によるDRAM/NAND価格高騰を理由とするMac/iPad一斉値上げ"
+            },
+            {
               "date": "2026-10-28",
               "event": "販売終了",
-              "jpy": null,
+              "jpy": 325800,
+              "usd": 1699,
               "taxRate": 0.1,
-              "confidence": "low",
-              "source": "impress.co.jp / itmedia.co.jp (2026年10月 新型iMac発表)",
-              "note": "2026-06-25改定後価格・終了時価格は未確認"
+              "confidence": "medium",
+              "source": "impress.co.jp / itmedia.co.jp (2026年10月 M6 iMac発表)",
+              "note": "後継iMac発表により終了(日付はAppleDB)"
             }
           ],
           "note": "10コアGPU"
@@ -985,11 +996,12 @@
             {
               "date": "2026-05-01",
               "event": "容量ラインナップ変更",
-              "jpy": null,
+              "jpy": 94800,
               "taxRate": 0.1,
               "confidence": "medium",
               "source": "ascii.jp / kobonemi.com (2026年5月 Mac mini 256GBモデル販売停止報道)",
-              "note": "2026年5月上旬(日付不明のため月初表記)にメモリ/SSD供給逼迫で256GB構成がApple Storeから一時削除"
+              "note": "2026年5月上旬(日付不明のため月初表記)にメモリ/SSD供給逼迫で256GB構成がApple Storeから一時削除",
+              "usd": 599
             },
             {
               "date": "2026-06-25",
@@ -1058,13 +1070,24 @@
               "source": "kakaku.com (Mac mini M4 24GB/512GB 価格)"
             },
             {
+              "date": "2026-06-25",
+              "event": "部材高騰に伴う価格改定（値上げ）",
+              "jpy": 206800,
+              "usd": 999,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "applech2.com (2026年6月25日 Mac mini M4 価格改定一覧)",
+              "note": "2026-06-25 生成AI需要によるDRAM/NAND価格高騰を理由とするMac/iPad一斉値上げ"
+            },
+            {
               "date": "2026-08-26",
               "event": "販売終了",
-              "jpy": null,
+              "jpy": 206800,
+              "usd": 999,
               "taxRate": 0.1,
-              "confidence": "low",
+              "confidence": "medium",
               "source": "impress.co.jp (2026年8月 Mac mini/Mac Studio 発表記事)",
-              "note": "2026-06-25改定の対象とみられるが改定後価格・終了時価格は未確認"
+              "note": "M6/M5 Pro Mac mini発表により終了"
             }
           ]
         }
@@ -1301,7 +1324,7 @@
             },
             {
               "date": "2024-10-30",
-              "event": "容量ラインナップ変更",
+              "event": "容量ラインナップ変更（販売終了）",
               "jpy": 164800,
               "usd": 1099,
               "taxRate": 0.1,
@@ -1355,7 +1378,7 @@
             },
             {
               "date": "2024-10-30",
-              "event": "容量ラインナップ変更",
+              "event": "容量ラインナップ変更（販売終了）",
               "jpy": 194800,
               "usd": 1299,
               "taxRate": 0.1,
@@ -1422,7 +1445,7 @@
             },
             {
               "date": "2024-10-30",
-              "event": "容量ラインナップ変更",
+              "event": "容量ラインナップ変更（販売終了）",
               "jpy": 198800,
               "usd": 1299,
               "taxRate": 0.1,
@@ -1473,7 +1496,7 @@
             },
             {
               "date": "2024-10-30",
-              "event": "容量ラインナップ変更",
+              "event": "容量ラインナップ変更（販売終了）",
               "jpy": 228800,
               "usd": 1499,
               "taxRate": 0.1,
@@ -2330,15 +2353,19 @@
                 "date": "2022-07-15",
                 "event": "発売時",
                 "appleStorePrice": 164800,
-                "usdPrice": 1199,
-                "exchangeRate": 138
+                "usdPrice": 1199
               },
               {
-                "date": "2024-03-08",
-                "event": "M3搭載モデル発表に伴う価格改定（値下げ）",
+                "date": "2024-03-05",
+                "event": "MacBook Air (M3)発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 148800,
-                "usdPrice": 999,
-                "exchangeRate": 149
+                "usdPrice": 999
+              },
+              {
+                "date": "2024-10-30",
+                "event": "容量ラインナップ変更（販売終了）",
+                "appleStorePrice": 148800,
+                "usdPrice": 999
               }
             ],
             "carriers": {}
@@ -2352,18 +2379,19 @@
               {
                 "date": "2022-07-15",
                 "event": "発売時",
-                "appleStorePrice": 198800,
-                "usdPrice": 1499,
-                "exchangeRate": 138,
-                "approx": true
+                "appleStorePrice": 208800,
+                "usdPrice": 1499
               },
               {
-                "date": "2024-03-08",
-                "event": "M3搭載モデル発表に伴う価格改定（値下げ）",
+                "date": "2024-03-05",
+                "event": "MacBook Air (M3)発表に伴う価格改定（値下げ）",
+                "appleStorePrice": 178800
+              },
+              {
+                "date": "2024-10-30",
+                "event": "販売終了",
                 "appleStorePrice": 178800,
-                "usdPrice": 1199,
-                "exchangeRate": 149,
-                "approx": true
+                "usdPrice": 1199
               }
             ],
             "carriers": {}
@@ -2397,7 +2425,7 @@
             },
             {
               "date": "2024-10-30",
-              "event": "容量ラインナップ変更",
+              "event": "容量ラインナップ変更（販売終了）",
               "jpy": 148800,
               "usd": 999,
               "taxRate": 0.1,
@@ -2457,6 +2485,16 @@
               "confidence": "medium",
               "source": "kakaku.com (2024年3月 M2 MacBook Air 値下げ記事)",
               "note": "2024-10以降の扱い未確認"
+            },
+            {
+              "date": "2024-10-30",
+              "event": "販売終了",
+              "jpy": 178800,
+              "usd": 1199,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "iphone-mania.jp / corriente.jp (2024年10月 M2 MacBook Air 16GB/256GB単一構成化)",
+              "note": "標準メモリ16GB化に伴いM2 Airは16GB/256GB構成に一本化"
             }
           ],
           "note": "10コアGPU"
@@ -2611,21 +2649,31 @@
               "date": "2021-10-26",
               "event": "発売時",
               "jpy": 365800,
+              "usd": 3099,
               "taxRate": 0.1,
-              "confidence": "low",
-              "source": "businessinsider.jp (2021年 MacBook Pro 14 M1 Max 構成価格)",
-              "note": "10コアCPU/24コアGPU。14インチのM1 Maxは標準構成ではなくCTO構成。価格は二次情報のみで要確認",
-              "usd": 3099
+              "confidence": "medium",
+              "source": "businessinsider.jp / apple.com/jp (MacBook Pro 14 M1 Max 10c/24c 32GB/1TB CTO構成)",
+              "note": "10コアCPU/24コアGPU CTO構成（ベース16GB/1TB 299,800円 + M1 Max + 32GB）"
+            },
+            {
+              "date": "2022-06-07",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 428800,
+              "usd": 3099,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "apple.com/jp (WWDC22 Mac一斉改定後のCTO構成換算)",
+              "note": "Macの円安改定（ベース16GB/1TB 344,800円 + M1 Max 28,000円 + 32GB 56,000円）"
             },
             {
               "date": "2023-01-18",
               "event": "販売終了",
-              "jpy": null,
+              "jpy": 428800,
+              "usd": 3099,
               "taxRate": 0.1,
               "confidence": "medium",
               "source": "https://www.apple.com/jp/newsroom/2023/01/apple-unveils-macbook-pro-featuring-m2-pro-and-m2-max/",
-              "note": "M2 Pro/Max MacBook Pro発表により終了。2022-06-07改定後のCTO価格は未確認",
-              "usd": 3099
+              "note": "M2 Pro/Max MacBook Pro発表により終了"
             }
           ],
           "note": "CTO構成(標準構成なし)"
@@ -3089,6 +3137,16 @@
               "confidence": "medium",
               "source": "shimajiro-mobiler.net (MacBook Air M1 値上げ記事)",
               "note": "Macの円安改定はWWDC22開催に合わせ2022-06-07に実施(7/1の一斉改定より先行)。M2 Air発表以降は512GB標準構成がラインナップから外れた可能性あり(終了日未確認)"
+            },
+            {
+              "date": "2022-07-15",
+              "event": "販売終了",
+              "jpy": 162800,
+              "usd": 1249,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "apple.com/jp (M2 MacBook Air発売に伴いM1は8GB/256GB単一構成のみ継続)",
+              "note": "M2 MacBook Air発売に伴い上位8コアGPU・512GB標準構成は終了"
             }
           ],
           "note": "8コアGPU"

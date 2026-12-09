@@ -3,7 +3,7 @@
     "title": "TV & Home (HomePod / Apple TV) 全世代 日本 Apple Store 価格履歴マスター",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-09",
     "notes": "日本 Apple Store 税込価格。Apple TV 4K (第3世代/第4世代) は Wi-Fiモデル / Wi-Fi + Ethernetモデルを SKU で区別。"
   },
   "families": {
@@ -86,6 +86,15 @@
               "taxRate": 0.1,
               "confidence": "high",
               "source": "apple.com/jp/newsroom 2023-01-18"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 59800,
+              "usd": 299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp / itmedia.co.jp / macotakara.jp 2026-06-25"
             }
           ],
           "carrierPricing": null
@@ -131,13 +140,22 @@
               "source": "watch.impress.co.jp 2022-07-01"
             },
             {
-              "date": "2026-10-30",
-              "event": "販売終了",
-              "jpy": 14800,
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 22800,
               "usd": 99,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "HomePod mini 2 発売に伴い終売"
+              "source": "itmedia.co.jp / phileweb.com 2026-06-25"
+            },
+            {
+              "date": "2026-10-14",
+              "event": "販売終了",
+              "jpy": 22800,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "HomePod mini 2 発表に伴い終売 (AppleDB 2026-10-13)"
             }
           ],
           "carrierPricing": null
@@ -210,12 +228,12 @@
             {
               "date": "2026-11-13",
               "event": "発売時",
-              "jpy": 39800,
-              "usd": 249,
+              "jpy": 49800,
+              "usd": 299,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "note": "卓上スピーカーベースモデル / 壁掛け対応モデル",
-              "source": "AppleDB HomeAccessory17,1 / 2026-11 スマートホームラインナップ"
+              "confidence": "low",
+              "note": "日本未発売（米国$299を同日発売の$299帯製品 ¥49,800相当で参考換算。国内発売日・公式円価格は未定）",
+              "source": "impress.co.jp / itmedia.co.jp / AppleDB HomeAccessory17,1"
             }
           ],
           "carrierPricing": null
@@ -748,13 +766,22 @@
               "source": "apple.com/jp/newsroom 2022-10-18"
             },
             {
-              "date": "2026-11-13",
-              "event": "販売終了",
-              "jpy": 19800,
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 34800,
               "usd": 129,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "Apple TV 4K (第4世代) 発売に伴い終売"
+              "source": "itmedia.co.jp / phileweb.com 2026-06-25"
+            },
+            {
+              "date": "2026-10-14",
+              "event": "販売終了",
+              "jpy": 34800,
+              "usd": 129,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第4世代) 発表に伴い終売 (AppleDB 2026-10-13)"
             }
           ],
           "carrierPricing": null
@@ -776,13 +803,22 @@
               "source": "apple.com/jp/newsroom 2022-10-18"
             },
             {
-              "date": "2026-11-13",
-              "event": "販売終了",
-              "jpy": 23800,
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 44800,
               "usd": 149,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "Apple TV 4K (第4世代) 発売に伴い終売"
+              "source": "itmedia.co.jp / note.com 2026-06-25"
+            },
+            {
+              "date": "2026-10-14",
+              "event": "販売終了",
+              "jpy": 44800,
+              "usd": 149,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Apple TV 4K (第4世代) 発表に伴い終売 (AppleDB 2026-10-13)"
             }
           ],
           "carrierPricing": null
@@ -804,25 +840,6 @@
       },
       "skus": [
         {
-          "id": "64gb-wi-fi",
-          "label": "64GB Wi-Fiモデル",
-          "storage": "64GB",
-          "connectivity": "Wi-Fi",
-          "history": [
-            {
-              "date": "2026-11-13",
-              "event": "発売時",
-              "jpy": 21800,
-              "usd": 129,
-              "taxRate": 0.1,
-              "confidence": "medium",
-              "note": "Wi-Fi 7・Apple Intelligence対応のWi-Fiモデル",
-              "source": "AppleDB AppleTV18,1 / 2026-11 発表"
-            }
-          ],
-          "carrierPricing": null
-        },
-        {
           "id": "128gb-wi-fi-ethernet",
           "label": "128GB Wi-Fi + Ethernetモデル",
           "storage": "128GB",
@@ -831,12 +848,12 @@
             {
               "date": "2026-11-13",
               "event": "発売時",
-              "jpy": 25800,
-              "usd": 149,
+              "jpy": 49800,
+              "usd": 299,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "note": "ギガビットEthernet・Thread・Wi-Fi 7・Apple Intelligence対応",
-              "source": "AppleDB AppleTV18,1 / 2026-11 発表"
+              "confidence": "high",
+              "note": "128GB・Wi-Fi 7 + ギガビットEthernet・Thread標準搭載の1モデルに統合（2026-10-13発表）",
+              "source": "apple.com/jp / kakaku.com / ascii.jp 2026-10-13"
             }
           ],
           "carrierPricing": null

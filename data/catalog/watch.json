@@ -3,7 +3,7 @@
     "title": "Apple Watch 全世代 日本 Apple Store 価格履歴 & キャリア価格マスター (2015〜2026)",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-09",
     "familyCount": 20,
     "notes": "日本 Apple Store 税込価格。ケース素材（アルミニウム / チタニウム / ステンレススチール / セラミック / 18Kゴールド）、前面クリスタル、ケース重量を全世代SKUに収録。"
   },
@@ -40,12 +40,11 @@
             {
               "date": "2026-09-18",
               "event": "発売時",
-              "jpy": 76800,
+              "jpy": 80800,
+              "usd": 429,
               "taxRate": 0.1,
-              "confidence": "low",
-              "source": "iphone-mania.jp (アルミ 46mm 80,800円〜 との記載。Cellular 42mm との記載もあり矛盾)",
-              "note": "要確認: 80,800円は 42mm GPS + Cellular の価格の可能性あり",
-              "usd": 429
+              "confidence": "high",
+              "source": "apple.com/jp / biccamera.com / kakakumag.com (Apple Watch Series 12 46mm GPS)"
             }
           ],
           "carrierPricing": null,
@@ -130,60 +129,60 @@
             {
               "date": "2026-09-18",
               "event": "発売時",
-              "jpy": 94800,
+              "jpy": 98800,
               "usd": 529,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "source": "mobareco.jp / iphone-mania.jp / apple.com/jp (2026-09 Apple Watch Series 12 GPS + Cellular 46mm)"
+              "confidence": "high",
+              "source": "apple.com/jp / biccamera.com (Apple Watch Series 12 46mm GPS + Cellular)"
             }
           ],
           "carrierPricing": {
             "docomo": {
-              "launchPrice": 109000,
-              "currentPrice": 109010,
+              "launchPrice": 113630,
+              "currentPrice": 113630,
               "mnpPrice": null,
-              "programEffective2Yr": 54670,
+              "programEffective2Yr": 56870,
               "returnProgram": {
                 "name": "いつでもカエドキプログラム",
                 "months": 23,
-                "effectiveCost": 54670,
-                "residualValue": 54340
+                "effectiveCost": 56870,
+                "residualValue": 56760
               }
             },
             "au": {
-              "launchPrice": 107000,
-              "currentPrice": 107000,
+              "launchPrice": 111600,
+              "currentPrice": 111600,
               "mnpPrice": null,
-              "programEffective2Yr": 53500,
+              "programEffective2Yr": 55800,
               "returnProgram": {
                 "name": "スマホトクするプログラム",
                 "months": 24,
-                "effectiveCost": 53500,
-                "residualValue": 53500
+                "effectiveCost": 55800,
+                "residualValue": 55800
               }
             },
             "softbank": {
-              "launchPrice": 108700,
-              "currentPrice": 108720,
+              "launchPrice": 113040,
+              "currentPrice": 113040,
               "mnpPrice": null,
-              "programEffective2Yr": 54360,
+              "programEffective2Yr": 56520,
               "returnProgram": {
                 "name": "新トクするサポート",
                 "months": 24,
-                "effectiveCost": 54360,
-                "residualValue": 54360
+                "effectiveCost": 56520,
+                "residualValue": 56520
               }
             },
             "rakuten": {
-              "launchPrice": 99800,
-              "currentPrice": 99800,
+              "launchPrice": 104200,
+              "currentPrice": 104200,
               "mnpPrice": null,
-              "programEffective2Yr": 49900,
+              "programEffective2Yr": 52100,
               "returnProgram": {
                 "name": "楽天モバイル買い替え超トクプログラム",
                 "months": 24,
-                "effectiveCost": 49900,
-                "residualValue": 49900
+                "effectiveCost": 52100,
+                "residualValue": 52100
               }
             }
           },
@@ -256,6 +255,50 @@
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "41.5g"
+        },
+        {
+          "id": "42mm-ceramic--gps-cellular",
+          "size": "42mm",
+          "storage": "-",
+          "connectivity": "GPS + Cellular",
+          "caseMaterial": "セラミック",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "38.8g",
+          "note": "セラミックケース（Series 5以来約7年ぶりに復活した上位素材モデル）",
+          "history": [
+            {
+              "date": "2026-09-18",
+              "event": "発売時",
+              "jpy": 159800,
+              "usd": 999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp / iphone-mania.jp / kakakumag.com (Apple Watch Series 12 セラミック 42mm)"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "46mm-ceramic--gps-cellular",
+          "size": "46mm",
+          "storage": "-",
+          "connectivity": "GPS + Cellular",
+          "caseMaterial": "セラミック",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "45.4g",
+          "note": "セラミックケース（Series 5以来約7年ぶりに復活した上位素材モデル）",
+          "history": [
+            {
+              "date": "2026-09-18",
+              "event": "発売時",
+              "jpy": 168800,
+              "usd": 1049,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp / iphone-mania.jp (Apple Watch Series 12 セラミック 46mm)"
+            }
+          ],
+          "carrierPricing": null
         }
       ]
     },
@@ -4306,6 +4349,15 @@
               "taxRate": 0.1,
               "confidence": "medium",
               "source": "apple.com/jp/newsroom (Apple Watch Series 5 発表 2019-09, Series 3 は GPS 19,800円〜 / Cellular 30,800円〜 税別)"
+            },
+            {
+              "date": "2020-09-16",
+              "event": "販売終了",
+              "jpy": 33880,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "note": "Apple Watch SE (第1世代) 発表に伴い Series 3 Cellularモデルは販売終了（GPSモデルのみ2022-09まで継続）",
+              "source": "apple.com/jp 2020-09"
             }
           ],
           "note": "Cellular 版の販売終了日は未確認 (遅くとも 2022-09-08)",
@@ -4394,6 +4446,15 @@
               "taxRate": 0.1,
               "confidence": "low",
               "source": "impress.co.jp / socius101.com"
+            },
+            {
+              "date": "2020-09-16",
+              "event": "販売終了",
+              "jpy": 37180,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "note": "Apple Watch SE (第1世代) 発表に伴い Series 3 Cellularモデルは販売終了（GPSモデルのみ2022-09まで継続）",
+              "source": "apple.com/jp 2020-09"
             }
           ],
           "note": "2018-09 改定後価格は未確認。Cellular 版の販売終了日は未確認 (遅くとも 2022-09-08)",

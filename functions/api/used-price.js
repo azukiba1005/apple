@@ -13,8 +13,10 @@
 import {
   buildMallFallbackLinks,
   configureRuntimeEnv,
+  lookupStaticUsedPriceEntry,
   searchRakutenUsedPrice,
 } from '../../scripts/fetch-live-prices.mjs';
+import { loadUsedPricesDataset } from '../../scripts/lib/api-platform.mjs';
 
 const CACHE_TTL_SECONDS = 600;
 const RAKUTEN_GAP_MS = 800;
@@ -56,10 +58,14 @@ export async function onRequestGet(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const productId = url.searchParams.get('productId') || '';
+  const skuId = url.searchParams.get('skuId') || '';
   const productName = url.searchParams.get('productName') || '';
   const storage = url.searchParams.get('storage') || '';
+  const caseMaterial = url.searchParams.get('caseMaterial') || '';
+  const connectivity = url.searchParams.get('connectivity') || '';
   const category = url.searchParams.get('category') || 'iPhone';
   const launchPrice = Number(url.searchParams.get('launchPrice') || 0) || 0;
+  const currentPrice = Number(url.searchParams.get('currentPrice') || 0) || null;
   const releaseDate = url.searchParams.get('releaseDate') || '';
 
   // process.env が使えない Workers ランタイム向けに env バインディングを共通ユーティリティへ注入
@@ -73,10 +79,10 @@ export async function onRequestGet(context) {
     return jsonResponse({ error: 'productName or productId is required' }, 400, 'BYPASS');
   }
 
-  // キャッシュキーは「機種ID＋容量」のみ（クエリ順序や余分なパラメータの影響を受けない）
+  // キャッシュキーは「機種ID＋SKU ID＋容量/仕様＋素材＋通信」で正規化し、非GBバリアントやWatch素材の衝突を防止
   const keyId = normalizeKeyPart(productId || productName);
-  const keyStorage = normalizeKeyPart(storage);
-  const cacheKey = new Request(`https://cache.apple-price-atlas.internal/api/used-price/${encodeURIComponent(keyId)}/${encodeURIComponent(keyStorage)}`);
+  const keyVariant = normalizeKeyPart([skuId, storage, caseMaterial, connectivity].filter(Boolean).join('_') || 'default');
+  const cacheKey = new Request(`https://cache.apple-price-atlas.internal/api/used-price/${encodeURIComponent(keyId)}/${encodeURIComponent(keyVariant)}`);
   const cache = typeof caches !== 'undefined' ? caches.default : null;
 
   if (cache) {
@@ -99,13 +105,39 @@ export async function onRequestGet(context) {
       storage,
       category,
       launchPrice: launchPrice || 98800,
+      currentPrice,
       releaseDate: releaseDate || '2023-09-22',
       yahooAppId: String(env?.YAHOO_CLIENT_ID || env?.YAHOO_APP_ID || '').trim(),
       proxyUrl: String(env?.RAKUTEN_PROXY_URL ?? '').trim(),
       rakutenGapMs: RAKUTEN_GAP_MS,
     });
   } catch (err) {
-    // 想定外の例外でも 5xx で止めず、もしも経由の3大モール検索リンクだけは返す
+    // 想定外の例外でも 5xx で止めず、事前収集キャッシュまたは もしも経由の3大モール検索リンクで応答
+    if (productId) {
+      try {
+        const staticUsed = await loadUsedPricesDataset(context);
+        const pre = lookupStaticUsedPriceEntry(staticUsed, { productId, skuId, storage });
+        if (pre && !pre.isEstimated && pre.usedPricing) {
+          return jsonResponse(
+            {
+              productId,
+              skuId,
+              keyword: pre.keyword,
+              genreId: pre.genreId,
+              usedPricing: pre.usedPricing,
+              offers: pre.offers ?? pre.usedPricing.offers ?? [],
+              source: 'cached_catalog',
+              isEstimated: false,
+              fetchedAt: pre.fetchedAt || new Date().toISOString(),
+            },
+            200,
+            'BYPASS',
+          );
+        }
+      } catch {
+        /* ignore */
+      }
+    }
     let mallLinks = null;
     try {
       mallLinks = buildMallFallbackLinks({ productName: productName || productId, storage, category, launchPrice });
@@ -124,6 +156,25 @@ export async function onRequestGet(context) {
       200,
       'BYPASS',
     );
+  }
+
+  // ライブ抽出が0件/推定フォールバックだった場合、事前収集済みの実在庫キャッシュ (public/used-prices.json) があれば補完
+  if ((data.isEstimated || !Array.isArray(data.offers) || data.offers.length === 0) && productId) {
+    try {
+      const staticUsed = await loadUsedPricesDataset(context);
+      const pre = lookupStaticUsedPriceEntry(staticUsed, { productId, skuId, storage });
+      if (pre && !pre.isEstimated && pre.usedPricing && pre.usedPricing.lowestPrice > 0) {
+        data = {
+          ...data,
+          usedPricing: pre.usedPricing,
+          offers: pre.offers ?? pre.usedPricing.offers ?? [],
+          source: 'cached_catalog',
+          isEstimated: false,
+        };
+      }
+    } catch {
+      /* ignore static dataset error */
+    }
   }
 
   // 安い順・最大15件に整形（searchRakutenUsedPrice 側で除外・ランク/SIMフリー判定済み）

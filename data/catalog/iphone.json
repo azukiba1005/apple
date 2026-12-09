@@ -3,7 +3,7 @@
     "title": "iPhone 全世代 日本 Apple Store 価格履歴 & キャリア価格マスター (2007〜2026)",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-11-04",
+    "updatedAt": "2026-12-09",
     "familyCount": 55,
     "notes": "iphone-legacy.json: 2013-11-22 以前は日本 Apple Store で iPhone の販売なし（初代は日本未発売、3G〜5 はソフトバンク/au のキャリア専売）→ jpy:null。 jpy は当時の税別表示価格を税率で換算した税込価格（税別価格は各 note に記載）。 usd: iPhone 3G〜5 は米国2年契約時価格、初代 iPhone は本体価格、5c/5s 以降は米国 SIM フリー(契約なし)価格。 日付は日本時間。米国発表日翌日が日本での改定日となる場合が多い。 source は検索結果のリダイレクト URL しか得られなかったため、出典メディアのドメイン名と記事内容を記載。 / iphone-2018-2021.json: 日本Apple Store(SIMフリー)税込価格。2021-03以前は税別表示価格×税率で税込換算(端数は四捨五入、noteに税別価格)。2021-04-01の総額表示義務化は表示のみの変更のためイベント化していない。USDは米国Apple Store税抜価格(iPhone 12/12 miniはキャリア契約版価格)。source はWeb検索結果のリダイレクトURLのみ取得できたためドメイン名で記載。data/detail/iphone-13-series.json の2022-09/2023-09概算値は検証の上で修正(13 mini 512GB 137,800円、iPhone 13 2023-09改定 95,800/110,800/140,800円)。 / iphone-2022plus.json: iPhone SE(第3世代)〜2026年モデル。日本 Apple Store 税込価格 (2021-04 以降は総額表示)。日付は日本時間。新機種発表に伴う旧モデル改定日は発表日(日本時間)とした。source は検索結果の出典ドメイン/記事 (リダイレクト URL のみ取得できたためドメイン名+記事内容を記載)。USD は米国 Apple Store 税抜価格。2025年以降の機種・イベント(16e, 17系, Air, 17e, 18 Pro系, Duo, 2026-07-18 一斉値上げ, 2026-09-10 旧モデル再値上げ)は検索結果のみに基づく。2026-09 の米国改定は基本容量の USD のみ確認できたため、上位容量の USD は省略。"
   },
@@ -840,8 +840,25 @@
                 "date": "2024-09-20",
                 "event": "発売時",
                 "appleStorePrice": 124800,
-                "usdPrice": 799,
-                "exchangeRate": 143
+                "usdPrice": 799
+              },
+              {
+                "date": "2025-09-10",
+                "event": "iPhone 17発表に伴う価格改定（値下げ）",
+                "appleStorePrice": 114800,
+                "usdPrice": 699
+              },
+              {
+                "date": "2026-07-18",
+                "event": "円安に伴う価格改定（値上げ）",
+                "appleStorePrice": 124800,
+                "usdPrice": 699
+              },
+              {
+                "date": "2026-09-10",
+                "event": "iPhone 18 Pro発表に伴う価格改定（値上げ）",
+                "appleStorePrice": 139800,
+                "usdPrice": 799
               }
             ],
             "carriers": {
@@ -901,8 +918,13 @@
                 "date": "2024-09-20",
                 "event": "発売時",
                 "appleStorePrice": 139800,
-                "usdPrice": 899,
-                "exchangeRate": 143
+                "usdPrice": 899
+              },
+              {
+                "date": "2025-09-10",
+                "event": "販売終了",
+                "appleStorePrice": 139800,
+                "usdPrice": 899
               }
             ],
             "carriers": {
@@ -962,8 +984,13 @@
                 "date": "2024-09-20",
                 "event": "発売時",
                 "appleStorePrice": 169800,
-                "usdPrice": 1099,
-                "exchangeRate": 143
+                "usdPrice": 1099
+              },
+              {
+                "date": "2025-09-10",
+                "event": "販売終了",
+                "appleStorePrice": 169800,
+                "usdPrice": 1099
               }
             ],
             "carriers": {
@@ -1451,16 +1478,19 @@
                 "date": "2023-09-22",
                 "event": "発売時",
                 "appleStorePrice": 124800,
-                "usdPrice": 799,
-                "exchangeRate": 148.5
+                "usdPrice": 799
               },
               {
                 "date": "2024-09-10",
-                "event": "次世代発表に伴う価格改定（値下げ）",
+                "event": "iPhone 16発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 112800,
-                "usdPrice": 699,
-                "exchangeRate": 142.5,
-                "approx": true
+                "usdPrice": 699
+              },
+              {
+                "date": "2025-09-10",
+                "event": "販売終了",
+                "appleStorePrice": 112800,
+                "usdPrice": 699
               }
             ],
             "carriers": {
@@ -1520,16 +1550,19 @@
                 "date": "2023-09-22",
                 "event": "発売時",
                 "appleStorePrice": 139800,
-                "usdPrice": 899,
-                "exchangeRate": 148.5
+                "usdPrice": 899
               },
               {
                 "date": "2024-09-10",
-                "event": "次世代発表に伴う価格改定（値下げ）",
+                "event": "iPhone 16発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 127800,
-                "usdPrice": 799,
-                "exchangeRate": 142.5,
-                "approx": true
+                "usdPrice": 799
+              },
+              {
+                "date": "2025-09-10",
+                "event": "販売終了",
+                "appleStorePrice": 127800,
+                "usdPrice": 799
               }
             ],
             "carriers": {
@@ -1589,16 +1622,19 @@
                 "date": "2023-09-22",
                 "event": "発売時",
                 "appleStorePrice": 169800,
-                "usdPrice": 1099,
-                "exchangeRate": 148.5
+                "usdPrice": 1099
               },
               {
                 "date": "2024-09-10",
-                "event": "次世代発表に伴う価格改定（値下げ）",
+                "event": "iPhone 16発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 157800,
-                "usdPrice": 999,
-                "exchangeRate": 142.5,
-                "approx": true
+                "usdPrice": 999
+              },
+              {
+                "date": "2025-09-10",
+                "event": "販売終了",
+                "appleStorePrice": 157800,
+                "usdPrice": 999
               }
             ],
             "carriers": {
@@ -2216,16 +2252,25 @@
                 "date": "2022-09-16",
                 "event": "発売時",
                 "appleStorePrice": 119800,
-                "usdPrice": 799,
-                "exchangeRate": 143.5
+                "usdPrice": 799
               },
               {
                 "date": "2023-09-13",
-                "event": "次世代発表に伴う価格改定（値下げ）",
+                "event": "iPhone 15発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 112800,
-                "usdPrice": 699,
-                "exchangeRate": 147.5,
-                "approx": true
+                "usdPrice": 699
+              },
+              {
+                "date": "2024-09-10",
+                "event": "iPhone 16発表に伴う価格改定（値下げ）",
+                "appleStorePrice": 95800,
+                "usdPrice": 599
+              },
+              {
+                "date": "2025-02-20",
+                "event": "販売終了",
+                "appleStorePrice": 95800,
+                "usdPrice": 599
               }
             ],
             "carriers": {
@@ -2285,16 +2330,25 @@
                 "date": "2022-09-16",
                 "event": "発売時",
                 "appleStorePrice": 134800,
-                "usdPrice": 899,
-                "exchangeRate": 143.5
+                "usdPrice": 899
               },
               {
                 "date": "2023-09-13",
-                "event": "次世代発表に伴う価格改定（値下げ）",
+                "event": "iPhone 15発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 127800,
-                "usdPrice": 799,
-                "exchangeRate": 147.5,
-                "approx": true
+                "usdPrice": 799
+              },
+              {
+                "date": "2024-09-10",
+                "event": "iPhone 16発表に伴う価格改定（値下げ）",
+                "appleStorePrice": 110800,
+                "usdPrice": 699
+              },
+              {
+                "date": "2025-02-20",
+                "event": "販売終了",
+                "appleStorePrice": 110800,
+                "usdPrice": 699
               }
             ],
             "carriers": {
@@ -2354,16 +2408,25 @@
                 "date": "2022-09-16",
                 "event": "発売時",
                 "appleStorePrice": 164800,
-                "usdPrice": 1099,
-                "exchangeRate": 143.5
+                "usdPrice": 1099
               },
               {
                 "date": "2023-09-13",
-                "event": "次世代発表に伴う価格改定（値下げ）",
+                "event": "iPhone 15発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 157800,
-                "usdPrice": 999,
-                "exchangeRate": 147.5,
-                "approx": true
+                "usdPrice": 999
+              },
+              {
+                "date": "2024-09-10",
+                "event": "iPhone 16発表に伴う価格改定（値下げ）",
+                "appleStorePrice": 140800,
+                "usdPrice": 899
+              },
+              {
+                "date": "2025-02-20",
+                "event": "販売終了",
+                "appleStorePrice": 140800,
+                "usdPrice": 899
               }
             ],
             "carriers": {
@@ -2900,47 +2963,37 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 98800,
-                "usdPrice": 799,
-                "exchangeRate": 110.5
+                "usdPrice": 799
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 117800,
-                "usdPrice": 799,
-                "exchangeRate": 136
+                "usdPrice": 799
               },
               {
                 "date": "2022-09-08",
                 "event": "iPhone 14発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 107800,
-                "usdPrice": 699,
-                "exchangeRate": 143.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "usdPrice": 699
               },
               {
                 "date": "2023-09-13",
                 "event": "iPhone 15発表に伴う価格改定（値下げ）",
-                "appleStorePrice": 99800,
-                "usdPrice": 599,
-                "exchangeRate": 147.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "appleStorePrice": 95800,
+                "usdPrice": 599
               },
               {
                 "date": "2024-09-10",
                 "event": "販売終了",
-                "appleStorePrice": 99800,
-                "usdPrice": 599,
-                "exchangeRate": 142.5,
-                "note": "iPhone 16発表に伴い販売終了(価格は終了時点)"
+                "appleStorePrice": 95800,
+                "usdPrice": 599
               }
             ],
             "carriers": {
               "apple": {
                 "launchPrice": 98800,
-                "currentPrice": 99800,
+                "currentPrice": 95800,
                 "mnpPrice": null,
                 "returnProgram": null
               },
@@ -3004,47 +3057,37 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 110800,
-                "usdPrice": 899,
-                "exchangeRate": 110.5
+                "usdPrice": 899
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 132800,
-                "usdPrice": 899,
-                "exchangeRate": 136
+                "usdPrice": 899
               },
               {
                 "date": "2022-09-08",
                 "event": "iPhone 14発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 122800,
-                "usdPrice": 799,
-                "exchangeRate": 143.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "usdPrice": 799
               },
               {
                 "date": "2023-09-13",
                 "event": "iPhone 15発表に伴う価格改定（値下げ）",
-                "appleStorePrice": 114800,
-                "usdPrice": 699,
-                "exchangeRate": 147.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "appleStorePrice": 110800,
+                "usdPrice": 699
               },
               {
                 "date": "2024-09-10",
                 "event": "販売終了",
-                "appleStorePrice": 114800,
-                "usdPrice": 699,
-                "exchangeRate": 142.5,
-                "note": "iPhone 16発表に伴い販売終了(価格は終了時点)"
+                "appleStorePrice": 110800,
+                "usdPrice": 699
               }
             ],
             "carriers": {
               "apple": {
                 "launchPrice": 110800,
-                "currentPrice": 114800,
+                "currentPrice": 110800,
                 "mnpPrice": null,
                 "returnProgram": null
               },
@@ -3108,47 +3151,37 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 134800,
-                "usdPrice": 1099,
-                "exchangeRate": 110.5
+                "usdPrice": 1099
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 162800,
-                "usdPrice": 1099,
-                "exchangeRate": 136
+                "usdPrice": 1099
               },
               {
                 "date": "2022-09-08",
                 "event": "iPhone 14発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 152800,
-                "usdPrice": 999,
-                "exchangeRate": 143.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "usdPrice": 999
               },
               {
                 "date": "2023-09-13",
                 "event": "iPhone 15発表に伴う価格改定（値下げ）",
-                "appleStorePrice": 144800,
-                "usdPrice": 899,
-                "exchangeRate": 147.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "appleStorePrice": 140800,
+                "usdPrice": 899
               },
               {
                 "date": "2024-09-10",
                 "event": "販売終了",
-                "appleStorePrice": 144800,
-                "usdPrice": 899,
-                "exchangeRate": 142.5,
-                "note": "iPhone 16発表に伴い販売終了(価格は終了時点)"
+                "appleStorePrice": 140800,
+                "usdPrice": 899
               }
             ],
             "carriers": {
               "apple": {
                 "launchPrice": 134800,
-                "currentPrice": 144800,
+                "currentPrice": 140800,
                 "mnpPrice": null,
                 "returnProgram": null
               },
@@ -3399,32 +3432,25 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 86800,
-                "usdPrice": 699,
-                "exchangeRate": 110.5
+                "usdPrice": 699
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 99800,
-                "usdPrice": 699,
-                "exchangeRate": 136
+                "usdPrice": 699
               },
               {
                 "date": "2022-09-08",
                 "event": "iPhone 14発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 92800,
-                "usdPrice": 599,
-                "exchangeRate": 143.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "usdPrice": 599
               },
               {
                 "date": "2023-09-13",
                 "event": "販売終了",
                 "appleStorePrice": 92800,
-                "usdPrice": 599,
-                "exchangeRate": 147.5,
-                "note": "iPhone 15発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 599
               }
             ],
             "carriers": {
@@ -3494,32 +3520,25 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 98800,
-                "usdPrice": 799,
-                "exchangeRate": 110.5
+                "usdPrice": 799
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 114800,
-                "usdPrice": 799,
-                "exchangeRate": 136
+                "usdPrice": 799
               },
               {
                 "date": "2022-09-08",
                 "event": "iPhone 14発表に伴う価格改定（値下げ）",
                 "appleStorePrice": 107800,
-                "usdPrice": 699,
-                "exchangeRate": 143.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "usdPrice": 699
               },
               {
                 "date": "2023-09-13",
                 "event": "販売終了",
                 "appleStorePrice": 107800,
-                "usdPrice": 699,
-                "exchangeRate": 147.5,
-                "note": "iPhone 15発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 699
               }
             ],
             "carriers": {
@@ -3589,38 +3608,31 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 122800,
-                "usdPrice": 999,
-                "exchangeRate": 110.5
+                "usdPrice": 999
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 144800,
-                "usdPrice": 999,
-                "exchangeRate": 136
+                "usdPrice": 999
               },
               {
                 "date": "2022-09-08",
                 "event": "iPhone 14発表に伴う価格改定（値下げ）",
-                "appleStorePrice": 136800,
-                "usdPrice": 899,
-                "exchangeRate": 143.5,
-                "approx": true,
-                "note": "概算値・要確認"
+                "appleStorePrice": 137800,
+                "usdPrice": 899
               },
               {
                 "date": "2023-09-13",
                 "event": "販売終了",
-                "appleStorePrice": 136800,
-                "usdPrice": 899,
-                "exchangeRate": 147.5,
-                "note": "iPhone 15発表に伴い販売終了(価格は終了時点)"
+                "appleStorePrice": 137800,
+                "usdPrice": 899
               }
             ],
             "carriers": {
               "apple": {
                 "launchPrice": 122800,
-                "currentPrice": 136800,
+                "currentPrice": 137800,
                 "mnpPrice": null,
                 "returnProgram": null
               },
@@ -3847,23 +3859,19 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 122800,
-                "usdPrice": 999,
-                "exchangeRate": 110.5
+                "usdPrice": 999
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 144800,
-                "usdPrice": 999,
-                "exchangeRate": 136
+                "usdPrice": 999
               },
               {
                 "date": "2022-09-08",
                 "event": "販売終了",
                 "appleStorePrice": 144800,
-                "usdPrice": 999,
-                "exchangeRate": 143.5,
-                "note": "iPhone 14 Pro発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 999
               }
             ],
             "carriers": {
@@ -3933,23 +3941,19 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 134800,
-                "usdPrice": 1099,
-                "exchangeRate": 110.5
+                "usdPrice": 1099
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 159800,
-                "usdPrice": 1099,
-                "exchangeRate": 136
+                "usdPrice": 1099
               },
               {
                 "date": "2022-09-08",
                 "event": "販売終了",
                 "appleStorePrice": 159800,
-                "usdPrice": 1099,
-                "exchangeRate": 143.5,
-                "note": "iPhone 14 Pro発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 1099
               }
             ],
             "carriers": {
@@ -4019,23 +4023,19 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 158800,
-                "usdPrice": 1299,
-                "exchangeRate": 110.5
+                "usdPrice": 1299
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 189800,
-                "usdPrice": 1299,
-                "exchangeRate": 136
+                "usdPrice": 1299
               },
               {
                 "date": "2022-09-08",
                 "event": "販売終了",
                 "appleStorePrice": 189800,
-                "usdPrice": 1299,
-                "exchangeRate": 143.5,
-                "note": "iPhone 14 Pro発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 1299
               }
             ],
             "carriers": {
@@ -4105,23 +4105,19 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 182800,
-                "usdPrice": 1499,
-                "exchangeRate": 110.5
+                "usdPrice": 1499
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 219800,
-                "usdPrice": 1499,
-                "exchangeRate": 136
+                "usdPrice": 1499
               },
               {
                 "date": "2022-09-08",
                 "event": "販売終了",
                 "appleStorePrice": 219800,
-                "usdPrice": 1499,
-                "exchangeRate": 143.5,
-                "note": "iPhone 14 Pro発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 1499
               }
             ],
             "carriers": {
@@ -4358,23 +4354,19 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 134800,
-                "usdPrice": 1099,
-                "exchangeRate": 110.5
+                "usdPrice": 1099
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 159800,
-                "usdPrice": 1099,
-                "exchangeRate": 136
+                "usdPrice": 1099
               },
               {
                 "date": "2022-09-08",
                 "event": "販売終了",
                 "appleStorePrice": 159800,
-                "usdPrice": 1099,
-                "exchangeRate": 143.5,
-                "note": "iPhone 14 Pro発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 1099
               }
             ],
             "carriers": {
@@ -4444,23 +4436,19 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 146800,
-                "usdPrice": 1199,
-                "exchangeRate": 110.5
+                "usdPrice": 1199
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 174800,
-                "usdPrice": 1199,
-                "exchangeRate": 136
+                "usdPrice": 1199
               },
               {
                 "date": "2022-09-08",
                 "event": "販売終了",
                 "appleStorePrice": 174800,
-                "usdPrice": 1199,
-                "exchangeRate": 143.5,
-                "note": "iPhone 14 Pro発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 1199
               }
             ],
             "carriers": {
@@ -4530,23 +4518,19 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 170800,
-                "usdPrice": 1399,
-                "exchangeRate": 110.5
+                "usdPrice": 1399
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 204800,
-                "usdPrice": 1399,
-                "exchangeRate": 136
+                "usdPrice": 1399
               },
               {
                 "date": "2022-09-08",
                 "event": "販売終了",
                 "appleStorePrice": 204800,
-                "usdPrice": 1399,
-                "exchangeRate": 143.5,
-                "note": "iPhone 14 Pro発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 1399
               }
             ],
             "carriers": {
@@ -4616,23 +4600,19 @@
                 "date": "2021-09-24",
                 "event": "発売時",
                 "appleStorePrice": 194800,
-                "usdPrice": 1599,
-                "exchangeRate": 110.5
+                "usdPrice": 1599
               },
               {
                 "date": "2022-07-01",
                 "event": "円安に伴う価格改定（値上げ）",
                 "appleStorePrice": 234800,
-                "usdPrice": 1599,
-                "exchangeRate": 136
+                "usdPrice": 1599
               },
               {
                 "date": "2022-09-08",
                 "event": "販売終了",
                 "appleStorePrice": 234800,
-                "usdPrice": 1599,
-                "exchangeRate": 143.5,
-                "note": "iPhone 14 Pro発表に伴い販売終了(価格は終了時点)"
+                "usdPrice": 1599
               }
             ],
             "carriers": {
@@ -7591,16 +7571,6 @@
           "connectivity": "-",
           "history": [
             {
-              "date": "2013-09-20",
-              "event": "発売時",
-              "jpy": null,
-              "usd": 549,
-              "taxRate": 0.05,
-              "confidence": "high",
-              "source": "https://en.wikipedia.org/wiki/List_of_iPhone_models",
-              "note": "発売当初は日本 Apple Store 未販売（キャリア専売） / usdは米国SIMフリー(契約なし)価格"
-            },
-            {
               "date": "2013-11-22",
               "event": "Apple Store SIMフリー販売開始",
               "jpy": 63840,
@@ -7608,7 +7578,7 @@
               "taxRate": 0.05,
               "confidence": "high",
               "source": "impress.co.jp ケータイWatch / kakaku.com (2013-11-22 Apple Store SIMフリー iPhone 5s/5c 販売開始・税別価格)",
-              "note": "税別60,800円"
+              "note": "税別60,800円 / キャリア版発売は2013-09-20（発売当初は日本Apple Store未販売）"
             },
             {
               "date": "2014-04-01",
@@ -7637,16 +7607,6 @@
           "connectivity": "-",
           "history": [
             {
-              "date": "2013-09-20",
-              "event": "発売時",
-              "jpy": null,
-              "usd": 649,
-              "taxRate": 0.05,
-              "confidence": "high",
-              "source": "https://en.wikipedia.org/wiki/List_of_iPhone_models",
-              "note": "発売当初は日本 Apple Store 未販売（キャリア専売） / usdは米国SIMフリー(契約なし)価格"
-            },
-            {
               "date": "2013-11-22",
               "event": "Apple Store SIMフリー販売開始",
               "jpy": 75390,
@@ -7654,7 +7614,7 @@
               "taxRate": 0.05,
               "confidence": "high",
               "source": "impress.co.jp ケータイWatch / kakaku.com (2013-11-22 Apple Store SIMフリー iPhone 5s/5c 販売開始・税別価格)",
-              "note": "税別71,800円"
+              "note": "税別71,800円 / キャリア版発売は2013-09-20（発売当初は日本Apple Store未販売）"
             },
             {
               "date": "2014-04-01",
@@ -7688,16 +7648,6 @@
           "connectivity": "-",
           "history": [
             {
-              "date": "2013-09-20",
-              "event": "発売時",
-              "jpy": null,
-              "usd": 649,
-              "taxRate": 0.05,
-              "confidence": "high",
-              "source": "https://en.wikipedia.org/wiki/List_of_iPhone_models",
-              "note": "発売当初は日本 Apple Store 未販売（キャリア専売） / usdは米国SIMフリー(契約なし)価格"
-            },
-            {
               "date": "2013-11-22",
               "event": "Apple Store SIMフリー販売開始",
               "jpy": 75390,
@@ -7705,7 +7655,7 @@
               "taxRate": 0.05,
               "confidence": "high",
               "source": "impress.co.jp ケータイWatch / kakaku.com (2013-11-22 Apple Store SIMフリー iPhone 5s/5c 販売開始・税別価格)",
-              "note": "税別71,800円"
+              "note": "税別71,800円 / キャリア版発売は2013-09-20（発売当初は日本Apple Store未販売）"
             },
             {
               "date": "2014-04-01",
@@ -7774,16 +7724,6 @@
           "connectivity": "-",
           "history": [
             {
-              "date": "2013-09-20",
-              "event": "発売時",
-              "jpy": null,
-              "usd": 749,
-              "taxRate": 0.05,
-              "confidence": "high",
-              "source": "https://en.wikipedia.org/wiki/List_of_iPhone_models",
-              "note": "発売当初は日本 Apple Store 未販売（キャリア専売） / usdは米国SIMフリー(契約なし)価格"
-            },
-            {
               "date": "2013-11-22",
               "event": "Apple Store SIMフリー販売開始",
               "jpy": 85890,
@@ -7791,7 +7731,7 @@
               "taxRate": 0.05,
               "confidence": "high",
               "source": "impress.co.jp ケータイWatch / kakaku.com (2013-11-22 Apple Store SIMフリー iPhone 5s/5c 販売開始・税別価格)",
-              "note": "税別81,800円"
+              "note": "税別81,800円 / キャリア版発売は2013-09-20（発売当初は日本Apple Store未販売）"
             },
             {
               "date": "2014-04-01",
@@ -7860,16 +7800,6 @@
           "connectivity": "-",
           "history": [
             {
-              "date": "2013-09-20",
-              "event": "発売時",
-              "jpy": null,
-              "usd": 849,
-              "taxRate": 0.05,
-              "confidence": "high",
-              "source": "https://en.wikipedia.org/wiki/List_of_iPhone_models",
-              "note": "発売当初は日本 Apple Store 未販売（キャリア専売） / usdは米国SIMフリー(契約なし)価格"
-            },
-            {
               "date": "2013-11-22",
               "event": "Apple Store SIMフリー販売開始",
               "jpy": 96390,
@@ -7877,7 +7807,7 @@
               "taxRate": 0.05,
               "confidence": "high",
               "source": "impress.co.jp ケータイWatch / kakaku.com (2013-11-22 Apple Store SIMフリー iPhone 5s/5c 販売開始・税別価格)",
-              "note": "税別91,800円"
+              "note": "税別91,800円 / キャリア版発売は2013-09-20（発売当初は日本Apple Store未販売）"
             },
             {
               "date": "2014-04-01",

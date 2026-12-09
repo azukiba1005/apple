@@ -140,26 +140,29 @@ function usedPriceProxy(envConfig: {
 
     middlewares.use('/api/used-price', async (req: any, res: any) => {
       try {
-        const url = new URL(req.url ?? '', 'http://localhost');
-        const productName = url.searchParams.get('productName') || 'iPhone 15';
-        const storage = url.searchParams.get('storage') || '128GB';
-        const category = url.searchParams.get('category') || 'iPhone';
-        const launchPrice = Number(url.searchParams.get('launchPrice') || 0) || 98800;
-        const releaseDate = url.searchParams.get('releaseDate') || '2023-09-22';
-
-        const result = await searchRakutenUsedPrice({
-          productName,
-          storage,
-          category,
-          launchPrice,
-          releaseDate,
-          yahooAppId: envConfig.yahooClientId,
-          proxyUrl: envConfig.rakutenProxyUrl,
+        const fullUrl = new URL(req.url ?? '', `http://${req.headers?.host || 'localhost:5173'}`);
+        if (!fullUrl.pathname.startsWith('/api/used-price')) {
+          fullUrl.pathname = '/api/used-price';
+        }
+        const webReq = new Request(fullUrl.toString(), { method: 'GET' });
+        const mod = await import('./functions/api/used-price.js');
+        const webRes: Response = await mod.onRequestGet({
+          request: webReq,
+          env: {
+            ...envConfig.fullEnv,
+            YAHOO_CLIENT_ID: envConfig.yahooClientId,
+            RAKUTEN_PROXY_URL: envConfig.rakutenProxyUrl,
+          },
+          waitUntil: (p: Promise<unknown>) => {
+            Promise.resolve(p).catch(() => {});
+          },
         });
-
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        res.end(JSON.stringify(result));
+        res.statusCode = webRes.status;
+        webRes.headers.forEach((val, key) => {
+          res.setHeader(key, val);
+        });
+        const buf = Buffer.from(await webRes.arrayBuffer());
+        res.end(buf);
       } catch (err: any) {
         res.statusCode = 500;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');

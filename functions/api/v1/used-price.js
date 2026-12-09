@@ -3,6 +3,8 @@
 // (?id=製品ID&storage=128GB または ?q=検索キーワード、Cloudflareエッジキャッシュ＆アフィリエイト出し分け対応)
 import {
   buildMallFallbackLinks,
+  lookupStaticUsedPriceEntry,
+  resolveSkuSearchStorage,
   searchRakutenUsedPrice,
 } from '../../../scripts/fetch-live-prices.mjs';
 import {
@@ -74,8 +76,10 @@ export async function onRequestGet(context) {
   const url = new URL(request.url);
 
   const rawId = (url.searchParams.get('id') || url.searchParams.get('productId') || '').trim();
+  const rawSkuId = (url.searchParams.get('skuId') || '').trim();
   const rawQuery = (url.searchParams.get('q') || url.searchParams.get('productName') || '').trim();
   let storage = (url.searchParams.get('storage') || url.searchParams.get('sku') || '').trim();
+  const connectivityParam = (url.searchParams.get('connectivity') || '').trim();
   const caseMaterialParam = normalizeMaterialQuery(
     url.searchParams.get('caseMaterial') || url.searchParams.get('material') || '',
   );
@@ -102,7 +106,10 @@ export async function onRequestGet(context) {
 
   let productName = rawQuery || rawId;
   let resolvedProductId = null;
+  let resolvedSkuId = rawSkuId || '';
+  let resolvedSkuLabel = '';
   let launchPrice = Number(url.searchParams.get('launchPrice') || 0) || 98800;
+  let currentPrice = Number(url.searchParams.get('currentPrice') || 0) || null;
   let releaseDate = url.searchParams.get('releaseDate') || '2023-09-22';
 
   if (matchedProduct) {
@@ -111,33 +118,35 @@ export async function onRequestGet(context) {
     category = category || matchedProduct.category;
     releaseDate = matchedProduct.releaseDate || releaseDate;
     const skus = Array.isArray(matchedProduct.skus) ? matchedProduct.skus : [];
-    const pool = caseMaterialParam
+    let pool = caseMaterialParam
       ? skus.filter((k) => k.caseMaterial === caseMaterialParam)
       : skus;
+    if (connectivityParam && pool.some((k) => String(k.connectivity ?? '').toLowerCase() === connectivityParam.toLowerCase())) {
+      pool = pool.filter((k) => String(k.connectivity ?? '').toLowerCase() === connectivityParam.toLowerCase());
+    }
     const effectivePool = pool.length > 0 ? pool : skus;
-    const targetSku = storage
+    const lookupToken = rawSkuId || storage;
+    const targetSku = lookupToken
       ? effectivePool.find(
           (k) =>
-            String(k.storage ?? '').toLowerCase() === storage.toLowerCase() ||
-            String(k.id ?? '').toLowerCase() === storage.toLowerCase() ||
-            String(k.label ?? '').toLowerCase() === storage.toLowerCase() ||
-            String(k.label ?? '').toLowerCase().includes(storage.toLowerCase()),
+            String(k.id ?? '').toLowerCase() === lookupToken.toLowerCase() ||
+            String(k.storage ?? '').toLowerCase() === lookupToken.toLowerCase() ||
+            String(k.label ?? '').toLowerCase() === lookupToken.toLowerCase() ||
+            String(k.label ?? '').toLowerCase().includes(lookupToken.toLowerCase()),
         ) || effectivePool[0]
       : effectivePool[0];
 
     if (targetSku) {
-      if (targetSku.caseMaterial) {
-        storage = targetSku.label;
-      } else if (targetSku.glassType) {
-        storage = targetSku.glassType;
-      } else if (typeof targetSku.packCount === 'number') {
-        storage = targetSku.label;
-      } else if (!storage && targetSku.storage && targetSku.storage !== '-') {
-        storage = targetSku.storage;
-      }
+      resolvedSkuId = targetSku.id || resolvedSkuId;
+      resolvedSkuLabel = targetSku.label || '';
+      storage = resolveSkuSearchStorage(targetSku, category);
       const firstPrice = targetSku.priceHistory?.[0]?.appleStorePrice;
+      const lastPrice = targetSku.priceHistory?.at(-1)?.appleStorePrice;
       if (typeof firstPrice === 'number' && firstPrice > 0) {
         launchPrice = firstPrice;
+      }
+      if (typeof lastPrice === 'number' && lastPrice > 0) {
+        currentPrice = lastPrice;
       }
     }
   } else {
@@ -151,9 +160,9 @@ export async function onRequestGet(context) {
   }
 
   const cacheIdentity = normalizeCacheToken(resolvedProductId || productName);
-  const cacheStorage = normalizeCacheToken(storage);
+  const cacheVariant = normalizeCacheToken([resolvedSkuId, storage, caseMaterialParam, connectivityParam].filter(Boolean).join('_') || 'default');
   const cacheKey = new Request(
-    `https://cache.apple-price-atlas.internal/api/v1/used-price/${encodeURIComponent(cacheIdentity)}/${encodeURIComponent(cacheStorage)}`,
+    `https://cache.apple-price-atlas.internal/api/v1/used-price/${encodeURIComponent(cacheIdentity)}/${encodeURIComponent(cacheVariant)}`,
   );
   const cache = typeof caches !== 'undefined' ? caches.default : null;
 
@@ -179,6 +188,7 @@ export async function onRequestGet(context) {
         storage,
         category: category || 'iPhone',
         launchPrice,
+        currentPrice,
         releaseDate,
         yahooAppId: readEnv(env, 'YAHOO_CLIENT_ID') || readEnv(env, 'YAHOO_APP_ID'),
         proxyUrl: readEnv(env, 'RAKUTEN_PROXY_URL'),
@@ -193,9 +203,14 @@ export async function onRequestGet(context) {
 
       if ((offers.length === 0 || isEstimated) && resolvedProductId) {
         const staticUsed = await loadUsedPricesDataset(context);
-        const pre = staticUsed?.items?.[`${resolvedProductId}:${storage}`];
-        if (pre && Array.isArray(pre.offers) && pre.offers.length > 0) {
-          offers = pre.offers;
+        const pre = lookupStaticUsedPriceEntry(staticUsed, {
+          productId: resolvedProductId,
+          skuId: resolvedSkuId,
+          storage,
+          label: resolvedSkuLabel,
+        });
+        if (pre && !pre.isEstimated && pre.usedPricing && pre.usedPricing.lowestPrice > 0) {
+          offers = Array.isArray(pre.offers) ? pre.offers : (pre.usedPricing.offers ?? []);
           usedPricing = pre.usedPricing || usedPricing;
           isEstimated = Boolean(pre.isEstimated);
           source = 'cached_catalog';

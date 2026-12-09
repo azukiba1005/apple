@@ -12,6 +12,10 @@ import { enrichAllProducts } from './spec-enrichment.mjs';
 import {
   estimatePlatformOffers,
   buildUsedPricingObject,
+  buildUsedPricesJsonItems,
+  calcPriceBounds,
+  isValidProductTitle,
+  resolveSkuSearchStorage,
   toMallAffiliateUrl,
 } from './fetch-live-prices.mjs';
 
@@ -647,7 +651,7 @@ const RESEARCHED_CARRIER_PRICES = {
   'iPhone 17|512GB': { docomo: 234883, au: 224800, softbank: 239040, rakuten: 211800 },
   'iPhone Air|256GB': { docomo: 215490, au: 204800, softbank: 214560, rakuten: 194800 },
   'iPhone Air|512GB': { docomo: 252890, au: 242800, softbank: 254160, rakuten: 229800 },
-  'iPhone Air|1TB': { docomo: 290290, au: 280800, softbank: 293760, rakuten: 264800 },
+  'iPhone Air|1TB': { docomo: 344960, au: 334800, softbank: 345600, rakuten: 304800 },
   'iPhone 17 Pro|256GB': { docomo: 234960, au: 224800, softbank: 234720, rakuten: 214800 },
   'iPhone 17 Pro|512GB': { docomo: 274560, au: 262800, softbank: 275040, rakuten: 249800 },
   'iPhone 17 Pro|1TB': { docomo: 314160, au: 300800, softbank: 315360, rakuten: 284800 },
@@ -658,8 +662,8 @@ const RESEARCHED_CARRIER_PRICES = {
   'iPhone 16e|128GB': { docomo: 118910, au: 112800, softbank: 116640, rakuten: 110800 },
   'iPhone 16e|256GB': { docomo: 140690, au: 132800, softbank: 136800, rakuten: 130100 },
   'iPhone 16e|512GB': { docomo: 182930, au: 172800, softbank: 177120, rakuten: 166800 },
-  'iPhone 17e|256GB': { docomo: 119900, au: 114800, softbank: 118800, rakuten: 109800 },
-  'iPhone 17e|512GB': { docomo: 159500, au: 152800, softbank: 158400, rakuten: 146800 },
+  'iPhone 17e|256GB': { docomo: 145970, au: 141800, softbank: 145440, rakuten: 129800 },
+  'iPhone 17e|512GB': { docomo: 186890, au: 181800, softbank: 186480, rakuten: 165800 },
   'iPad (10th generation)|64GB': { docomo: 97680, au: 96000, softbank: 97920 },
   'iPad (10th generation)|256GB': { docomo: 127380, au: 125400, softbank: 127440 },
   'iPad (第10世代)|64GB': { docomo: 97680, au: 96000, softbank: 97920 },
@@ -718,7 +722,7 @@ const RESEARCHED_CARRIER_PRICES = {
   'Apple Watch Series 11|42mm': { docomo: 103290, au: 101400, softbank: 102960, rakuten: 94800 },
   'Apple Watch Series 11|46mm': { docomo: 109010, au: 107000, softbank: 108720, rakuten: 99800 },
   'Apple Watch Series 12|42mm': { docomo: 103290, au: 101400, softbank: 102960, rakuten: 94800 },
-  'Apple Watch Series 12|46mm': { docomo: 109010, au: 107000, softbank: 108720, rakuten: 99800 },
+  'Apple Watch Series 12|46mm': { docomo: 113630, au: 111600, softbank: 113040, rakuten: 104200 },
   'Apple Watch Ultra 2|49mm': { docomo: 152130, au: 148800, softbank: 150480, rakuten: 136800 },
   'Apple Watch Ultra 3|49mm': { docomo: 164230, au: 161400, softbank: 164160, rakuten: 150800 },
   'Apple Watch Ultra 4|49mm': { docomo: 164230, au: 161400, softbank: 164160, rakuten: 150800 },
@@ -762,6 +766,7 @@ const CARRIER_PROFILE_BUILD = {
 };
 
 function getEligibleCarriersForProduct(p, s) {
+  if (s.carrierPricing === null) return [];
   const rel = p.releaseDate || '';
   if (p.category === 'iPhone') {
     if (p.name === 'iPhone') return [];
@@ -792,7 +797,7 @@ function synthesizeCarriersForSku(p, s) {
   const currentApple = ph.at(-1)?.appleStorePrice ?? s.carriers?.apple?.currentPrice ?? launchApple;
   const out = { ...(s.carriers ?? {}) };
 
-  if (launchApple != null && p.name !== 'iPhone' && !out.apple) {
+  if (launchApple != null && p.name !== 'iPhone') {
     out.apple = {
       launchPrice: launchApple,
       currentPrice: currentApple,
@@ -945,12 +950,14 @@ function findCachedSku(cachedProd, sku) {
   }
   const skuEntries = Object.values(cachedProd.skus);
   return (
-    skuEntries.find(
-      (cs) =>
-        (!cs.caseMaterial || cs.caseMaterial === sku.caseMaterial) &&
-        cs.storage === sku.storage &&
-        (cs.connectivity === sku.connectivity || cs.connectivity === '-' || sku.connectivity === '-'),
-    ) ??
+    (sku.storage
+      ? skuEntries.find(
+          (cs) =>
+            (!cs.caseMaterial || cs.caseMaterial === sku.caseMaterial) &&
+            cs.storage === sku.storage &&
+            (cs.connectivity === sku.connectivity || cs.connectivity === '-' || sku.connectivity === '-'),
+        )
+      : null) ??
     skuEntries.find((cs) => cs.label && cs.label === sku.label) ??
     null
   );
@@ -1049,12 +1056,23 @@ products.forEach((p) => {
     }
 
     const launchPrice = s.priceHistory?.[0]?.appleStorePrice ?? s.carriers?.apple?.launchPrice ?? null;
+    const currentApplePrice = s.priceHistory?.at(-1)?.appleStorePrice ?? s.carriers?.apple?.currentPrice ?? launchPrice;
     const cachedSku = findCachedSku(cachedProd, s);
+    const isDefaultWatchMaterialForCache =
+      p.category !== 'Apple Watch' ||
+      !s.caseMaterial ||
+      s.caseMaterial === 'アルミニウム' ||
+      (/^Apple Watch Ultra/i.test(p.name) && s.caseMaterial === 'チタニウム');
 
     if (cachedSku?.carriers && typeof cachedSku.carriers === 'object') {
       const mergedCarriers = { ...(s.carriers ?? {}) };
       for (const [cid, cVal] of Object.entries(cachedSku.carriers)) {
-        if (!cVal) continue;
+        if (!cVal || cid === 'apple') continue;
+        const isLiveScraped = cVal.source === 'playwright' || cVal.source === 'rakutenmobile_scrape';
+        if (!isLiveScraped || !isDefaultWatchMaterialForCache) continue;
+        if (currentApplePrice && typeof cVal.currentPrice === 'number' && cVal.currentPrice < currentApplePrice * 0.85) {
+          continue;
+        }
         const prev = mergedCarriers[cid] ?? {};
         mergedCarriers[cid] = {
           ...prev,
@@ -1085,58 +1103,109 @@ products.forEach((p) => {
       }
     }
 
+    const searchStorageSpec = resolveSkuSearchStorage(s, p.category);
+    const { minPrice: skuMinPrice, maxPrice: skuMaxPrice } = calcPriceBounds({
+      launchPrice,
+      currentPrice: currentApplePrice,
+      category: p.category,
+      releaseDate: p.releaseDate,
+      storage: searchStorageSpec,
+      productName: p.name,
+    });
+
     if (cachedSku?.usedPricing && cachedSku.usedPricing.lowestPrice > 0) {
       const cu = structuredClone(cachedSku.usedPricing);
-      const rIsApi = cu.rakuten?.source === 'api' || cu.rakuten?.source === 'live';
-      const yIsApi = cu.yahoo?.source === 'api' || cu.yahoo?.source === 'live';
-      const uIsApi = cu.unused?.source === 'api' || cu.unused?.source === 'live';
+      const checkPlatformOffer = (off) => {
+        if (!off || !(off.source === 'api' || off.source === 'live')) return false;
+        if (typeof off.price !== 'number' || off.price < skuMinPrice || off.price > skuMaxPrice) return false;
+        if (off.itemName && !isValidProductTitle(off.itemName, p.name, searchStorageSpec, p.category)) return false;
+        return true;
+      };
+      const rIsApi = checkPlatformOffer(cu.rakuten);
+      const yIsApi = checkPlatformOffer(cu.yahoo);
+      const uIsApi = checkPlatformOffer(cu.unused);
       const anyApi = rIsApi || yIsApi || uIsApi;
 
-      if (cu.rakuten) {
-        cu.rakuten.url = toMallAffiliateUrl(cu.rakuten.url, 'rakuten');
-        if (!rIsApi) {
-          cu.rakuten.shopName = '';
-          cu.rakuten.isTrustedShop = false;
-          cu.rakuten.source = 'mock';
-          delete cu.rakuten.itemName;
-        }
-      }
-      if (cu.yahoo) {
-        cu.yahoo.url = toMallAffiliateUrl(cu.yahoo.url, 'yahoo');
-        if (!yIsApi) {
-          cu.yahoo.shopName = '';
-          cu.yahoo.isTrustedShop = false;
-          cu.yahoo.source = 'mock';
-          delete cu.yahoo.itemName;
-        }
-      }
-      if (cu.unused) {
-        if (uIsApi) {
-          cu.unused.url = toMallAffiliateUrl(cu.unused.url, 'rakuten');
-        } else {
-          delete cu.unused;
-        }
-      }
       if (!anyApi) {
-        cu.isEstimated = true;
-        cu.offers = [];
+        const offers = estimatePlatformOffers({
+          productName: p.name,
+          storage: searchStorageSpec,
+          category: p.category,
+          launchPrice: launchPrice || 98800,
+          releaseDate: p.releaseDate,
+        });
+        s.usedPricing = buildUsedPricingObject({
+          rakutenOffer: offers.rakutenOffer,
+          yahooOffer: offers.yahooOffer,
+          unusedOffer: offers.unusedOffer,
+          launchPrice,
+        });
       } else {
+        if (cu.rakuten) {
+          cu.rakuten.url = toMallAffiliateUrl(cu.rakuten.url, 'rakuten');
+          if (!rIsApi) {
+            const fb = estimatePlatformOffers({
+              productName: p.name,
+              storage: searchStorageSpec,
+              category: p.category,
+              launchPrice: launchPrice || 98800,
+              releaseDate: p.releaseDate,
+            });
+            cu.rakuten = fb.rakutenOffer;
+          }
+        }
+        if (cu.yahoo) {
+          cu.yahoo.url = toMallAffiliateUrl(cu.yahoo.url, 'yahoo');
+          if (!yIsApi) {
+            const fb = estimatePlatformOffers({
+              productName: p.name,
+              storage: searchStorageSpec,
+              category: p.category,
+              launchPrice: launchPrice || 98800,
+              releaseDate: p.releaseDate,
+            });
+            cu.yahoo = fb.yahooOffer;
+          }
+        }
+        if (cu.unused) {
+          if (uIsApi) {
+            cu.unused.url = toMallAffiliateUrl(cu.unused.url, 'rakuten');
+          } else {
+            delete cu.unused;
+          }
+        }
         cu.isEstimated = false;
         if (Array.isArray(cu.offers)) {
-          cu.offers = cu.offers.map((o) => ({
-            ...o,
-            url: toMallAffiliateUrl(o.url, o.platform === 'yahoo' ? 'yahoo' : 'rakuten'),
-          }));
+          cu.offers = cu.offers
+            .filter(
+              (o) =>
+                o &&
+                typeof o.price === 'number' &&
+                o.price >= skuMinPrice &&
+                o.price <= skuMaxPrice &&
+                (!o.title || isValidProductTitle(o.title, p.name, searchStorageSpec, p.category)),
+            )
+            .map((o) => ({
+              ...o,
+              url: toMallAffiliateUrl(o.url, o.platform === 'yahoo' ? 'yahoo' : 'rakuten'),
+            }));
         }
+        if (rIsApi && !yIsApi) {
+          cu.lowestPlatform = 'rakuten';
+          cu.lowestPrice = cu.rakuten.price;
+        } else if (!rIsApi && yIsApi) {
+          cu.lowestPlatform = 'yahoo';
+          cu.lowestPrice = cu.yahoo.price;
+        }
+        if (launchPrice && cu.lowestPrice > 0) {
+          cu.resaleValuePercent = Math.round((cu.lowestPrice / launchPrice) * 100);
+        }
+        s.usedPricing = cu;
       }
-      if (launchPrice && cu.lowestPrice > 0) {
-        cu.resaleValuePercent = Math.round((cu.lowestPrice / launchPrice) * 100);
-      }
-      s.usedPricing = cu;
     } else {
       const offers = estimatePlatformOffers({
         productName: p.name,
-        storage: s.storage || s.label,
+        storage: searchStorageSpec,
         category: p.category,
         launchPrice: launchPrice || 98800,
         releaseDate: p.releaseDate,
@@ -1349,6 +1418,9 @@ const out = {
   products,
 };
 writeFileSync('public/products.json', JSON.stringify(out));
+
+const usedPricesItems = buildUsedPricesJsonItems(products, out.meta.generatedAt);
+writeFileSync('public/used-prices.json', JSON.stringify({ generatedAt: out.meta.generatedAt, items: usedPricesItems }, null, 2));
 
 /* ---------- カバレッジレポート ---------- */
 const fields = ['soc', 'cpu', 'gpu', 'display', 'ram', 'weight', 'ports', 'battery'];

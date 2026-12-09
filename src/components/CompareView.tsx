@@ -2325,6 +2325,7 @@ export const CompareView = React.memo(function CompareView({
                   const connOpts = getProductConnectivityOptions(c.p, c.sku);
                   const skusForConn = connOpts.length >= 2 ? skus.filter((k) => k.connectivity === c.sku.connectivity) : skus;
                   const hasCustomVariantUI =
+                    c.p.skus.length <= 1 ||
                     c.p.category === 'Apple Watch' ||
                     getPackOptions(c.p).length >= 2 ||
                     getDisplayGlassOptions(c.p).length >= 2 ||
@@ -2610,6 +2611,7 @@ export const CompareView = React.memo(function CompareView({
                       const discInfo = getSkuDiscontinuedInfo(c.p, c.sku);
                       const connOpts = getProductConnectivityOptions(c.p, c.sku);
                       const hasCustomTableVariant =
+                        c.p.skus.length <= 1 ||
                         c.p.category === 'Apple Watch' ||
                         getPackOptions(c.p).length >= 2 ||
                         getDisplayGlassOptions(c.p).length >= 2 ||
