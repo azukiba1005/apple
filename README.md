@@ -1,33 +1,37 @@
 # Apple Price Atlas
 
-[English Ver](./README_en.md)
+[English Ver](./README_en.md) | 📘 [公開REST API・APIキー仕様書 (API.md)](./API.md)
 
-**歴代Apple製品のスペック・キャリア価格・中古相場・価格改定の完全比較データベース**
+**歴代Apple製品のスペック・キャリア価格・中古相場・価格改定の完全比較データベース ＆ 公開REST API基盤**
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-UI-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Pages_%26_Workers-F38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Pages_%26_Workers_%26_D1-F38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-Automation-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-🔗 **ウェブサイトはこちら** [https://apple.azarin.me](https://apple.azarin.me)
+🔗 **ウェブサイトはこちら** [https://apple.azarin.me](https://apple.azarin.me)  
+🔑 **開発者コンソール・API利用申請** [https://apple.azarin.me/?view=developers](https://apple.azarin.me/?view=developers)
 
 ---
 
 ## 概要・開発背景
 
-Apple製品（iPhone / iPad / Mac / Apple Watch / AirPods）を購入・比較する際、「Apple Store直販の新品定価」「主要4キャリアの実質負担額（2年返却・MNP割引）」「Apple認定整備済品の在庫」「中古・未使用品の市場最安値」「発売時の為替レート推移」はそれぞれ別々のサイトに分散しています。さらに、「同じUSB-C端子でも転送速度が480Mbpsか10Gbpsか」「日本国内版で物理SIMが入るかeSIM専用か」といった実用上の重要なスペック差が一覧しづらいという課題がありました。
+Apple製品（iPhone / iPad / Mac / Apple Watch / AirPods / TV & Home / アクセサリ / Apple Vision Pro）を購入・比較する際、「Apple Store直販の新品定価」「主要4キャリアの実質負担額（2年返却・MNP割引）」「Apple認定整備済品の在庫」「中古・未使用品の市場最安値」「発売時の為替レート推移」はそれぞれ別々のサイトに分散しています。さらに、「同じUSB-C端子でも転送速度が480Mbpsか10Gbpsか」「日本国内版で物理SIMが入るかeSIM専用か」「Apple Watchのケース素材（アルミニウム / チタニウム / ステンレス）ごとの価格差」「Intel Macの正式CPU/GPU型番」といった実用上の重要なスペック差が一覧しづらいという課題がありました。
 
-**Apple Price Atlas** は、これらすべての価格情報と30項目以上の詳細スペックを1つの画面に統合し、今どのモデルをどのルートで買うのが最も合理的かを瞬時に判断できるオールインワン比較プラットフォームです。
+**Apple Price Atlas** は、これらすべての価格情報と全8グループ・61項目におよぶ詳細スペックを1つの画面に統合し、今どのモデルをどのルートで買うのが最も合理的かを瞬時に判断できるオールインワン比較プラットフォームです。さらに、外部サービスやツールから全データを利用できる **公開REST API（v1）** を提供しています。
 
 ---
 
 ## 主な機能
 
-### 1. モデル横断比較（詳細スペック ＆ 4キャリア価格）
-- **全6カテゴリ・32項目の詳細スペック比較**: AppleDB由来の内部仕様（内部識別子・モデル番号・ボードID・製造プロセス・SoC構成）と、独自整備した実用スペック辞書（最大輝度・120Hz ProMotion・USB転送速度・外部モニター出力・SIM/eSIM仕様・Apple Intelligence対応状況など）を統合表示。
+### 1. モデル横断比較（全8カテゴリ詳細スペック ＆ 4キャリア価格）
+- **全8カテゴリ・400モデル以上・全8グループ（61項目）の詳細スペック比較**:
+  - 対応カテゴリ：**iPhone / iPad / Mac / Apple Watch / AirPods / TV & Home（Apple TV・HomePod）/ アクセサリ（AirTag・Apple Pencil・Studio Display・Pro Display XDR 等）/ Vision（Apple Vision Pro）**。
+  - AppleDB由来の内部仕様（内部識別子・モデル番号・ボードID・製造プロセス）と独自整備した実用スペック辞書を統合。Apple Silicon搭載機の `SoC` と Intel / PowerPC Mac 等の正式 `CPU` / `GPU` 型番の分離表示、TV & Home専用の音響・スマートホーム仕様（Thread / Matter・温湿度センサー）、アクセサリ専用仕様（UWB精密探索・Apple Pencilホバー/筆圧・Thunderbolt給電W数）まで網羅。
+  - **SKUバリアント比較**: Apple Watchのケース素材別比較（アルミニウム / チタニウム / ステンレススチール等）、AirTag複数個パックの1個あたり単価自動算出、Studio Display / iPad Pro のガラス仕様（標準ガラス / Nano-textureガラス）別比較に対応。
 - **キャリア実質負担・MNP割引シミュレーション**: Apple Store直販および主要4キャリア（docomo / au / SoftBank / 楽天モバイル）の「一括価格」「2年返却（実質負担額）」「MNP/新規割引」をワンタップで切り替え、最安ルートを自動ハイライト。
 - **差分フィルター ＆ 非該当項目の自動最適化**: 比較中のモデル間で違いがある行だけを抽出する「差分のみ表示」や、比較対象すべてで非該当となる項目（Mac比較時のSIM仕様など）を自動で隠すスマートテーブル機能を搭載。
 - **予算から逆算検索**: 予算上限や条件を指定して、新品・中古・2年返却それぞれの枠内で狙える最適モデルを逆引き。
@@ -52,6 +56,13 @@ Apple製品（iPhone / iPad / Mac / Apple Watch / AirPods）を購入・比較�
 - 比較カードおよびスペック表の **画像保存（PNG）**・**クリップボードへの画像コピー** に対応。
 - 比較状態を保持した共有URL発行、X（旧Twitter）への直接ポスト、**Excel / Markdown / CSV** 形式でのデータエクスポートに対応。
 
+### 7. 公開REST API (v1) ＆ 開発者コンソール
+- **外部連携用 JSON API (`/api/v1/*`)**: 全製品カタログ検索（`/products`）、単一モデルの完全スペック・4キャリア価格・為替分析取得（`/products/:id`）、リアルタイム中古ショップ在庫取得（`/used-price`）、Apple認定整備済品在庫取得（`/refurbished`）の全4エンドポイントを提供。CORS完全対応（`Access-Control-Allow-Origin: *`）。
+- **高セキュリティAPIキー ＆ 3段階ロール管理**: Web Crypto API による **SHA-256 ハッシュ値のみを Cloudflare D1 に保存**（平文キーは発行時の1回限り表示）。`owner`（無制限）/ `admin`（`300 req/min`）/ `user`（`60 req/min`）の3段階ロール別レート制限を実装。
+- **アフィリエイトURL / 正規化済み直リンクの動的切り替え**: キー単位の `link_mode` またはリクエスト単位の `?affiliate=default|raw` により、運営者アフィリエイトURLと、利用者側で独自アフィリエイト変換にそのまま使えるクリーンな正規化済み直リンク（`raw`）を自在に切り替え可能。
+- **Zero Trust 開発者コンソール**: Cloudflare Turnstile 保護付きの公開利用申請フォーム、Discord Bot 双方向ワンクリック審査連携、Resend 承認通知メール、Cloudflare Zero Trust（Access）ポリシー自動同期を統合。
+- 👉 **詳細なエンドポイント仕様・認証・サンプルコードは [公開REST API・APIキー仕様書 (API.md)](./API.md) を参照してください。**
+
 ---
 
 ## UI/UX 設計思想（Apple HIG & Liquid Glass Design）
@@ -68,24 +79,32 @@ Apple製品（iPhone / iPad / Mac / Apple Watch / AirPods）を購入・比較�
 
 ```mermaid
 flowchart TB
-    subgraph Client["Browser / Client (React + TypeScript)"]
-        UI["Apple HIG / Liquid Glass UI"]
-        Compare["モデル・スペック比較 / 追い金計算"]
-        Modal["中古ショップ比較シート / 整備済品ビュー"]
+    subgraph Client["Browser / External API Clients"]
+        UI["Apple HIG / Liquid Glass UI\n(比較ビュー / 追い金計算 / 整備済品 / 為替分析)"]
+        DevConsole["開発者コンソール (?view=developers)\n(利用申請フォーム / APIキー管理 / 審査管理)"]
+        ExtClient["External Apps & Scripts\n(REST API v1 Consumers)"]
     end
 
-    subgraph Edge["Cloudflare Pages & Workers (Edge)"]
-        Static["Static Assets & Catalog JSON\n(public/products.json)"]
-        UsedAPI["/api/used-price\n(中古在庫リアルタイム検索)"]
-        RefurbAPI["/api/refurbished\n(Apple整備済品リアルタイム取得)"]
+    subgraph Security["Zero Trust & Integrations"]
+        Turnstile["Cloudflare Turnstile\n(ボット防止検証)"]
+        CF_Access["Cloudflare Zero Trust Access\n(メンバー認証 / ポリシー自動同期)"]
+        DiscordResend["Discord Bot (Ed25519) & Resend\n(双方向ワンクリック審査 / 承認通知メール)"]
+    end
+
+    subgraph Edge["Cloudflare Pages & Workers (Edge Runtime)"]
+        Static["Static Assets & Datasets\n(products.json / used-prices.json / refurbished.json)"]
+        WebAPI["Frontend Edge APIs\n(/api/used-price, /api/refurbished)"]
+        PublicV1["Public REST API v1\n(/api/v1/products, /products/:id, /used-price, /refurbished)"]
+        PortalAPI["Portal & Application APIs\n(/api/apply, /api/application-status, /api/portal/*)"]
+        D1[("Cloudflare D1 (SQLite)\n(allowed_users / api_keys / rate_limits / api_applications)")]
         EdgeCache[("Cloudflare Cache API\n(Edge Cache: 10〜15 min)")]
     end
 
     subgraph Pipeline["Data Pipeline (Node.js & GitHub Actions)"]
-        BuildScript["scripts/build-products.mjs\n(カタログ統合・ビルド)"]
-        SpecDict["scripts/spec-enrichment\n(実用スペック補完辞書)"]
-        PriceBatch["scripts/fetch-live-prices.mjs\n(定期価格キャッシュ更新)"]
-        Catalog[("data/catalog/*.json\ndata/cache/*.json")]
+        BuildScript["scripts/build-products.mjs\n(全8カテゴリ統合・ビルド)"]
+        SpecDict["scripts/spec-enrichment.mjs & data/specs/*\n(Apple Silicon / Intel Mac / TV & Home / アクセサリ辞書)"]
+        PriceBatch["scripts/fetch-live-prices.mjs & fetch-refurbished.mjs\n(4キャリア・中古・整備済品定期更新)"]
+        Catalog[("data/catalog/*.json (8 Categories)\ndata/cache/*.json")]
     end
 
     subgraph External["External Data Sources"]
@@ -95,12 +114,24 @@ flowchart TB
     end
 
     UI --> Static
-    Modal --> UsedAPI
-    Modal --> RefurbAPI
-    UsedAPI <--> EdgeCache
-    RefurbAPI <--> EdgeCache
-    UsedAPI --> Malls
-    RefurbAPI --> AppleRefurb
+    UI --> WebAPI
+    DevConsole --> Turnstile
+    DevConsole --> CF_Access
+    DevConsole --> PortalAPI
+    ExtClient --> PublicV1
+
+    PortalAPI <--> D1
+    PortalAPI <--> CF_Access
+    PortalAPI <--> DiscordResend
+    PublicV1 <--> D1
+    PublicV1 --> Static
+    PublicV1 <--> EdgeCache
+    WebAPI <--> EdgeCache
+
+    PublicV1 --> Malls
+    PublicV1 --> AppleRefurb
+    WebAPI --> Malls
+    WebAPI --> AppleRefurb
 
     AppleDB --> BuildScript
     SpecDict --> BuildScript
@@ -111,35 +142,60 @@ flowchart TB
 
 ### 技術的なこだわり
 1. **ビルド時データ統合とエッジAPIのハイブリッド構成**
-   - 基礎スペックやカタログ構造はビルド時に `appledb-main.json` と独自のスペック補完辞書をマージして静的JSON（`products.json`）へコンパイルし、初期表示を高速化。
+   - 基礎スペックやカタログ構造はビルド時に `appledb-main.json` と全8カテゴリ対応のスペック補完辞書（`data/specs/*.mjs`）をマージして静的JSON（`products.json`）へコンパイルし、初期表示を高速化。
    - 一方で変動の激しい「中古ショップ別の出品在庫」や「Apple認定整備済品の在庫」は Cloudflare Pages Functions（Workers）からオンデマンドで取得するハイブリッド設計を採用。
-2. **Cloudflare Cache API によるエッジキャッシュ制御**
-   - `/api/used-price`（10分間：`s-maxage=600`）および `/api/refurbished`（15分間：`s-maxage=900`）において正規化したクエリ単位で Cloudflare のエッジキャッシュを適用。外部APIのレート制限を回避しつつ、2回目以降のリクエストにミリ秒単位で応答。
-3. **堅牢なリンク正規化エンジン**
-   - 各モールの商品URL・検索URLをアフィリエイト経由に変換する際、既存ラップURLの展開や二重URLエンコード防止チェック（`src/utils/moshimo.ts`）を一元化し、iOS Safari等でのリダイレクトエラーを防止。
+2. **Cloudflare D1 × Zero Trust Access によるセキュアな公開API基盤**
+   - APIキーは Web Crypto API による SHA-256 ハッシュ値のみを Cloudflare D1 に保存し、平文キーをDBに残さないゼロ知識設計を採用。
+   - 利用申請時の Turnstile 検証から、Discord インタラクティブボタン（Ed25519署名検証）またはWeb管理画面でのワンクリック承認、Cloudflare Access ポリシーへのリアルタイム同期、Resend による承認通知メール送信までをサーバーレスで完結。
+3. **Cloudflare Cache API によるエッジキャッシュ制御**
+   - 中古在庫検索（10分間：`s-maxage=600`）および認定整備済品取得（15分間：`s-maxage=900`）において正規化したクエリ単位でエッジキャッシュを適用。URL変換前のベース結果をキャッシュし、返却直前に `affiliateMode`（`default` / `raw`）を適用することで、安全なキャッシュ共有とミリ秒単位の応答を両立。
+4. **堅牢なリンク正規化・出し分けエンジン**
+   - 各モールの商品URL・検索URLを変換する際、既存ラップURLの多段展開・計測パラメータ除去・二重URLエンコード防止チェック（`scripts/lib/moshimo.mjs` / `src/utils/moshimo.ts`）を一元化し、iOS Safari等でのリダイレクトエラーを防止するとともに、API利用者向けの純粋な正規化済み直リンク出力に対応。
 
 ---
 
 ## ディレクトリ構成
 
 ```text
+├── API.md                       # 公開REST API (v1)・APIキー仕様書（日本語版）
+├── API_en.md                    # 公開REST API (v1)・APIキー仕様書（英語版）
+├── README.md                    # プロジェクト概要（日本語版）
+├── README_en.md                 # プロジェクト概要（英語版）
+├── wrangler.toml                # Cloudflare Pages / Workers / D1 バインディング設定
 ├── .github/
 │   └── workflows/
 │       └── update-prices.yml    # 定期価格取得・データ更新ワークフロー
 ├── data/
-│   ├── catalog/                 # カテゴリ別の製品カタログJSON (iPhone, Mac, iPad 等)
-│   └── cache/                   # AppleDBデータおよび価格キャッシュJSON
+│   ├── catalog/                 # 全8カテゴリの製品カタログJSON (iphone, ipad, mac, watch, airpods, tv-home, accessories, vision)
+│   ├── specs/                   # カテゴリ・チップ別の実用スペック補完辞書 (chips, intel-mac, iphone, ipad, mac, watch-airpods, tv-home-accessories)
+│   ├── cache/                   # AppleDBマスター・為替・価格・整備済品キャッシュJSON
+│   └── presets.mjs              # 比較プリセット定義
 ├── functions/
+│   ├── _middleware.js           # グローバルメンテナンス制御ミドルウェア (/api/* 自動バイパス)
 │   └── api/
-│       ├── used-price.js        # 中古在庫ランキング取得 Worker (Edge Cache対応)
-│       └── refurbished.js       # Apple認定整備済品リアルタイム取得 Worker
-├── public/                      # ビルド済み配信用JSON (products.json 等)・静的アセット
+│       ├── v1/                  # 公開REST API (v1) エンドポイント
+│       │   ├── products/        # GET /api/v1/products & GET /api/v1/products/:id
+│       │   ├── used-price.js    # GET /api/v1/used-price (10分間Edge Cache + 事前収集補完)
+│       │   └── refurbished.js   # GET /api/v1/refurbished (15分間Edge Cache + STATIC_FALLBACK)
+│       ├── portal/              # Cloudflare Access 保護下の開発者コンソールAPI (keys, users, applications, me, login, sync-access)
+│       ├── discord/             # Discord Interactions Webhook (Ed25519署名検証・ボタン審査)
+│       ├── apply.js             # 公開API利用申請受付 (Cloudflare Turnstile検証・IP連投制限)
+│       ├── application-status.js# 公開審査ステータス照会 (個人情報非返却・レート制限付き)
+│       ├── used-price.js        # フロントエンド向け中古在庫ランキング取得 Worker
+│       └── refurbished.js       # フロントエンド向けApple認定整備済品リアルタイム取得 Worker
+├── migrations/
+│   ├── 0001_api_platform.sql    # Cloudflare D1 スキーマ (allowed_users, api_keys, rate_limits)
+│   └── 0002_api_applications.sql# Cloudflare D1 スキーマ (api_applications)
+├── public/                      # ビルド済み配信用JSON (products.json, used-prices.json, refurbished.json)・静的アセット
 ├── scripts/
+│   ├── lib/                     # API認証・レート制限 (api-platform.mjs)、申請審査 (approval.mjs)、URL正規化 (moshimo.mjs)
 │   ├── build-products.mjs       # カタログ・AppleDB・スペック辞書の統合ビルドスクリプト
-│   └── fetch-live-prices.mjs    # 市場最安値・価格キャッシュ更新バッチスクリプト
+│   ├── spec-enrichment.mjs      # スペック統合・エンリッチメントエンジン
+│   ├── fetch-live-prices.mjs    # 4キャリア価格・中古市場最安値更新バッチ＆検索モジュール
+│   └── fetch-refurbished.mjs    # Apple認定整備済品フィード取得・カタログ名寄せスクリプト
 └── src/
-    ├── components/              # 各機能ビュー・モーダルコンポーネント
-    ├── utils/                   # URL正規化・アフィリエイト変換等の共通ユーティリティ
+    ├── components/              # 各機能ビュー・モーダル (CompareView, DevelopersView, RefurbishedView, TimelineView, LaunchFxView, LegalViews 等)
+    ├── utils/                   # フロントエンド用URL正規化・アフィリエイト変換ユーティリティ
     ├── usedPrice.ts             # フロントエンド側の中古価格取得・フィルタ処理
     ├── App.tsx                  # アプリケーションルート・状態管理
     └── main.tsx                 # エントリーポイント
@@ -150,7 +206,7 @@ flowchart TB
 ## ローカル開発・セットアップ手順
 
 ### 1. 必要環境
-- Node.js 18.x 以上
+- Node.js 20.x 以上（18.x 以上でもフロントエンドビルド可）
 - npm
 
 ### 2. パッケージのインストール
@@ -159,7 +215,7 @@ npm install
 ```
 
 ### 3. 環境変数の設定
-プロジェクトルートに `.env` ファイルを作成し、以下の環境変数を設定します（未設定の項目があってもフォールバックにより動作します）。
+プロジェクトルートに `.env` ファイルを作成し、必要に応じて以下の環境変数を設定します（未設定の項目があってもフォールバックによりローカル動作します）。
 
 ```env
 # Yahoo!ショッピングAPI アプリケーションID
@@ -177,12 +233,28 @@ VITE_MOSHIMO_AMAZON_AID=your_amazon_aid
 
 # オプション: 検索データ取得用中継プロキシURL
 RAKUTEN_PROXY_URL=
+
+# オプション: 公開API・開発者コンソール用 (Cloudflare Pages / D1 / Zero Trust / Turnstile)
+OWNER_EMAIL=owner@example.com
+CF_ACCOUNT_ID=your_cloudflare_account_id
+CF_ACCESS_APP_ID=your_access_application_id
+CF_ACCESS_POLICY_ID=your_access_policy_id
+CF_API_TOKEN=your_cloudflare_api_token
+TURNSTILE_SITE_KEY=your_turnstile_site_key
+TURNSTILE_SECRET_KEY=your_turnstile_secret_key
+RESEND_API_KEY=your_resend_api_key
+DISCORD_BOT_TOKEN=your_discord_bot_token
+DISCORD_CHANNEL_ID=your_discord_channel_id
+DISCORD_PUBLIC_KEY=your_discord_public_key
 ```
 
 ### 4. カタログデータのビルドと開発サーバー起動
 ```bash
 # カタログ・スペックデータの統合ビルド (public/products.json 等の生成)
 npm run build:data
+
+# (オプション) Cloudflare D1 ローカルDBへのマイグレーション適用
+npx wrangler d1 migrations apply apple-price-atlas-db --local
 
 # ローカル開発サーバーの起動
 npm run dev
@@ -198,6 +270,7 @@ npm run build
 **あざりん (Azarin)**
 - **Web / Portfolio:** [https://azarin.me](https://azarin.me)
 - **Service URL:** [https://apple.azarin.me](https://apple.azarin.me)
+- **API Documentation:** [API.md](./API.md) / [API_en.md](./API_en.md)
 - **YouTube:** [@azarin_official](https://www.youtube.com/@azarin_official) / [@azarin_official_gajyettoch](https://www.youtube.com/@azarin_official_gajyettoch)
 
 ---
