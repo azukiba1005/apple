@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-09T13:43:16.262Z",
-  "latestDate": "2026-12-09",
-  "latest": 160.7,
+  "updatedAt": "2026-12-10T08:13:13.440Z",
+  "latestDate": "2026-12-10",
+  "latest": 161.2,
   "source": "https://api.frankfurter.dev/v1/{YYYY-MM-DD}?base=USD&symbols=JPY",
   "rates": {
     "1998-08-15": 145.2,
