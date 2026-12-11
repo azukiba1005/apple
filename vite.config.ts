@@ -33,7 +33,8 @@ function usedPriceProxy(envConfig: {
         !rawUrl.startsWith('/api/v1') &&
         !rawUrl.startsWith('/api/apply') &&
         !rawUrl.startsWith('/api/application-status') &&
-        !rawUrl.startsWith('/api/discord/interactions')
+        !rawUrl.startsWith('/api/discord/interactions') &&
+        !rawUrl.startsWith('/api/slack/interactions')
       ) {
         return next();
       }
@@ -76,6 +77,8 @@ function usedPriceProxy(envConfig: {
           mod = await import('./functions/api/application-status.js');
         } else if (pathname === '/api/discord/interactions') {
           mod = await import('./functions/api/discord/interactions.js');
+        } else if (pathname === '/api/slack/interactions') {
+          mod = await import('./functions/api/slack/interactions.js');
         } else if (pathname === '/api/portal/me') {
           mod = await import('./functions/api/portal/me.js');
         } else if (pathname === '/api/portal/login') {

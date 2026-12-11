@@ -128,10 +128,13 @@ export async function onRequestGet(context) {
         .first(),
       db
         .prepare(
-          `SELECT id, email, applicant_name, website_or_sns, purpose, status,
-                  reviewed_by, reviewed_at, reject_reason, discord_message_id, created_at
-           FROM api_applications
-           ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created_at DESC
+          `SELECT a.id, a.email, a.applicant_name, a.website_or_sns, a.purpose, a.status,
+                  a.reviewed_by, a.reviewed_at, a.reject_reason, a.discord_message_id, a.created_at,
+                  sn.channel_id AS slack_channel_id, sn.message_id AS slack_message_ts
+           FROM api_applications a
+           LEFT JOIN api_application_notifications sn
+             ON sn.application_id = a.id AND sn.platform = 'slack'
+           ORDER BY CASE a.status WHEN 'pending' THEN 0 ELSE 1 END, a.created_at DESC
            LIMIT 200`,
         )
         .all(),

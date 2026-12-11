@@ -1,6 +1,6 @@
 // Cloudflare Pages Function: /api/portal/applications
 // GET  : API利用申請の一覧取得（?status=pending|approved|rejected|all、owner / admin 専用）
-// POST : ワンクリック承認（D1 allowed_users 登録 ＋ Accessポリシー自動同期 ＋ Discordボタン無効化更新）または却下
+// POST : ワンクリック承認（D1 allowed_users 登録 ＋ Accessポリシー自動同期 ＋ Slack/Discordボタン更新）または却下
 import {
   authenticatePortalRequest,
   portalJsonResponse,
@@ -47,19 +47,25 @@ export async function onRequestGet(context) {
   const listQuery = validStatus
     ? db
         .prepare(
-          `SELECT id, email, applicant_name, website_or_sns, purpose, status,
-                  reviewed_by, reviewed_at, reject_reason, discord_message_id, created_at
-           FROM api_applications
-           WHERE status = ?1
-           ORDER BY created_at DESC
+          `SELECT a.id, a.email, a.applicant_name, a.website_or_sns, a.purpose, a.status,
+                  a.reviewed_by, a.reviewed_at, a.reject_reason, a.discord_message_id, a.created_at,
+                  sn.channel_id AS slack_channel_id, sn.message_id AS slack_message_ts
+           FROM api_applications a
+           LEFT JOIN api_application_notifications sn
+             ON sn.application_id = a.id AND sn.platform = 'slack'
+           WHERE a.status = ?1
+           ORDER BY a.created_at DESC
            LIMIT 200`,
         )
         .bind(validStatus)
     : db.prepare(
-        `SELECT id, email, applicant_name, website_or_sns, purpose, status,
-                reviewed_by, reviewed_at, reject_reason, discord_message_id, created_at
-         FROM api_applications
-         ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created_at DESC
+        `SELECT a.id, a.email, a.applicant_name, a.website_or_sns, a.purpose, a.status,
+                a.reviewed_by, a.reviewed_at, a.reject_reason, a.discord_message_id, a.created_at,
+                sn.channel_id AS slack_channel_id, sn.message_id AS slack_message_ts
+         FROM api_applications a
+         LEFT JOIN api_application_notifications sn
+           ON sn.application_id = a.id AND sn.platform = 'slack'
+         ORDER BY CASE a.status WHEN 'pending' THEN 0 ELSE 1 END, a.created_at DESC
          LIMIT 200`,
       );
 
@@ -136,6 +142,7 @@ export async function onRequestPost(context) {
     application: result.application,
     accessSync: result.accessSync,
     emailDelivery: result.emailDelivery,
+    slackSync: result.slackSync,
     discordSync: result.discordSync,
   });
 }

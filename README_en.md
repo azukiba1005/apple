@@ -60,7 +60,7 @@ When comparing and purchasing Apple products (iPhone, iPad, Mac, Apple Watch, Ai
 - **JSON REST API (`/api/v1/*`)**: Provides 4 endpoints for full catalog search (`/products`), single-model full specs + 4-carrier pricing + FX analysis (`/products/:id`), real-time cross-mall used listings (`/used-price`), and live Apple Certified Refurbished stock (`/refurbished`) with full CORS support (`Access-Control-Allow-Origin: *`).
 - **SHA-256 Hashed API Keys & 3-Tier Role Quotas**: Plaintext API keys (`apa_live_...`) are shown only once upon creation; only Web Crypto API **SHA-256 digests** are stored in Cloudflare D1. Enforces per-key rate limits across 3 roles: `owner` (unlimited), `admin` (`300 req/min`), and `user` (`60 req/min`).
 - **Dynamic Affiliate vs. Clean Direct URL Switching**: Switch per API key (`link_mode`) or per request (`?affiliate=default|raw`) between operator affiliate links and clean, unwrapped direct URLs (`raw`) ready for custom affiliate link conversion in your own apps.
-- **Zero Trust Developer Console**: Integrates a Cloudflare Turnstile-protected public application form, two-way interactive Discord Bot approval workflows, automated Resend approval emails, and real-time Cloudflare Zero Trust (Access) policy synchronization.
+- **Zero Trust Developer Console**: Integrates a Cloudflare Turnstile-protected public application form, two-way interactive Slack Block Kit approval workflows (switchable or dual-mode with Discord), automated Resend approval emails, and real-time Cloudflare Zero Trust (Access) policy synchronization.
 - 👉 **See [Public REST API & Key Spec (API_en.md)](./API_en.md) for full endpoint documentation, schemas, and code samples.**
 
 ---
@@ -88,7 +88,7 @@ flowchart TB
     subgraph Security["Zero Trust & Integrations"]
         Turnstile["Cloudflare Turnstile\n(Bot Verification)"]
         CF_Access["Cloudflare Zero Trust Access\n(Member Auth / Automated Policy Sync)"]
-        DiscordResend["Discord Bot (Ed25519) & Resend\n(Interactive One-Click Review / Approval Emails)"]
+        ChatResend["Slack (Block Kit / HMAC) & Discord & Resend\n(Interactive One-Click Review / Approval Emails)"]
     end
 
     subgraph Edge["Cloudflare Pages & Workers (Edge Runtime)"]
@@ -122,7 +122,7 @@ flowchart TB
 
     PortalAPI <--> D1
     PortalAPI <--> CF_Access
-    PortalAPI <--> DiscordResend
+    PortalAPI <--> ChatResend
     PublicV1 <--> D1
     PublicV1 --> Static
     PublicV1 <--> EdgeCache
@@ -146,7 +146,7 @@ flowchart TB
    - Volatile data—such as individual used shop listings and live refurbished stock—is fetched on demand via Cloudflare Pages Functions (Workers).
 2. **Zero-Knowledge API Key Storage & Zero Trust Onboarding**
    - API keys are generated with 24-byte CSPRNG entropy and stored exclusively as SHA-256 hashes in Cloudflare D1.
-   - Combines Cloudflare Turnstile bot protection, Ed25519-verified Discord interactive approval buttons, automated Cloudflare Access policy syncing, and Resend transactional emails in a unified serverless workflow.
+   - Combines Cloudflare Turnstile bot protection, HMAC-SHA256 verified Slack Block Kit interactive approval buttons (with `waitUntil` async execution, switchable/dual-mode with Discord), automated Cloudflare Access policy syncing, and Resend transactional emails in a unified serverless workflow.
 3. **Mode-Safe Edge Caching with Cloudflare Cache API**
    - Used market searches (`s-maxage=600`) and refurbished stock queries (`s-maxage=900`) cache normalized base payloads at the Cloudflare edge and apply `affiliateMode` (`default` / `raw`) dynamically at response time, ensuring millisecond responses and zero cross-mode URL leakage.
 4. **Idempotent Affiliate & Clean Direct URL Engine**
@@ -161,6 +161,7 @@ flowchart TB
 ├── API_en.md                    # Public REST API (v1) & API Key Specification (English)
 ├── README.md                    # Project documentation (Japanese)
 ├── README_en.md                 # Project documentation (English)
+├── .dev.vars.example            # Cloudflare Pages / Wrangler local development secrets template
 ├── wrangler.toml                # Cloudflare Pages / Workers / D1 binding configuration
 ├── .github/
 │   └── workflows/
@@ -178,6 +179,7 @@ flowchart TB
 │       │   ├── used-price.js    # GET /api/v1/used-price (10-min Edge Cache + pre-collected fallback)
 │       │   └── refurbished.js   # GET /api/v1/refurbished (15-min Edge Cache + STATIC_FALLBACK)
 │       ├── portal/              # Cloudflare Access-protected Developer Console APIs (keys, users, applications, me, login, sync-access)
+│       ├── slack/               # Slack Interactivity webhook (HMAC-SHA256 verification & waitUntil async review)
 │       ├── discord/             # Discord Interactions webhook (Ed25519 verification & one-click review)
 │       ├── apply.js             # Public API access application endpoint (Turnstile + IP rate limit)
 │       ├── application-status.js# Privacy-safe public application status checker
@@ -185,10 +187,11 @@ flowchart TB
 │       └── refurbished.js       # Frontend Apple Certified Refurbished live parser Worker
 ├── migrations/
 │   ├── 0001_api_platform.sql    # Cloudflare D1 schema (allowed_users, api_keys, rate_limits)
-│   └── 0002_api_applications.sql# Cloudflare D1 schema (api_applications)
+│   ├── 0002_api_applications.sql# Cloudflare D1 schema (api_applications)
+│   └── 0003_slack_notifications.sql # Cloudflare D1 schema (api_application_notifications)
 ├── public/                      # Compiled static JSONs (products.json, used-prices.json, refurbished.json) & assets
 ├── scripts/
-│   ├── lib/                     # Shared API auth & rate limiting (api-platform.mjs), review workflow (approval.mjs), URL engine (moshimo.mjs)
+│   ├── lib/                     # Shared API auth (api-platform.mjs), review workflow (approval.mjs), Slack client (slack.mjs), URL engine (moshimo.mjs)
 │   ├── build-products.mjs       # Build script merging catalogs, AppleDB, and spec dictionaries
 │   ├── spec-enrichment.mjs      # Spec enrichment & normalization engine
 │   ├── fetch-live-prices.mjs    # 4-carrier & used market batch updater and live search module
@@ -215,7 +218,7 @@ npm install
 ```
 
 ### 3. Environment Variables
-Create a `.env` file in the project root and configure the following variables as needed (all affiliate, proxy, and Zero Trust variables are optional for local frontend development and safely fall back if omitted):
+Create a `.env` file (or copy `.dev.vars.example` to `.dev.vars` when using Wrangler) in the project root and configure variables as needed (all affiliate, proxy, Slack/Discord, and Zero Trust variables are optional and safely skip or fall back if omitted):
 
 ```env
 # Yahoo! Shopping API Client ID
@@ -243,6 +246,16 @@ CF_API_TOKEN=your_cloudflare_api_token
 TURNSTILE_SITE_KEY=your_turnstile_site_key
 TURNSTILE_SECRET_KEY=your_turnstile_secret_key
 RESEND_API_KEY=your_resend_api_key
+
+# Optional: Admin Review Notifications (Slack / Discord switch or dual-mode: 'auto' | 'slack' | 'discord' | 'both' | 'none')
+# Can share the same Slack App (SLACK_BOT_TOKEN) as azarin.me with a separate SLACK_CHANNEL_ID
+NOTIFICATION_PROVIDER=slack
+SLACK_BOT_TOKEN=xoxb-your-slack-bot-token
+SLACK_CHANNEL_ID=C0000000000
+SLACK_SIGNING_SECRET=your_slack_signing_secret
+SLACK_WEBHOOK_URL=
+
+# Optional: Discord Integration (for dual-mode or legacy compatibility)
 DISCORD_BOT_TOKEN=your_discord_bot_token
 DISCORD_CHANNEL_ID=your_discord_channel_id
 DISCORD_PUBLIC_KEY=your_discord_public_key

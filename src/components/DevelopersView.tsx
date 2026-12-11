@@ -83,6 +83,8 @@ export interface PortalApplication {
   reviewedAt: string | null;
   rejectReason: string | null;
   discordMessageId: string | null;
+  slackChannelId?: string | null;
+  slackMessageTs?: string | null;
   createdAt: string;
 }
 
@@ -2184,7 +2186,7 @@ for (const offer of data.offers) {
                   API利用申請の審査・承認管理
                 </h2>
                 <p className="mt-0.5 text-xs text-[#6e6e73]">
-                  承認を実行すると、D1登録・Cloudflare Access 許可メール同期・承認通知メール送信・Discordステータス更新が一括で行われます。
+                  承認を実行すると、D1登録・Cloudflare Access 許可メール同期・承認通知メール送信・Slack / Discord ステータス更新が一括で行われます。
                 </p>
               </div>
 

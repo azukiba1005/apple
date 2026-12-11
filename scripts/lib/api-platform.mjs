@@ -306,6 +306,18 @@ export async function ensurePlatformSchema(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_api_applications_status_created ON api_applications(status, created_at DESC)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_api_applications_email ON api_applications(email)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_api_applications_ip_created ON api_applications(ip_hash, created_at)`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS api_application_notifications (
+        application_id TEXT NOT NULL,
+        platform TEXT NOT NULL CHECK (platform IN ('slack', 'discord')),
+        channel_id TEXT,
+        message_id TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+        PRIMARY KEY (application_id, platform)
+      )
+    `),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_api_app_notifications_platform ON api_application_notifications(platform, updated_at DESC)`),
   ]);
 
   initializedDbs.add(db);

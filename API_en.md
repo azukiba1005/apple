@@ -59,7 +59,7 @@ API keys are requested, issued, and managed through the Developer Console ([http
 
 ```mermaid
 flowchart LR
-    Apply["1. Submit Public Form\n(?view=developers / Turnstile Protected)"] --> Review["2. Admin Review\n(Web Console / Discord Bot)"]
+    Apply["1. Submit Public Form\n(?view=developers / Turnstile Protected)"] --> Review["2. Admin Review\n(Web Console / Slack & Discord)"]
     Review --> Notify["3. Approval & Sync\n(Resend Email / Access Policy Sync)"]
     Notify --> Login["4. Zero Trust Login\n(Cloudflare Access Email Auth)"]
     Login --> Issue["5. Manage API Keys\n(Issue / Link Mode / Reissue / Revoke)"]
@@ -69,7 +69,7 @@ flowchart LR
    - Open the Developer Console (`https://apple.azarin.me/?view=developers`) and submit your email address (used for Zero Trust login after approval), name/handle, target website URL or social handle, and intended use case.
    - The public application endpoint (`POST /api/apply`) is protected by **Cloudflare Turnstile** bot verification and per-IP hash rate limiting (up to 3 submissions per hour).
 2. **Review & Approval Notification**
-   - Administrators (`owner` / `admin`) review applications via the Web Console or interactive Discord notifications.
+   - Administrators (`owner` / `admin`) review applications via the Web Console or interactive Slack Block Kit / Discord notifications.
    - Upon approval, your email is registered in Cloudflare D1 (`allowed_users`), automatically synced to the **Cloudflare Zero Trust (Access)** policy, and notified via an automated approval email sent through **Resend**.
    - You can also check your current application status (`approved` / `pending` / `rejected` / `not_found`) at any time using the **Application Status Checker** on `?view=developers` (designed with strict privacy safeguards so no personal details are exposed).
 3. **Sign In with Cloudflare Zero Trust (Access)**

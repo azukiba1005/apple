@@ -59,7 +59,7 @@ APIキーの発行・管理はすべて開発者コンソール（[https://apple
 
 ```mermaid
 flowchart LR
-    Apply["1. 公開フォームから利用申請\n(?view=developers / Turnstile保護)"] --> Review["2. 運営審査\n(Web管理画面 / Discord連携)"]
+    Apply["1. 公開フォームから利用申請\n(?view=developers / Turnstile保護)"] --> Review["2. 運営審査\n(Web管理画面 / Slack・Discord連携)"]
     Review --> Notify["3. 承認完了・自動同期\n(Resend通知メール / Accessポリシー反映)"]
     Notify --> Login["4. Zero Trust ログイン\n(Cloudflare Access メール認証)"]
     Login --> Issue["5. APIキー発行・管理\n(発行 / リンクモード切替 / 再発行 / 失効)"]
@@ -69,7 +69,7 @@ flowchart LR
    - 開発者コンソール（`https://apple.azarin.me/?view=developers`）の公開申請フォームから、メールアドレス（承認後のログイン用）・お名前（またはハンドルネーム）・利用予定のWebサイトURL / SNSアカウント・利用目的を入力し、規約に同意のうえ送信します。
    - 申請フォームは **Cloudflare Turnstile**（ボット防止検証）および IP ハッシュ単位の連投制限（1時間あたり最大3件）で保護されています。
 2. **運営審査 ＆ 承認通知**
-   - 運営者（`owner` / `admin`）が管理コンソールまたは Discord インタラクティブ通知から審査を行います。
+   - 運営者（`owner` / `admin`）が管理コンソールまたは Slack（Block Kit インタラクティブ通知 ／ Discord 切り替え・併用対応）から審査を行います。
    - 承認されると Cloudflare D1 の許可メンバー（`allowed_users`）および **Cloudflare Zero Trust（Access）** のアクセスポリシーへ自動同期され、**Resend** を通じて承認完了メールが自動送信されます。
    - メールが届かない場合でも、`?view=developers` ページ内の **「審査ステータス確認欄」** に申請メールアドレスを入力することで、個人情報を含まない審査状況（`approved` / `pending` / `rejected` / `not_found`）をいつでも照会できます。
 3. **Cloudflare Access でログイン**

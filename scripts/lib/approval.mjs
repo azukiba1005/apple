@@ -1,16 +1,26 @@
 /**
- * Apple Price Atlas: API利用申請・共通審査ワークフロー ＆ Discord / Turnstile 連携モジュール
+ * Apple Price Atlas: API利用申請・共通審査ワークフロー ＆ Slack / Discord / Turnstile 連携モジュール
  *
- * - Web管理画面（/api/portal/applications/*）と Discord インタラクティブボタン（/api/discord/interactions）の
- *   双方から 100% 同一の承認・却下・D1登録・Cloudflare Accessポリシー同期・Discordメッセージ更新を実行する。
- * - 外部ライブラリ不要の Web Crypto API による Discord Ed25519 署名検証を実装。
+ * - Web管理画面（/api/portal/applications/*）、Slack インタラクティブボタン（/api/slack/interactions）、
+ *   および Discord インタラクティブボタン（/api/discord/interactions）のすべてから 100% 同一の
+ *   承認・却下・D1登録・Cloudflare Accessポリシー同期・承認メール送信・チャットメッセージ双方向更新を実行する。
+ * - NOTIFICATION_PROVIDER ('auto' | 'slack' | 'discord' | 'both' | 'none') により Slack 移行・切り替え・併用に対応。
+ * - 外部ライブラリ不要の Web Crypto API による Slack HMAC-SHA256 / Discord Ed25519 署名検証を実装。
  */
 import {
   bootstrapOwnerInDb,
+  ensurePlatformSchema,
   isPlaceholderConfigValue,
   readEnv,
   syncCloudflareAccessPolicy,
 } from './api-platform.mjs';
+import {
+  buildSlackApplicationPayload,
+  isSlackConfigured,
+  resolveNotificationTargets,
+  sendSlackApplicationNotification,
+  updateSlackMessageOnReview,
+} from './slack.mjs';
 
 export const DEFAULT_PORTAL_APPLICATIONS_URL =
   'https://apple.azarin.me/?view=developers&tab=applications';
@@ -28,6 +38,8 @@ export function mapApplicationRow(row) {
     reviewedAt: row.reviewed_at || null,
     rejectReason: row.reject_reason || null,
     discordMessageId: row.discord_message_id || null,
+    slackChannelId: row.slack_channel_id || null,
+    slackMessageTs: row.slack_message_ts || null,
     createdAt: row.created_at,
   };
 }
@@ -344,8 +356,10 @@ export function buildDiscordApplicationPayload({
       : '❌ Apple Price Atlas API 利用申請 — 却下済み';
 
   let statusText = '⏳ 審査待ち（下のボタンまたはWeb管理画面からワンクリックで処理できます）';
+  const resolveViaLabel = (src) =>
+    src === 'discord' ? 'Discord' : src === 'slack' ? 'Slack' : 'Web管理画面';
   if (isApproved) {
-    const viaLabel = source === 'discord' ? 'Discord' : 'Web管理画面';
+    const viaLabel = resolveViaLabel(source);
     const syncNote = accessSync
       ? accessSync.synced
         ? `\n🔐 Cloudflare Access ポリシー自動同期完了（許可メンバー数: ${accessSync.memberCount}件）`
@@ -366,7 +380,7 @@ export function buildDiscordApplicationPayload({
       : '';
     statusText = `✅ ${viaLabel}で承認済み（担当: ${application.reviewedBy || 'admin'}）${syncNote}${emailNote}`;
   } else if (status === 'rejected') {
-    const viaLabel = source === 'discord' ? 'Discord' : 'Web管理画面';
+    const viaLabel = resolveViaLabel(source);
     const reasonNote = application.rejectReason
       ? `\n理由: ${truncateText(application.rejectReason, 240)}`
       : '';
@@ -454,6 +468,160 @@ export function isDiscordBotConfigured(env) {
   const botToken = readEnv(env, 'DISCORD_BOT_TOKEN');
   const channelId = readEnv(env, 'DISCORD_CHANNEL_ID');
   return !isPlaceholderConfigValue(botToken) && !isPlaceholderConfigValue(channelId);
+}
+
+export function isDiscordWebhookConfigured(env) {
+  const webhookUrl = readEnv(env, 'DISCORD_WEBHOOK_URL');
+  return (
+    !isPlaceholderConfigValue(webhookUrl) &&
+    /^https:\/\/(ptb\.|canary\.)?discord(app)?\.com\/api\/webhooks\//i.test(webhookUrl)
+  );
+}
+
+export function isDiscordConfigured(env) {
+  return isDiscordBotConfigured(env) || isDiscordWebhookConfigured(env);
+}
+
+/**
+ * 新規申請保存直後に NOTIFICATION_PROVIDER 設定に従って Slack および/または Discord へ通知を一括配信し、
+ * 後続の双方向ステータス更新用にメッセージ参照（Slack channel + ts / Discord message_id）を D1 へ記録する。
+ */
+export async function dispatchApplicationNotifications({
+  db,
+  application,
+  env,
+  originUrl,
+}) {
+  if (db) {
+    await ensurePlatformSchema(db);
+  }
+  const portalUrl = buildPortalApplicationsUrl(originUrl);
+  const targets = resolveNotificationTargets(env, {
+    discordConfigured: isDiscordConfigured(env),
+  });
+
+  let slackResult = {
+    sent: false,
+    skipped: true,
+    mode: 'none',
+    channelId: null,
+    messageTs: null,
+  };
+  let discordResult = {
+    sent: false,
+    skipped: true,
+    mode: 'none',
+    messageId: null,
+  };
+
+  const tasks = [];
+
+  if (targets.slack) {
+    tasks.push(
+      (async () => {
+        try {
+          slackResult = await sendSlackApplicationNotification({
+            application,
+            env,
+            portalUrl,
+          });
+          if (db && slackResult.sent && slackResult.messageTs) {
+            const now = new Date().toISOString();
+            await db
+              .prepare(
+                `INSERT INTO api_application_notifications (application_id, platform, channel_id, message_id, created_at, updated_at)
+                 VALUES (?1, 'slack', ?2, ?3, ?4, ?4)
+                 ON CONFLICT(application_id, platform) DO UPDATE SET
+                   channel_id = excluded.channel_id,
+                   message_id = excluded.message_id,
+                   updated_at = excluded.updated_at`,
+              )
+              .bind(application.id, slackResult.channelId, slackResult.messageTs, now)
+              .run();
+          }
+        } catch (err) {
+          const errMsg = String(err?.message ?? err);
+          console.warn(
+            JSON.stringify({
+              level: 'warn',
+              event: 'slack_application_notification_failed',
+              applicationId: application?.id || null,
+              error: errMsg,
+            }),
+          );
+          slackResult = {
+            sent: false,
+            skipped: false,
+            mode: 'none',
+            channelId: null,
+            messageTs: null,
+            error: errMsg,
+          };
+        }
+      })(),
+    );
+  }
+
+  if (targets.discord) {
+    tasks.push(
+      (async () => {
+        try {
+          discordResult = await sendDiscordApplicationNotification({
+            application,
+            env,
+            originUrl,
+          });
+          if (db && discordResult.messageId) {
+            const now = new Date().toISOString();
+            const discordChannelId = readEnv(env, 'DISCORD_CHANNEL_ID') || null;
+            await db.batch([
+              db
+                .prepare('UPDATE api_applications SET discord_message_id = ?1 WHERE id = ?2')
+                .bind(discordResult.messageId, application.id),
+              db
+                .prepare(
+                  `INSERT INTO api_application_notifications (application_id, platform, channel_id, message_id, created_at, updated_at)
+                   VALUES (?1, 'discord', ?2, ?3, ?4, ?4)
+                   ON CONFLICT(application_id, platform) DO UPDATE SET
+                     channel_id = excluded.channel_id,
+                     message_id = excluded.message_id,
+                     updated_at = excluded.updated_at`,
+                )
+                .bind(application.id, discordChannelId, discordResult.messageId, now),
+            ]);
+          }
+        } catch (err) {
+          const errMsg = String(err?.message ?? err);
+          console.warn(
+            JSON.stringify({
+              level: 'warn',
+              event: 'discord_application_notification_failed',
+              applicationId: application?.id || null,
+              error: errMsg,
+            }),
+          );
+          discordResult = {
+            sent: false,
+            skipped: false,
+            mode: 'none',
+            messageId: null,
+            error: errMsg,
+          };
+        }
+      })(),
+    );
+  }
+
+  if (tasks.length > 0) {
+    await Promise.all(tasks);
+  }
+
+  return {
+    providerMode: targets.providerMode,
+    anySent: Boolean(slackResult.sent || discordResult.sent),
+    slack: slackResult,
+    discord: discordResult,
+  };
 }
 
 /**
@@ -568,7 +736,7 @@ export async function updateDiscordMessageOnWebReview({ discordMessageId, payloa
 }
 
 /* ============================================================================
- * 3. Web管理画面 ＆ Discord ボタン 100%共通の承認・却下審査ロジック
+ * 3. Web管理画面 ＆ Slack / Discord ボタン 100%共通の承認・却下審査ロジック
  * ============================================================================ */
 
 export async function reviewApiApplication({
@@ -578,7 +746,7 @@ export async function reviewApiApplication({
   action, // 'approve' | 'reject'
   reviewerLabel,
   rejectReason = '',
-  source = 'web', // 'web' | 'discord'
+  source = 'web', // 'web' | 'slack' | 'discord'
   originUrl = 'https://apple.azarin.me',
 }) {
   await bootstrapOwnerInDb(db, env);
@@ -604,10 +772,13 @@ export async function reviewApiApplication({
 
   const row = await db
     .prepare(
-      `SELECT id, email, applicant_name, website_or_sns, purpose, status,
-              reviewed_by, reviewed_at, reject_reason, discord_message_id, created_at
-       FROM api_applications
-       WHERE id = ?1
+      `SELECT a.id, a.email, a.applicant_name, a.website_or_sns, a.purpose, a.status,
+              a.reviewed_by, a.reviewed_at, a.reject_reason, a.discord_message_id, a.created_at,
+              sn.channel_id AS slack_channel_id, sn.message_id AS slack_message_ts
+       FROM api_applications a
+       LEFT JOIN api_application_notifications sn
+         ON sn.application_id = a.id AND sn.platform = 'slack'
+       WHERE a.id = ?1
        LIMIT 1`,
     )
     .bind(cleanId)
@@ -627,6 +798,12 @@ export async function reviewApiApplication({
   // すでに処理済み（approved / rejected）の場合は二重更新せず現在のステータスをそのまま返す
   if (row.status !== 'pending') {
     const existingApp = mapApplicationRow(row);
+    const slackPayload = buildSlackApplicationPayload({
+      application: existingApp,
+      source,
+      portalUrl,
+      includeComponents: false,
+    });
     const discordPayload = buildDiscordApplicationPayload({
       application: existingApp,
       source,
@@ -639,7 +816,9 @@ export async function reviewApiApplication({
       application: existingApp,
       accessSync: null,
       emailDelivery: null,
+      slackSync: { updated: false, skipped: true },
       discordSync: { updated: false, skipped: true },
+      slackPayload,
       discordPayload,
     };
   }
@@ -709,16 +888,27 @@ export async function reviewApiApplication({
 
   const updatedRow = await db
     .prepare(
-      `SELECT id, email, applicant_name, website_or_sns, purpose, status,
-              reviewed_by, reviewed_at, reject_reason, discord_message_id, created_at
-       FROM api_applications
-       WHERE id = ?1
+      `SELECT a.id, a.email, a.applicant_name, a.website_or_sns, a.purpose, a.status,
+              a.reviewed_by, a.reviewed_at, a.reject_reason, a.discord_message_id, a.created_at,
+              sn.channel_id AS slack_channel_id, sn.message_id AS slack_message_ts
+       FROM api_applications a
+       LEFT JOIN api_application_notifications sn
+         ON sn.application_id = a.id AND sn.platform = 'slack'
+       WHERE a.id = ?1
        LIMIT 1`,
     )
     .bind(cleanId)
     .first();
 
   const updatedApp = mapApplicationRow(updatedRow);
+  const slackPayload = buildSlackApplicationPayload({
+    application: updatedApp,
+    source,
+    accessSync,
+    emailDelivery,
+    portalUrl,
+    includeComponents: false,
+  });
   const discordPayload = buildDiscordApplicationPayload({
     application: updatedApp,
     source,
@@ -728,21 +918,55 @@ export async function reviewApiApplication({
     includeComponents: true,
   });
 
+  // 審査元以外のプラットフォームにも通知メッセージが存在する場合は並列で双方向同期更新
+  let slackSync = { updated: false, skipped: true };
   let discordSync = { updated: false, skipped: true };
-  if (source === 'web' && updatedApp?.discordMessageId) {
-    try {
-      discordSync = await updateDiscordMessageOnWebReview({
+
+  const syncTasks = [];
+
+  if (source !== 'slack' && updatedApp?.slackMessageTs && isSlackConfigured(env)) {
+    syncTasks.push(
+      updateSlackMessageOnReview({
+        slackChannelId: updatedApp.slackChannelId,
+        slackMessageTs: updatedApp.slackMessageTs,
+        payload: slackPayload,
+        env,
+      })
+        .then((res) => {
+          slackSync = res;
+        })
+        .catch((err) => {
+          slackSync = {
+            updated: false,
+            skipped: false,
+            error: String(err?.message ?? err),
+          };
+        }),
+    );
+  }
+
+  if (source !== 'discord' && updatedApp?.discordMessageId) {
+    syncTasks.push(
+      updateDiscordMessageOnWebReview({
         discordMessageId: updatedApp.discordMessageId,
         payload: discordPayload,
         env,
-      });
-    } catch (err) {
-      discordSync = {
-        updated: false,
-        skipped: false,
-        error: String(err?.message ?? err),
-      };
-    }
+      })
+        .then((res) => {
+          discordSync = res;
+        })
+        .catch((err) => {
+          discordSync = {
+            updated: false,
+            skipped: false,
+            error: String(err?.message ?? err),
+          };
+        }),
+    );
+  }
+
+  if (syncTasks.length > 0) {
+    await Promise.all(syncTasks);
   }
 
   return {
@@ -751,7 +975,9 @@ export async function reviewApiApplication({
     application: updatedApp,
     accessSync,
     emailDelivery,
+    slackSync,
     discordSync,
+    slackPayload,
     discordPayload,
   };
 }

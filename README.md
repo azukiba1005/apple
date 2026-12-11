@@ -60,7 +60,7 @@ Apple製品（iPhone / iPad / Mac / Apple Watch / AirPods / TV & Home / アク�
 - **外部連携用 JSON API (`/api/v1/*`)**: 全製品カタログ検索（`/products`）、単一モデルの完全スペック・4キャリア価格・為替分析取得（`/products/:id`）、リアルタイム中古ショップ在庫取得（`/used-price`）、Apple認定整備済品在庫取得（`/refurbished`）の全4エンドポイントを提供。CORS完全対応（`Access-Control-Allow-Origin: *`）。
 - **高セキュリティAPIキー ＆ 3段階ロール管理**: Web Crypto API による **SHA-256 ハッシュ値のみを Cloudflare D1 に保存**（平文キーは発行時の1回限り表示）。`owner`（無制限）/ `admin`（`300 req/min`）/ `user`（`60 req/min`）の3段階ロール別レート制限を実装。
 - **アフィリエイトURL / 正規化済み直リンクの動的切り替え**: キー単位の `link_mode` またはリクエスト単位の `?affiliate=default|raw` により、運営者アフィリエイトURLと、利用者側で独自アフィリエイト変換にそのまま使えるクリーンな正規化済み直リンク（`raw`）を自在に切り替え可能。
-- **Zero Trust 開発者コンソール**: Cloudflare Turnstile 保護付きの公開利用申請フォーム、Discord Bot 双方向ワンクリック審査連携、Resend 承認通知メール、Cloudflare Zero Trust（Access）ポリシー自動同期を統合。
+- **Zero Trust 開発者コンソール**: Cloudflare Turnstile 保護付きの公開利用申請フォーム、Slack（Block Kit / Interactivity・Discord 切り替え/併用可）双方向ワンクリック審査連携、Resend 承認通知メール、Cloudflare Zero Trust（Access）ポリシー自動同期を統合。
 - 👉 **詳細なエンドポイント仕様・認証・サンプルコードは [公開REST API・APIキー仕様書 (API.md)](./API.md) を参照してください。**
 
 ---
@@ -88,7 +88,7 @@ flowchart TB
     subgraph Security["Zero Trust & Integrations"]
         Turnstile["Cloudflare Turnstile\n(ボット防止検証)"]
         CF_Access["Cloudflare Zero Trust Access\n(メンバー認証 / ポリシー自動同期)"]
-        DiscordResend["Discord Bot (Ed25519) & Resend\n(双方向ワンクリック審査 / 承認通知メール)"]
+        ChatResend["Slack (Block Kit / HMAC) & Discord & Resend\n(双方向ワンクリック審査 / 承認通知メール)"]
     end
 
     subgraph Edge["Cloudflare Pages & Workers (Edge Runtime)"]
@@ -122,7 +122,7 @@ flowchart TB
 
     PortalAPI <--> D1
     PortalAPI <--> CF_Access
-    PortalAPI <--> DiscordResend
+    PortalAPI <--> ChatResend
     PublicV1 <--> D1
     PublicV1 --> Static
     PublicV1 <--> EdgeCache
@@ -146,7 +146,7 @@ flowchart TB
    - 一方で変動の激しい「中古ショップ別の出品在庫」や「Apple認定整備済品の在庫」は Cloudflare Pages Functions（Workers）からオンデマンドで取得するハイブリッド設計を採用。
 2. **Cloudflare D1 × Zero Trust Access によるセキュアな公開API基盤**
    - APIキーは Web Crypto API による SHA-256 ハッシュ値のみを Cloudflare D1 に保存し、平文キーをDBに残さないゼロ知識設計を採用。
-   - 利用申請時の Turnstile 検証から、Discord インタラクティブボタン（Ed25519署名検証）またはWeb管理画面でのワンクリック承認、Cloudflare Access ポリシーへのリアルタイム同期、Resend による承認通知メール送信までをサーバーレスで完結。
+   - 利用申請時の Turnstile 検証から、Slack Block Kit インタラクティブボタン（HMAC-SHA256署名検証 + `waitUntil` 非同期処理、Discord との切り替え・併用可）またはWeb管理画面でのワンクリック承認、Cloudflare Access ポリシーへのリアルタイム同期、Resend による承認通知メール送信までをサーバーレスで完結。
 3. **Cloudflare Cache API によるエッジキャッシュ制御**
    - 中古在庫検索（10分間：`s-maxage=600`）および認定整備済品取得（15分間：`s-maxage=900`）において正規化したクエリ単位でエッジキャッシュを適用。URL変換前のベース結果をキャッシュし、返却直前に `affiliateMode`（`default` / `raw`）を適用することで、安全なキャッシュ共有とミリ秒単位の応答を両立。
 4. **堅牢なリンク正規化・出し分けエンジン**
@@ -161,6 +161,7 @@ flowchart TB
 ├── API_en.md                    # 公開REST API (v1)・APIキー仕様書（英語版）
 ├── README.md                    # プロジェクト概要（日本語版）
 ├── README_en.md                 # プロジェクト概要（英語版）
+├── .dev.vars.example            # Cloudflare Pages / Wrangler ローカル開発用シークレット設定例
 ├── wrangler.toml                # Cloudflare Pages / Workers / D1 バインディング設定
 ├── .github/
 │   └── workflows/
@@ -178,6 +179,7 @@ flowchart TB
 │       │   ├── used-price.js    # GET /api/v1/used-price (10分間Edge Cache + 事前収集補完)
 │       │   └── refurbished.js   # GET /api/v1/refurbished (15分間Edge Cache + STATIC_FALLBACK)
 │       ├── portal/              # Cloudflare Access 保護下の開発者コンソールAPI (keys, users, applications, me, login, sync-access)
+│       ├── slack/               # Slack Interactivity Webhook (HMAC-SHA256署名検証・waitUntil非同期ボタン審査)
 │       ├── discord/             # Discord Interactions Webhook (Ed25519署名検証・ボタン審査)
 │       ├── apply.js             # 公開API利用申請受付 (Cloudflare Turnstile検証・IP連投制限)
 │       ├── application-status.js# 公開審査ステータス照会 (個人情報非返却・レート制限付き)
@@ -185,10 +187,11 @@ flowchart TB
 │       └── refurbished.js       # フロントエンド向けApple認定整備済品リアルタイム取得 Worker
 ├── migrations/
 │   ├── 0001_api_platform.sql    # Cloudflare D1 スキーマ (allowed_users, api_keys, rate_limits)
-│   └── 0002_api_applications.sql# Cloudflare D1 スキーマ (api_applications)
+│   ├── 0002_api_applications.sql# Cloudflare D1 スキーマ (api_applications)
+│   └── 0003_slack_notifications.sql # Cloudflare D1 スキーマ (api_application_notifications)
 ├── public/                      # ビルド済み配信用JSON (products.json, used-prices.json, refurbished.json)・静的アセット
 ├── scripts/
-│   ├── lib/                     # API認証・レート制限 (api-platform.mjs)、申請審査 (approval.mjs)、URL正規化 (moshimo.mjs)
+│   ├── lib/                     # API認証 (api-platform.mjs)、申請審査 (approval.mjs)、Slack連携 (slack.mjs)、URL正規化 (moshimo.mjs)
 │   ├── build-products.mjs       # カタログ・AppleDB・スペック辞書の統合ビルドスクリプト
 │   ├── spec-enrichment.mjs      # スペック統合・エンリッチメントエンジン
 │   ├── fetch-live-prices.mjs    # 4キャリア価格・中古市場最安値更新バッチ＆検索モジュール
@@ -215,7 +218,7 @@ npm install
 ```
 
 ### 3. 環境変数の設定
-プロジェクトルートに `.env` ファイルを作成し、必要に応じて以下の環境変数を設定します（未設定の項目があってもフォールバックによりローカル動作します）。
+プロジェクトルートに `.env`（または Wrangler 利用時は `.dev.vars.example` をコピーして `.dev.vars`）を作成し、必要に応じて以下の環境変数を設定します（未設定の項目があっても安全にスキップ・フォールバックして動作します）。
 
 ```env
 # Yahoo!ショッピングAPI アプリケーションID
@@ -243,6 +246,16 @@ CF_API_TOKEN=your_cloudflare_api_token
 TURNSTILE_SITE_KEY=your_turnstile_site_key
 TURNSTILE_SECRET_KEY=your_turnstile_secret_key
 RESEND_API_KEY=your_resend_api_key
+
+# オプション: 運営者審査通知 (Slack / Discord 切り替え・併用: 'auto' | 'slack' | 'discord' | 'both' | 'none')
+# ※ azarin.me と同一の Slack App (SLACK_BOT_TOKEN) を共有し、SLACK_CHANNEL_ID のみ分けて運用可能
+NOTIFICATION_PROVIDER=slack
+SLACK_BOT_TOKEN=xoxb-your-slack-bot-token
+SLACK_CHANNEL_ID=C0000000000
+SLACK_SIGNING_SECRET=your_slack_signing_secret
+SLACK_WEBHOOK_URL=
+
+# オプション: Discord 連携（併用またはレガシー互換用）
 DISCORD_BOT_TOKEN=your_discord_bot_token
 DISCORD_CHANNEL_ID=your_discord_channel_id
 DISCORD_PUBLIC_KEY=your_discord_public_key

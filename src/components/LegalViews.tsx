@@ -114,7 +114,7 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
           利用規約・API利用規約
         </h1>
         <p className="mt-2 text-xs sm:text-sm text-[#6e6e73] leading-relaxed">
-          制定日: 2026年11月2日 ／ 最終改定日: 2026年12月5日（API利用申請・Turnstileボット対策・Cloudflare Access対応）
+          制定日: 2026年11月2日 ／ 最終改定日: 2026年12月11日（API利用申請・Slack審査通知連携・Turnstileボット対策・Cloudflare Access対応）
         </p>
         <p className="mt-4 text-sm leading-relaxed text-[#1d1d1f]/90">
           この利用規約（以下「本規約」）は、「Apple Price Atlas」（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">apple.azarin.me</code>、以下「当サービス」）が提供するWebアプリケーション、データベース比較・出力機能、ならびに外部連携用の公開REST API（以下「Apple Price Atlas API」）および開発者コンソールの利用条件を定めるものです。当サービスまたはAPIをご利用いただくことで、本規約に同意したものとみなされます。
@@ -427,7 +427,7 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
           プライバシーポリシー
         </h1>
         <p className="mt-2 text-xs sm:text-sm text-[#6e6e73] leading-relaxed">
-          制定日: 2026年11月2日 ／ 最終改定日: 2026年12月5日（API利用申請フォーム・Turnstile・Cloudflare Access対応）
+          制定日: 2026年11月2日 ／ 最終改定日: 2026年12月11日（API利用申請フォーム・Slack通知連携・Turnstile・Cloudflare Access対応）
         </p>
         <p className="mt-4 text-sm leading-relaxed text-[#1d1d1f]/90">
           「Apple Price Atlas」（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">apple.azarin.me</code>、以下「当サービス」）は、利用者およびAPI開発者のプライバシーを尊重し、個人情報の保護に関する法令を遵守するとともに、以下のとおりプライバシーポリシーを定め適切な情報管理に努めます。
@@ -530,8 +530,8 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
             </h3>
             <ul className="list-disc space-y-1.5 pl-5 text-xs sm:text-sm text-[#3a3a3c]">
               <li>
-                <strong>API利用申請フォームの送信情報・ボット判定および承認通知メール配信（api_applications ＆ Cloudflare Turnstile / Resend）：</strong>
-                新規API利用申請時にご入力いただくお名前/ハンドルネーム、メールアドレス（小文字正規化）、利用予定WebサイトURLまたはSNSアカウント、利用目的、申請日時、およびスパム連投抑止用のSHA-256ハッシュ化IPアドレスを D1 に保存します（また、同一ブラウザから審査状況をすぐ確認できるよう、申請ID（UUID）のみをお使いのブラウザの <code className="rounded bg-white px-1 py-0.5">localStorage</code> に保存します）。自動化されたスパム申請を防止するため Cloudflare, Inc. の <strong>Cloudflare Turnstile</strong>（<code className="rounded bg-white px-1 py-0.5">challenges.cloudflare.com</code>）によるボット判定を利用しており、審査迅速化のため申請内容を運営者専用の非公開 Discord チャンネルへ通知します。さらに、申請が承認された際には、<strong>Resend（Resend, Inc.）</strong>のメール配信APIを通じて申請メールアドレス宛に承認完了および利用開始案内の通知メールを自動送信します（※第三者アドレスの悪用防止のため、見送り時はメールを送信しません）。
+                <strong>API利用申請フォームの送信情報・ボット判定・運営者通知および承認通知メール配信（api_applications ＆ Cloudflare Turnstile / Slack / Resend）：</strong>
+                新規API利用申請時にご入力いただくお名前/ハンドルネーム、メールアドレス（小文字正規化）、利用予定WebサイトURLまたはSNSアカウント、利用目的、申請日時、およびスパム連投抑止用のSHA-256ハッシュ化IPアドレスを D1 に保存します（また、同一ブラウザから審査状況をすぐ確認できるよう、申請ID（UUID）のみをお使いのブラウザの <code className="rounded bg-white px-1 py-0.5">localStorage</code> に保存します）。自動化されたスパム申請を防止するため Cloudflare, Inc. の <strong>Cloudflare Turnstile</strong>（<code className="rounded bg-white px-1 py-0.5">challenges.cloudflare.com</code>）によるボット判定を利用しており、審査迅速化のため申請内容を運営者専用の非公開 <strong>Slack</strong> チャンネル（Slack Technologies, LLC / Salesforce, Inc.）または非公開 Discord チャンネル（Discord Inc.）へ通知します。さらに、申請が承認された際には、<strong>Resend（Resend, Inc.）</strong>のメール配信APIを通じて申請メールアドレス宛に承認完了および利用開始案内の通知メールを自動送信します（※第三者アドレスの悪用防止のため、見送り時はメールを送信しません）。
               </li>
               <li>
                 <strong>Cloudflare Access 認証情報（allowed_users）：</strong>
@@ -558,7 +558,7 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
                 公開REST APIにおける認証照合、ロール別レート制限（60 req/min・300 req/min）の適用、および不正利用・過剰アクセスの検知・遮断のため。
               </li>
               <li>
-                取得したメールアドレスやAPI申請・利用記録は、法令に基づく開示請求がある場合を除き、本人の同意なく第三者へ提供・販売することはありません（インフラ提供事業者である Cloudflare, Inc.、運営者審査通知用の Discord Inc.、および承認完了メール配信用の Resend, Inc. における通信処理を除きます）。メンバー登録の削除およびAPIキーの失効は、開発者コンソールまたはお問い合わせ窓口よりいつでも申請いただけます。
+                取得したメールアドレスやAPI申請・利用記録は、法令に基づく開示請求がある場合を除き、本人の同意なく第三者へ提供・販売することはありません（インフラ提供事業者である Cloudflare, Inc.、運営者専用非公開チャンネルへの審査通知用の Slack Technologies, LLC（Salesforce, Inc.）および Discord Inc.、ならびに承認完了メール配信用の Resend, Inc. における通信処理を除きます）。メンバー登録の削除およびAPIキーの失効は、開発者コンソールまたはお問い合わせ窓口よりいつでも申請いただけます。
               </li>
             </ol>
           </div>

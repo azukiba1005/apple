@@ -1,6 +1,6 @@
 // Cloudflare Pages Function: POST /api/apply（※Cloudflare Access 保護外の公開パス）
 // 新規API利用申請フォームを受け付け、Turnstile検証・IP連投制限・重複確認のうえ
-// D1 (api_applications) に保存し、Discord（Botインタラクティブボタン または Webhook）へ即時通知する。
+// D1 (api_applications) に保存し、Slack（Block Kit / Interactivity）および/または Discord へ即時通知する。
 import {
   bootstrapOwnerInDb,
   isPlaceholderConfigValue,
@@ -10,7 +10,7 @@ import {
   sha256Hex,
 } from '../../scripts/lib/api-platform.mjs';
 import {
-  sendDiscordApplicationNotification,
+  dispatchApplicationNotifications,
   verifyTurnstileToken,
 } from '../../scripts/lib/approval.mjs';
 
@@ -223,24 +223,14 @@ export async function onRequestPost(context) {
     createdAt: now,
   };
 
-  // 5) Discord 通知送信（Bot インタラクティブボタン優先 → Webhook フォールバック）
-  let discordResult = { sent: false, mode: 'none', messageId: null };
-  try {
-    const reqOrigin = new URL(request.url).origin;
-    discordResult = await sendDiscordApplicationNotification({
-      application,
-      env,
-      originUrl: reqOrigin,
-    });
-    if (discordResult.messageId) {
-      await db
-        .prepare('UPDATE api_applications SET discord_message_id = ?1 WHERE id = ?2')
-        .bind(discordResult.messageId, id)
-        .run();
-    }
-  } catch (err) {
-    console.warn('[warn] Discord notification failed on /api/apply:', err?.message ?? err);
-  }
+  // 5) 運営者通知送信（NOTIFICATION_PROVIDER に応じて Slack Block Kit / Discord へ切り替え・併用配信）
+  const reqOrigin = new URL(request.url).origin;
+  const notifyResult = await dispatchApplicationNotifications({
+    db,
+    application,
+    env,
+    originUrl: reqOrigin,
+  });
 
   return portalJsonResponse(
     {
@@ -248,7 +238,9 @@ export async function onRequestPost(context) {
       applicationId: id,
       email,
       status: 'pending',
-      discordNotified: Boolean(discordResult.sent),
+      notificationProvider: notifyResult.providerMode,
+      slackNotified: Boolean(notifyResult.slack?.sent),
+      discordNotified: Boolean(notifyResult.discord?.sent),
       message:
         '申請を受け付けました。審査完了後、ご登録のメールアドレスで Cloudflare Access からログイン可能になります。',
     },

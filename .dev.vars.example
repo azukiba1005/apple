@@ -1,0 +1,76 @@
+# ------------------------------------------------------------------------------
+# Apple Price Atlas: Cloudflare Pages Functions / Wrangler ローカル開発用シークレット (.dev.vars)
+#
+# 使い方:
+#   cp .dev.vars.example .dev.vars
+#
+# ※ `.dev.vars` は `.gitignore` 登録済みのため Git にはコミットされません。
+# ※ 本番環境（Cloudflare Pages）では Dashboard > Settings > Environment variables (Secret)
+#    または `npx wrangler pages secret put <KEY_NAME>` で設定してください。
+# ※ いずれの項目も未設定（またはプレースホルダー値のまま）の場合はエラーにならず安全にスキップされます。
+# ------------------------------------------------------------------------------
+
+# 1. 開発者コンソール ＆ Cloudflare Zero Trust (Access) 設定
+OWNER_EMAIL=owner@example.com
+DEV_USER_EMAIL=owner@example.com
+CF_ACCOUNT_ID=00000000000000000000000000000000
+CF_ACCESS_APP_ID=00000000-0000-0000-0000-000000000000
+CF_ACCESS_POLICY_ID=00000000-0000-0000-0000-000000000000
+CF_API_TOKEN=your_cloudflare_zero_trust_api_token_here
+
+# 2. Cloudflare Turnstile（API利用申請フォームのボット防止検証）
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=your_turnstile_secret_key_here
+
+# 3. 運営者審査通知プロバイダー切り替え ('auto' | 'slack' | 'discord' | 'both' | 'none')
+# - auto (既定): 設定済みの通知先へ自動送信（Slackのみ設定ならSlack、両方設定なら並列併用、未設定なら安全にスキップ）
+# - slack      : Slack のみへ送信（Discord 環境変数が残っていても送信しない）
+# - discord    : Discord のみへ送信
+# - both       : Slack と Discord の両方へ送信
+# - none       : チャット通知を無効化（Web管理画面のみで審査）
+NOTIFICATION_PROVIDER=slack
+
+# 4. Slack 連携（推奨: azarin.me と同一の Slack App / Bot Token を共有し、チャンネルIDのみ分離可能）
+# - Slack App 側で必要な Bot Token Scopes: `chat:write`（非公開チャンネルの場合は対象チャンネルへ Bot を招待）
+# - Interactivity & Shortcuts > Request URL:
+#     https://apple.azarin.me/api/slack/interactions
+#   （※ azarin.me 側を Request URL にしている場合は azarin.me から apa_* アクションを転送しても署名検証通過します）
+SLACK_BOT_TOKEN=xoxb-your-slack-bot-token-here
+SLACK_CHANNEL_ID=C0000000000
+SLACK_SIGNING_SECRET=your_slack_signing_secret_here
+
+# 任意: azarin.me と単一の環境変数ファイルを共有する場合の Apple Price Atlas 専用チャンネルID上書き
+# （設定時は SLACK_CHANNEL_ID より優先されます）
+APPLE_SLACK_CHANNEL_ID=
+
+# 任意: Slack 上で［承認してAccessに追加］［却下する］ボタンを押せる管理者の Slack Member ID（カンマ区切り、例: U0123ABC,U0456DEF）
+SLACK_ADMIN_USER_IDS=
+
+# 任意: Bot Token を使わず Incoming Webhook のみで Slack 通知を受け取る場合（https://hooks.slack.com/services/...）
+SLACK_WEBHOOK_URL=
+
+# 任意: 同一 Slack App を共有する azarin.me 統合CMS へのインタラクション透過中継先
+# （az_inq:* / az_cms:* / /azarin を検出した際に署名ヘッダー付きで転送）
+AZARIN_CMS_SLACK_INTERACTIONS_URL=https://azarin.me/api/slack/interactions
+SLACK_INTERNAL_RELAY_SECRET=
+
+# 5. 旧 Discord 連携（任意: NOTIFICATION_PROVIDER=discord または both / auto での併用・移行期間用）
+DISCORD_BOT_TOKEN=your_discord_bot_token_here
+DISCORD_PUBLIC_KEY=your_discord_application_ed25519_public_key_here
+DISCORD_CHANNEL_ID=000000000000000000
+DISCORD_ADMIN_USER_IDS=
+DISCORD_ALLOWED_ROLE_ID=
+DISCORD_WEBHOOK_URL=
+AZARIN_CMS_INTERACTIONS_URL=https://azarin.me/api/discord/interactions
+DISCORD_INTERNAL_RELAY_SECRET=
+AZARIN_CF_ACCESS_CLIENT_ID=
+AZARIN_CF_ACCESS_CLIENT_SECRET=
+
+# 6. Resend（API利用申請の承認完了メール自動配信）
+RESEND_API_KEY=re_xxxxxxxxx
+RESEND_FROM_EMAIL="Apple Price Atlas <noreply@azarin.me>"
+RESEND_REPLY_TO=
+
+# 7. ECモール検索（オプション）
+YAHOO_CLIENT_ID=
+RAKUTEN_PROXY_URL=
