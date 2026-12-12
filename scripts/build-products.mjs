@@ -206,9 +206,46 @@ function classify(x) {
       if (!lr && !/AirPods Max/.test(n)) return null;
       return { cat: 'AirPods', family: n.replace(/\s*\((Left|Right)(?:,\s*([^)]*))?\)/, (_m, _l, rest) => (rest ? ` (${rest})` : '')).trim() };
     }
-    case 'MacBook': case 'MacBook Air': case 'MacBook Pro': case 'iMac': case 'Mac mini': case 'Mac Pro': case 'Mac Studio': case 'MacBook Neo':
+    case 'MacBook': case 'MacBook Air': case 'MacBook Pro': case 'iMac': case 'iMac Pro': case 'Mac mini': case 'Mac Pro': case 'Mac Studio': case 'MacBook Neo':
       if (/Developer Transition Kit/.test(n)) return null;
       return { cat: 'Mac', family: n, macType: x.type };
+    case 'iBook': {
+      if (x.key === 'PowerBook4,3-2003-12-inch') return { cat: 'Mac', family: 'iBook (Early 2003)', macType: 'iBook' };
+      if (x.key === 'PowerBook4,3-2003-14-inch') return { cat: 'Mac', family: 'iBook (14.1-inch, Early 2003)', macType: 'iBook' };
+      if (/^PowerBook6,3-12-inch/.test(x.key)) return { cat: 'Mac', family: 'iBook G4 (12-inch, Late 2003)', macType: 'iBook' };
+      if (/^PowerBook6,3-14-inch/.test(x.key)) return { cat: 'Mac', family: 'iBook G4 (14-inch, Late 2003)', macType: 'iBook' };
+      return { cat: 'Mac', family: n, macType: 'iBook' };
+    }
+    case 'PowerBook': {
+      const rel0 = first(x.released);
+      if (!rel0 || rel0 < '1998-01-01') return null;
+      if (x.key === 'PowerBook,314' || x.key === 'PowerBook,312') {
+        return { cat: 'Mac', family: 'PowerBook G3 (Wallstreet)', macType: 'PowerBook' };
+      }
+      if (x.key === 'PowerBook3,4') {
+        return { cat: 'Mac', family: 'PowerBook G4 (DVI)', macType: 'PowerBook' };
+      }
+      return { cat: 'Mac', family: n, macType: 'PowerBook' };
+    }
+    case 'PowerMac': {
+      const rel0 = first(x.released);
+      if (!rel0 || rel0 < '1998-01-01' || x.key === 'PowerMac,510-All-in-One' || x.key === 'PowerMac3,5-2002-ED') return null;
+      if (x.key === 'PowerMac1,1-B') {
+        return { cat: 'Mac', family: 'Power Macintosh G3 (Blue & White, Rev. 2)', macType: 'Power Mac' };
+      }
+      if (x.key === 'PowerMac3,3') {
+        return { cat: 'Mac', family: 'Power Mac G4 (Gigabit Ethernet)', macType: 'Power Mac' };
+      }
+      if (x.key === 'PowerMac7,2-2005' || x.key === 'PowerMac7,3-2005') {
+        return { cat: 'Mac', family: 'Power Mac G5 (Early 2005)', macType: 'Power Mac' };
+      }
+      return { cat: 'Mac', family: n, macType: 'Power Mac' };
+    }
+    case 'eMac':
+      if (/^PowerMac4,4-Mid-2003/.test(x.key)) {
+        return { cat: 'Mac', family: 'eMac (ATI Graphics)', macType: 'eMac' };
+      }
+      return { cat: 'Mac', family: n, macType: 'eMac' };
     case 'HomePod':
       if (/Unknown Model|China Mainland/i.test(n)) return null;
       return { cat: 'TV & Home', family: n };
@@ -295,14 +332,15 @@ function macFallback(n, rel = '') {
   if (/^MacBook \(/.test(n)) {
     return ['13.3" (1280×800)', rel >= '2009-05-01' ? '2GB' : '1GB', '2,130g', 'USB 2.0 ×2 / Mini-DVI or Mini DP / MagSafe / 光学ドライブ', '55Wh〜63.5Wh (最大5〜10時間)', null, null, null];
   }
-  if (/^PowerBook G4/.test(n)) {
+  if (/^PowerBook/.test(n)) {
+    if (/G3/.test(n) || /FireWire/.test(n)) return ['14.1" TFT (1024×768)', '32MB〜128MB', '2,800g〜3,500g', 'FireWire / USB / SCSI or PCカード / Ethernet / 光学ドライブ', '45Wh〜50Wh (最大3.5〜5時間)', null, null, null];
     if (/12-inch/.test(n)) return ['12.1" (1024×768)', '256MB〜512MB', '2,100g', 'FireWire 400 / USB 2.0 ×2 / Mini-DVI / 光学ドライブ', '47Wh〜50Wh (最大5時間)', null, null, null];
     if (/17-inch/.test(n)) return ['17" (1440×900 / 1680×1050)', '512MB〜1GB', '3,100g', 'FireWire 400/800 / USB 2.0 ×2 / DVI / 光学ドライブ', '58Wh (最大4.5〜5.5時間)', null, null, null];
-    return ['15.2" (1280×854 / 1440×960)', '256MB〜512MB', '2,500g', 'FireWire 400/800 / USB ×2 / DVI or VGA / 光学ドライブ', '50Wh〜55Wh (最大4.5〜5.5時間)', null, null, null];
+    return ['15.2" (1152×768〜1440×960)', '128MB〜512MB', '2,400g〜2,600g', 'FireWire 400/800 / USB ×2 / DVI or VGA / 光学ドライブ', '50Wh〜55Wh (最大4.5〜5.5時間)', null, null, null];
   }
   if (/^iBook/.test(n)) {
-    if (/14-inch/.test(n)) return ['14.1" (1024×768)', '256MB〜512MB', '2,700g', 'FireWire 400 / USB ×2 / 光学ドライブ', '61Wh (最大6時間)', null, null, null];
-    return ['12.1" (800×600 / 1024×768)', '64MB〜512MB', '2,200g', 'FireWire 400 / USB ×1〜2 / 光学ドライブ', '45Wh〜50Wh (最大5〜6時間)', null, null, null];
+    if (/14(?:\.1)?-inch/.test(n)) return ['14.1" (1024×768)', '256MB〜512MB', '2,700g', 'FireWire 400 / USB ×2 / 光学ドライブ', '61Wh (最大6時間)', null, null, null];
+    return ['12.1" (800×600 / 1024×768)', '32MB〜512MB', '2,200g〜3,000g', 'FireWire 400 / USB ×1〜2 / 光学ドライブ', '45Wh〜50Wh (最大5〜6時間)', null, null, null];
   }
 
   if (/^iMac Pro/.test(n)) return ['27" Retina 5K (5120×2880)', '32GB', '9,700g', 'Thunderbolt 3 ×4 / USB-A ×4 / SDXC / 10Gb Ethernet', 'AC電源 (デスクトップ)', null, null, null];
@@ -331,7 +369,11 @@ function macFallback(n, rel = '') {
     if (rel >= '2013-01-01') return ['—', '12GB〜16GB', '5,000g', 'Thunderbolt 2 ×6 / USB 3 ×4 / HDMI 1.4 / Dual Gigabit Ethernet', 'AC電源 (デスクトップ)', null, null, null];
     return ['—', rel >= '2009-01-01' ? '3GB〜6GB' : '1GB〜2GB', '18,100g〜19,200g', 'FireWire 800 ×4 / USB 2.0 ×5 / Dual Gigabit Ethernet / PCIe ×4', 'AC電源 (デスクトップ)', null, null, null];
   }
-  if (/^Power Mac/.test(n)) return ['—', '64MB〜512MB', '13,600g〜20,200g', 'FireWire 400/800 / USB ×2〜3 / Gigabit Ethernet / PCI / AGP', 'AC電源 (デスクトップ)', null, null, null];
+  if (/^Power (?:Mac|Macintosh)/.test(n)) {
+    if (/Cube/.test(n)) return ['—', '64MB〜128MB', '6,400g', 'FireWire 400 ×2 / USB 1.1 ×2 / Ethernet / ADC・VGA / スロットローディング光学ドライブ', 'AC電源 (外部電源アダプタ・ファンレス)', null, null, null];
+    if (/G5/.test(n)) return ['—', '256MB〜512MB', '17,800g〜22,200g', 'FireWire 800 / FireWire 400 ×2 / USB 2.0 ×3 / Gigabit Ethernet / 光デジタル音声 / PCI-X or PCIe', 'AC電源 (デスクトップ)', null, null, null];
+    return ['—', '64MB〜512MB', '13,000g〜19,100g', 'FireWire 400/800 / USB ×2 / Ethernet / PCI / AGP', 'AC電源 (デスクトップ)', null, null, null];
+  }
   return undefined;
 }
 
@@ -456,6 +498,72 @@ const MATERIAL_SLUG = {
   セラミック: 'ceramic',
   '18Kゴールド': 'gold-18k',
 };
+const STAND_SLUG = {
+  傾き調整: 'tilt',
+  '傾き・高さ調整': 'tilt-height',
+  高さ調整: 'tilt-height',
+  VESA: 'vesa',
+  VESAマウントアダプタ: 'vesa',
+};
+function normalizePartNumbers(rawPartNumbers, rawPartNumber, fallbackNotes = []) {
+  const explicit = rawPartNumbers ?? rawPartNumber;
+  const out = [];
+  const pushToken = (val) => {
+    if (!val) return;
+    if (Array.isArray(val)) {
+      for (const item of val) pushToken(item);
+      return;
+    }
+    const parts = String(val)
+      .split(/\s*(?:,|;|、|・|\s+\/\s+)\s*/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const p of parts) {
+      if (!out.includes(p)) out.push(p);
+    }
+  };
+  pushToken(explicit);
+  if (out.length > 0) return out;
+
+  // フォールバック: 明示指定がない場合のみ、曖昧さのない単一J/A・ZP/A・ZA/A型番をnoteから補完
+  for (const noteText of fallbackNotes) {
+    if (!noteText || /上位|中位|下位|他|移行|併売|別売/.test(String(noteText))) continue;
+    const matches = [...String(noteText).matchAll(/\b([MFG][A-Z0-9]{3,5}(?:J|ZP|ZA)\/A)\b/g)].map((m) => m[1]);
+    const uniq = [...new Set(matches)];
+    if (uniq.length === 1) {
+      return uniq;
+    }
+  }
+  return [];
+}
+
+function normalizeSpecOverrides(rawOverrides, r, prodCategory) {
+  const out = {};
+  if (rawOverrides && typeof rawOverrides === 'object' && !Array.isArray(rawOverrides)) {
+    for (const [k, v] of Object.entries(rawOverrides)) {
+      if (v == null) continue;
+      if (Array.isArray(v)) {
+        const cleaned = v.map((x) => String(x ?? '').trim()).filter(Boolean);
+        if (cleaned.length > 0) out[k] = cleaned;
+      } else {
+        const s = String(v).trim();
+        if (s !== '') out[k] = s;
+      }
+    }
+  }
+  // Mac の SKU ("16GB/512GB", "512MB/80GB" 等) から RAM が明示されていれば自動補完
+  if (prodCategory === 'Mac' && !out.ram) {
+    const ramMatch = `${r.storage ?? ''} ${r.label ?? ''}`.match(/(?:^|\b)(\d+(?:\.\d+)?\s*(?:MB|GB|TB))\s*[/／]\s*\d+/i);
+    if (ramMatch) {
+      out.ram = ramMatch[1].replace(/\s+/g, '').toUpperCase();
+    }
+  }
+  if (r.caseMaterial && !out.material) out.material = r.caseMaterial;
+  if (r.frontGlass && !out.frontGlass) out.frontGlass = r.frontGlass;
+  if (r.weight && !out.weight) out.weight = r.weight;
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
 function buildSkuId(r, prodName = '') {
   if (r.id) return r.id;
   const isUltra = /^Apple Watch Ultra/i.test(prodName);
@@ -463,12 +571,13 @@ function buildSkuId(r, prodName = '') {
     r.caseMaterial && r.caseMaterial !== 'アルミニウム' && !(isUltra && r.caseMaterial === 'チタニウム')
       ? MATERIAL_SLUG[r.caseMaterial] || slug(r.caseMaterial)
       : '';
-  const storPart = String(r.storage ?? '')
+  const standSlug = r.standType ? (STAND_SLUG[r.standType] || slug(r.standType)) : '';
+  const storPart = String(r.storage && r.storage !== '-' ? r.storage : (r.label ?? ''))
     .replace(/標準ガラス/g, 'standard-glass')
     .replace(/Nano-textureガラス/gi, 'nano-texture-glass')
     .replace(/1個入り/g, '1pack')
     .replace(/4個入り/g, '4pack');
-  return slug(`${r.size ?? ''}${matSlug ? `-${matSlug}` : ''}-${storPart}-${r.connectivity ?? ''}`) || 'base';
+  return slug(`${r.size ?? ''}${matSlug ? `-${matSlug}` : ''}-${storPart}${standSlug ? `-${standSlug}` : ''}-${r.connectivity ?? ''}`) || 'base';
 }
 const EVENT_ALIAS = [
   [/^部材(コスト)?高騰に伴う価格改定（値上げ）$/, '部品コスト高騰に伴う価格改定（値上げ）'],
@@ -563,6 +672,8 @@ for (const f of catalogFiles) {
       let dupIdx = 2;
       while (usedSkuIds.has(finalSkuId)) finalSkuId = `${rawSkuId}-${dupIdx++}`;
       usedSkuIds.add(finalSkuId);
+      const partNumbers = normalizePartNumbers(r.partNumbers, r.partNumber, [r.note, r.history?.[0]?.note]);
+      const specOverrides = normalizeSpecOverrides(r.specOverrides, r, p.category);
       return {
         id: finalSkuId,
         label: rawLabel,
@@ -573,6 +684,9 @@ for (const f of catalogFiles) {
         ...(r.weight ? { weight: r.weight } : {}),
         ...(typeof r.packCount === 'number' ? { packCount: r.packCount } : {}),
         ...(r.glassType ? { glassType: r.glassType } : {}),
+        ...(r.standType ? { standType: r.standType } : {}),
+        ...(partNumbers.length > 0 ? { partNumbers } : {}),
+        ...(specOverrides ? { specOverrides } : {}),
         priceHistory,
         carriers: {},
         ...(r.carrierPricing !== undefined ? { carrierPricing: r.carrierPricing } : {}),
@@ -581,10 +695,13 @@ for (const f of catalogFiles) {
     });
     if (p._hasDetailSkus) {
       const matchDetailSku = (n, s) => {
+        if (n.id && s.id && n.id === s.id) return true;
         if (n.label && s.label && n.label === s.label) return true;
         const nNorm = String(n.label ?? '').replace(/\s+|SSD/gi, '').toUpperCase();
         const sNorm = String(s.label ?? '').replace(/\s+|SSD/gi, '').toUpperCase();
         if (nNorm && nNorm === sNorm) return true;
+        if ((n.glassType || s.glassType) && n.glassType !== s.glassType) return false;
+        if ((n.standType || s.standType) && n.standType !== s.standType) return false;
         const connMatch = n.connectivity === s.connectivity || n.connectivity === '-' || s.connectivity === '-';
         return Boolean(n.storage && s.storage && n.storage === s.storage && connMatch);
       };
@@ -600,8 +717,21 @@ for (const f of catalogFiles) {
           const rp = c.returnProgram ? { ...c.returnProgram, effectiveCost: r10(c.returnProgram.effectiveCost * k), ...(c.returnProgram.residualValue != null ? { residualValue: r10(c.returnProgram.residualValue * k) } : {}) } : c.returnProgram;
           return [id, { ...c, currentPrice: cur, mnpPrice: disc != null ? cur - disc : c.mnpPrice, returnProgram: rp }];
         }));
+        const mergedOverrides =
+          s.specOverrides || hit.specOverrides
+            ? { ...(s.specOverrides ?? {}), ...(hit.specOverrides ?? {}) }
+            : undefined;
         return {
           ...s,
+          label: hit.label || s.label,
+          ...(hit.caseMaterial ? { caseMaterial: hit.caseMaterial } : {}),
+          ...(hit.frontGlass ? { frontGlass: hit.frontGlass } : {}),
+          ...(hit.weight ? { weight: hit.weight } : {}),
+          ...(typeof hit.packCount === 'number' ? { packCount: hit.packCount } : {}),
+          ...(hit.glassType ? { glassType: hit.glassType } : {}),
+          ...(hit.standType ? { standType: hit.standType } : {}),
+          ...(hit.partNumbers?.length ? { partNumbers: hit.partNumbers } : {}),
+          ...(mergedOverrides ? { specOverrides: mergedOverrides } : {}),
           priceHistory: ph,
           ...(hit.carrierPricing !== undefined ? { carrierPricing: hit.carrierPricing } : {}),
           carriers: { ...carriers, apple: { launchPrice: ph[0].appleStorePrice, currentPrice: newCur, mnpPrice: null, returnProgram: null } },
@@ -826,13 +956,16 @@ function synthesizeCarriersForSku(p, s) {
     !s.caseMaterial ||
     s.caseMaterial === 'アルミニウム' ||
     (/^Apple Watch Ultra/i.test(p.name) && s.caseMaterial === 'チタニウム');
+  const isDefaultGlass = !s.glassType || s.glassType === '標準ガラス';
   const sizeOrStor =
     p.category === 'Apple Watch'
       ? (s.label.match(/(\d+mm)/i)?.[1] ?? s.storage)
       : (s.storage || s.label);
-  const researched = isDefaultWatchMaterial
-    ? (RESEARCHED_CARRIER_PRICES[`${p.name}|${sizeOrStor}`] ?? null)
-    : (RESEARCHED_CARRIER_PRICES[`${p.name}|${sizeOrStor}|${s.caseMaterial}`] ?? null);
+  const researched = !isDefaultGlass
+    ? null
+    : isDefaultWatchMaterial
+      ? (RESEARCHED_CARRIER_PRICES[`${p.name}|${sizeOrStor}`] ?? null)
+      : (RESEARCHED_CARRIER_PRICES[`${p.name}|${sizeOrStor}|${s.caseMaterial}`] ?? null);
   const isLegacyDirectPrice =
     /^iPhone (3G|3GS|4|4S|5)$/.test(p.name) ||
     (p.category === 'iPad' && p.releaseDate < '2013-10-01');
@@ -1104,6 +1237,14 @@ products.forEach((p) => {
     }
 
     const searchStorageSpec = resolveSkuSearchStorage(s, p.category);
+    const siblingPartNumbers = p.skus
+      .filter((other) => other !== s)
+      .flatMap((other) => other.partNumbers ?? []);
+    const skuMatchCtx = {
+      partNumbers: s.partNumbers ?? [],
+      siblingPartNumbers,
+      specOverrides: s.specOverrides ?? null,
+    };
     const { minPrice: skuMinPrice, maxPrice: skuMaxPrice } = calcPriceBounds({
       launchPrice,
       currentPrice: currentApplePrice,
@@ -1118,7 +1259,7 @@ products.forEach((p) => {
       const checkPlatformOffer = (off) => {
         if (!off || !(off.source === 'api' || off.source === 'live')) return false;
         if (typeof off.price !== 'number' || off.price < skuMinPrice || off.price > skuMaxPrice) return false;
-        if (off.itemName && !isValidProductTitle(off.itemName, p.name, searchStorageSpec, p.category)) return false;
+        if (off.itemName && !isValidProductTitle(off.itemName, p.name, searchStorageSpec, p.category, skuMatchCtx)) return false;
         return true;
       };
       const rIsApi = checkPlatformOffer(cu.rakuten);
@@ -1183,7 +1324,7 @@ products.forEach((p) => {
                 typeof o.price === 'number' &&
                 o.price >= skuMinPrice &&
                 o.price <= skuMaxPrice &&
-                (!o.title || isValidProductTitle(o.title, p.name, searchStorageSpec, p.category)),
+                (!o.title || isValidProductTitle(o.title, p.name, searchStorageSpec, p.category, skuMatchCtx)),
             )
             .map((o) => ({
               ...o,
@@ -1257,6 +1398,14 @@ function skuGlassRank(glass = '', storage = '') {
   return 0;
 }
 
+function skuStandRank(stand = '', label = '') {
+  const s = `${stand} ${label}`;
+  if (/高さ調整/.test(s)) return 3;
+  if (/VESA/i.test(s)) return 2;
+  if (/傾き/.test(s)) return 1;
+  return 0;
+}
+
 function skuConnRank(conn = '') {
   const c = String(conn).toUpperCase();
   if (!c || c === '-') return 0;
@@ -1265,13 +1414,26 @@ function skuConnRank(conn = '') {
   return 3;
 }
 
-function skuRamRank(label = '', storage = '') {
-  const m = `${label} ${storage}`.match(/(\d+)\s*GB\s*[/／]/i);
-  return m ? parseInt(m[1], 10) : 0;
+function skuRamRank(label = '', storage = '', specOverrides = null) {
+  if (specOverrides?.ram) {
+    const mOv = String(specOverrides.ram).match(/([\d.]+)\s*(TB|GB|MB)/i);
+    if (mOv) {
+      const mult = { TB: 1024, GB: 1, MB: 1 / 1024 }[mOv[2].toUpperCase()] ?? 1;
+      return parseFloat(mOv[1]) * mult;
+    }
+  }
+  const m = `${label} ${storage}`.match(/([\d.]+)\s*(TB|GB|MB)\s*[/／]/i);
+  if (!m) return 0;
+  const mult = { TB: 1024, GB: 1, MB: 1 / 1024 }[m[2].toUpperCase()] ?? 1;
+  return parseFloat(m[1]) * mult;
 }
 
 function skuStorRank(label = '', storage = '') {
   const s = `${storage} ${label}`;
+  const slashM = s.match(/[\d.]+\s*(?:TB|GB|MB)\s*[/／]\s*([\d.]+)\s*(TB|GB|MB)/i);
+  if (slashM) {
+    return parseFloat(slashM[1]) * ({ TB: 1e6, GB: 1e3, MB: 1 }[slashM[2].toUpperCase()] ?? 1);
+  }
   const matches = [...s.matchAll(/([\d.]+)\s*(TB|GB|MB)/gi)];
   if (!matches.length) return 0;
   const last = matches.at(-1);
@@ -1283,15 +1445,21 @@ function skuMmRank(label = '') {
   return m ? parseInt(m[1], 10) : 0;
 }
 
+function skuBasePriceRank(sku) {
+  return sku?.priceHistory?.[0]?.appleStorePrice ?? sku?.carriers?.apple?.launchPrice ?? 0;
+}
+
 function compareSkus(a, b) {
   return (
     skuMaterialRank(a.caseMaterial) - skuMaterialRank(b.caseMaterial) ||
     skuMmRank(a.label) - skuMmRank(b.label) ||
     (a.packCount ?? 0) - (b.packCount ?? 0) ||
     skuGlassRank(a.glassType, a.storage) - skuGlassRank(b.glassType, b.storage) ||
+    skuStandRank(a.standType, a.label) - skuStandRank(b.standType, b.label) ||
     skuConnRank(a.connectivity) - skuConnRank(b.connectivity) ||
-    skuRamRank(a.label, a.storage) - skuRamRank(b.label, b.storage) ||
+    skuRamRank(a.label, a.storage, a.specOverrides) - skuRamRank(b.label, b.storage, b.specOverrides) ||
     skuStorRank(a.label, a.storage) - skuStorRank(b.label, b.storage) ||
+    skuBasePriceRank(a) - skuBasePriceRank(b) ||
     String(a.label).localeCompare(String(b.label), 'ja', { numeric: true })
   );
 }
@@ -1319,14 +1487,15 @@ function deviceSubfamilyRank(p) {
       if (/\bUltra\b/i.test(n)) return 3;
       return 2;
     case 'Mac':
+      if (/^iBook/i.test(n)) return 0;
       if (/^MacBook\s*(Neo|\(|$)/i.test(n)) return 1;
       if (/^MacBook\s*Air/i.test(n)) return 2;
-      if (/^MacBook\s*Pro/i.test(n)) return 3;
-      if (/^iMac\s*Pro/i.test(n)) return 5;
-      if (/^iMac/i.test(n)) return 4;
+      if (/^(?:MacBook\s*Pro|PowerBook)/i.test(n)) return 3;
+      if (/^(?:iMac\s*Pro)/i.test(n)) return 5;
+      if (/^(?:iMac|eMac)/i.test(n)) return 4;
       if (/^Mac\s*mini/i.test(n)) return 6;
       if (/^Mac\s*Studio/i.test(n)) return 7;
-      if (/^Mac\s*Pro/i.test(n)) return 8;
+      if (/^(?:Mac\s*Pro|Power\s*Mac)/i.test(n)) return 8;
       return 9;
     case 'AirPods':
       if (/\bMax\b/i.test(n)) return 4;
@@ -1391,6 +1560,12 @@ console.log(`スペック拡充: マスター辞書適用 ${specEnrichStats.with
 
 products.forEach((p) => {
   p.skus.sort(compareSkus);
+  if (!p.specs.partNumbers) {
+    const skuPns = [...new Set(p.skus.flatMap((s) => s.partNumbers ?? []))];
+    if (skuPns.length > 0) {
+      p.specs.partNumbers = skuPns.slice(0, 12).join(', ');
+    }
+  }
   const pricedSku = p.skus.find((s) => s.priceHistory?.length > 0) ?? p.skus[0];
   const launchPt = pricedSku?.priceHistory?.[0];
   const currentPt = pricedSku?.priceHistory?.at(-1);

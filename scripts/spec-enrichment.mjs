@@ -17,6 +17,7 @@ import { IPHONE_SPECS } from '../data/specs/iphone.mjs';
 import { MAC_SPECS } from '../data/specs/mac.mjs';
 import { IPAD_SPECS } from '../data/specs/ipad.mjs';
 import { INTEL_POWERPC_MAC_SPECS } from '../data/specs/intel-mac.mjs';
+import { PPC_MAC_SPECS, PPC_MAC_PRACTICAL_SPECS } from '../data/specs/ppc-mac.mjs';
 import { WATCH_SPECS, AIRPODS_SPECS } from '../data/specs/watch-airpods.mjs';
 import { TV_HOME_SPECS, ACCESSORIES_SPECS, VISION_SPECS } from '../data/specs/tv-home-accessories.mjs';
 
@@ -38,9 +39,14 @@ const KEYMAP = {
   dcam: 'displayCameraAudio', tbpow: 'thunderboltPower',
 };
 
+const DISCRETE_MAC_SPECS = {
+  ...PPC_MAC_SPECS,
+  ...INTEL_POWERPC_MAC_SPECS,
+};
+
 const MASTER = {
   iPhone: IPHONE_SPECS,
-  Mac: MAC_SPECS,
+  Mac: { ...PPC_MAC_PRACTICAL_SPECS, ...MAC_SPECS },
   iPad: IPAD_SPECS,
   'Apple Watch': WATCH_SPECS,
   AirPods: AIRPODS_SPECS,
@@ -171,7 +177,7 @@ export function enrichProductSpecs(product, db) {
   put('releaseDate', product.releaseDate);
 
   // ①-b Intel / PowerPC Mac 専用マスター（SoC は非該当とし、正式 CPU 型番・GPU・プロセスを設定）
-  const discreteMac = product.category === 'Mac' ? INTEL_POWERPC_MAC_SPECS[product.id] : null;
+  const discreteMac = product.category === 'Mac' ? DISCRETE_MAC_SPECS[product.id] : null;
   if (discreteMac) {
     delete s.soc;
     put('cpu', discreteMac.cpu);

@@ -45,13 +45,17 @@ import {
   findSiblingCellularSku,
   findSiblingSkuByCaseMaterial,
   findSiblingSkuByConnectivity,
+  findSiblingSkuByDisplayGlass,
+  findSiblingSkuByDisplayStand,
   findSiblingSkuByWatchSize,
   findSkuByQueryToken,
   formatFxComparisonText,
   FxRatePairChip,
   getCarrierUnavailableInfo,
   getColSpecDisplayValue,
+  getDisplayGlassNames,
   getDisplayGlassOptions,
+  getDisplayStandNames,
   getPackOptions,
   getProductConnectivityOptions,
   getSkuDiscontinuedInfo,
@@ -66,6 +70,7 @@ import {
   normalizeSpecForCompare,
   pricedSkus,
   ResaleBadge,
+  resolveEffectiveSkuSpec,
   round1,
   secondaryActionBtnCls,
   SectionTitle,
@@ -219,12 +224,16 @@ function computeUpgradeDiffBadges(
   }
 
   const badges: UpgradeDiffBadgeItem[] = [];
-  const fromSocRaw = String(fromP.specs.soc ?? fromP.specs.cpu ?? '').normalize('NFKC');
-  const toSocRaw = String(toP.specs.soc ?? toP.specs.cpu ?? '').normalize('NFKC');
+  const fromEffSoc = resolveEffectiveSkuSpec(fromP, fromSku, 'soc');
+  const fromEffCpu = resolveEffectiveSkuSpec(fromP, fromSku, 'cpu');
+  const toEffSoc = resolveEffectiveSkuSpec(toP, toSku, 'soc');
+  const toEffCpu = resolveEffectiveSkuSpec(toP, toSku, 'cpu');
+  const fromSocRaw = String(fromEffSoc ?? fromEffCpu ?? '').normalize('NFKC');
+  const toSocRaw = String(toEffSoc ?? toEffCpu ?? '').normalize('NFKC');
   const fromSocShort = fromSocRaw.split(/\s*[/／]/)[0].split(' (')[0].trim();
   const toSocShort = toSocRaw.split(/\s*[/／]/)[0].split(' (')[0].trim();
-  const fromIsDiscrete = Boolean(fromP.specs.cpu && !fromP.specs.soc);
-  const toIsDiscrete = Boolean(toP.specs.cpu && !toP.specs.soc);
+  const fromIsDiscrete = Boolean(fromEffCpu && !fromEffSoc);
+  const toIsDiscrete = Boolean(toEffCpu && !toEffSoc);
 
   // 1. チップ / プロセッサ世代の進化
   if (fromSocShort && toSocShort && fromSocShort !== toSocShort) {
@@ -309,8 +318,8 @@ function computeUpgradeDiffBadges(
   }
 
   // 3. 端子の変更 (Lightning → USB-C 等)
-  const fromPorts = String(fromP.specs.ports ?? '').normalize('NFKC');
-  const toPorts = String(toP.specs.ports ?? '').normalize('NFKC');
+  const fromPorts = String(resolveEffectiveSkuSpec(fromP, fromSku, 'portSpeed', ['ports']) ?? '').normalize('NFKC');
+  const toPorts = String(resolveEffectiveSkuSpec(toP, toSku, 'portSpeed', ['ports']) ?? '').normalize('NFKC');
   if (/Lightning/i.test(fromPorts) && /USB-C|Type-C|Thunderbolt/i.test(toPorts)) {
     badges.push({
       key: 'ports',
@@ -349,8 +358,8 @@ function computeUpgradeDiffBadges(
     const m = String(w ?? '').normalize('NFKC').match(/(\d+(?:\.\d+)?)\s*g\b/i);
     return m ? parseFloat(m[1]) : null;
   };
-  const fromG = parseGrams(fromSku.weight ?? fromP.specs.weight);
-  const toG = parseGrams(toSku.weight ?? toP.specs.weight);
+  const fromG = parseGrams(resolveEffectiveSkuSpec(fromP, fromSku, 'weight'));
+  const toG = parseGrams(resolveEffectiveSkuSpec(toP, toSku, 'weight'));
   if (fromG != null && toG != null) {
     const diffG = Math.round(toG - fromG);
     if (diffG < 0) {
@@ -1121,8 +1130,70 @@ function SkuVariantSelector({
     );
   }
 
-  // 3. 純正ディスプレイ: 標準ガラス / Nano-textureガラス
+  // 3. 純正ディスプレイ: 標準ガラス / Nano-textureガラス（＋スタンド・VESAマウント仕様）
   if (glassOpts.length >= 2) {
+    const glassNames = getDisplayGlassNames(p);
+    const standNames = getDisplayStandNames(p, sku.glassType);
+    if (standNames.length >= 2) {
+      const shortStand = (st: string) => {
+        if (/高さ/.test(st)) return compact ? '高さ調整' : '傾き・高さ調整';
+        if (/VESA/i.test(st)) return 'VESA';
+        if (/傾き/.test(st)) return compact ? '傾き調整' : '傾き調整スタンド';
+        return st;
+      };
+      const effWeight = resolveEffectiveSkuSpec(p, sku, 'weight');
+      return (
+        <div data-export-ignore="true" className="space-y-1.5">
+          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} のガラス仕様`}>
+            {glassNames.map((g) => {
+              const active = sku.glassType === g;
+              return (
+                <button
+                  key={g}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => {
+                    const next = findSiblingSkuByDisplayGlass(p, sku, g);
+                    if (next) onSelectSku(next.id);
+                  }}
+                  className={pillCls(active)}
+                >
+                  {compact && g === 'Nano-textureガラス' ? 'Nano-texture' : g}
+                </button>
+              );
+            })}
+          </div>
+          <div className="inline-flex flex-wrap rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={`${p.name} のスタンド仕様`}>
+            {standNames.map((st) => {
+              const active = sku.standType === st;
+              return (
+                <button
+                  key={st}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => {
+                    const next = findSiblingSkuByDisplayStand(p, sku, st);
+                    if (next) onSelectSku(next.id);
+                  }}
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition ${
+                    active ? 'bg-white text-[#1d1d1f] shadow-sm' : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                  }`}
+                >
+                  {shortStand(st)}
+                </button>
+              );
+            })}
+          </div>
+          {effWeight && (
+            <div className="text-[11px] text-[#6e6e73]">
+              本体重量 {String(effWeight)}
+            </div>
+          )}
+        </div>
+      );
+    }
     return (
       <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} のガラス仕様`}>
         {glassOpts.map((k) => (
@@ -1347,7 +1418,13 @@ export const CompareView = React.memo(function CompareView({
               p.name.toLowerCase().includes(q.trim().toLowerCase()) ||
               String(p.specs.identifier ?? '')
                 .toLowerCase()
-                .includes(q.trim().toLowerCase())),
+                .includes(q.trim().toLowerCase()) ||
+              String(p.specs.partNumbers ?? '')
+                .toLowerCase()
+                .includes(q.trim().toLowerCase()) ||
+              p.skus.some((s) =>
+                (s.partNumbers ?? []).some((pn) => pn.toLowerCase().includes(q.trim().toLowerCase())),
+              )),
         )
         .sort(compareProducts),
     [available, catF, subCatF, q],
@@ -2164,17 +2241,22 @@ export const CompareView = React.memo(function CompareView({
                             <CatIcon cat={c.p.category} className="h-4 w-4 shrink-0 text-[#86868b]" />
                             <span className="truncate text-lg font-semibold tracking-tight text-[#1d1d1f]">{c.p.name}</span>
                           </div>
-                          {c.p.category !== 'アクセサリ' && (c.p.specs.soc || c.p.specs.cpu) && (
-                            <span
-                              className="mt-0.5 truncate pl-6 text-xs text-[#6e6e73]"
-                              title={String(c.p.specs.soc ?? c.p.specs.cpu ?? '')}
-                            >
-                              <span className="text-[#86868b]">{c.p.specs.soc ? 'SoC:' : 'CPU:'}</span>{' '}
-                              {c.p.specs.soc
-                                ? String(c.p.specs.soc).split(' (')[0]
-                                : String(c.p.specs.cpu).split(/\s*[/／]/)[0]}
-                            </span>
-                          )}
+                          {(() => {
+                            const effSoc = resolveEffectiveSkuSpec(c.p, c.sku, 'soc');
+                            const effCpu = resolveEffectiveSkuSpec(c.p, c.sku, 'cpu');
+                            if (c.p.category === 'アクセサリ' || (!effSoc && !effCpu)) return null;
+                            return (
+                              <span
+                                className="mt-0.5 truncate pl-6 text-xs text-[#6e6e73]"
+                                title={String(effSoc ?? effCpu ?? '')}
+                              >
+                                <span className="text-[#86868b]">{effSoc ? 'SoC:' : 'CPU:'}</span>{' '}
+                                {effSoc
+                                  ? String(effSoc)
+                                  : String(effCpu).split(/\s*[/／]/)[0]}
+                              </span>
+                            );
+                          })()}
                           {isDisc && (
                             <span
                               className="mt-0.5 pl-6 text-xs text-[#6e6e73]"
@@ -2359,17 +2441,22 @@ export const CompareView = React.memo(function CompareView({
                         </select>
                         <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#86868b]" />
                       </div>
-                      {c.p.category !== 'アクセサリ' && (c.p.specs.soc || c.p.specs.cpu) && (
-                        <div
-                          className="truncate text-center text-[11px] text-[#6e6e73]"
-                          title={String(c.p.specs.soc ?? c.p.specs.cpu ?? '')}
-                        >
-                          <span className="text-[#86868b]">{c.p.specs.soc ? 'SoC:' : 'CPU:'}</span>{' '}
-                          {c.p.specs.soc
-                            ? String(c.p.specs.soc).split(' (')[0]
-                            : String(c.p.specs.cpu).split(/\s*[/／]/)[0].split(' (')[0]}
-                        </div>
-                      )}
+                      {(() => {
+                        const effSoc = resolveEffectiveSkuSpec(c.p, c.sku, 'soc');
+                        const effCpu = resolveEffectiveSkuSpec(c.p, c.sku, 'cpu');
+                        if (c.p.category === 'アクセサリ' || (!effSoc && !effCpu)) return null;
+                        return (
+                          <div
+                            className="truncate text-center text-[11px] text-[#6e6e73]"
+                            title={String(effSoc ?? effCpu ?? '')}
+                          >
+                            <span className="text-[#86868b]">{effSoc ? 'SoC:' : 'CPU:'}</span>{' '}
+                            {effSoc
+                              ? String(effSoc).split(' (')[0]
+                              : String(effCpu).split(/\s*[/／]/)[0].split(' (')[0]}
+                          </div>
+                        );
+                      })()}
 
                       {hasCustomVariantUI ? (
                         <div className="flex justify-center">

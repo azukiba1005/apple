@@ -3,17 +3,26 @@
     "title": "iPad 全世代 日本 Apple Store 価格履歴 & キャリア価格マスター (2010〜2026)",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-12",
     "familyCount": 46,
-    "notes": "ipad-legacy.json: jpy は日本 Apple Store 税込価格。2014-04 以降の税別表示期間は税別価格×(1+税率)で換算し、税別価格を note に記載。 2014-03 以前は税込表示 (5%)。 Wi-Fi + Cellular (初代/iPad 2 は Wi-Fi + 3G、第3世代は Wi-Fi + 4G) は 2014-07-01 に Apple Store で SIM フリー版販売が始まるまでキャリア販売のみのため jpy:null (Apple 発表の参考価格は note に記載)。 2014-04-01 消費税8%移行時、Apple は旧税込額と同じ数字を税別価格として表示したとする情報が複数あり、それに基づき換算 (一部 low)。 2015 年の円安改定は iPad では確認できず (iPhone/Mac/App Store のみ報道)。2016-09-08 に iPad Pro の円高値下げ、2017-09-13 に iPad Pro 256GB/512GB の値上げあり。 source は search_web のリダイレクト URL しか得られなかったため出典ドメイン名と記事内容で記載。 usd は米国 Apple Store 税抜価格 (既知の公式価格)。 販売終了日は原則 AppleDB の日付 (日本時間の後継機発表日) を使用。 / ipad-modern.json: 日本 Apple Store 直販の税込価格。2021-03 以前の税別表示期は税別価格×(1+税率) を切り捨てで換算し note に税別価格を記載。 2021-04-01 の総額表示義務化は価格改定ではないため履歴に含めない。 主なイベント: 2019-10-01 消費税10%、2022-07-01 円安一斉値上げ、2022-10-19 iPad Air(第5世代)/mini(第6世代) 再値上げ (iPad 第9世代は据え置き)、2024-05-08 iPad 第10世代値下げ、2026-06-25 部品(メモリ/ストレージ)コスト高騰による一斉値上げ。2023年・2025年は iPad 本体価格の改定なし (後継機は据え置き価格)。 2026-06-25 改定は円安ではなく部品コスト高騰が主因のため event を「部品コスト高騰に伴う価格改定（値上げ）」とした。容量別・Cellular 価格はブログ等の検索要約ベースで confidence を medium/low としている。 USD は米国 Apple Store 税抜の発表価格 (一般に知られる公式価格)。2026-06 改定後の USD は未調査のため省略。 source は検索結果がリダイレクト URL のみだったためドメイン名 + 記事内容で記載。 iPad Pro M4/M5 は標準ガラス構成のみ (Nano-texture は +16,000円)。"
+    "notes": "ipad-legacy.json: jpy は日本 Apple Store 税込価格。2014-04 以降の税別表示期間は税別価格×(1+税率)で換算し、税別価格を note に記載。 2014-03 以前は税込表示 (5%)。 Wi-Fi + Cellular (初代/iPad 2 は Wi-Fi + 3G、第3世代は Wi-Fi + 4G) は 2014-07-01 に Apple Store で SIM フリー版販売が始まるまでキャリア販売のみのため jpy:null (Apple 発表の参考価格は note に記載)。 2014-04-01 消費税8%移行時、Apple は旧税込額と同じ数字を税別価格として表示したとする情報が複数あり、それに基づき換算 (一部 low)。 2015 年の円安改定は iPad では確認できず (iPhone/Mac/App Store のみ報道)。2016-09-08 に iPad Pro の円高値下げ、2017-09-13 に iPad Pro 256GB/512GB の値上げあり。 source は search_web のリダイレクト URL しか得られなかったため出典ドメイン名と記事内容で記載。 usd は米国 Apple Store 税抜価格 (既知の公式価格)。 販売終了日は原則 AppleDB の日付 (日本時間の後継機発表日) を使用。 / ipad-modern.json: 日本 Apple Store 直販の税込価格。2021-03 以前の税別表示期は税別価格×(1+税率) を切り捨てで換算し note に税別価格を記載。 2021-04-01 の総額表示義務化は価格改定ではないため履歴に含めない。 主なイベント: 2019-10-01 消費税10%、2022-07-01 円安一斉値上げ、2022-10-19 iPad Air(第5世代)/mini(第6世代) 再値上げ (iPad 第9世代は据え置き)、2024-05-08 iPad 第10世代値下げ、2026-06-25 部品(メモリ/ストレージ)コスト高騰による一斉値上げ。2023年・2025年は iPad 本体価格の改定なし (後継機は据え置き価格)。 2026-06-25 改定は円安ではなく部品コスト高騰が主因のため event を「部品コスト高騰に伴う価格改定（値上げ）」とした。容量別・Cellular 価格はブログ等の検索要約ベースで confidence を medium/low としている。 USD は米国 Apple Store 税抜の発表価格 (一般に知られる公式価格)。2026-06 改定後の USD は未調査のため省略。 source は検索結果がリダイレクト URL のみだったためドメイン名 + 記事内容で記載。 iPad Pro M4/M5 は標準ガラスに加え 1TB/2TB の Nano-texture ディスプレイガラス構成 (+16,000円 / +$100) もすべて標準SKUとして収録。"
   },
   "families": {
     "iPad mini (A20 Pro)": {
       "releaseDate": "2026-11-06",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "255g",
+          "specOverrides": {
+            "soc": "Apple A20 Pro (5コアCPU / 7コアGPU)",
+            "cpuCores": "5コア（高性能2＋高効率3）",
+            "ram": "12GB",
+            "weight": "255g"
+          },
           "history": [
             {
               "date": "2026-11-06",
@@ -29,8 +38,17 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "255g",
+          "specOverrides": {
+            "soc": "Apple A20 Pro (5コアCPU / 7コアGPU)",
+            "cpuCores": "5コア（高性能2＋高効率3）",
+            "ram": "12GB",
+            "weight": "255g"
+          },
           "history": [
             {
               "date": "2026-11-06",
@@ -46,8 +64,17 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "255g",
+          "specOverrides": {
+            "soc": "Apple A20 Pro (6コアCPU / 7コアGPU)",
+            "cpuCores": "6コア（高性能2＋高効率4）",
+            "ram": "12GB",
+            "weight": "255g"
+          },
           "history": [
             {
               "date": "2026-11-06",
@@ -63,8 +90,17 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "263g",
+          "specOverrides": {
+            "soc": "Apple A20 Pro (5コアCPU / 7コアGPU)",
+            "cpuCores": "5コア（高性能2＋高効率3）",
+            "ram": "12GB",
+            "weight": "263g"
+          },
           "history": [
             {
               "date": "2026-11-06",
@@ -117,8 +153,17 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "263g",
+          "specOverrides": {
+            "soc": "Apple A20 Pro (5コアCPU / 7コアGPU)",
+            "cpuCores": "5コア（高性能2＋高効率3）",
+            "ram": "12GB",
+            "weight": "263g"
+          },
           "history": [
             {
               "date": "2026-11-06",
@@ -171,8 +216,17 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "263g",
+          "specOverrides": {
+            "soc": "Apple A20 Pro (6コアCPU / 7コアGPU)",
+            "cpuCores": "6コア（高性能2＋高効率4）",
+            "ram": "12GB",
+            "weight": "263g"
+          },
           "history": [
             {
               "date": "2026-11-06",
@@ -230,8 +284,18 @@
       "releaseDate": "2026-03-11",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "464g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "464g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -256,8 +320,18 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "464g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "464g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -281,8 +355,18 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "464g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "464g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -306,8 +390,18 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "464g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "464g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -331,8 +425,18 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "465g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "465g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -394,8 +498,18 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "465g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "465g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -457,8 +571,18 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "465g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "465g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -520,8 +644,18 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "465g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "465g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -588,8 +722,18 @@
       "releaseDate": "2026-03-11",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "616g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "616g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -614,8 +758,18 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "616g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "616g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -639,8 +793,18 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "616g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "616g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -664,8 +828,18 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "616g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "616g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -689,8 +863,18 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "617g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -752,8 +936,18 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "617g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -815,8 +1009,18 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "617g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -878,8 +1082,18 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "617g",
+          "specOverrides": {
+            "soc": "Apple M4 (8コアCPU / 9コアGPU)",
+            "cpuCores": "8コア（高性能3＋高効率5）",
+            "gpu": "9コアGPU（ハードウェアアクセラレーテッドレイトレーシング対応）",
+            "ram": "12GB",
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -946,8 +1160,22 @@
       "releaseDate": "2025-10-22",
       "skus": [
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "444g",
+          "partNumbers": [
+            "MDWL4J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M5 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "12GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -972,8 +1200,19 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "444g",
+          "specOverrides": {
+            "soc": "Apple M5 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "12GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -998,8 +1237,19 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "444g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1024,8 +1274,56 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-nano-texture-wi-fi",
+          "label": "1TB Wi-Fi (Nano-texture)",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi",
+          "glassType": "Nano-textureガラス",
+          "weight": "444g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "444g"
+          },
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 288800,
+              "usd": 1699,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "impress.co.jp; ascii.jp (M5 iPad Pro 発表 168,800円〜/218,800円〜, M4 から据え置き); kakaku.com",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 330800,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "note.com; iphone-mania.jp; apple.com (現行価格); applelinkage.com (Cellular)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "2tb-wi-fi",
+          "label": "2TB Wi-Fi",
           "storage": "2TB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "444g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1050,8 +1348,56 @@
           "carrierPricing": null
         },
         {
+          "id": "2tb-nano-texture-wi-fi",
+          "label": "2TB Wi-Fi (Nano-texture)",
+          "storage": "2TB",
+          "connectivity": "Wi-Fi",
+          "glassType": "Nano-textureガラス",
+          "weight": "444g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "444g"
+          },
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 356800,
+              "usd": 2099,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "impress.co.jp; ascii.jp (M5 iPad Pro 発表 168,800円〜/218,800円〜, M4 から据え置き); kakaku.com",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 420800,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "note.com; iphone-mania.jp; apple.com (現行価格); applelinkage.com (Cellular)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "446g",
+          "specOverrides": {
+            "soc": "Apple M5 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "12GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "446g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1114,8 +1460,19 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "446g",
+          "specOverrides": {
+            "soc": "Apple M5 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "12GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "446g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1178,8 +1535,19 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "446g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "446g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1242,8 +1610,94 @@
           }
         },
         {
+          "id": "1tb-nano-texture-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular (Nano-texture)",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi + Cellular",
+          "glassType": "Nano-textureガラス",
+          "weight": "446g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "446g"
+          },
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 324800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "impress.co.jp; ascii.jp (M5 iPad Pro 発表 168,800円〜/218,800円〜, M4 から据え置き); kakaku.com",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 365800,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "note.com; iphone-mania.jp; apple.com (現行価格); applelinkage.com (Cellular)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 374760,
+              "currentPrice": 422050,
+              "mnpPrice": null,
+              "programEffective2Yr": 210850,
+              "returnProgram": {
+                "name": "いつでもカエドキプログラム",
+                "months": 23,
+                "effectiveCost": 210850,
+                "residualValue": 211200
+              }
+            },
+            "au": {
+              "launchPrice": 368240,
+              "currentPrice": 414740,
+              "mnpPrice": null,
+              "programEffective2Yr": 207370,
+              "returnProgram": {
+                "name": "スマホトクするプログラム",
+                "months": 24,
+                "effectiveCost": 207370,
+                "residualValue": 207370
+              }
+            },
+            "softbank": {
+              "launchPrice": 375710,
+              "currentPrice": 423150,
+              "mnpPrice": null,
+              "programEffective2Yr": 211570,
+              "returnProgram": {
+                "name": "新トクするサポート",
+                "months": 24,
+                "effectiveCost": 211570,
+                "residualValue": 211580
+              }
+            },
+            "rakuten": null
+          }
+        },
+        {
+          "id": "2tb-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular",
           "storage": "2TB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "446g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "446g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1304,6 +1758,81 @@
             },
             "rakuten": null
           }
+        },
+        {
+          "id": "2tb-nano-texture-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular (Nano-texture)",
+          "storage": "2TB",
+          "connectivity": "Wi-Fi + Cellular",
+          "glassType": "Nano-textureガラス",
+          "weight": "446g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "446g"
+          },
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 392800,
+              "usd": 2299,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "impress.co.jp; ascii.jp (M5 iPad Pro 発表 168,800円〜/218,800円〜, M4 から据え置き); kakaku.com",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 455800,
+              "taxRate": 0.1,
+              "confidence": "low",
+              "source": "note.com; iphone-mania.jp; apple.com (現行価格); applelinkage.com (Cellular)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 432410,
+              "currentPrice": 501720,
+              "mnpPrice": null,
+              "programEffective2Yr": 250690,
+              "returnProgram": {
+                "name": "いつでもカエドキプログラム",
+                "months": 23,
+                "effectiveCost": 250690,
+                "residualValue": 251030
+              }
+            },
+            "au": {
+              "launchPrice": 424910,
+              "currentPrice": 493110,
+              "mnpPrice": null,
+              "programEffective2Yr": 246550,
+              "returnProgram": {
+                "name": "スマホトクするプログラム",
+                "months": 24,
+                "effectiveCost": 246550,
+                "residualValue": 246560
+              }
+            },
+            "softbank": {
+              "launchPrice": 433460,
+              "currentPrice": 502930,
+              "mnpPrice": null,
+              "programEffective2Yr": 251470,
+              "returnProgram": {
+                "name": "新トクするサポート",
+                "months": 24,
+                "effectiveCost": 251470,
+                "residualValue": 251460
+              }
+            },
+            "rakuten": null
+          }
         }
       ]
     },
@@ -1311,8 +1840,23 @@
       "releaseDate": "2025-10-22",
       "skus": [
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "579g",
+          "partNumbers": [
+            "MDYJ4J/A",
+            "MDYK4J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M5 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "12GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "579g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1337,8 +1881,22 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "579g",
+          "partNumbers": [
+            "MDYL4J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M5 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "12GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "579g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1363,8 +1921,19 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "579g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "579g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1389,8 +1958,56 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-nano-texture-wi-fi",
+          "label": "1TB Wi-Fi (Nano-texture)",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi",
+          "glassType": "Nano-textureガラス",
+          "weight": "579g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "579g"
+          },
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 338800,
+              "usd": 1999,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "impress.co.jp; ascii.jp (M5 iPad Pro 発表 168,800円〜/218,800円〜, M4 から据え置き); kakaku.com",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 390800,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "note.com; iphone-mania.jp; apple.com (現行価格); applelinkage.com (Cellular)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "2tb-wi-fi",
+          "label": "2TB Wi-Fi",
           "storage": "2TB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "579g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "579g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1415,8 +2032,56 @@
           "carrierPricing": null
         },
         {
+          "id": "2tb-nano-texture-wi-fi",
+          "label": "2TB Wi-Fi (Nano-texture)",
+          "storage": "2TB",
+          "connectivity": "Wi-Fi",
+          "glassType": "Nano-textureガラス",
+          "weight": "579g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "579g"
+          },
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 406800,
+              "usd": 2399,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "impress.co.jp; ascii.jp (M5 iPad Pro 発表 168,800円〜/218,800円〜, M4 から据え置き); kakaku.com",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 480800,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "note.com; iphone-mania.jp; apple.com (現行価格); applelinkage.com (Cellular)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "582g",
+          "specOverrides": {
+            "soc": "Apple M5 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "12GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "582g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1479,8 +2144,19 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "582g",
+          "specOverrides": {
+            "soc": "Apple M5 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "12GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "582g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1543,8 +2219,19 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "582g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "582g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1607,8 +2294,94 @@
           }
         },
         {
+          "id": "1tb-nano-texture-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular (Nano-texture)",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi + Cellular",
+          "glassType": "Nano-textureガラス",
+          "weight": "582g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "582g"
+          },
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 374800,
+              "usd": 2199,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "impress.co.jp; ascii.jp (M5 iPad Pro 発表 168,800円〜/218,800円〜, M4 から据え置き); kakaku.com",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 425800,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "note.com; iphone-mania.jp; apple.com (現行価格); applelinkage.com (Cellular)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 432150,
+              "currentPrice": 491010,
+              "mnpPrice": null,
+              "programEffective2Yr": 245510,
+              "returnProgram": {
+                "name": "いつでもカエドキプログラム",
+                "months": 23,
+                "effectiveCost": 245510,
+                "residualValue": 245500
+              }
+            },
+            "au": {
+              "launchPrice": 424730,
+              "currentPrice": 482530,
+              "mnpPrice": null,
+              "programEffective2Yr": 241270,
+              "returnProgram": {
+                "name": "スマホトクするプログラム",
+                "months": 24,
+                "effectiveCost": 241270,
+                "residualValue": 241260
+              }
+            },
+            "softbank": {
+              "launchPrice": 433300,
+              "currentPrice": 492260,
+              "mnpPrice": null,
+              "programEffective2Yr": 246130,
+              "returnProgram": {
+                "name": "新トクするサポート",
+                "months": 24,
+                "effectiveCost": 246130,
+                "residualValue": 246130
+              }
+            },
+            "rakuten": null
+          }
+        },
+        {
+          "id": "2tb-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular",
           "storage": "2TB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "582g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "582g"
+          },
           "history": [
             {
               "date": "2025-10-22",
@@ -1669,6 +2442,81 @@
             },
             "rakuten": null
           }
+        },
+        {
+          "id": "2tb-nano-texture-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular (Nano-texture)",
+          "storage": "2TB",
+          "connectivity": "Wi-Fi + Cellular",
+          "glassType": "Nano-textureガラス",
+          "weight": "582g",
+          "specOverrides": {
+            "soc": "Apple M5 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "582g"
+          },
+          "history": [
+            {
+              "date": "2025-10-22",
+              "event": "発売時",
+              "jpy": 442800,
+              "usd": 2599,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "impress.co.jp; ascii.jp (M5 iPad Pro 発表 168,800円〜/218,800円〜, M4 から据え置き); kakaku.com",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2026-06-25",
+              "event": "部品コスト高騰に伴う価格改定（値上げ）",
+              "jpy": 515800,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "note.com; iphone-mania.jp; apple.com (現行価格); applelinkage.com (Cellular)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 490010,
+              "currentPrice": 570790,
+              "mnpPrice": null,
+              "programEffective2Yr": 285390,
+              "returnProgram": {
+                "name": "いつでもカエドキプログラム",
+                "months": 23,
+                "effectiveCost": 285390,
+                "residualValue": 285400
+              }
+            },
+            "au": {
+              "launchPrice": 481600,
+              "currentPrice": 561000,
+              "mnpPrice": null,
+              "programEffective2Yr": 280500,
+              "returnProgram": {
+                "name": "スマホトクするプログラム",
+                "months": 24,
+                "effectiveCost": 280500,
+                "residualValue": 280500
+              }
+            },
+            "softbank": {
+              "launchPrice": 491150,
+              "currentPrice": 572150,
+              "mnpPrice": null,
+              "programEffective2Yr": 286070,
+              "returnProgram": {
+                "name": "新トクするサポート",
+                "months": 24,
+                "effectiveCost": 286070,
+                "residualValue": 286080
+              }
+            },
+            "rakuten": null
+          }
         }
       ]
     },
@@ -1676,8 +2524,20 @@
       "releaseDate": "2025-03-12",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "477g",
+          "partNumbers": [
+            "MD4F4J/A",
+            "MD4H4J/A",
+            "MD4J4J/A",
+            "MD4P4J/A"
+          ],
+          "specOverrides": {
+            "weight": "477g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -1701,8 +2561,17 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "477g",
+          "partNumbers": [
+            "MD4G4J/A"
+          ],
+          "specOverrides": {
+            "weight": "477g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -1726,8 +2595,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "477g",
+          "specOverrides": {
+            "weight": "477g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -1751,8 +2626,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "481g",
+          "specOverrides": {
+            "weight": "481g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -1814,8 +2695,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "481g",
+          "specOverrides": {
+            "weight": "481g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -1877,8 +2764,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "481g",
+          "specOverrides": {
+            "weight": "481g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -1945,8 +2838,17 @@
       "releaseDate": "2025-03-12",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "460g",
+          "partNumbers": [
+            "MC9W4J/A"
+          ],
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -1972,8 +2874,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -1999,8 +2907,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2026,8 +2940,14 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2053,8 +2973,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2118,8 +3044,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2183,8 +3115,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2248,8 +3186,14 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2318,8 +3262,14 @@
       "releaseDate": "2025-03-12",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "616g",
+          "specOverrides": {
+            "weight": "616g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2345,8 +3295,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "616g",
+          "specOverrides": {
+            "weight": "616g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2372,8 +3328,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "616g",
+          "specOverrides": {
+            "weight": "616g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2399,8 +3361,14 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "616g",
+          "specOverrides": {
+            "weight": "616g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2426,8 +3394,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "617g",
+          "specOverrides": {
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2491,8 +3465,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "617g",
+          "specOverrides": {
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2556,8 +3536,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "617g",
+          "specOverrides": {
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2621,8 +3607,14 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "617g",
+          "specOverrides": {
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2025-03-12",
@@ -2691,8 +3683,17 @@
       "releaseDate": "2024-10-23",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "293g",
+          "partNumbers": [
+            "MXN63J/A"
+          ],
+          "specOverrides": {
+            "weight": "293g"
+          },
           "history": [
             {
               "date": "2024-10-23",
@@ -2725,8 +3726,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "293g",
+          "specOverrides": {
+            "weight": "293g"
+          },
           "history": [
             {
               "date": "2024-10-23",
@@ -2759,8 +3766,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "293g",
+          "specOverrides": {
+            "weight": "293g"
+          },
           "history": [
             {
               "date": "2024-10-23",
@@ -2793,8 +3806,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "297g",
+          "specOverrides": {
+            "weight": "297g"
+          },
           "history": [
             {
               "date": "2024-10-23",
@@ -2865,8 +3884,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "297g",
+          "specOverrides": {
+            "weight": "297g"
+          },
           "history": [
             {
               "date": "2024-10-23",
@@ -2937,8 +3962,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "297g",
+          "specOverrides": {
+            "weight": "297g"
+          },
           "history": [
             {
               "date": "2024-10-23",
@@ -3034,111 +4065,21 @@
           "camera": "12MP 広角 / 12MP 横向き前面",
           "ports": "USB-C (USB 3 / 10Gb/s)",
           "os": "iPadOS 17 〜"
-        },
-        "skus": [
-          {
-            "id": "128-wifi",
-            "label": "128GB Wi-Fi",
-            "storage": "128GB",
-            "connectivity": "Wi-Fi",
-            "priceHistory": [
-              {
-                "date": "2024-05-15",
-                "event": "発売時",
-                "appleStorePrice": 98800,
-                "usdPrice": 599
-              },
-              {
-                "date": "2025-03-05",
-                "event": "販売終了",
-                "appleStorePrice": 98800,
-                "usdPrice": 599
-              }
-            ],
-            "carriers": {}
-          },
-          {
-            "id": "128-cell",
-            "label": "128GB Wi-Fi + Cellular",
-            "storage": "128GB",
-            "connectivity": "Wi-Fi + Cellular",
-            "priceHistory": [
-              {
-                "date": "2024-05-15",
-                "event": "発売時",
-                "appleStorePrice": 124800,
-                "usdPrice": 749
-              },
-              {
-                "date": "2025-03-05",
-                "event": "販売終了",
-                "appleStorePrice": 124800,
-                "usdPrice": 749
-              }
-            ],
-            "carriers": {
-              "docomo": {
-                "launchPrice": 144255,
-                "currentPrice": 144255,
-                "mnpPrice": 133255,
-                "returnProgram": {
-                  "name": "いつでもカエドキプログラム",
-                  "months": 23,
-                  "effectiveCost": 83670,
-                  "residualValue": 60585
-                }
-              },
-              "au": {
-                "launchPrice": 141680,
-                "currentPrice": 141680,
-                "mnpPrice": 130680,
-                "returnProgram": {
-                  "name": "スマホトクするプログラム",
-                  "months": 24,
-                  "effectiveCost": 70840,
-                  "residualValue": 70840
-                }
-              },
-              "softbank": {
-                "launchPrice": 144000,
-                "currentPrice": 144000,
-                "mnpPrice": null,
-                "returnProgram": {
-                  "name": "新トクするサポート",
-                  "months": 24,
-                  "effectiveCost": 72000,
-                  "residualValue": 72000
-                }
-              }
-            }
-          },
-          {
-            "id": "256-wifi",
-            "label": "256GB Wi-Fi",
-            "storage": "256GB",
-            "connectivity": "Wi-Fi",
-            "priceHistory": [
-              {
-                "date": "2024-05-15",
-                "event": "発売時",
-                "appleStorePrice": 114800,
-                "usdPrice": 699
-              },
-              {
-                "date": "2025-03-05",
-                "event": "販売終了",
-                "appleStorePrice": 114800,
-                "usdPrice": 699
-              }
-            ],
-            "carriers": {}
-          }
-        ]
+        }
       },
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "462g",
+          "partNumbers": [
+            "MUWC3J/A"
+          ],
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3163,8 +4104,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3189,8 +4136,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3215,8 +4168,14 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3241,8 +4200,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3305,8 +4270,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3369,8 +4340,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3433,8 +4410,14 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3502,8 +4485,17 @@
       "releaseDate": "2024-05-15",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "617g",
+          "partNumbers": [
+            "MV273J/A"
+          ],
+          "specOverrides": {
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3528,8 +4520,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "617g",
+          "specOverrides": {
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3554,8 +4552,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "617g",
+          "specOverrides": {
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3580,8 +4584,14 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "617g",
+          "specOverrides": {
+            "weight": "617g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3606,8 +4616,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "618g",
+          "specOverrides": {
+            "weight": "618g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3670,8 +4686,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "618g",
+          "specOverrides": {
+            "weight": "618g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3734,8 +4756,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "618g",
+          "specOverrides": {
+            "weight": "618g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3798,8 +4826,14 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "618g",
+          "specOverrides": {
+            "weight": "618g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3867,8 +4901,23 @@
       "releaseDate": "2024-05-15",
       "skus": [
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "444g",
+          "partNumbers": [
+            "MVV83J/A",
+            "MVV93J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "8GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3894,8 +4943,23 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "444g",
+          "partNumbers": [
+            "MVVC3J/A",
+            "MVVD3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "8GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3921,8 +4985,23 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "444g",
+          "partNumbers": [
+            "MVVE3J/A",
+            "MVVF3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3948,8 +5027,64 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-nano-texture-wi-fi",
+          "label": "1TB Wi-Fi (Nano-texture)",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi",
+          "glassType": "Nano-textureガラス",
+          "weight": "444g",
+          "partNumbers": [
+            "MWR63J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "444g"
+          },
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 288800,
+              "usd": 1699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "nojima.co.jp; iphone-mania.jp; kakaku.com (M4 iPad Pro 価格)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2025-10-16",
+              "event": "販売終了",
+              "jpy": 288800,
+              "usd": 1699,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB 販売終了日 + 後継機発表報道 (終了時点価格は直前の価格点に同じ)",
+              "note": "iPad Pro (M5) 発表に伴い販売終了 (2026-06 値上げ前)"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "2tb-wi-fi",
+          "label": "2TB Wi-Fi",
           "storage": "2TB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "444g",
+          "partNumbers": [
+            "MVVG3J/A",
+            "MVVH3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -3975,8 +5110,64 @@
           "carrierPricing": null
         },
         {
+          "id": "2tb-nano-texture-wi-fi",
+          "label": "2TB Wi-Fi (Nano-texture)",
+          "storage": "2TB",
+          "connectivity": "Wi-Fi",
+          "glassType": "Nano-textureガラス",
+          "weight": "444g",
+          "partNumbers": [
+            "MWR83J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "444g"
+          },
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 356800,
+              "usd": 2099,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "nojima.co.jp; iphone-mania.jp; kakaku.com (M4 iPad Pro 価格)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2025-10-16",
+              "event": "販売終了",
+              "jpy": 356800,
+              "usd": 2099,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB 販売終了日 + 後継機発表報道 (終了時点価格は直前の価格点に同じ)",
+              "note": "iPad Pro (M5) 発表に伴い販売終了 (2026-06 値上げ前)"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "446g",
+          "partNumbers": [
+            "MVW13J/A",
+            "MVW23J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "8GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "446g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4040,8 +5231,23 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "446g",
+          "partNumbers": [
+            "MVW33J/A",
+            "MVW43J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "8GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "446g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4105,8 +5311,23 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "446g",
+          "partNumbers": [
+            "MVW53J/A",
+            "MVW63J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "446g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4170,8 +5391,102 @@
           }
         },
         {
+          "id": "1tb-nano-texture-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular (Nano-texture)",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi + Cellular",
+          "glassType": "Nano-textureガラス",
+          "weight": "446g",
+          "partNumbers": [
+            "MWRP3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "446g"
+          },
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 324800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "nojima.co.jp; iphone-mania.jp; kakaku.com (M4 iPad Pro 価格)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2025-10-16",
+              "event": "販売終了",
+              "jpy": 324800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB 販売終了日 + 後継機発表報道 (終了時点価格は直前の価格点に同じ)",
+              "note": "iPad Pro (M5) 発表に伴い販売終了 (2026-06 値上げ前)"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 373500,
+              "currentPrice": 373480,
+              "mnpPrice": null,
+              "programEffective2Yr": 186740,
+              "returnProgram": {
+                "name": "いつでもカエドキプログラム",
+                "months": 23,
+                "effectiveCost": 186740,
+                "residualValue": 186740
+              }
+            },
+            "au": {
+              "launchPrice": 367290,
+              "currentPrice": 367290,
+              "mnpPrice": null,
+              "programEffective2Yr": 183650,
+              "returnProgram": {
+                "name": "スマホトクするプログラム",
+                "months": 24,
+                "effectiveCost": 183650,
+                "residualValue": 183640
+              }
+            },
+            "softbank": {
+              "launchPrice": 374130,
+              "currentPrice": 374110,
+              "mnpPrice": null,
+              "programEffective2Yr": 187050,
+              "returnProgram": {
+                "name": "新トクするサポート",
+                "months": 24,
+                "effectiveCost": 187050,
+                "residualValue": 187060
+              }
+            },
+            "rakuten": null
+          }
+        },
+        {
+          "id": "2tb-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular",
           "storage": "2TB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "446g",
+          "partNumbers": [
+            "MVW73J/A",
+            "MVW83J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "446g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4233,6 +5548,85 @@
             },
             "rakuten": null
           }
+        },
+        {
+          "id": "2tb-nano-texture-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular (Nano-texture)",
+          "storage": "2TB",
+          "connectivity": "Wi-Fi + Cellular",
+          "glassType": "Nano-textureガラス",
+          "weight": "446g",
+          "partNumbers": [
+            "MWRR3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "446g"
+          },
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 392800,
+              "usd": 2299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "nojima.co.jp; iphone-mania.jp; kakaku.com (M4 iPad Pro 価格)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2025-10-16",
+              "event": "販売終了",
+              "jpy": 392800,
+              "usd": 2299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB 販売終了日 + 後継機発表報道 (終了時点価格は直前の価格点に同じ)",
+              "note": "iPad Pro (M5) 発表に伴い販売終了 (2026-06 値上げ前)"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 451700,
+              "currentPrice": 451690,
+              "mnpPrice": null,
+              "programEffective2Yr": 225670,
+              "returnProgram": {
+                "name": "いつでもカエドキプログラム",
+                "months": 23,
+                "effectiveCost": 225670,
+                "residualValue": 226020
+              }
+            },
+            "au": {
+              "launchPrice": 444090,
+              "currentPrice": 444090,
+              "mnpPrice": null,
+              "programEffective2Yr": 222040,
+              "returnProgram": {
+                "name": "スマホトクするプログラム",
+                "months": 24,
+                "effectiveCost": 222040,
+                "residualValue": 222050
+              }
+            },
+            "softbank": {
+              "launchPrice": 452640,
+              "currentPrice": 452600,
+              "mnpPrice": null,
+              "programEffective2Yr": 226300,
+              "returnProgram": {
+                "name": "新トクするサポート",
+                "months": 24,
+                "effectiveCost": 226300,
+                "residualValue": 226300
+              }
+            },
+            "rakuten": null
+          }
         }
       ]
     },
@@ -4240,8 +5634,23 @@
       "releaseDate": "2024-05-15",
       "skus": [
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "579g",
+          "partNumbers": [
+            "MVX23J/A",
+            "MVX33J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "8GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "579g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4267,8 +5676,23 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "579g",
+          "partNumbers": [
+            "MVX43J/A",
+            "MVX53J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "8GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "579g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4294,8 +5718,23 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "579g",
+          "partNumbers": [
+            "MVX63J/A",
+            "MVX73J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "579g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4321,8 +5760,64 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-nano-texture-wi-fi",
+          "label": "1TB Wi-Fi (Nano-texture)",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi",
+          "glassType": "Nano-textureガラス",
+          "weight": "579g",
+          "partNumbers": [
+            "MWRG3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "579g"
+          },
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 338800,
+              "usd": 1999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "nojima.co.jp; iphone-mania.jp; kakaku.com (M4 iPad Pro 価格)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2025-10-16",
+              "event": "販売終了",
+              "jpy": 338800,
+              "usd": 1999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB 販売終了日 + 後継機発表報道 (終了時点価格は直前の価格点に同じ)",
+              "note": "iPad Pro (M5) 発表に伴い販売終了 (2026-06 値上げ前)"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "2tb-wi-fi",
+          "label": "2TB Wi-Fi",
           "storage": "2TB",
           "connectivity": "Wi-Fi",
+          "glassType": "標準ガラス",
+          "weight": "579g",
+          "partNumbers": [
+            "MVX83J/A",
+            "MVX93J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "579g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4348,8 +5843,64 @@
           "carrierPricing": null
         },
         {
+          "id": "2tb-nano-texture-wi-fi",
+          "label": "2TB Wi-Fi (Nano-texture)",
+          "storage": "2TB",
+          "connectivity": "Wi-Fi",
+          "glassType": "Nano-textureガラス",
+          "weight": "579g",
+          "partNumbers": [
+            "MWRJ3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "579g"
+          },
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 406800,
+              "usd": 2399,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "nojima.co.jp; iphone-mania.jp; kakaku.com (M4 iPad Pro 価格)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2025-10-16",
+              "event": "販売終了",
+              "jpy": 406800,
+              "usd": 2399,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB 販売終了日 + 後継機発表報道 (終了時点価格は直前の価格点に同じ)",
+              "note": "iPad Pro (M5) 発表に伴い販売終了 (2026-06 値上げ前)"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "582g",
+          "partNumbers": [
+            "MVXR3J/A",
+            "MVXT3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "8GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "582g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4413,8 +5964,23 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "582g",
+          "partNumbers": [
+            "MVXU3J/A",
+            "MVXV3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (9コアCPU / 10コアGPU)",
+            "cpuCores": "9コア（高性能3＋高効率6）",
+            "ram": "8GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "582g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4478,8 +6044,23 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "582g",
+          "partNumbers": [
+            "MVXW3J/A",
+            "MVXX3J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "582g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4543,8 +6124,102 @@
           }
         },
         {
+          "id": "1tb-nano-texture-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular (Nano-texture)",
+          "storage": "1TB",
+          "connectivity": "Wi-Fi + Cellular",
+          "glassType": "Nano-textureガラス",
+          "weight": "582g",
+          "partNumbers": [
+            "MWT03J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "582g"
+          },
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 374800,
+              "usd": 2199,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "nojima.co.jp; iphone-mania.jp; kakaku.com (M4 iPad Pro 価格)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2025-10-16",
+              "event": "販売終了",
+              "jpy": 374800,
+              "usd": 2199,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB 販売終了日 + 後継機発表報道 (終了時点価格は直前の価格点に同じ)",
+              "note": "iPad Pro (M5) 発表に伴い販売終了 (2026-06 値上げ前)"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 431210,
+              "currentPrice": 431240,
+              "mnpPrice": null,
+              "programEffective2Yr": 215450,
+              "returnProgram": {
+                "name": "いつでもカエドキプログラム",
+                "months": 23,
+                "effectiveCost": 215450,
+                "residualValue": 215790
+              }
+            },
+            "au": {
+              "launchPrice": 423690,
+              "currentPrice": 423690,
+              "mnpPrice": null,
+              "programEffective2Yr": 211840,
+              "returnProgram": {
+                "name": "スマホトクするプログラム",
+                "months": 24,
+                "effectiveCost": 211840,
+                "residualValue": 211850
+              }
+            },
+            "softbank": {
+              "launchPrice": 431730,
+              "currentPrice": 431710,
+              "mnpPrice": null,
+              "programEffective2Yr": 215850,
+              "returnProgram": {
+                "name": "新トクするサポート",
+                "months": 24,
+                "effectiveCost": 215850,
+                "residualValue": 215860
+              }
+            },
+            "rakuten": null
+          }
+        },
+        {
+          "id": "2tb-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular",
           "storage": "2TB",
           "connectivity": "Wi-Fi + Cellular",
+          "glassType": "標準ガラス",
+          "weight": "582g",
+          "partNumbers": [
+            "MVXY3J/A",
+            "MVY03J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "標準ガラス（超低反射コーティング）",
+            "weight": "582g"
+          },
           "history": [
             {
               "date": "2024-05-15",
@@ -4606,6 +6281,85 @@
             },
             "rakuten": null
           }
+        },
+        {
+          "id": "2tb-nano-texture-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular (Nano-texture)",
+          "storage": "2TB",
+          "connectivity": "Wi-Fi + Cellular",
+          "glassType": "Nano-textureガラス",
+          "weight": "582g",
+          "partNumbers": [
+            "MWT23J/A"
+          ],
+          "specOverrides": {
+            "soc": "Apple M4 (10コアCPU / 10コアGPU)",
+            "cpuCores": "10コア（高性能4＋高効率6）",
+            "ram": "16GB",
+            "frontGlass": "Nano-textureディスプレイガラス",
+            "weight": "582g"
+          },
+          "history": [
+            {
+              "date": "2024-05-15",
+              "event": "発売時",
+              "jpy": 442800,
+              "usd": 2599,
+              "taxRate": 0.1,
+              "confidence": "medium",
+              "source": "nojima.co.jp; iphone-mania.jp; kakaku.com (M4 iPad Pro 価格)",
+              "note": "Nano-textureディスプレイガラス構成（標準ガラス比 +16,000円 / +$100）"
+            },
+            {
+              "date": "2025-10-16",
+              "event": "販売終了",
+              "jpy": 442800,
+              "usd": 2599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB 販売終了日 + 後継機発表報道 (終了時点価格は直前の価格点に同じ)",
+              "note": "iPad Pro (M5) 発表に伴い販売終了 (2026-06 値上げ前)"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 509410,
+              "currentPrice": 509450,
+              "mnpPrice": null,
+              "programEffective2Yr": 254720,
+              "returnProgram": {
+                "name": "いつでもカエドキプログラム",
+                "months": 23,
+                "effectiveCost": 254720,
+                "residualValue": 254730
+              }
+            },
+            "au": {
+              "launchPrice": 500480,
+              "currentPrice": 500480,
+              "mnpPrice": null,
+              "programEffective2Yr": 250240,
+              "returnProgram": {
+                "name": "スマホトクするプログラム",
+                "months": 24,
+                "effectiveCost": 250240,
+                "residualValue": 250240
+              }
+            },
+            "softbank": {
+              "launchPrice": 510240,
+              "currentPrice": 510200,
+              "mnpPrice": null,
+              "programEffective2Yr": 255100,
+              "returnProgram": {
+                "name": "新トクするサポート",
+                "months": 24,
+                "effectiveCost": 255100,
+                "residualValue": 255100
+              }
+            },
+            "rakuten": null
+          }
         }
       ]
     },
@@ -4634,129 +6388,21 @@
           "ports": "USB-C",
           "os": "iPadOS 16 〜",
           "identifier": "iPad13,18"
-        },
-        "skus": [
-          {
-            "id": "64-wifi",
-            "label": "64GB Wi-Fi",
-            "storage": "64GB",
-            "connectivity": "Wi-Fi",
-            "priceHistory": [
-              {
-                "date": "2022-10-26",
-                "event": "発売時",
-                "appleStorePrice": 68800,
-                "usdPrice": 449
-              },
-              {
-                "date": "2024-05-08",
-                "event": "iPad Air (M2)/iPad Pro (M4)発表に伴う価格改定（値下げ）",
-                "appleStorePrice": 58800,
-                "usdPrice": 349
-              },
-              {
-                "date": "2025-03-05",
-                "event": "販売終了",
-                "appleStorePrice": 58800,
-                "usdPrice": 349
-              }
-            ],
-            "carriers": {}
-          },
-          {
-            "id": "64-cell",
-            "label": "64GB Wi-Fi + Cellular",
-            "storage": "64GB",
-            "connectivity": "Wi-Fi + Cellular",
-            "priceHistory": [
-              {
-                "date": "2022-10-26",
-                "event": "発売時",
-                "appleStorePrice": 92800,
-                "usdPrice": 599
-              },
-              {
-                "date": "2024-05-08",
-                "event": "iPad Air (M2)/iPad Pro (M4)発表に伴う価格改定（値下げ）",
-                "appleStorePrice": 84800,
-                "usdPrice": 499
-              },
-              {
-                "date": "2025-03-05",
-                "event": "販売終了",
-                "appleStorePrice": 84800,
-                "usdPrice": 499
-              }
-            ],
-            "carriers": {
-              "docomo": {
-                "launchPrice": 103935,
-                "currentPrice": 92735,
-                "mnpPrice": 81735,
-                "returnProgram": {
-                  "name": "いつでもカエドキプログラム",
-                  "months": 23,
-                  "effectiveCost": 53785,
-                  "residualValue": 38950
-                }
-              },
-              "au": {
-                "launchPrice": 102080,
-                "currentPrice": 91080,
-                "mnpPrice": 80080,
-                "returnProgram": {
-                  "name": "スマホトクするプログラム",
-                  "months": 24,
-                  "effectiveCost": 45540,
-                  "residualValue": 45540
-                }
-              },
-              "softbank": {
-                "launchPrice": 102080,
-                "currentPrice": 97920,
-                "mnpPrice": null,
-                "returnProgram": {
-                  "name": "新トクするサポート",
-                  "months": 24,
-                  "effectiveCost": 48960,
-                  "residualValue": 48960
-                }
-              }
-            }
-          },
-          {
-            "id": "256-wifi",
-            "label": "256GB Wi-Fi",
-            "storage": "256GB",
-            "connectivity": "Wi-Fi",
-            "priceHistory": [
-              {
-                "date": "2022-10-26",
-                "event": "発売時",
-                "appleStorePrice": 92800,
-                "usdPrice": 599
-              },
-              {
-                "date": "2024-05-08",
-                "event": "iPad Air (M2)/iPad Pro (M4)発表に伴う価格改定（値下げ）",
-                "appleStorePrice": 84800,
-                "usdPrice": 499
-              },
-              {
-                "date": "2025-03-05",
-                "event": "販売終了",
-                "appleStorePrice": 84800,
-                "usdPrice": 499
-              }
-            ],
-            "carriers": {}
-          }
-        ]
+        }
       },
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "477g",
+          "partNumbers": [
+            "MPQ03J/A"
+          ],
+          "specOverrides": {
+            "weight": "477g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -4790,8 +6436,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "477g",
+          "specOverrides": {
+            "weight": "477g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -4825,8 +6477,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "481g",
+          "specOverrides": {
+            "weight": "481g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -4898,8 +6556,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "481g",
+          "specOverrides": {
+            "weight": "481g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -4976,8 +6640,19 @@
       "releaseDate": "2022-10-26",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "partNumbers": [
+            "MNXD3J/A",
+            "MNXE3J/A"
+          ],
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5002,8 +6677,15 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5028,8 +6710,15 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5054,8 +6743,15 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5080,8 +6776,15 @@
           "carrierPricing": null
         },
         {
+          "id": "2tb-wi-fi",
+          "label": "2TB Wi-Fi",
           "storage": "2TB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5106,8 +6809,15 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5170,8 +6880,15 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5234,8 +6951,15 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5298,8 +7022,15 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5362,8 +7093,15 @@
           }
         },
         {
+          "id": "2tb-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular",
           "storage": "2TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5431,8 +7169,18 @@
       "releaseDate": "2022-10-26",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "partNumbers": [
+            "MNXP3J/A"
+          ],
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5457,8 +7205,15 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5483,8 +7238,15 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5509,8 +7271,15 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5535,8 +7304,15 @@
           "carrierPricing": null
         },
         {
+          "id": "2tb-wi-fi",
+          "label": "2TB Wi-Fi",
           "storage": "2TB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5561,8 +7337,15 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5625,8 +7408,15 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5689,8 +7479,15 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5753,8 +7550,15 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5817,8 +7621,15 @@
           }
         },
         {
+          "id": "2tb-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular",
           "storage": "2TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2022-10-26",
@@ -5886,8 +7697,17 @@
       "releaseDate": "2022-03-18",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "461g",
+          "partNumbers": [
+            "MM9C3J/A"
+          ],
+          "specOverrides": {
+            "weight": "461g"
+          },
           "history": [
             {
               "date": "2022-03-18",
@@ -5931,8 +7751,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "461g",
+          "specOverrides": {
+            "weight": "461g"
+          },
           "history": [
             {
               "date": "2022-03-18",
@@ -5976,8 +7802,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2022-03-18",
@@ -6059,8 +7891,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "462g",
+          "specOverrides": {
+            "weight": "462g"
+          },
           "history": [
             {
               "date": "2022-03-18",
@@ -6147,8 +7985,17 @@
       "releaseDate": "2021-09-24",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "487g",
+          "partNumbers": [
+            "MK2K3J/A"
+          ],
+          "specOverrides": {
+            "weight": "487g"
+          },
           "history": [
             {
               "date": "2021-09-24",
@@ -6182,8 +8029,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "487g",
+          "specOverrides": {
+            "weight": "487g"
+          },
           "history": [
             {
               "date": "2021-09-24",
@@ -6217,8 +8070,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "498g",
+          "specOverrides": {
+            "weight": "498g"
+          },
           "history": [
             {
               "date": "2021-09-24",
@@ -6290,8 +8149,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "498g",
+          "specOverrides": {
+            "weight": "498g"
+          },
           "history": [
             {
               "date": "2021-09-24",
@@ -6368,8 +8233,17 @@
       "releaseDate": "2021-09-24",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "293g",
+          "partNumbers": [
+            "MK7M3J/A"
+          ],
+          "specOverrides": {
+            "weight": "293g"
+          },
           "history": [
             {
               "date": "2021-09-24",
@@ -6413,8 +8287,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "293g",
+          "specOverrides": {
+            "weight": "293g"
+          },
           "history": [
             {
               "date": "2021-09-24",
@@ -6458,8 +8338,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "297g",
+          "specOverrides": {
+            "weight": "297g"
+          },
           "history": [
             {
               "date": "2021-09-24",
@@ -6541,8 +8427,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "297g",
+          "specOverrides": {
+            "weight": "297g"
+          },
           "history": [
             {
               "date": "2021-09-24",
@@ -6629,8 +8521,18 @@
       "releaseDate": "2021-05-21",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "partNumbers": [
+            "MHQR3J/A"
+          ],
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -6665,8 +8567,15 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -6701,8 +8610,15 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -6737,8 +8653,15 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -6773,8 +8696,15 @@
           "carrierPricing": null
         },
         {
+          "id": "2tb-wi-fi",
+          "label": "2TB Wi-Fi",
           "storage": "2TB",
           "connectivity": "Wi-Fi",
+          "weight": "466g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "466g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -6809,8 +8739,15 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -6883,8 +8820,15 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -6957,8 +8901,15 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7031,8 +8982,15 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7105,8 +9063,15 @@
           }
         },
         {
+          "id": "2tb-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular",
           "storage": "2TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7184,8 +9149,18 @@
       "releaseDate": "2021-05-21",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "partNumbers": [
+            "MHNF3J/A"
+          ],
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7219,8 +9194,15 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7254,8 +9236,15 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7289,8 +9278,15 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7324,8 +9320,15 @@
           "carrierPricing": null
         },
         {
+          "id": "2tb-wi-fi",
+          "label": "2TB Wi-Fi",
           "storage": "2TB",
           "connectivity": "Wi-Fi",
+          "weight": "682g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "682g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7359,8 +9362,15 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7432,8 +9442,15 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7505,8 +9522,15 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "8GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7578,8 +9602,15 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7651,8 +9682,15 @@
           }
         },
         {
+          "id": "2tb-wi-fi-cellular",
+          "label": "2TB Wi-Fi + Cellular",
           "storage": "2TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "684g",
+          "specOverrides": {
+            "ram": "16GB",
+            "weight": "684g"
+          },
           "history": [
             {
               "date": "2021-05-21",
@@ -7729,8 +9767,14 @@
       "releaseDate": "2020-10-23",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "458g",
+          "specOverrides": {
+            "weight": "458g"
+          },
           "history": [
             {
               "date": "2020-10-23",
@@ -7756,8 +9800,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "458g",
+          "specOverrides": {
+            "weight": "458g"
+          },
           "history": [
             {
               "date": "2020-10-23",
@@ -7783,8 +9833,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2020-10-23",
@@ -7848,8 +9904,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "460g",
+          "specOverrides": {
+            "weight": "460g"
+          },
           "history": [
             {
               "date": "2020-10-23",
@@ -7918,8 +9980,14 @@
       "releaseDate": "2020-09-18",
       "skus": [
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "490g",
+          "specOverrides": {
+            "weight": "490g"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -7945,8 +10013,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "490g",
+          "specOverrides": {
+            "weight": "490g"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -7972,8 +10046,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "495g",
+          "specOverrides": {
+            "weight": "495g"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -8037,8 +10117,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "495g",
+          "specOverrides": {
+            "weight": "495g"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -8107,8 +10193,14 @@
       "releaseDate": "2020-03-25",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "471g",
+          "specOverrides": {
+            "weight": "471g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8134,8 +10226,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "471g",
+          "specOverrides": {
+            "weight": "471g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8161,8 +10259,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "471g",
+          "specOverrides": {
+            "weight": "471g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8188,8 +10292,14 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "471g",
+          "specOverrides": {
+            "weight": "471g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8215,8 +10325,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "473g",
+          "specOverrides": {
+            "weight": "473g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8280,8 +10396,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "473g",
+          "specOverrides": {
+            "weight": "473g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8345,8 +10467,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "473g",
+          "specOverrides": {
+            "weight": "473g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8410,8 +10538,14 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "473g",
+          "specOverrides": {
+            "weight": "473g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8480,8 +10614,14 @@
       "releaseDate": "2020-03-25",
       "skus": [
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "641g",
+          "specOverrides": {
+            "weight": "641g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8507,8 +10647,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "641g",
+          "specOverrides": {
+            "weight": "641g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8534,8 +10680,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "641g",
+          "specOverrides": {
+            "weight": "641g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8561,8 +10713,14 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "641g",
+          "specOverrides": {
+            "weight": "641g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8588,8 +10746,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "643g",
+          "specOverrides": {
+            "weight": "643g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8653,8 +10817,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "643g",
+          "specOverrides": {
+            "weight": "643g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8718,8 +10888,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "643g",
+          "specOverrides": {
+            "weight": "643g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8783,8 +10959,14 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "643g",
+          "specOverrides": {
+            "weight": "643g"
+          },
           "history": [
             {
               "date": "2020-03-25",
@@ -8853,8 +11035,14 @@
       "releaseDate": "2019-09-25",
       "skus": [
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "483g",
+          "specOverrides": {
+            "weight": "483g"
+          },
           "history": [
             {
               "date": "2019-09-25",
@@ -8890,8 +11078,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "483g",
+          "specOverrides": {
+            "weight": "483g"
+          },
           "history": [
             {
               "date": "2019-09-25",
@@ -8927,8 +11121,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "493g",
+          "specOverrides": {
+            "weight": "493g"
+          },
           "history": [
             {
               "date": "2019-09-25",
@@ -9002,8 +11202,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "493g",
+          "specOverrides": {
+            "weight": "493g"
+          },
           "history": [
             {
               "date": "2019-09-25",
@@ -9082,8 +11288,14 @@
       "releaseDate": "2019-03-18",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "456g",
+          "specOverrides": {
+            "weight": "456g"
+          },
           "history": [
             {
               "date": "2019-03-18",
@@ -9119,8 +11331,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "456g",
+          "specOverrides": {
+            "weight": "456g"
+          },
           "history": [
             {
               "date": "2019-03-18",
@@ -9156,8 +11374,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "464g",
+          "specOverrides": {
+            "weight": "464g"
+          },
           "history": [
             {
               "date": "2019-03-18",
@@ -9231,8 +11455,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "464g",
+          "specOverrides": {
+            "weight": "464g"
+          },
           "history": [
             {
               "date": "2019-03-18",
@@ -9311,8 +11541,14 @@
       "releaseDate": "2019-03-18",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "300.5g",
+          "specOverrides": {
+            "weight": "300.5g"
+          },
           "history": [
             {
               "date": "2019-03-18",
@@ -9348,8 +11584,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "300.5g",
+          "specOverrides": {
+            "weight": "300.5g"
+          },
           "history": [
             {
               "date": "2019-03-18",
@@ -9385,8 +11627,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "308.2g",
+          "specOverrides": {
+            "weight": "308.2g"
+          },
           "history": [
             {
               "date": "2019-03-18",
@@ -9460,8 +11708,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "308.2g",
+          "specOverrides": {
+            "weight": "308.2g"
+          },
           "history": [
             {
               "date": "2019-03-18",
@@ -9540,8 +11794,15 @@
       "releaseDate": "2018-11-07",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9577,8 +11838,15 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9614,8 +11882,15 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9651,8 +11926,15 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "6GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9688,8 +11970,15 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9748,8 +12037,15 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9808,8 +12104,15 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9868,8 +12171,15 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "468g",
+          "specOverrides": {
+            "ram": "6GB",
+            "weight": "468g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9933,8 +12243,15 @@
       "releaseDate": "2018-11-07",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "631g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "631g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -9970,8 +12287,15 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "631g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "631g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -10007,8 +12331,15 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "631g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "631g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -10044,8 +12375,15 @@
           "carrierPricing": null
         },
         {
+          "id": "1tb-wi-fi",
+          "label": "1TB Wi-Fi",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "weight": "631g",
+          "specOverrides": {
+            "ram": "6GB",
+            "weight": "631g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -10081,8 +12419,15 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "633g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "633g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -10141,8 +12486,15 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "633g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "633g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -10201,8 +12553,15 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "633g",
+          "specOverrides": {
+            "ram": "4GB",
+            "weight": "633g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -10261,8 +12620,15 @@
           }
         },
         {
+          "id": "1tb-wi-fi-cellular",
+          "label": "1TB Wi-Fi + Cellular",
           "storage": "1TB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "633g",
+          "specOverrides": {
+            "ram": "6GB",
+            "weight": "633g"
+          },
           "history": [
             {
               "date": "2018-11-07",
@@ -10326,8 +12692,14 @@
       "releaseDate": "2018-03-30",
       "skus": [
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2018-03-30",
@@ -10353,8 +12725,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2018-03-30",
@@ -10380,8 +12758,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "478g",
+          "specOverrides": {
+            "weight": "478g"
+          },
           "history": [
             {
               "date": "2018-03-30",
@@ -10430,8 +12814,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "478g",
+          "specOverrides": {
+            "weight": "478g"
+          },
           "history": [
             {
               "date": "2018-03-30",
@@ -10485,8 +12875,14 @@
       "releaseDate": "2017-06-13",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10512,8 +12908,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10549,8 +12951,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10586,8 +12994,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "477g",
+          "specOverrides": {
+            "weight": "477g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10636,8 +13050,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "477g",
+          "specOverrides": {
+            "weight": "477g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10696,8 +13116,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "477g",
+          "specOverrides": {
+            "weight": "477g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10761,8 +13187,14 @@
       "releaseDate": "2017-06-13",
       "skus": [
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "677g",
+          "specOverrides": {
+            "weight": "677g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10788,8 +13220,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "677g",
+          "specOverrides": {
+            "weight": "677g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10825,8 +13263,14 @@
           "carrierPricing": null
         },
         {
+          "id": "512gb-wi-fi",
+          "label": "512GB Wi-Fi",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "weight": "677g",
+          "specOverrides": {
+            "weight": "677g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10862,8 +13306,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "692g",
+          "specOverrides": {
+            "weight": "692g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10912,8 +13362,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "692g",
+          "specOverrides": {
+            "weight": "692g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -10972,8 +13428,14 @@
           }
         },
         {
+          "id": "512gb-wi-fi-cellular",
+          "label": "512GB Wi-Fi + Cellular",
           "storage": "512GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "692g",
+          "specOverrides": {
+            "weight": "692g"
+          },
           "history": [
             {
               "date": "2017-06-13",
@@ -11037,8 +13499,14 @@
       "releaseDate": "2017-03-24",
       "skus": [
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2017-03-24",
@@ -11064,8 +13532,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2017-03-24",
@@ -11091,8 +13565,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "478g",
+          "specOverrides": {
+            "weight": "478g"
+          },
           "history": [
             {
               "date": "2017-03-24",
@@ -11141,8 +13621,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "478g",
+          "specOverrides": {
+            "weight": "478g"
+          },
           "history": [
             {
               "date": "2017-03-24",
@@ -11196,8 +13682,14 @@
       "releaseDate": "2016-03-31",
       "skus": [
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "437g",
+          "specOverrides": {
+            "weight": "437g"
+          },
           "history": [
             {
               "date": "2016-03-31",
@@ -11233,8 +13725,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "437g",
+          "specOverrides": {
+            "weight": "437g"
+          },
           "history": [
             {
               "date": "2016-03-31",
@@ -11270,8 +13768,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "437g",
+          "specOverrides": {
+            "weight": "437g"
+          },
           "history": [
             {
               "date": "2016-03-31",
@@ -11307,8 +13811,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "444g",
+          "specOverrides": {
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2016-03-31",
@@ -11367,8 +13877,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "444g",
+          "specOverrides": {
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2016-03-31",
@@ -11427,8 +13943,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "444g",
+          "specOverrides": {
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2016-03-31",
@@ -11492,8 +14014,14 @@
       "releaseDate": "2015-11-11",
       "skus": [
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "713g",
+          "specOverrides": {
+            "weight": "713g"
+          },
           "history": [
             {
               "date": "2015-11-11",
@@ -11529,8 +14057,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "713g",
+          "specOverrides": {
+            "weight": "713g"
+          },
           "history": [
             {
               "date": "2015-11-11",
@@ -11566,8 +14100,14 @@
           "carrierPricing": null
         },
         {
+          "id": "256gb-wi-fi",
+          "label": "256GB Wi-Fi",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "weight": "713g",
+          "specOverrides": {
+            "weight": "713g"
+          },
           "history": [
             {
               "date": "2016-03-22",
@@ -11603,8 +14143,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "723g",
+          "specOverrides": {
+            "weight": "723g"
+          },
           "history": [
             {
               "date": "2015-11-11",
@@ -11663,8 +14209,14 @@
           }
         },
         {
+          "id": "256gb-wi-fi-cellular",
+          "label": "256GB Wi-Fi + Cellular",
           "storage": "256GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "723g",
+          "specOverrides": {
+            "weight": "723g"
+          },
           "history": [
             {
               "date": "2016-03-22",
@@ -11728,8 +14280,14 @@
       "releaseDate": "2015-09-09",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "298.8g",
+          "specOverrides": {
+            "weight": "298.8g"
+          },
           "history": [
             {
               "date": "2015-09-10",
@@ -11755,8 +14313,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "298.8g",
+          "specOverrides": {
+            "weight": "298.8g"
+          },
           "history": [
             {
               "date": "2016-09-08",
@@ -11782,8 +14346,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "298.8g",
+          "specOverrides": {
+            "weight": "298.8g"
+          },
           "history": [
             {
               "date": "2015-09-10",
@@ -11809,8 +14379,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "298.8g",
+          "specOverrides": {
+            "weight": "298.8g"
+          },
           "history": [
             {
               "date": "2015-09-10",
@@ -11856,8 +14432,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "304g",
+          "specOverrides": {
+            "weight": "304g"
+          },
           "history": [
             {
               "date": "2015-09-10",
@@ -11906,8 +14488,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "304g",
+          "specOverrides": {
+            "weight": "304g"
+          },
           "history": [
             {
               "date": "2016-09-08",
@@ -11956,8 +14544,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "304g",
+          "specOverrides": {
+            "weight": "304g"
+          },
           "history": [
             {
               "date": "2015-09-10",
@@ -12006,8 +14600,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "304g",
+          "specOverrides": {
+            "weight": "304g"
+          },
           "history": [
             {
               "date": "2015-09-10",
@@ -12081,8 +14681,14 @@
       "releaseDate": "2014-10-22",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "437g",
+          "specOverrides": {
+            "weight": "437g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12118,8 +14724,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "437g",
+          "specOverrides": {
+            "weight": "437g"
+          },
           "history": [
             {
               "date": "2016-09-08",
@@ -12145,8 +14757,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "437g",
+          "specOverrides": {
+            "weight": "437g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12182,8 +14800,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "437g",
+          "specOverrides": {
+            "weight": "437g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12229,8 +14853,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "444g",
+          "specOverrides": {
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12289,8 +14919,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "444g",
+          "specOverrides": {
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2016-09-08",
@@ -12339,8 +14975,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "444g",
+          "specOverrides": {
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12399,8 +15041,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "444g",
+          "specOverrides": {
+            "weight": "444g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12474,8 +15122,14 @@
       "releaseDate": "2014-10-22",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "331g",
+          "specOverrides": {
+            "weight": "331g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12501,8 +15155,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "331g",
+          "specOverrides": {
+            "weight": "331g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12528,8 +15188,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "331g",
+          "specOverrides": {
+            "weight": "331g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12555,8 +15221,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "341g",
+          "specOverrides": {
+            "weight": "341g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12605,8 +15277,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "341g",
+          "specOverrides": {
+            "weight": "341g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12655,8 +15333,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "341g",
+          "specOverrides": {
+            "weight": "341g"
+          },
           "history": [
             {
               "date": "2014-10-22",
@@ -12710,8 +15394,14 @@
       "releaseDate": "2013-11-12",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "331g",
+          "specOverrides": {
+            "weight": "331g"
+          },
           "history": [
             {
               "date": "2013-11-12",
@@ -12756,8 +15446,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "341g",
+          "specOverrides": {
+            "weight": "341g"
+          },
           "history": [
             {
               "date": "2013-11-14",
@@ -12825,8 +15521,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "331g",
+          "specOverrides": {
+            "weight": "331g"
+          },
           "history": [
             {
               "date": "2013-11-12",
@@ -12880,8 +15582,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "341g",
+          "specOverrides": {
+            "weight": "341g"
+          },
           "history": [
             {
               "date": "2013-11-14",
@@ -12958,8 +15666,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "331g",
+          "specOverrides": {
+            "weight": "331g"
+          },
           "history": [
             {
               "date": "2013-11-12",
@@ -12995,8 +15709,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "341g",
+          "specOverrides": {
+            "weight": "341g"
+          },
           "history": [
             {
               "date": "2013-11-14",
@@ -13055,8 +15775,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "331g",
+          "specOverrides": {
+            "weight": "331g"
+          },
           "history": [
             {
               "date": "2013-11-12",
@@ -13092,8 +15818,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "341g",
+          "specOverrides": {
+            "weight": "341g"
+          },
           "history": [
             {
               "date": "2013-11-14",
@@ -13157,8 +15889,14 @@
       "releaseDate": "2013-11-01",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2013-11-01",
@@ -13204,8 +15942,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "478g",
+          "specOverrides": {
+            "weight": "478g"
+          },
           "history": [
             {
               "date": "2013-11-01",
@@ -13274,8 +16018,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2013-11-01",
@@ -13321,8 +16071,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "478g",
+          "specOverrides": {
+            "weight": "478g"
+          },
           "history": [
             {
               "date": "2013-11-01",
@@ -13391,8 +16147,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2013-11-01",
@@ -13428,8 +16190,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "478g",
+          "specOverrides": {
+            "weight": "478g"
+          },
           "history": [
             {
               "date": "2013-11-01",
@@ -13488,8 +16256,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "469g",
+          "specOverrides": {
+            "weight": "469g"
+          },
           "history": [
             {
               "date": "2013-11-01",
@@ -13525,8 +16299,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "478g",
+          "specOverrides": {
+            "weight": "478g"
+          },
           "history": [
             {
               "date": "2013-11-01",
@@ -13590,8 +16370,14 @@
       "releaseDate": "2012-11-02",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "652g",
+          "specOverrides": {
+            "weight": "652g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -13656,8 +16442,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "652g",
+          "specOverrides": {
+            "weight": "652g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -13692,8 +16484,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "652g",
+          "specOverrides": {
+            "weight": "652g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -13728,8 +16526,14 @@
           "carrierPricing": null
         },
         {
+          "id": "128gb-wi-fi",
+          "label": "128GB Wi-Fi",
           "storage": "128GB",
           "connectivity": "Wi-Fi",
+          "weight": "652g",
+          "specOverrides": {
+            "weight": "652g"
+          },
           "history": [
             {
               "date": "2013-02-05",
@@ -13763,8 +16567,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "662g",
+          "specOverrides": {
+            "weight": "662g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -13843,8 +16653,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "662g",
+          "specOverrides": {
+            "weight": "662g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -13903,8 +16719,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "662g",
+          "specOverrides": {
+            "weight": "662g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -13963,8 +16785,14 @@
           }
         },
         {
+          "id": "128gb-wi-fi-cellular",
+          "label": "128GB Wi-Fi + Cellular",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "662g",
+          "specOverrides": {
+            "weight": "662g"
+          },
           "history": [
             {
               "date": "2013-02-05",
@@ -14028,8 +16856,14 @@
       "releaseDate": "2012-11-02",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "308g",
+          "specOverrides": {
+            "weight": "308g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -14094,8 +16928,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "308g",
+          "specOverrides": {
+            "weight": "308g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -14128,8 +16968,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "308g",
+          "specOverrides": {
+            "weight": "308g"
+          },
           "history": [
             {
               "date": "2012-11-02",
@@ -14162,8 +17008,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "312g",
+          "specOverrides": {
+            "weight": "312g"
+          },
           "history": [
             {
               "date": "2012-11-30",
@@ -14222,8 +17074,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "312g",
+          "specOverrides": {
+            "weight": "312g"
+          },
           "history": [
             {
               "date": "2012-11-30",
@@ -14272,8 +17130,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "312g",
+          "specOverrides": {
+            "weight": "312g"
+          },
           "history": [
             {
               "date": "2012-11-30",
@@ -14327,8 +17191,14 @@
       "releaseDate": "2012-03-16",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "652g",
+          "specOverrides": {
+            "weight": "652g"
+          },
           "history": [
             {
               "date": "2012-03-16",
@@ -14354,8 +17224,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "652g",
+          "specOverrides": {
+            "weight": "652g"
+          },
           "history": [
             {
               "date": "2012-03-16",
@@ -14381,8 +17257,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "652g",
+          "specOverrides": {
+            "weight": "652g"
+          },
           "history": [
             {
               "date": "2012-03-16",
@@ -14408,8 +17290,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "662g",
+          "specOverrides": {
+            "weight": "662g"
+          },
           "history": [
             {
               "date": "2012-03-16",
@@ -14458,8 +17346,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "662g",
+          "specOverrides": {
+            "weight": "662g"
+          },
           "history": [
             {
               "date": "2012-03-16",
@@ -14508,8 +17402,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "662g",
+          "specOverrides": {
+            "weight": "662g"
+          },
           "history": [
             {
               "date": "2012-03-16",
@@ -14563,8 +17463,14 @@
       "releaseDate": "2011-03-11",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "601g",
+          "specOverrides": {
+            "weight": "601g"
+          },
           "history": [
             {
               "date": "2011-04-28",
@@ -14609,8 +17515,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "601g",
+          "specOverrides": {
+            "weight": "601g"
+          },
           "history": [
             {
               "date": "2011-04-28",
@@ -14635,8 +17547,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "601g",
+          "specOverrides": {
+            "weight": "601g"
+          },
           "history": [
             {
               "date": "2011-04-28",
@@ -14661,8 +17579,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "613g",
+          "specOverrides": {
+            "weight": "613g"
+          },
           "history": [
             {
               "date": "2011-04-28",
@@ -14711,8 +17635,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "613g",
+          "specOverrides": {
+            "weight": "613g"
+          },
           "history": [
             {
               "date": "2011-04-28",
@@ -14761,8 +17691,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "613g",
+          "specOverrides": {
+            "weight": "613g"
+          },
           "history": [
             {
               "date": "2011-04-28",
@@ -14816,8 +17752,14 @@
       "releaseDate": "2010-04-03",
       "skus": [
         {
+          "id": "16gb-wi-fi",
+          "label": "16GB Wi-Fi",
           "storage": "16GB",
           "connectivity": "Wi-Fi",
+          "weight": "680g",
+          "specOverrides": {
+            "weight": "680g"
+          },
           "history": [
             {
               "date": "2010-05-28",
@@ -14853,8 +17795,14 @@
           "carrierPricing": null
         },
         {
+          "id": "32gb-wi-fi",
+          "label": "32GB Wi-Fi",
           "storage": "32GB",
           "connectivity": "Wi-Fi",
+          "weight": "680g",
+          "specOverrides": {
+            "weight": "680g"
+          },
           "history": [
             {
               "date": "2010-05-28",
@@ -14890,8 +17838,14 @@
           "carrierPricing": null
         },
         {
+          "id": "64gb-wi-fi",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
+          "weight": "680g",
+          "specOverrides": {
+            "weight": "680g"
+          },
           "history": [
             {
               "date": "2010-05-28",
@@ -14927,8 +17881,14 @@
           "carrierPricing": null
         },
         {
+          "id": "16gb-wi-fi-cellular",
+          "label": "16GB Wi-Fi + Cellular",
           "storage": "16GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "730g",
+          "specOverrides": {
+            "weight": "730g"
+          },
           "history": [
             {
               "date": "2010-05-28",
@@ -14977,8 +17937,14 @@
           }
         },
         {
+          "id": "32gb-wi-fi-cellular",
+          "label": "32GB Wi-Fi + Cellular",
           "storage": "32GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "730g",
+          "specOverrides": {
+            "weight": "730g"
+          },
           "history": [
             {
               "date": "2010-05-28",
@@ -15027,8 +17993,14 @@
           }
         },
         {
+          "id": "64gb-wi-fi-cellular",
+          "label": "64GB Wi-Fi + Cellular",
           "storage": "64GB",
           "connectivity": "Wi-Fi + Cellular",
+          "weight": "730g",
+          "specOverrides": {
+            "weight": "730g"
+          },
           "history": [
             {
               "date": "2010-05-28",

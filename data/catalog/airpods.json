@@ -3,17 +3,25 @@
     "title": "AirPods 全世代 日本 Apple Store 価格履歴 & キャリア価格マスター (2016〜2026)",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-12",
     "familyCount": 13,
-    "notes": "watch-airpods.json: 日本 Apple Store 税込価格。Apple Watch はアルミニウムケース (初代は Sport) の最廉価構成を基準。2021-03 以前の税別表示価格は税込換算 (1円未満切り捨て) し note に税別価格を記載。出典は検索結果のリダイレクト URL しか得られなかったものはドメイン名と記事概要で記載。"
+    "notes": "日本 Apple Store 税込価格。充電ケース仕様（有線 / ワイヤレス / MagSafe / Lightning / USB-C）が異なる Apple Store 標準構成はすべて個別SKUとして収録。2021-03 以前の税別表示価格は税込換算 (1円未満切り捨て) し note に税別価格を記載。"
   },
   "families": {
     "AirPods 5": {
       "releaseDate": "2026-09-18",
       "skus": [
         {
-          "storage": "-",
+          "id": "usb-c-case",
+          "label": "USB-C充電ケース",
+          "storage": "USB-C充電ケース",
           "connectivity": "-",
+          "partNumbers": ["MKFW4J/A"],
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ",
+            "charging": "USB-C有線充電ケース（IP57防塵耐汗耐水）",
+            "weight": "イヤホン各4.2g / ケース32g"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -23,7 +31,7 @@
               "taxRate": 0.1,
               "confidence": "medium",
               "source": "devicecamp.com / gamewith.jp / apple-hacks.com (AirPods 5 23,800円 / ワイヤレス充電ケース付き 27,800円)",
-              "note": "USD は youtube 等の二次情報 (low)"
+              "note": "USB-C充電ケース構成 (MKFW4J/A)"
             }
           ],
           "carrierPricing": {
@@ -63,8 +71,16 @@
       "releaseDate": "2026-09-18",
       "skus": [
         {
-          "storage": "-",
+          "id": "wireless-usb-c-case",
+          "label": "ワイヤレス充電ケース (USB-C / スピーカー搭載)",
+          "storage": "ワイヤレス充電ケース (USB-C / スピーカー搭載)",
           "connectivity": "-",
+          "partNumbers": ["MKFT4J/A"],
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ",
+            "charging": "ワイヤレス充電ケース（USB-C / Qi2・Qi / Apple Watch充電器対応・探すスピーカー内蔵・IP57）",
+            "weight": "イヤホン各4.2g / ケース34.5g"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -74,7 +90,7 @@
               "taxRate": 0.1,
               "confidence": "medium",
               "source": "devicecamp.com / gamewith.jp / apple-hacks.com (AirPods 5 23,800円 / ワイヤレス充電ケース付き 27,800円)",
-              "note": "米国価格は未確認 ($149 前後との二次情報のみ)"
+              "note": "ワイヤレス充電ケース構成 (MKFT4J/A)"
             }
           ],
           "carrierPricing": {
@@ -114,8 +130,17 @@
       "releaseDate": "2026-04-01",
       "skus": [
         {
-          "storage": "-",
+          "id": "usb-c-h2-smart-case",
+          "label": "USB-Cモデル (H2 / Smart Case同梱)",
+          "storage": "USB-Cモデル (H2 / Smart Case同梱)",
           "connectivity": "-",
+          "partNumbers": ["MHWM4ZA/A", "MHWN4ZA/A"],
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ（有線24bit/48kHzロスレス・超低遅延オーディオ対応）",
+            "charging": "USB-C急速充電（Smart Case同梱）",
+            "weight": "本体368g / Smart Case同梱"
+          },
+          "note": "H2チップ搭載第2世代モデル（2026-12-01に同価格で(PRODUCT)REDカラー追加）",
           "history": [
             {
               "date": "2026-04-01",
@@ -128,14 +153,14 @@
               "note": "2026-07-18 の値上げでは据え置き"
             },
             {
-              "confidence": "medium",
               "date": "2026-12-01",
               "event": "(PRODUCT)RED発売",
               "jpy": 89800,
-              "note": "シルバーをベースに赤のアクセント。通常版と同価格",
-              "source": "watch.impress.co.jp 2026-12-01 (AirPods Max 2 (RED) は89,800円から) / apple.com/jp/newsroom 2026-11-30",
+              "usd": 549,
               "taxRate": 0.1,
-              "usd": 549
+              "confidence": "medium",
+              "note": "シルバーをベースに赤のアクセント。通常版と同価格",
+              "source": "watch.impress.co.jp 2026-12-01 (AirPods Max 2 (RED) は89,800円から) / apple.com/jp/newsroom 2026-11-30"
             }
           ],
           "carrierPricing": {
@@ -175,8 +200,16 @@
       "releaseDate": "2025-09-19",
       "skus": [
         {
-          "storage": "-",
+          "id": "magsafe-usb-c",
+          "label": "MagSafe充電ケース (USB-C)",
+          "storage": "MagSafe充電ケース (USB-C)",
           "connectivity": "-",
+          "partNumbers": ["MFHP4J/A"],
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ",
+            "charging": "MagSafe / Qi2 / Apple Watch充電器 / USB-C充電ケース（スピーカー内蔵・IP57）",
+            "weight": "イヤホン各5.5g / ケース44g"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -226,29 +259,32 @@
               "programEffective2Yr": null,
               "returnProgram": null
             }
-          },
-          "id": "base",
-          "label": "標準"
+          }
         },
         {
-          "storage": "-",
+          "id": "magsafe-usb-c-product-red",
+          "label": "MagSafe充電ケース (USB-C) (PRODUCT)RED",
+          "storage": "MagSafe充電ケース (USB-C) (PRODUCT)RED",
           "connectivity": "-",
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ",
+            "charging": "MagSafe / Qi2 / Apple Watch充電器 / USB-C充電ケース（背面(RED)刻印・(RED)リストストラップ同梱）",
+            "weight": "イヤホン各5.5g / ケース44g"
+          },
+          "note": "(PRODUCT)RED（充電ケース背面に (RED) 刻印、リストストラップ (RED) 付属）",
           "history": [
             {
-              "confidence": "medium",
               "date": "2026-12-01",
               "event": "(PRODUCT)RED発売",
               "jpy": 45800,
-              "note": "通常版の現行価格42,800円との差はリストストラップ同梱分とみられる。USD価格は未確認のため未記載",
-              "source": "watch.impress.co.jp 2026-12-01 (AirPods Pro 3 (RED) は45,800円から) / apple.com/jp/newsroom 2026-11-30",
+              "usd": 269,
               "taxRate": 0.1,
-              "usd": 269
+              "confidence": "medium",
+              "note": "通常版の現行価格42,800円との差はリストストラップ同梱分とみられる",
+              "source": "watch.impress.co.jp 2026-12-01 (AirPods Pro 3 (RED) は45,800円から) / apple.com/jp/newsroom 2026-11-30"
             }
           ],
-          "carrierPricing": null,
-          "note": "(PRODUCT)RED（充電ケース背面に (RED) 刻印、リストストラップ (RED) 付属）",
-          "id": "base-product-red",
-          "label": "標準 (PRODUCT)RED"
+          "carrierPricing": null
         }
       ]
     },
@@ -256,8 +292,16 @@
       "releaseDate": "2024-09-20",
       "skus": [
         {
-          "storage": "-",
+          "id": "usb-c-case",
+          "label": "USB-C充電ケース",
+          "storage": "USB-C充電ケース",
           "connectivity": "-",
+          "partNumbers": ["MXP63J/A"],
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ",
+            "charging": "USB-C有線充電ケース（ワイヤレス充電非対応）",
+            "weight": "イヤホン各4.3g / ケース32.3g"
+          },
           "history": [
             {
               "date": "2024-09-20",
@@ -324,8 +368,16 @@
       "releaseDate": "2024-09-20",
       "skus": [
         {
-          "storage": "-",
+          "id": "wireless-usb-c-case",
+          "label": "ワイヤレス充電ケース (USB-C / スピーカー搭載)",
+          "storage": "ワイヤレス充電ケース (USB-C / スピーカー搭載)",
           "connectivity": "-",
+          "partNumbers": ["MXP93J/A"],
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ",
+            "charging": "ワイヤレス充電ケース（USB-C / Qi / Apple Watch充電器対応・探すスピーカー内蔵）",
+            "weight": "イヤホン各4.3g / ケース34.7g"
+          },
           "history": [
             {
               "date": "2024-09-20",
@@ -392,8 +444,17 @@
       "releaseDate": "2024-09-20",
       "skus": [
         {
-          "storage": "-",
+          "id": "usb-c-smart-case",
+          "label": "USB-Cモデル (Smart Case同梱)",
+          "storage": "USB-Cモデル (Smart Case同梱)",
           "connectivity": "-",
+          "partNumbers": ["MWW43ZA/A", "MWW53ZA/A", "MWW63ZA/A", "MWW73ZA/A", "MWW83ZA/A"],
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ（有線24bit/48kHzロスレスオーディオ対応）",
+            "charging": "USB-C充電（Smart Case同梱）",
+            "weight": "本体386.2g / Smart Case 134.5g"
+          },
+          "note": "USB-Cモデル（ミッドナイト MWW43ZA/A / スターライト MWW53ZA/A / ブルー MWW63ZA/A / パープル MWW73ZA/A / オレンジ MWW83ZA/A）",
           "history": [
             {
               "date": "2024-09-20",
@@ -452,8 +513,18 @@
       "releaseDate": "2022-09-23",
       "skus": [
         {
-          "storage": "-",
+          "id": "magsafe-lightning",
+          "label": "MagSafe充電ケース (Lightning)",
+          "storage": "MagSafe充電ケース (Lightning)",
           "connectivity": "-",
+          "partNumbers": ["MQD83J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "MagSafe / Apple Watch充電器 / Qi / Lightning充電ケース（IPX4耐汗耐水）",
+            "extras": "U1チップ（ケース精密探索）・スピーカー・ストラップループ・IPX4耐汗耐水",
+            "weight": "イヤホン各5.3g / ケース50.8g"
+          },
+          "note": "発売時の MagSafe充電ケース (Lightning) 構成 (MQD83J/A)",
           "history": [
             {
               "date": "2022-09-23",
@@ -466,13 +537,69 @@
             },
             {
               "date": "2023-09-13",
-              "event": "容量ラインナップ変更",
+              "event": "販売終了",
               "jpy": 39800,
               "usd": 249,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "kakaku.com / yodobashi.com (USB-C 充電ケース版に切替・価格据え置き)",
-              "note": "MagSafe 充電ケース (USB-C) 版に切替"
+              "source": "apple.com/jp / kakaku.com (MagSafe充電ケース USB-C版へ移行)",
+              "note": "USB-C版 (MTJV3J/A) への移行に伴い販売終了"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 39800,
+              "currentPrice": 39800,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "au": {
+              "launchPrice": 39800,
+              "currentPrice": 39800,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "softbank": {
+              "launchPrice": 39800,
+              "currentPrice": 39800,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "rakuten": {
+              "launchPrice": 39800,
+              "currentPrice": 39800,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            }
+          }
+        },
+        {
+          "id": "magsafe-usb-c",
+          "label": "MagSafe充電ケース (USB-C)",
+          "storage": "MagSafe充電ケース (USB-C)",
+          "connectivity": "-",
+          "partNumbers": ["MTJV3J/A"],
+          "specOverrides": {
+            "portSpeed": "USB-Cコネクタ",
+            "charging": "MagSafe / Apple Watch充電器 / Qi / USB-C充電ケース（IP54防塵耐汗耐水）",
+            "extras": "U1チップ（ケース精密探索）・IP54防塵耐汗耐水・Apple Vision Pro超低遅延ロスレスオーディオ対応",
+            "weight": "イヤホン各5.3g / ケース50.8g"
+          },
+          "note": "2023年9月改訂の MagSafe充電ケース (USB-C) 構成 (MTJV3J/A)",
+          "history": [
+            {
+              "date": "2023-09-22",
+              "event": "発売時",
+              "jpy": 39800,
+              "usd": 249,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2023-09-13 / kakaku.com",
+              "note": "USB-C端子化・IP54防塵耐水化・Apple Vision Proロスレス対応 (MTJV3J/A)"
             },
             {
               "date": "2025-09-10",
@@ -481,7 +608,7 @@
               "usd": 249,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "apple.com / gizmodo.jp (AirPods Pro 3 発表で販売終了)"
+              "source": "apple.com / gizmodo.jp (AirPods Pro 3 発売に伴い販売終了)"
             }
           ],
           "carrierPricing": {
@@ -521,8 +648,81 @@
       "releaseDate": "2021-10-26",
       "skus": [
         {
-          "storage": "-",
+          "id": "lightning-charging-case",
+          "label": "Lightning充電ケース",
+          "storage": "Lightning充電ケース",
           "connectivity": "-",
+          "partNumbers": ["MPNY3J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "Lightning充電ケース（A2897 / ワイヤレス非対応）",
+            "weight": "イヤホン各4.28g / ケース37.91g"
+          },
+          "note": "2022年9月に追加された有線専用 Lightning充電ケース構成 (MPNY3J/A)",
+          "history": [
+            {
+              "date": "2022-09-08",
+              "event": "発売時",
+              "jpy": 26800,
+              "usd": 169,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2022-09-08 / watch.impress.co.jp (Lightning充電ケース付き AirPods 第3世代 26,800円)",
+              "note": "MagSafe非対応の有線Lightning充電ケース構成として追加"
+            },
+            {
+              "date": "2024-09-10",
+              "event": "販売終了",
+              "jpy": 26800,
+              "usd": 169,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "AppleDB / apple.com (AirPods 4 発表で販売終了)"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 26800,
+              "currentPrice": 26800,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "au": {
+              "launchPrice": 26800,
+              "currentPrice": 26800,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "softbank": {
+              "launchPrice": 26800,
+              "currentPrice": 26800,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "rakuten": {
+              "launchPrice": 26800,
+              "currentPrice": 26800,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            }
+          }
+        },
+        {
+          "id": "magsafe-charging-case",
+          "label": "MagSafe充電ケース",
+          "storage": "MagSafe充電ケース",
+          "connectivity": "-",
+          "partNumbers": ["MME73J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "MagSafe / Qiワイヤレス / Lightning充電ケース（A2566）",
+            "weight": "イヤホン各4.28g / ケース37.91g"
+          },
+          "note": "MagSafe充電ケース構成 (MME73J/A)",
           "history": [
             {
               "date": "2021-10-26",
@@ -543,27 +743,15 @@
               "source": "iphone-mania.jp / techno-edge.net / itmedia.co.jp (2022-07-01 AirPods 値上げ: 第2世代 16,800→19,800 / 第3世代 23,800→27,800 / Pro 30,580→38,800 / Max 67,980→84,800)"
             },
             {
-              "date": "2022-09-08",
-              "event": "容量ラインナップ変更",
-              "jpy": 27800,
-              "usd": 169,
-              "taxRate": 0.1,
-              "confidence": "low",
-              "source": "iphone-mania.jp / yodobashi.com (Lightning 充電ケース版 27,800円 / MagSafe 充電ケース版 30,800円)",
-              "note": "Lightning 充電ケース版が追加され最廉価構成に (27,800円, $169)。MagSafe 版は 30,800円との情報あり ($179)。追加日は 2022-09〜10 頃で正確な日付は要確認"
-            },
-            {
               "date": "2024-09-10",
               "event": "販売終了",
               "jpy": 27800,
-              "usd": 169,
+              "usd": 179,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "source": "AppleDB / apple.com (AirPods 4 発表で販売終了)",
-              "note": "AppleDB の販売終了日は 2024-09-11"
+              "confidence": "high",
+              "source": "AppleDB / apple.com (AirPods 4 発表で販売終了)"
             }
           ],
-          "note": "最廉価構成を基準 (2022-09 以降は Lightning 充電ケース版)",
           "carrierPricing": {
             "docomo": {
               "launchPrice": 23800,
@@ -601,8 +789,17 @@
       "releaseDate": "2020-12-15",
       "skus": [
         {
-          "storage": "-",
+          "id": "lightning-smart-case",
+          "label": "Lightningモデル (Smart Case同梱)",
+          "storage": "Lightningモデル (Smart Case同梱)",
           "connectivity": "-",
+          "partNumbers": ["MGYH3J/A", "MGYJ3J/A", "MGYL3J/A", "MGYM3J/A", "MGYN3J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "Lightning充電（Smart Case収納時超低電力状態）",
+            "weight": "本体384.8g / Smart Case 134.5g"
+          },
+          "note": "Lightningモデル（スペースグレイ MGYH3J/A / シルバー MGYJ3J/A / スカイブルー MGYL3J/A / ピンク MGYM3J/A / グリーン MGYN3J/A）",
           "history": [
             {
               "date": "2020-12-15",
@@ -633,7 +830,6 @@
               "source": "AppleDB / impress.co.jp (USB-C 版に置き換え)"
             }
           ],
-          "note": "Lightning 版",
           "carrierPricing": {
             "docomo": {
               "launchPrice": 67980,
@@ -671,8 +867,17 @@
       "releaseDate": "2019-10-30",
       "skus": [
         {
-          "storage": "-",
+          "id": "wireless-charging-case",
+          "label": "Wireless Charging Case",
+          "storage": "Wireless Charging Case",
           "connectivity": "-",
+          "partNumbers": ["MWP22J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "Qiワイヤレス / Lightning充電ケース（A2190）",
+            "weight": "イヤホン各5.4g / ケース45.6g"
+          },
+          "note": "発売時の Qi対応 Wireless Charging Case 同梱版 (MWP22J/A)",
           "history": [
             {
               "date": "2019-10-30",
@@ -682,17 +887,72 @@
               "taxRate": 0.1,
               "confidence": "high",
               "source": "apple.com/jp/newsroom (AirPods Pro 発表 2019-10, 27,800円 税別)",
-              "note": "税別27,800円"
+              "note": "税別27,800円（税込30,580円）"
             },
             {
               "date": "2021-10-19",
-              "event": "容量ラインナップ変更",
+              "event": "販売終了",
               "jpy": 30580,
               "usd": 249,
               "taxRate": 0.1,
-              "confidence": "medium",
+              "confidence": "high",
+              "source": "apple.com/jp (MagSafe充電ケース版 MLWK3J/A へ移行・終売)",
+              "note": "MagSafe充電ケース版への移行に伴い終売"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 30580,
+              "currentPrice": 30580,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "au": {
+              "launchPrice": 30580,
+              "currentPrice": 30580,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "softbank": {
+              "launchPrice": 30580,
+              "currentPrice": 30580,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "rakuten": {
+              "launchPrice": 30580,
+              "currentPrice": 30580,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            }
+          }
+        },
+        {
+          "id": "magsafe-charging-case",
+          "label": "MagSafe充電ケース",
+          "storage": "MagSafe充電ケース",
+          "connectivity": "-",
+          "partNumbers": ["MLWK3J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "MagSafe / Qiワイヤレス / Lightning充電ケース（A2190 MagSafe対応）",
+            "weight": "イヤホン各5.4g / ケース45.6g"
+          },
+          "note": "2021年10月移行の MagSafe充電ケース同梱版 (MLWK3J/A)",
+          "history": [
+            {
+              "date": "2021-10-19",
+              "event": "発売時",
+              "jpy": 30580,
+              "usd": 249,
+              "taxRate": 0.1,
+              "confidence": "high",
               "source": "apple.com/jp (MagSafe 充電ケース付属に変更、価格据え置き)",
-              "note": "MagSafe 充電ケース版に切替 (価格変更なし)"
+              "note": "MagSafe磁気吸着充電対応ケース版 (MLWK3J/A)"
             },
             {
               "date": "2022-07-01",
@@ -750,18 +1010,27 @@
       "releaseDate": "2019-03-20",
       "skus": [
         {
-          "storage": "-",
+          "id": "wired-charging-case",
+          "label": "有線充電ケース",
+          "storage": "有線充電ケース",
           "connectivity": "-",
+          "partNumbers": ["MV7N2J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "Lightning有線充電ケース（A1602）",
+            "weight": "イヤホン各4g / ケース38g"
+          },
+          "note": "有線 Lightning充電ケース構成 (MV7N2J/A)",
           "history": [
             {
-              "date": "2019-03-21",
+              "date": "2019-03-20",
               "event": "発売時",
               "jpy": 19224,
               "usd": 159,
               "taxRate": 0.08,
               "confidence": "high",
-              "source": "harulog.jp / apple.com/jp (AirPods 第2世代: 充電ケース 17,800円 / ワイヤレス充電ケース 22,800円 税別)",
-              "note": "充電ケース版 税別17,800円。ワイヤレス充電ケース版は税別22,800円 (税込24,624円, $199) で 2021-10 頃まで併売"
+              "source": "harulog.jp / apple.com/jp (AirPods 第2世代: 充電ケース 17,800円 税別)",
+              "note": "税別17,800円（税込19,224円、税8%）"
             },
             {
               "date": "2019-10-01",
@@ -771,7 +1040,7 @@
               "taxRate": 0.1,
               "confidence": "high",
               "source": "apple.com/jp",
-              "note": "ワイヤレス充電ケース版は 25,080円"
+              "note": "税別17,800円（税込19,580円）"
             },
             {
               "date": "2021-10-19",
@@ -780,8 +1049,7 @@
               "usd": 129,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "iphone-mania.jp / bcnretail.com (AirPods 第2世代 19,580→16,800円)",
-              "note": "ワイヤレス充電ケース版はこの時点でラインナップから外れた"
+              "source": "iphone-mania.jp / bcnretail.com (AirPods 第2世代 19,580→16,800円)"
             },
             {
               "date": "2022-07-01",
@@ -798,12 +1066,10 @@
               "jpy": 19800,
               "usd": 129,
               "taxRate": 0.1,
-              "confidence": "medium",
-              "source": "AppleDB / apple.com (AirPods 4 発表で販売終了)",
-              "note": "AppleDB の販売終了日は 2024-09-11"
+              "confidence": "high",
+              "source": "AppleDB / apple.com (AirPods 4 発表で販売終了)"
             }
           ],
-          "note": "充電ケース (Lightning) 版を基準",
           "carrierPricing": {
             "docomo": {
               "launchPrice": 19224,
@@ -834,6 +1100,80 @@
               "returnProgram": null
             }
           }
+        },
+        {
+          "id": "wireless-charging-case",
+          "label": "ワイヤレス充電ケース",
+          "storage": "ワイヤレス充電ケース",
+          "connectivity": "-",
+          "partNumbers": ["MRXJ2J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "Qiワイヤレス / Lightning充電ケース（A1938）",
+            "weight": "イヤホン各4g / ケース40g"
+          },
+          "note": "Qiワイヤレス充電ケース同梱構成 (MRXJ2J/A)",
+          "history": [
+            {
+              "date": "2019-03-20",
+              "event": "発売時",
+              "jpy": 24624,
+              "usd": 199,
+              "taxRate": 0.08,
+              "confidence": "high",
+              "source": "apple.com/jp/newsroom 2019-03-20 / harulog.jp (ワイヤレス充電ケース付き 22,800円 税別)",
+              "note": "税別22,800円（税込24,624円、税8%）"
+            },
+            {
+              "date": "2019-10-01",
+              "event": "消費税率変更(8%→10%)",
+              "jpy": 25080,
+              "usd": 199,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp",
+              "note": "税別22,800円（税込25,080円）"
+            },
+            {
+              "date": "2021-10-19",
+              "event": "販売終了",
+              "jpy": 25080,
+              "usd": 199,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "apple.com/jp / iphone-mania.jp (AirPods 第3世代発表に伴い販売終了)"
+            }
+          ],
+          "carrierPricing": {
+            "docomo": {
+              "launchPrice": 24624,
+              "currentPrice": 25080,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "au": {
+              "launchPrice": 24624,
+              "currentPrice": 25080,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "softbank": {
+              "launchPrice": 24624,
+              "currentPrice": 25080,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            },
+            "rakuten": {
+              "launchPrice": 24624,
+              "currentPrice": 25080,
+              "mnpPrice": null,
+              "programEffective2Yr": null,
+              "returnProgram": null
+            }
+          }
         }
       ]
     },
@@ -841,8 +1181,16 @@
       "releaseDate": "2016-12-19",
       "skus": [
         {
-          "storage": "-",
+          "id": "lightning-case",
+          "label": "Lightning充電ケース",
+          "storage": "Lightning充電ケース",
           "connectivity": "-",
+          "partNumbers": ["MMEF2J/A"],
+          "specOverrides": {
+            "portSpeed": "Lightningコネクタ",
+            "charging": "Lightning充電ケース（A1602）",
+            "weight": "イヤホン各4g / ケース38g"
+          },
           "history": [
             {
               "date": "2016-12-14",

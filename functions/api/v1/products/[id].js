@@ -4,6 +4,7 @@ import {
   authenticateV1Request,
   buildCarrierComparisonSummary,
   buildDetailedSpecSheet,
+  buildSkuEffectiveSpecs,
   findProductInCatalog,
   injectMoshimoEnv,
   loadProductsDataset,
@@ -59,8 +60,11 @@ export async function onRequestGet(context) {
   const usedItemsMap = usedDataset?.items ?? {};
 
   const enrichedSkus = (product.skus || []).map((sku) => {
-    const usedKey = `${product.id}:${sku.storage}`;
-    const precollectedUsed = usedItemsMap[usedKey] || null;
+    const precollectedUsed =
+      usedItemsMap[`${product.id}:${sku.id}`] ||
+      usedItemsMap[`${product.id}:${sku.storage}`] ||
+      usedItemsMap[`${product.id}:${sku.label}`] ||
+      null;
     const mergedUsedPricing = sku.usedPricing
       ? {
           ...sku.usedPricing,
@@ -77,10 +81,12 @@ export async function onRequestGet(context) {
     const skuVariantSearchTerm = sku.caseMaterial
       ? sku.label
       : sku.glassType
-        ? sku.glassType
+        ? [sku.glassType, sku.standType || ''].filter(Boolean).join(' ')
         : sku.storage && sku.storage !== '-'
           ? sku.storage
-          : '';
+          : sku.label && sku.label !== '標準' && sku.label !== '-'
+            ? sku.label
+            : '';
     const mallSearchKeyword = [product.name, skuVariantSearchTerm, '中古']
       .filter(Boolean)
       .join(' ');
@@ -92,6 +98,9 @@ export async function onRequestGet(context) {
 
     return {
       ...sku,
+      partNumbers: Array.isArray(sku.partNumbers) ? sku.partNumbers : [],
+      specOverrides: sku.specOverrides && typeof sku.specOverrides === 'object' ? sku.specOverrides : {},
+      effectiveSpecs: buildSkuEffectiveSpecs(product, sku),
       ...(unitPriceJpy != null ? { unitPriceJpy } : {}),
       carrierComparison: buildCarrierComparisonSummary(sku),
       fxAnalysis: {

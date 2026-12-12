@@ -3,7 +3,7 @@
     "title": "TV & Home (HomePod / Apple TV) 全世代 日本 Apple Store 価格履歴マスター",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-12",
     "notes": "日本 Apple Store 税込価格。Apple TV 4K (第3世代/第4世代) は Wi-Fiモデル / Wi-Fi + Ethernetモデルを SKU で区別。"
   },
   "families": {
@@ -55,7 +55,12 @@
               "source": "TechCrunch / ITmedia 2021-03-13"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "Wi-Fiモデル",
+          "partNumbers": [
+            "MQHV2J/A",
+            "MQHW2J/A"
+          ]
         }
       ]
     },
@@ -97,7 +102,12 @@
               "source": "apple.com/jp / itmedia.co.jp / macotakara.jp 2026-06-25"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "Wi-Fiモデル",
+          "partNumbers": [
+            "MQJ73J/A",
+            "MQJ83J/A"
+          ]
         }
       ]
     },
@@ -158,7 +168,16 @@
               "source": "HomePod mini 2 発表に伴い終売 (AppleDB 2026-10-13)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "Wi-Fiモデル",
+          "partNumbers": [
+            "MY5G2J/A",
+            "MY5H2J/A",
+            "MJ2C3J/A",
+            "MJ2D3J/A",
+            "MJ2E3J/A",
+            "MTJT3J/A"
+          ]
         }
       ]
     },
@@ -202,7 +221,13 @@
               "taxRate": 0.1
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "Wi-Fiモデル",
+          "partNumbers": [
+            "MGHK4J/A",
+            "MGKR4J/A",
+            "MGHL4J/A"
+          ]
         }
       ]
     },
@@ -221,9 +246,19 @@
       },
       "skus": [
         {
-          "id": "standard",
-          "storage": "標準ベースモデル",
+          "id": "speaker-base",
+          "label": "卓上モデル (スピーカーベース)",
+          "storage": "-",
           "connectivity": "Wi-Fi",
+          "weight": "952g",
+          "specOverrides": {
+            "displaySize": "7インチ（対角6.98インチ）Liquid Retina マルチタッチディスプレイ",
+            "resolution": "1088 × 1088ピクセル（220ppi）",
+            "material": "アルミニウムエンクロージャ + ドーム型メッシュスピーカーベース",
+            "speakerConfig": "カスタムフルレンジドライバ × 2 + ダウンファイリングウーファー + デュアルパッシブラジエーター",
+            "charging": "専用マグネット給電ケーブル（卓上スピーカーベースAC電源駆動）",
+            "weight": "952g"
+          },
           "history": [
             {
               "date": "2026-11-13",
@@ -232,7 +267,35 @@
               "usd": 299,
               "taxRate": 0.1,
               "confidence": "low",
-              "note": "日本未発売（米国$299を同日発売の$299帯製品 ¥49,800相当で参考換算。国内発売日・公式円価格は未定）",
+              "note": "日本未発売（米国$299を同日発売の$299帯製品 ¥49,800相当で参考換算。スピーカーベース一体型の卓上モデル A3218）",
+              "source": "impress.co.jp / itmedia.co.jp / AppleDB HomeAccessory17,1"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "wall-mounted",
+          "label": "壁掛けモデル",
+          "storage": "-",
+          "connectivity": "Wi-Fi",
+          "weight": "286g",
+          "specOverrides": {
+            "displaySize": "7インチ（対角6.98インチ）Liquid Retina マルチタッチディスプレイ",
+            "resolution": "1088 × 1088ピクセル（220ppi）",
+            "material": "アルミニウムエンクロージャ（薄型壁掛け専用設計）",
+            "speakerConfig": "カスタムフルレンジドライバ × 2（薄型ステレオ構成）",
+            "charging": "壁面マウントマグネット給電アダプタ（AC / 壁内配線対応）",
+            "weight": "286g"
+          },
+          "history": [
+            {
+              "date": "2026-11-13",
+              "event": "発売時",
+              "jpy": 49800,
+              "usd": 299,
+              "taxRate": 0.1,
+              "confidence": "low",
+              "note": "日本未発売（米国$299を同日発売の$299帯製品 ¥49,800相当で参考換算。薄型壁掛けモデル A3300）",
               "source": "impress.co.jp / itmedia.co.jp / AppleDB HomeAccessory17,1"
             }
           ],
@@ -290,7 +353,13 @@
               "source": "AV Watch 2009-09-15"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "partNumbers": [
+            "MA711J/A"
+          ],
+          "specOverrides": {
+            "material": "アルミニウムトップ + ホワイト樹脂ベース（内蔵2.5インチHDD 40GB）"
+          }
         },
         {
           "id": "160gb-hdd",
@@ -339,7 +408,13 @@
               "source": "apple.com/jp 2010-09"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "partNumbers": [
+            "MB189J/A"
+          ],
+          "specOverrides": {
+            "material": "アルミニウムトップ + ホワイト樹脂ベース（内蔵2.5インチHDD 160GB）"
+          }
         }
       ]
     },
@@ -359,7 +434,7 @@
       "skus": [
         {
           "id": "standard",
-          "label": "8GB (キャッシュ用)",
+          "label": "8GB (ストリーミング専用)",
           "storage": "-",
           "connectivity": "Wi-Fi + Ethernet",
           "history": [
@@ -384,7 +459,10 @@
               "source": "apple.com/jp 2012-03-08"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "partNumbers": [
+            "MC572J/A"
+          ]
         }
       ]
     },
@@ -404,7 +482,7 @@
       "skus": [
         {
           "id": "standard",
-          "label": "8GB (キャッシュ用)",
+          "label": "8GB (ストリーミング専用)",
           "storage": "-",
           "connectivity": "Wi-Fi + Ethernet",
           "history": [
@@ -459,7 +537,10 @@
               "source": "MacRumors / AV Watch 2016-10"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "partNumbers": [
+            "MD199J/A"
+          ]
         }
       ]
     },
@@ -530,7 +611,13 @@
               "source": "Apple TV 4K (第3世代) 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "32GB",
+          "partNumbers": [
+            "MGY52J/A",
+            "MR912J/A",
+            "MHY93J/A"
+          ]
         },
         {
           "id": "64gb-wi-fi-ethernet",
@@ -557,7 +644,11 @@
               "source": "Apple TV 4K 発売時に32GBモデルへ一本化"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "64GB",
+          "partNumbers": [
+            "MLNC2J/A"
+          ]
         }
       ]
     },
@@ -609,7 +700,11 @@
               "source": "Apple TV 4K (第2世代) 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "32GB",
+          "partNumbers": [
+            "MQD22J/A"
+          ]
         },
         {
           "id": "64gb-wi-fi-ethernet",
@@ -645,7 +740,11 @@
               "source": "Apple TV 4K (第2世代) 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "64GB",
+          "partNumbers": [
+            "MP7P2J/A"
+          ]
         }
       ]
     },
@@ -696,7 +795,11 @@
               "source": "Apple TV 4K (第3世代) 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "32GB",
+          "partNumbers": [
+            "MXGY2J/A"
+          ]
         },
         {
           "id": "64gb-wi-fi-ethernet",
@@ -731,7 +834,11 @@
               "source": "Apple TV 4K (第3世代) 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "label": "64GB",
+          "partNumbers": [
+            "MXH02J/A"
+          ]
         }
       ]
     },
@@ -751,7 +858,7 @@
       "skus": [
         {
           "id": "64gb-wi-fi",
-          "label": "64GB Wi-Fiモデル",
+          "label": "64GB Wi-Fi",
           "storage": "64GB",
           "connectivity": "Wi-Fi",
           "history": [
@@ -784,11 +891,22 @@
               "source": "Apple TV 4K (第4世代) 発表に伴い終売 (AppleDB 2026-10-13)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "weight": "208g",
+          "partNumbers": [
+            "MN873J/A"
+          ],
+          "specOverrides": {
+            "smartHomeHub": "HomeKit / Matterハブ対応（※Thread非対応）",
+            "hdmiEthernet": "HDMI 2.1（有線LANポート非搭載）",
+            "portSpeed": "HDMI 2.1（最大4K60HDR / eARC対応）",
+            "wireless": "Wi-Fi 6 (802.11ax) / Bluetooth 5.0",
+            "weight": "208g"
+          }
         },
         {
           "id": "128gb-wi-fi-ethernet",
-          "label": "128GB Wi-Fi + Ethernetモデル",
+          "label": "128GB Wi-Fi + Ethernet",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Ethernet",
           "history": [
@@ -821,7 +939,18 @@
               "source": "Apple TV 4K (第4世代) 発表に伴い終売 (AppleDB 2026-10-13)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "weight": "214g",
+          "partNumbers": [
+            "MN893J/A"
+          ],
+          "specOverrides": {
+            "smartHomeHub": "HomeKit / Matterハブ ＋ Threadメッシュネットワーク（ボーダールーター）対応",
+            "hdmiEthernet": "HDMI 2.1 ＋ ギガビットEthernet（1000BASE-T）",
+            "portSpeed": "HDMI 2.1 ＋ ギガビットEthernet",
+            "wireless": "Wi-Fi 6 (802.11ax) / Bluetooth 5.0 / Thread",
+            "weight": "214g"
+          }
         }
       ]
     },
@@ -841,7 +970,7 @@
       "skus": [
         {
           "id": "128gb-wi-fi-ethernet",
-          "label": "128GB Wi-Fi + Ethernetモデル",
+          "label": "128GB Wi-Fi + Ethernet",
           "storage": "128GB",
           "connectivity": "Wi-Fi + Ethernet",
           "history": [
@@ -856,7 +985,19 @@
               "source": "apple.com/jp / kakaku.com / ascii.jp 2026-10-13"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "weight": "217g",
+          "partNumbers": [
+            "MLFF4J/A"
+          ],
+          "specOverrides": {
+            "smartHomeHub": "HomeKit / Matterハブ ＋ Thread 1.4 ボーダールーター（Apple Intelligence対応）",
+            "hdmiEthernet": "HDMI 2.1（4K 120fps・HDR10+・Dolby Vision・eARC・QMS対応）＋ ギガビットEthernet（1000BASE-T）",
+            "portSpeed": "HDMI 2.1 ＋ ギガビットEthernet",
+            "wireless": "Wi-Fi 7 (802.11be) / Bluetooth 6 / Thread",
+            "dimensions": "31.0 × 93.24 × 93.24mm",
+            "weight": "217g"
+          }
         }
       ]
     }

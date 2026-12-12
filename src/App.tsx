@@ -92,7 +92,10 @@ export interface Sku {
   frontGlass?: string;            // 前面ガラス・クリスタル（Ion-X前面ガラス / サファイアクリスタル / 標準ガラス / Nano-textureガラス）
   weight?: string;                // 素材・サイズ別の本体重量
   packCount?: number;             // AirTag 等の入り数（1 / 4）
-  glassType?: string;             // Studio Display / Pro Display XDR ガラス仕様
+  glassType?: string;             // Studio Display / Pro Display XDR / iPad Pro ガラス仕様
+  standType?: string;             // Studio Display スタンド・マウント仕様
+  partNumbers?: string[];         // 日本国内向け Apple 純正部品番号（例: MC700J/A, MW123J/A）
+  specOverrides?: Record<string, string | string[]>; // 選択中SKUで本体 specs を上書きする動的スペック辞書
   note?: string;
   priceHistory: PricePoint[];
   carriers: Partial<Record<CarrierId, CarrierPrice>>;
@@ -638,6 +641,14 @@ function skuGlassRank(glass = '', storage = ''): number {
   return 0;
 }
 
+function skuStandRank(stand = '', label = ''): number {
+  const s = `${stand} ${label}`;
+  if (/高さ/.test(s)) return 3;
+  if (/VESA/i.test(s)) return 2;
+  if (/傾き/.test(s)) return 1;
+  return 0;
+}
+
 function skuConnRank(conn = ''): number {
   const c = String(conn).toUpperCase();
   if (!c || c === '-') return 0;
@@ -646,17 +657,36 @@ function skuConnRank(conn = ''): number {
   return 3;
 }
 
-function skuRamRank(label = '', storage = ''): number {
-  const m = `${label} ${storage}`.match(/(\d+)\s*GB\s*[/／]/i);
-  return m ? parseInt(m[1], 10) : 0;
+function skuRamRank(label = '', storage = '', specOverrides?: Record<string, string | string[]>): number {
+  const m = `${label} ${storage}`.match(/(\d+(?:\.\d+)?)\s*(TB|GB|MB)\s*[/／]/i);
+  if (m) {
+    const mult: Record<string, number> = { TB: 1024, GB: 1, MB: 1 / 1024 };
+    return parseFloat(m[1]) * (mult[m[2].toUpperCase()] ?? 1);
+  }
+  const ov = specOverrides?.ram ? String(specOverrides.ram).match(/(\d+(?:\.\d+)?)\s*(TB|GB|MB)/i) : null;
+  if (ov) {
+    const mult: Record<string, number> = { TB: 1024, GB: 1, MB: 1 / 1024 };
+    return parseFloat(ov[1]) * (mult[ov[2].toUpperCase()] ?? 1);
+  }
+  return 0;
 }
 
 function skuStorRank(label = '', storage = ''): number {
+  const mult: Record<string, number> = { TB: 1e6, GB: 1e3, MB: 1 };
+  const slashMatch = `${storage} ${label}`.match(/\d+(?:\.\d+)?\s*(?:TB|GB|MB)\s*[/／]\s*([\d.]+)\s*(TB|GB|MB)/i);
+  if (slashMatch) {
+    return parseFloat(slashMatch[1]) * (mult[slashMatch[2].toUpperCase()] ?? 1);
+  }
+  const primary = storage && storage !== '-' ? storage : label;
+  const primaryMatches = [...String(primary).matchAll(/([\d.]+)\s*(TB|GB|MB)/gi)];
+  if (primaryMatches.length) {
+    const first = primaryMatches[0];
+    return parseFloat(first[1]) * (mult[first[2].toUpperCase()] ?? 1);
+  }
   const s = `${storage} ${label}`;
   const matches = [...s.matchAll(/([\d.]+)\s*(TB|GB|MB)/gi)];
   if (!matches.length) return 0;
   const last = matches[matches.length - 1];
-  const mult: Record<string, number> = { TB: 1e6, GB: 1e3, MB: 1 };
   return parseFloat(last[1]) * (mult[last[2].toUpperCase()] ?? 1);
 }
 
@@ -665,15 +695,21 @@ function skuMmRank(label = ''): number {
   return m ? parseInt(m[1], 10) : 0;
 }
 
+function skuBasePriceRank(sku: Sku): number {
+  return sku.priceHistory?.[0]?.appleStorePrice ?? sku.carriers?.apple?.launchPrice ?? 0;
+}
+
 function compareSkus(a: Sku, b: Sku): number {
   return (
     skuMaterialRank(a.caseMaterial) - skuMaterialRank(b.caseMaterial) ||
     skuMmRank(a.label) - skuMmRank(b.label) ||
     (a.packCount ?? 0) - (b.packCount ?? 0) ||
-    skuGlassRank(a.glassType, a.storage) - skuGlassRank(b.glassType, b.storage) ||
     skuConnRank(a.connectivity) - skuConnRank(b.connectivity) ||
-    skuRamRank(a.label, a.storage) - skuRamRank(b.label, b.storage) ||
+    skuRamRank(a.label, a.storage, a.specOverrides) - skuRamRank(b.label, b.storage, b.specOverrides) ||
     skuStorRank(a.label, a.storage) - skuStorRank(b.label, b.storage) ||
+    skuGlassRank(a.glassType, a.storage) - skuGlassRank(b.glassType, b.storage) ||
+    skuStandRank(a.standType, a.label) - skuStandRank(b.standType, b.label) ||
+    skuBasePriceRank(a) - skuBasePriceRank(b) ||
     String(a.label).localeCompare(String(b.label), 'ja', { numeric: true })
   );
 }
@@ -701,14 +737,14 @@ function deviceSubfamilyRank(p: Product): number {
       if (/\bUltra\b/i.test(n)) return 3;
       return 2;
     case 'Mac':
-      if (/^MacBook\s*(Neo|\(|$)/i.test(n)) return 1;
+      if (/^(?:MacBook\s*(?:Neo|\(|$)|iBook)/i.test(n)) return 1;
       if (/^MacBook\s*Air/i.test(n)) return 2;
-      if (/^MacBook\s*Pro/i.test(n)) return 3;
+      if (/^(?:MacBook\s*Pro|PowerBook)/i.test(n)) return 3;
       if (/^iMac\s*Pro/i.test(n)) return 5;
-      if (/^iMac/i.test(n)) return 4;
+      if (/^(?:iMac|eMac)/i.test(n)) return 4;
       if (/^Mac\s*mini/i.test(n)) return 6;
       if (/^Mac\s*Studio/i.test(n)) return 7;
-      if (/^Mac\s*Pro/i.test(n)) return 8;
+      if (/^(?:Mac\s*Pro|Power\s*Mac)/i.test(n)) return 8;
       return 9;
     case 'AirPods':
       if (/\bMax\b/i.test(n)) return 4;
@@ -959,6 +995,24 @@ function normalizeDataset(raw: unknown): { products: Product[]; errors: string[]
           offers: anyReal ? (cleanUsedPricing.offers ?? []) : [],
         };
       }
+      const rawParts = s.partNumbers ?? ((s as any).partNumber ? [(s as any).partNumber] : []);
+      const partNumbers = Array.from(
+        new Set(
+          (Array.isArray(rawParts) ? rawParts : [rawParts])
+            .flatMap((v) => String(v ?? '').split(/\s*(?:,|;|、|・|\s+\/\s+)\s*/))
+            .map((v) => v.trim().toUpperCase())
+            .filter(Boolean),
+        ),
+      );
+      const rawOverrides =
+        s.specOverrides && typeof s.specOverrides === 'object' && !Array.isArray(s.specOverrides)
+          ? Object.fromEntries(
+              Object.entries(s.specOverrides).filter(
+                ([, val]) => val != null && (Array.isArray(val) ? val.length > 0 : String(val).trim() !== ''),
+              ),
+            )
+          : undefined;
+      const specOverrides = rawOverrides && Object.keys(rawOverrides).length > 0 ? rawOverrides : undefined;
       skus.push({
         id: String(s.id),
         label: s.label ?? s.storage ?? String(s.id),
@@ -969,6 +1023,9 @@ function normalizeDataset(raw: unknown): { products: Product[]; errors: string[]
         ...(s.weight ? { weight: s.weight } : {}),
         ...(typeof s.packCount === 'number' ? { packCount: s.packCount } : {}),
         ...(s.glassType ? { glassType: s.glassType } : {}),
+        ...(s.standType ? { standType: s.standType } : {}),
+        ...(partNumbers.length > 0 ? { partNumbers } : {}),
+        ...(specOverrides ? { specOverrides } : {}),
         ...(s.note ? { note: s.note } : {}),
         priceHistory,
         carriers,
@@ -1078,9 +1135,41 @@ function getPackOptions(p: Product): Sku[] {
 }
 
 function getDisplayGlassOptions(p: Product): Sku[] {
+  if (p.category !== 'アクセサリ') return [];
   if (!p.skus.some((s) => Boolean(s.glassType))) return [];
   const skus = [...p.skus].filter((s) => Boolean(s.glassType)).sort(compareSkus);
   return skus.length >= 2 ? skus : [];
+}
+
+function getDisplayGlassNames(p: Product): string[] {
+  if (p.category !== 'アクセサリ') return [];
+  const names = Array.from(new Set(p.skus.map((s) => s.glassType).filter((g): g is string => Boolean(g))));
+  return names.sort((a, b) => skuGlassRank(a) - skuGlassRank(b));
+}
+
+function getDisplayStandNames(p: Product, glassType?: string): string[] {
+  if (p.category !== 'アクセサリ') return [];
+  const pool = glassType ? p.skus.filter((s) => s.glassType === glassType) : p.skus;
+  const stands = Array.from(new Set(pool.map((s) => s.standType).filter((st): st is string => Boolean(st))));
+  return stands.sort((a, b) => skuStandRank(a) - skuStandRank(b));
+}
+
+function findSiblingSkuByDisplayGlass(p: Product, currentSku: Sku, targetGlass: string): Sku | undefined {
+  if (currentSku.glassType === targetGlass) return currentSku;
+  const candidates = p.skus.filter((s) => s.glassType === targetGlass);
+  return (
+    candidates.find((s) => currentSku.standType && s.standType === currentSku.standType) ??
+    candidates[0]
+  );
+}
+
+function findSiblingSkuByDisplayStand(p: Product, currentSku: Sku, targetStand: string): Sku | undefined {
+  if (currentSku.standType === targetStand) return currentSku;
+  const candidates = p.skus.filter((s) => s.standType === targetStand);
+  return (
+    candidates.find((s) => currentSku.glassType && s.glassType === currentSku.glassType) ??
+    candidates[0]
+  );
 }
 
 /**
@@ -1127,6 +1216,12 @@ function findSiblingSkuByConnectivity(p: Product, currentSku: Sku, targetConn: C
     );
   }
   return (
+    p.skus.find(
+      (s) =>
+        s.connectivity === targetConn &&
+        s.storage === currentSku.storage &&
+        (s.glassType ?? '') === (currentSku.glassType ?? ''),
+    ) ??
     p.skus.find((s) => s.connectivity === targetConn && s.storage === currentSku.storage) ??
     p.skus.find((s) => s.connectivity === targetConn)
   );
@@ -1354,6 +1449,7 @@ const SPEC_GROUPS: SpecGroupDef[] = [
     rows: [
       { key: 'identifier', label: '内部識別子（Identifier）' },
       { key: 'modelNumbers', label: 'モデル番号（A番号）' },
+      { key: 'partNumbers', label: 'メーカー型番（J/A部品番号）' },
       { key: 'board', label: 'ボードID（Boardconfig）' },
       { key: 'arch', label: 'アーキテクチャ' },
       { key: '__release', label: '発売日（経過期間）' },
@@ -1494,19 +1590,55 @@ export function normalizeSpecForCompare(raw: unknown): string {
 }
 
 /**
+ * 選択中のSKUで有効な単一スペック値を取得（specOverrides → SKU専用属性 → 本体共通 specs の順）
+ */
+export function resolveEffectiveSkuSpec(
+  p: { specs: Specs; skus?: Sku[] },
+  sku: Sku | undefined,
+  key: string,
+  fallbacks: string[] = [],
+): string | string[] | undefined {
+  const keys = [key, ...fallbacks];
+  if (sku?.specOverrides) {
+    for (const k of keys) {
+      const ov = sku.specOverrides[k];
+      if (ov != null && (Array.isArray(ov) ? ov.length > 0 : String(ov).trim() !== '' && String(ov).trim() !== '—')) {
+        return ov;
+      }
+    }
+  }
+  if (key === 'partNumbers') {
+    if (sku?.partNumbers && sku.partNumbers.length > 0) return sku.partNumbers.join(', ');
+    if ((p.skus?.length ?? 0) > 1) return undefined;
+  }
+  if (key === 'material' && sku?.caseMaterial) return sku.caseMaterial;
+  if (key === 'frontGlass' && sku?.frontGlass) return sku.frontGlass;
+  if (key === 'weight' && sku?.weight) return sku.weight;
+  for (const k of keys) {
+    const v = p.specs[k];
+    if (v != null && (Array.isArray(v) ? v.length > 0 : String(v).trim() !== '' && String(v).trim() !== '—')) {
+      return v;
+    }
+  }
+  return undefined;
+}
+
+/**
  * Intel / PowerPC 等のディスクリートCPU機と Apple Silicon 機を横並び比較する際、
  * Apple Silicon 側の「CPU（プロセッサ・型番）」行に表示する統合CPU構成文字列を生成する。
  */
-function formatIntegratedSoCCpuText(p: { specs: Specs }): string | undefined {
-  if (!p.specs.soc) return undefined;
-  const coresRaw = typeof p.specs.cpuCores === 'string' ? p.specs.cpuCores.trim() : '';
+function formatIntegratedSoCCpuText(p: { specs: Specs; skus?: Sku[] }, sku?: Sku): string | undefined {
+  const effSoc = resolveEffectiveSkuSpec(p, sku, 'soc');
+  if (!effSoc) return undefined;
+  const effCores = resolveEffectiveSkuSpec(p, sku, 'cpuCores');
+  const coresRaw = typeof effCores === 'string' ? effCores.trim() : '';
   if (coresRaw && coresRaw !== '—') {
     const withCpuWord = coresRaw
       .replace(/(\d+コア)(?!CPU)/g, '$1CPU')
       .replace(/^(シングルコア|デュアルコア)(?!CPU)/, '$1CPU');
     return `${withCpuWord} ※SoC統合`;
   }
-  const chipShort = String(p.specs.soc).split(' (')[0].trim();
+  const chipShort = String(effSoc).split(' (')[0].trim();
   return chipShort ? `${chipShort} 内蔵CPU ※SoC統合` : undefined;
 }
 
@@ -1515,20 +1647,17 @@ function resolveColDynamicSpecRaw(
   row: SpecRowDef,
   hasDiscreteCpuInCompare = false,
 ): string | string[] | undefined {
-  if (row.key === 'material' && c.sku.caseMaterial) return c.sku.caseMaterial;
-  if (row.key === 'frontGlass' && c.sku.frontGlass) return c.sku.frontGlass;
-  if (row.key === 'weight' && c.sku.weight) return c.sku.weight;
+  if (row.key === '__release') return releaseElapsedText(c.p.releaseDate);
   if (row.key === 'cpu') {
     if (!hasDiscreteCpuInCompare) return undefined;
-    if (c.p.specs.cpu && String(c.p.specs.cpu).trim() !== '' && String(c.p.specs.cpu).trim() !== '—') {
-      return c.p.specs.cpu;
-    }
-    return formatIntegratedSoCCpuText(c.p);
+    const effCpu = resolveEffectiveSkuSpec(c.p, c.sku, 'cpu');
+    if (effCpu) return effCpu;
+    return formatIntegratedSoCCpuText(c.p, c.sku);
   }
   if (row.key === 'cpuCores' && hasDiscreteCpuInCompare) {
     return undefined;
   }
-  return resolveSpecRaw(c.p, row);
+  return resolveEffectiveSkuSpec(c.p, c.sku, row.key, row.fallback);
 }
 
 function getColSpecDisplayValue(
@@ -1555,7 +1684,7 @@ function evaluateSpecRows(
   rows: SpecRowDef[],
 ): EvaluatedSpecRow[] {
   const hasDiscreteCpuInCompare = cols.some((c) => {
-    const v = c.p.specs.cpu;
+    const v = resolveEffectiveSkuSpec(c.p, c.sku, 'cpu');
     return v != null && String(v).trim() !== '' && String(v).trim() !== '—';
   });
   return rows.map((row) => {
@@ -2552,8 +2681,8 @@ export interface PerformanceScoreBreakdown {
 }
 
 function computePerformanceScore(p: Product, sku: Sku): PerformanceScoreBreakdown {
-  const socRaw = String(p.specs.soc ?? '').normalize('NFKC');
-  const cpuRaw = String(p.specs.cpu ?? '').normalize('NFKC');
+  const socRaw = String(resolveEffectiveSkuSpec(p, sku, 'soc') ?? '').normalize('NFKC');
+  const cpuRaw = String(resolveEffectiveSkuSpec(p, sku, 'cpu') ?? '').normalize('NFKC');
   const nameRaw = String(p.name ?? '').normalize('NFKC');
   const combined = `${socRaw} ${cpuRaw} ${nameRaw}`;
 
@@ -2607,10 +2736,14 @@ function computePerformanceScore(p: Product, sku: Sku): PerformanceScoreBreakdow
   const yearBonus = Math.max(0, (releaseYear - 2015) * 2);
   const remainingSupportYears = Math.max(1, releaseYear + 7 - 2026);
 
-  // RAM容量の抽出 (SKUラベル "16GB/512GB" または specs.ram "8GB")
-  const skuRam = skuRamRank(sku.label, sku.storage);
-  const specRamMatch = String(p.specs.ram ?? '').match(/(\d+(?:\.\d+)?)\s*GB/i);
-  const ramGb = skuRam > 0 ? skuRam : specRamMatch ? parseFloat(specRamMatch[1]) : 0;
+  // RAM容量の抽出 (SKU specOverrides.ram、SKUラベル "16GB/512GB" または specs.ram "8GB")
+  const skuRam = skuRamRank(sku.label, sku.storage, sku.specOverrides);
+  const effRam = String(resolveEffectiveSkuSpec(p, sku, 'ram') ?? '');
+  const specRamMatch = effRam.match(/(\d+(?:\.\d+)?)\s*(TB|GB|MB)/i);
+  const specRamGb = specRamMatch
+    ? parseFloat(specRamMatch[1]) * (specRamMatch[2].toUpperCase() === 'TB' ? 1024 : specRamMatch[2].toUpperCase() === 'MB' ? 1 / 1024 : 1)
+    : 0;
+  const ramGb = skuRam > 0 ? skuRam : specRamGb;
   const ramBonus = ramGb >= 16 ? 15 : ramGb >= 12 ? 12 : ramGb >= 8 ? 10 : ramGb >= 6 ? 6 : ramGb >= 4 ? 3 : 0;
 
   // Pro / Ultra / Max モデル補正 (120Hz ProMotionや上位カメラ搭載)
@@ -2694,6 +2827,9 @@ function findProductByQueryToken(products: Product[], rawPid: string): Product |
         .split(';')
         .map((x) => x.trim())
         .includes(qLower),
+    ) ??
+    products.find((p) =>
+      p.skus.some((k) => (k.partNumbers ?? []).some((pn) => pn.toLowerCase() === qLower)),
     )
   );
 }
@@ -2711,7 +2847,8 @@ function findSkuByQueryToken(p: Product, rawSku?: string): Sku {
       (k) =>
         k.id.toLowerCase() === qLower ||
         k.storage.toLowerCase() === qLower ||
-        k.label.toLowerCase() === qLower,
+        k.label.toLowerCase() === qLower ||
+        (k.partNumbers ?? []).some((pn) => pn.toLowerCase() === qLower),
     ) ??
     p.skus.find(
       (k) =>
@@ -3196,6 +3333,10 @@ export {
   findSiblingSkuByWatchSize,
   getPackOptions,
   getDisplayGlassOptions,
+  getDisplayGlassNames,
+  getDisplayStandNames,
+  findSiblingSkuByDisplayGlass,
+  findSiblingSkuByDisplayStand,
   toSlug,
   encodeSkuToken,
   findProductByQueryToken,

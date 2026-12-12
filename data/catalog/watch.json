@@ -3,7 +3,7 @@
     "title": "Apple Watch 全世代 日本 Apple Store 価格履歴 & キャリア価格マスター (2015〜2026)",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-12",
     "familyCount": 20,
     "notes": "日本 Apple Store 税込価格。ケース素材（アルミニウム / チタニウム / ステンレススチール / セラミック / 18Kゴールド）、前面クリスタル、ケース重量を全世代SKUに収録。"
   },
@@ -12,9 +12,21 @@
       "releaseDate": "2026-09-18",
       "skus": [
         {
+          "label": "42mm アルミニウム GPS",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.2g",
+          "specOverrides": {
+            "weight": "32.2g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 37.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -27,15 +39,24 @@
               "note": "「71,800円から」(最廉価構成)と複数報道。USD は esrtech.com"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "29.8g"
+          "carrierPricing": null
         },
         {
+          "label": "46mm アルミニウム GPS",
           "size": "46mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "39.5g",
+          "specOverrides": {
+            "weight": "39.5g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 40.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -47,15 +68,24 @@
               "source": "apple.com/jp / biccamera.com / kakakumag.com (Apple Watch Series 12 46mm GPS)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.2g"
+          "carrierPricing": null
         },
         {
+          "label": "42mm アルミニウム GPS + Cellular",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "31.5g",
+          "specOverrides": {
+            "weight": "31.5g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 37.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -116,15 +146,24 @@
                 "residualValue": 47400
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "29.2g"
+          }
         },
         {
+          "label": "46mm アルミニウム GPS + Cellular",
           "size": "46mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.6g",
+          "specOverrides": {
+            "weight": "38.6g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 40.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -185,15 +224,25 @@
                 "residualValue": 52100
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "35.1g"
+          }
         },
         {
+          "id": "42mm-titanium--gps-cellular",
+          "label": "42mm チタニウム GPS + Cellular",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "36.5g",
+          "specOverrides": {
+            "weight": "36.5g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 37.0 × 9.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "confidence": "medium",
@@ -217,16 +266,25 @@
             }
           ],
           "carrierPricing": null,
-          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）",
-          "id": "42mm-titanium--gps-cellular",
-          "caseMaterial": "チタニウム",
-          "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "34.2g"
+          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）"
         },
         {
+          "id": "46mm-titanium--gps-cellular",
+          "label": "46mm チタニウム GPS + Cellular",
           "size": "46mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "サファイアクリスタル前面ディスプレイ",
+          "weight": "44.9g",
+          "specOverrides": {
+            "weight": "44.9g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 40.0 × 9.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "confidence": "medium",
@@ -250,21 +308,25 @@
             }
           ],
           "carrierPricing": null,
-          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）",
-          "id": "46mm-titanium--gps-cellular",
-          "caseMaterial": "チタニウム",
-          "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "41.5g"
+          "note": "ナチュラルチタニウムケース。(PRODUCT)RED はこのケースの特別仕様（背面に (RED) 刻印、スポーツバンド (RED) 同梱）"
         },
         {
           "id": "42mm-ceramic--gps-cellular",
+          "label": "42mm セラミック GPS + Cellular",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
           "caseMaterial": "セラミック",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "38.8g",
-          "note": "セラミックケース（Series 5以来約7年ぶりに復活した上位素材モデル）",
+          "weight": "41.7g",
+          "specOverrides": {
+            "weight": "41.7g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "43.0 × 37.0 × 9.85mm",
+            "material": "セラミックケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -276,17 +338,26 @@
               "source": "apple.com/jp / iphone-mania.jp / kakakumag.com (Apple Watch Series 12 セラミック 42mm)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "セラミックケース（Series 5以来約7年ぶりに復活した上位素材モデル）"
         },
         {
           "id": "46mm-ceramic--gps-cellular",
+          "label": "46mm セラミック GPS + Cellular",
           "size": "46mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
           "caseMaterial": "セラミック",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "45.4g",
-          "note": "セラミックケース（Series 5以来約7年ぶりに復活した上位素材モデル）",
+          "weight": "51.3g",
+          "specOverrides": {
+            "weight": "51.3g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "47.0 × 41.0 × 9.85mm",
+            "material": "セラミックケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -298,7 +369,8 @@
               "source": "apple.com/jp / iphone-mania.jp (Apple Watch Series 12 セラミック 46mm)"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "セラミックケース（Series 5以来約7年ぶりに復活した上位素材モデル）"
         }
       ]
     },
@@ -306,9 +378,21 @@
       "releaseDate": "2026-09-18",
       "skus": [
         {
+          "label": "49mm チタニウム GPS + Cellular",
           "size": "49mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "フラットサファイアクリスタル前面ディスプレイ",
+          "weight": "63.0g",
+          "specOverrides": {
+            "weight": "63.0g",
+            "displaySize": "49mmケース用 1.98インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "422 × 514ピクセル（1,245平方mm）",
+            "dimensions": "49.0 × 44.0 × 12.0mm",
+            "material": "グレード5チタニウムケース",
+            "frontGlass": "フラットサファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2026-09-18",
@@ -369,10 +453,7 @@
                 "residualValue": 75400
               }
             }
-          },
-          "caseMaterial": "チタニウム",
-          "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "61.0g"
+          }
         }
       ]
     },
@@ -380,9 +461,25 @@
       "releaseDate": "2025-09-19",
       "skus": [
         {
+          "label": "40mm アルミニウム GPS",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "26.3g",
+          "partNumbers": [
+            "MEH34J/A",
+            "MEH94J/A"
+          ],
+          "specOverrides": {
+            "weight": "26.3g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -404,15 +501,27 @@
               "note": "米国価格は据え置き"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "26.4g"
+          "carrierPricing": null
         },
         {
+          "label": "44mm アルミニウム GPS",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.9g",
+          "partNumbers": [
+            "MJL94J/A"
+          ],
+          "specOverrides": {
+            "weight": "32.9g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -434,15 +543,27 @@
               "note": "米国価格は据え置き"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "33.0g"
+          "carrierPricing": null
         },
         {
+          "label": "40mm アルミニウム GPS + Cellular",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "26.4g",
+          "partNumbers": [
+            "MEP64J/A"
+          ],
+          "specOverrides": {
+            "weight": "26.4g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -513,15 +634,24 @@
                 "residualValue": 26900
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "26.5g"
+          }
         },
         {
+          "label": "44mm アルミニウム GPS + Cellular",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "33.0g",
+          "specOverrides": {
+            "weight": "33.0g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -592,10 +722,7 @@
                 "residualValue": 29400
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "33.1g"
+          }
         }
       ]
     },
@@ -603,9 +730,24 @@
       "releaseDate": "2025-09-19",
       "skus": [
         {
+          "label": "42mm アルミニウム GPS",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.3g",
+          "partNumbers": [
+            "MEU04J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.3g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 36.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -635,15 +777,27 @@
               "source": "AppleDB / apple.com (Series 12 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.0g"
+          "carrierPricing": null
         },
         {
+          "label": "46mm アルミニウム GPS",
           "size": "46mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "37.8g",
+          "partNumbers": [
+            "MEV64J/A"
+          ],
+          "specOverrides": {
+            "weight": "37.8g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 39.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -674,15 +828,24 @@
               "source": "AppleDB / apple.com (Series 12 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.4g"
+          "carrierPricing": null
         },
         {
+          "label": "42mm アルミニウム GPS + Cellular",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "29.7g",
+          "specOverrides": {
+            "weight": "29.7g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 36.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -761,15 +924,24 @@
                 "residualValue": 47400
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "29.3g"
+          }
         },
         {
+          "label": "46mm アルミニウム GPS + Cellular",
           "size": "46mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.9g",
+          "specOverrides": {
+            "weight": "36.9g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 39.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -849,19 +1021,25 @@
                 "residualValue": 49900
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "35.3g"
+          }
         },
         {
           "id": "42mm-titanium--gps-cellular",
+          "label": "42mm チタニウム GPS + Cellular",
           "size": "42mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "34.4g",
-          "connectivity": "GPS + Cellular",
+          "weight": "34.6g",
+          "specOverrides": {
+            "weight": "34.6g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 36.0 × 9.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -886,12 +1064,25 @@
         },
         {
           "id": "46mm-titanium--gps-cellular",
+          "label": "46mm チタニウム GPS + Cellular",
           "size": "46mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "41.7g",
-          "connectivity": "GPS + Cellular",
+          "weight": "43.1g",
+          "partNumbers": [
+            "MFCX4J/A",
+            "MFD04J/A"
+          ],
+          "specOverrides": {
+            "weight": "43.1g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 39.0 × 9.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -920,9 +1111,25 @@
       "releaseDate": "2025-09-19",
       "skus": [
         {
+          "label": "49mm チタニウム GPS + Cellular",
           "size": "49mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "フラットサファイアクリスタル前面ディスプレイ",
+          "weight": "61.6g",
+          "partNumbers": [
+            "MF0J4J/A",
+            "MEWY4J/A"
+          ],
+          "specOverrides": {
+            "weight": "61.6g",
+            "displaySize": "49mmケース用 1.98インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "422 × 514ピクセル（1,245平方mm）",
+            "dimensions": "49.0 × 44.0 × 12.0mm",
+            "material": "グレード5チタニウムケース",
+            "frontGlass": "フラットサファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2025-09-19",
@@ -1002,10 +1209,7 @@
                 "residualValue": 75400
               }
             }
-          },
-          "caseMaterial": "チタニウム",
-          "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "61.4g"
+          }
         }
       ]
     },
@@ -1035,14 +1239,31 @@
           "camera": "—",
           "ports": "磁気急速充電",
           "os": "watchOS 11 〜",
-          "identifier": "Watch7,8"
+          "identifier": "Watch7,8;Watch7,9;Watch7,10;Watch7,11"
         }
       },
       "skus": [
         {
+          "label": "42mm アルミニウム GPS",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.0g",
+          "partNumbers": [
+            "MWWE3J/A",
+            "MWWF3J/A",
+            "MWWG3J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.0g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 36.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2024-09-20",
@@ -1063,15 +1284,28 @@
               "source": "AppleDB / apple.com (Series 11 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.0g"
+          "carrierPricing": null
         },
         {
+          "label": "46mm アルミニウム GPS",
           "size": "46mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.4g",
+          "partNumbers": [
+            "MWWP3J/A",
+            "MWWQ3J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.4g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 39.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2024-09-20",
@@ -1092,15 +1326,28 @@
               "source": "AppleDB / apple.com (Series 11 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.4g"
+          "carrierPricing": null
         },
         {
+          "label": "42mm アルミニウム GPS + Cellular",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "29.3g",
+          "partNumbers": [
+            "MWY43J/A",
+            "MWYE3J/A"
+          ],
+          "specOverrides": {
+            "weight": "29.3g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 36.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2024-09-20",
@@ -1170,15 +1417,27 @@
                 "residualValue": 40400
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "29.3g"
+          }
         },
         {
+          "label": "46mm アルミニウム GPS + Cellular",
           "size": "46mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "35.3g",
+          "partNumbers": [
+            "MWYQ3J/A"
+          ],
+          "specOverrides": {
+            "weight": "35.3g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 39.0 × 9.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2024-09-20",
@@ -1248,19 +1507,28 @@
                 "residualValue": 42900
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "35.3g"
+          }
         },
         {
           "id": "42mm-titanium--gps-cellular",
+          "label": "42mm チタニウム GPS + Cellular",
           "size": "42mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "34.4g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MC7Q4J/A"
+          ],
+          "specOverrides": {
+            "weight": "34.4g",
+            "displaySize": "42mmケース用 1.77インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "374 × 446ピクセル（989平方mm）",
+            "dimensions": "42.0 × 36.0 × 9.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2024-09-20",
@@ -1285,12 +1553,21 @@
         },
         {
           "id": "46mm-titanium--gps-cellular",
+          "label": "46mm チタニウム GPS + Cellular",
           "size": "46mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "41.7g",
-          "connectivity": "GPS + Cellular",
+          "specOverrides": {
+            "weight": "41.7g",
+            "displaySize": "46mmケース用 1.96インチ 常時表示 広視野角 LTPO3 OLED Retina",
+            "resolution": "416 × 496ピクセル（1,220平方mm）",
+            "dimensions": "46.0 × 39.0 × 9.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2024-09-20",
@@ -1319,9 +1596,25 @@
       "releaseDate": "2023-09-22",
       "skus": [
         {
+          "label": "41mm アルミニウム GPS",
           "size": "41mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "31.9g",
+          "partNumbers": [
+            "MR8W3J/A",
+            "MR933J/A"
+          ],
+          "specOverrides": {
+            "weight": "31.9g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2023-09-22",
@@ -1342,15 +1635,28 @@
               "source": "AppleDB / apple.com (Series 10 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "31.9g"
+          "carrierPricing": null
         },
         {
+          "label": "45mm アルミニウム GPS",
           "size": "45mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.7g",
+          "partNumbers": [
+            "MR993J/A",
+            "MR9E3J/A"
+          ],
+          "specOverrides": {
+            "weight": "38.7g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2023-09-22",
@@ -1371,15 +1677,27 @@
               "source": "AppleDB / apple.com (Series 10 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "38.7g"
+          "carrierPricing": null
         },
         {
+          "label": "41mm アルミニウム GPS + Cellular",
           "size": "41mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.1g",
+          "partNumbers": [
+            "MRFU3J/A"
+          ],
+          "specOverrides": {
+            "weight": "32.1g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2023-09-22",
@@ -1449,15 +1767,27 @@
                 "residualValue": 40000
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "32.1g"
+          }
         },
         {
+          "label": "45mm アルミニウム GPS + Cellular",
           "size": "45mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "39.0g",
+          "partNumbers": [
+            "MRHQ3J/A"
+          ],
+          "specOverrides": {
+            "weight": "39.0g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2023-09-22",
@@ -1527,19 +1857,28 @@
                 "residualValue": 42600
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "39.0g"
+          }
         },
         {
           "id": "41mm-stainless--gps-cellular",
+          "label": "41mm ステンレススチール GPS + Cellular",
           "size": "41mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "42.3g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MRJA3J/A"
+          ],
+          "specOverrides": {
+            "weight": "42.3g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2023-09-22",
@@ -1564,12 +1903,24 @@
         },
         {
           "id": "45mm-stainless--gps-cellular",
+          "label": "45mm ステンレススチール GPS + Cellular",
           "size": "45mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "51.5g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MRJM3J/A"
+          ],
+          "specOverrides": {
+            "weight": "51.5g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2023-09-22",
@@ -1598,9 +1949,25 @@
       "releaseDate": "2023-09-22",
       "skus": [
         {
+          "label": "49mm チタニウム GPS + Cellular",
           "size": "49mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "フラットサファイアクリスタル前面ディスプレイ",
+          "weight": "61.4g",
+          "partNumbers": [
+            "MREJ3J/A",
+            "MX4P3J/A"
+          ],
+          "specOverrides": {
+            "weight": "61.4g",
+            "displaySize": "49mmケース用 1.92インチ 常時表示 LTPO OLED Retina",
+            "resolution": "410 × 502ピクセル（1,185平方mm）",
+            "dimensions": "49.0 × 44.0 × 14.4mm",
+            "material": "チタニウムケース",
+            "frontGlass": "フラットサファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2023-09-22",
@@ -1671,10 +2038,7 @@
                 "residualValue": 68400
               }
             }
-          },
-          "caseMaterial": "チタニウム",
-          "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "61.4g"
+          }
         }
       ]
     },
@@ -1682,9 +2046,25 @@
       "releaseDate": "2022-09-23",
       "skus": [
         {
+          "label": "49mm チタニウム GPS + Cellular",
           "size": "49mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "チタニウム",
+          "frontGlass": "フラットサファイアクリスタル前面ディスプレイ",
+          "weight": "61.3g",
+          "partNumbers": [
+            "MQFK3J/A",
+            "MQG13J/A"
+          ],
+          "specOverrides": {
+            "weight": "61.3g",
+            "displaySize": "49mmケース用 1.92インチ 常時表示 LTPO OLED Retina",
+            "resolution": "410 × 502ピクセル（1,185平方mm）",
+            "dimensions": "49.0 × 44.0 × 14.4mm",
+            "material": "チタニウムケース",
+            "frontGlass": "フラットサファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2022-09-23",
@@ -1755,10 +2135,7 @@
                 "residualValue": 65800
               }
             }
-          },
-          "caseMaterial": "チタニウム",
-          "frontGlass": "サファイアクリスタル前面ディスプレイ",
-          "weight": "61.3g"
+          }
         }
       ]
     },
@@ -1766,9 +2143,26 @@
       "releaseDate": "2022-09-16",
       "skus": [
         {
+          "label": "40mm アルミニウム GPS",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "26.4g",
+          "partNumbers": [
+            "MNJP3J/A",
+            "MRE73J/A",
+            "MXEC3J/A"
+          ],
+          "specOverrides": {
+            "weight": "26.4g",
+            "displaySize": "40mmケース用 1.57インチ LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース（背面ナイロン複合材）",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -1799,15 +2193,29 @@
               "source": "AppleDB / apple.com (SE 3 発表で販売終了。2024-09 以降も同価格で継続販売)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "26.4g"
+          "carrierPricing": null
         },
         {
+          "label": "44mm アルミニウム GPS",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.9g",
+          "partNumbers": [
+            "MNK03J/A",
+            "MRE93J/A",
+            "MXEK3J/A"
+          ],
+          "specOverrides": {
+            "weight": "32.9g",
+            "displaySize": "44mmケース用 1.78インチ LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース（背面ナイロン複合材）",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -1838,15 +2246,28 @@
               "source": "AppleDB / apple.com (SE 3 発表で販売終了。2024-09 以降も同価格で継続販売)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "32.9g"
+          "carrierPricing": null
         },
         {
+          "label": "40mm アルミニウム GPS + Cellular",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "27.8g",
+          "partNumbers": [
+            "MNPY3J/A",
+            "MRFX3J/A"
+          ],
+          "specOverrides": {
+            "weight": "27.8g",
+            "displaySize": "40mmケース用 1.57インチ LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース（背面ナイロン複合材）",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -1926,15 +2347,28 @@
                 "residualValue": 22400
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "27.8g"
+          }
         },
         {
+          "label": "44mm アルミニウム GPS + Cellular",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "33.0g",
+          "partNumbers": [
+            "MNTG3J/A",
+            "MRH13J/A"
+          ],
+          "specOverrides": {
+            "weight": "33.0g",
+            "displaySize": "44mmケース用 1.78インチ LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース（背面ナイロン複合材）",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -2014,10 +2448,7 @@
                 "residualValue": 24900
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "33.0g"
+          }
         }
       ]
     },
@@ -2025,9 +2456,25 @@
       "releaseDate": "2022-09-16",
       "skus": [
         {
+          "label": "41mm アルミニウム GPS",
           "size": "41mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "31.9g",
+          "partNumbers": [
+            "MNP53J/A",
+            "MNP63J/A"
+          ],
+          "specOverrides": {
+            "weight": "31.9g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -2048,15 +2495,28 @@
               "source": "AppleDB / apple.com (Series 9 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "32.0g"
+          "carrierPricing": null
         },
         {
+          "label": "45mm アルミニウム GPS",
           "size": "45mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.8g",
+          "partNumbers": [
+            "MNP13J/A",
+            "MP6N3J/A"
+          ],
+          "specOverrides": {
+            "weight": "38.8g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -2077,15 +2537,27 @@
               "source": "AppleDB / apple.com (Series 9 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "38.8g"
+          "carrierPricing": null
         },
         {
+          "label": "41mm アルミニウム GPS + Cellular",
           "size": "41mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.2g",
+          "partNumbers": [
+            "MNUL3J/A"
+          ],
+          "specOverrides": {
+            "weight": "32.2g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -2155,15 +2627,27 @@
                 "residualValue": 39400
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "32.2g"
+          }
         },
         {
+          "label": "45mm アルミニウム GPS + Cellular",
           "size": "45mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "39.1g",
+          "partNumbers": [
+            "MNUQ3J/A"
+          ],
+          "specOverrides": {
+            "weight": "39.1g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -2233,19 +2717,28 @@
                 "residualValue": 42100
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "39.1g"
+          }
         },
         {
           "id": "41mm-stainless--gps-cellular",
+          "label": "41mm ステンレススチール GPS + Cellular",
           "size": "41mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "42.3g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MNK43J/A"
+          ],
+          "specOverrides": {
+            "weight": "42.3g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -2270,12 +2763,24 @@
         },
         {
           "id": "45mm-stainless--gps-cellular",
+          "label": "45mm ステンレススチール GPS + Cellular",
           "size": "45mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "51.5g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MNKJ3J/A"
+          ],
+          "specOverrides": {
+            "weight": "51.5g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2022-09-16",
@@ -2304,9 +2809,25 @@
       "releaseDate": "2021-10-15",
       "skus": [
         {
+          "label": "41mm アルミニウム GPS",
           "size": "41mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.0g",
+          "partNumbers": [
+            "MKMX3J/A",
+            "MKN03J/A"
+          ],
+          "specOverrides": {
+            "weight": "32.0g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2021-10-15",
@@ -2336,15 +2857,28 @@
               "source": "AppleDB / apple.com (Series 8 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "32.0g"
+          "carrierPricing": null
         },
         {
+          "label": "45mm アルミニウム GPS",
           "size": "45mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.8g",
+          "partNumbers": [
+            "MKN53J/A",
+            "MKN63J/A"
+          ],
+          "specOverrides": {
+            "weight": "38.8g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2021-10-15",
@@ -2374,15 +2908,28 @@
               "source": "AppleDB / apple.com (Series 8 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "38.8g"
+          "carrierPricing": null
         },
         {
+          "label": "41mm アルミニウム GPS + Cellular",
           "size": "41mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.0g",
+          "partNumbers": [
+            "MKHQ3J/A",
+            "MKHR3J/A"
+          ],
+          "specOverrides": {
+            "weight": "32.0g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2021-10-15",
@@ -2461,15 +3008,28 @@
                 "residualValue": 38900
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "32.0g"
+          }
         },
         {
+          "label": "45mm アルミニウム GPS + Cellular",
           "size": "45mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "38.8g",
+          "partNumbers": [
+            "MKJP3J/A",
+            "MKJQ3J/A"
+          ],
+          "specOverrides": {
+            "weight": "38.8g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2021-10-15",
@@ -2548,19 +3108,28 @@
                 "residualValue": 41000
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "38.8g"
+          }
         },
         {
           "id": "41mm-stainless--gps-cellular",
+          "label": "41mm ステンレススチール GPS + Cellular",
           "size": "41mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "42.3g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MKJ03J/A"
+          ],
+          "specOverrides": {
+            "weight": "42.3g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2021-10-15",
@@ -2594,12 +3163,24 @@
         },
         {
           "id": "45mm-stainless--gps-cellular",
+          "label": "45mm ステンレススチール GPS + Cellular",
           "size": "45mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "51.5g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MKJV3J/A"
+          ],
+          "specOverrides": {
+            "weight": "51.5g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2021-10-15",
@@ -2633,13 +3214,21 @@
         },
         {
           "id": "41mm-titanium--gps-cellular",
+          "label": "41mm チタニウム GPS + Cellular",
           "size": "41mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "37.0g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（チタニウムケース）",
+          "specOverrides": {
+            "weight": "37.0g",
+            "displaySize": "41mmケース用 1.69インチ 常時表示 LTPO OLED Retina",
+            "resolution": "352 × 430ピクセル（904平方mm）",
+            "dimensions": "41.0 × 35.0 × 10.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2021-10-15",
@@ -2669,17 +3258,26 @@
               "source": "Series 8 / Ultra 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（チタニウムケース）"
         },
         {
           "id": "45mm-titanium--gps-cellular",
+          "label": "45mm チタニウム GPS + Cellular",
           "size": "45mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "45.1g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（チタニウムケース）",
+          "specOverrides": {
+            "weight": "45.1g",
+            "displaySize": "45mmケース用 1.90インチ 常時表示 LTPO OLED Retina",
+            "resolution": "396 × 484ピクセル（1,143平方mm）",
+            "dimensions": "45.0 × 38.0 × 10.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2021-10-15",
@@ -2709,7 +3307,8 @@
               "source": "Series 8 / Ultra 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（チタニウムケース）"
         }
       ]
     },
@@ -2717,9 +3316,26 @@
       "releaseDate": "2020-09-18",
       "skus": [
         {
+          "label": "40mm アルミニウム GPS",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.5g",
+          "partNumbers": [
+            "MYDM2J/A",
+            "MKQ03J/A",
+            "MKQ13J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.5g",
+            "displaySize": "40mmケース用 1.57インチ LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -2760,15 +3376,29 @@
               "source": "AppleDB / apple.com (SE 第2世代発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.5g"
+          "carrierPricing": null
         },
         {
+          "label": "44mm アルミニウム GPS",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.2g",
+          "partNumbers": [
+            "MYDT2J/A",
+            "MKQ53J/A",
+            "MKQ63J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.2g",
+            "displaySize": "44mmケース用 1.78インチ LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -2809,15 +3439,28 @@
               "source": "AppleDB / apple.com (SE 第2世代発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.2g"
+          "carrierPricing": null
         },
         {
+          "label": "40mm アルミニウム GPS + Cellular",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.7g",
+          "partNumbers": [
+            "MYEK2J/A",
+            "MKRW3J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.7g",
+            "displaySize": "40mmケース用 1.57インチ LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -2907,15 +3550,28 @@
                 "residualValue": 25200
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.7g"
+          }
         },
         {
+          "label": "44mm アルミニウム GPS + Cellular",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.4g",
+          "partNumbers": [
+            "MYF02J/A",
+            "MKT13J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.4g",
+            "displaySize": "44mmケース用 1.78インチ LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3005,10 +3661,7 @@
                 "residualValue": 27300
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.4g"
+          }
         }
       ]
     },
@@ -3016,9 +3669,25 @@
       "releaseDate": "2020-09-18",
       "skus": [
         {
+          "label": "40mm アルミニウム GPS",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.5g",
+          "partNumbers": [
+            "MG133J/A",
+            "M00A3J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.5g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3040,15 +3709,28 @@
               "source": "AppleDB / apple.com (Series 7 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.5g"
+          "carrierPricing": null
         },
         {
+          "label": "44mm アルミニウム GPS",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.5g",
+          "partNumbers": [
+            "M00H3J/A",
+            "MG173J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.5g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3070,15 +3752,28 @@
               "source": "AppleDB / apple.com (Series 7 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.5g"
+          "carrierPricing": null
         },
         {
+          "label": "40mm アルミニウム GPS + Cellular",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.5g",
+          "partNumbers": [
+            "M06N3J/A",
+            "M06P3J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.5g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3149,15 +3844,27 @@
                 "residualValue": 31200
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.5g"
+          }
         },
         {
+          "label": "44mm アルミニウム GPS + Cellular",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.5g",
+          "partNumbers": [
+            "M09A3J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.5g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3228,19 +3935,28 @@
                 "residualValue": 32900
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.5g"
+          }
         },
         {
           "id": "40mm-stainless--gps-cellular",
+          "label": "40mm ステンレススチール GPS + Cellular",
           "size": "40mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "39.7g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "M06Y3J/A"
+          ],
+          "specOverrides": {
+            "weight": "39.7g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3266,12 +3982,24 @@
         },
         {
           "id": "44mm-stainless--gps-cellular",
+          "label": "44mm ステンレススチール GPS + Cellular",
           "size": "44mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "47.1g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "M09J3J/A"
+          ],
+          "specOverrides": {
+            "weight": "47.1g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3297,13 +4025,21 @@
         },
         {
           "id": "40mm-titanium--gps-cellular",
+          "label": "40mm チタニウム GPS + Cellular",
           "size": "40mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "34.6g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（チタニウムケース）",
+          "specOverrides": {
+            "weight": "34.6g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3325,17 +4061,26 @@
               "source": "Series 7 発売に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（チタニウムケース）"
         },
         {
           "id": "44mm-titanium--gps-cellular",
+          "label": "44mm チタニウム GPS + Cellular",
           "size": "44mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "41.3g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（チタニウムケース）",
+          "specOverrides": {
+            "weight": "41.3g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2020-09-18",
@@ -3357,7 +4102,8 @@
               "source": "Series 7 発売に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（チタニウムケース）"
         }
       ]
     },
@@ -3365,9 +4111,26 @@
       "releaseDate": "2019-09-20",
       "skus": [
         {
+          "label": "40mm アルミニウム GPS",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.8g",
+          "partNumbers": [
+            "MWV62J/A",
+            "MWV72J/A",
+            "MWV82J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.8g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.74mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3398,15 +4161,28 @@
               "source": "AppleDB / apple.com (Series 6 / SE 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.8g"
+          "carrierPricing": null
         },
         {
+          "label": "44mm アルミニウム GPS",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.5g",
+          "partNumbers": [
+            "MWVD2J/A",
+            "MWVF2J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.5g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.74mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3437,15 +4213,27 @@
               "source": "AppleDB / apple.com (Series 6 / SE 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.5g"
+          "carrierPricing": null
         },
         {
+          "label": "40mm アルミニウム GPS + Cellular",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.8g",
+          "partNumbers": [
+            "MWWE2J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.8g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.74mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3525,15 +4313,27 @@
                 "residualValue": 31200
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.8g"
+          }
         },
         {
+          "label": "44mm アルミニウム GPS + Cellular",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.5g",
+          "partNumbers": [
+            "MWWQ2J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.5g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.74mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3613,19 +4413,28 @@
                 "residualValue": 32900
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.5g"
+          }
         },
         {
           "id": "40mm-stainless--gps-cellular",
+          "label": "40mm ステンレススチール GPS + Cellular",
           "size": "40mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "40.6g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MWX12J/A"
+          ],
+          "specOverrides": {
+            "weight": "40.6g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.74mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3660,12 +4469,24 @@
         },
         {
           "id": "44mm-stainless--gps-cellular",
+          "label": "44mm ステンレススチール GPS + Cellular",
           "size": "44mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "47.8g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MWX92J/A"
+          ],
+          "specOverrides": {
+            "weight": "47.8g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.74mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3700,13 +4521,21 @@
         },
         {
           "id": "40mm-titanium--gps-cellular",
+          "label": "40mm チタニウム GPS + Cellular",
           "size": "40mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "35.1g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（チタニウムケース）",
+          "specOverrides": {
+            "weight": "35.1g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.74mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3737,17 +4566,26 @@
               "source": "Series 6 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（チタニウムケース）"
         },
         {
           "id": "44mm-titanium--gps-cellular",
+          "label": "44mm チタニウム GPS + Cellular",
           "size": "44mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "チタニウム",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "41.7g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（チタニウムケース）",
+          "specOverrides": {
+            "weight": "41.7g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.74mm",
+            "material": "チタニウムケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3778,17 +4616,26 @@
               "source": "Series 6 発表に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（チタニウムケース）"
         },
         {
           "id": "40mm-ceramic--gps-cellular",
+          "label": "40mm セラミック GPS + Cellular",
           "size": "40mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "セラミック",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "39.7g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（ホワイトセラミックケース）",
+          "specOverrides": {
+            "weight": "39.7g",
+            "displaySize": "40mmケース用 1.57インチ 常時表示 LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 11.0mm",
+            "material": "ホワイトセラミックケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3819,17 +4666,26 @@
               "source": "Series 6 発表に伴いセラミック廃止"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（ホワイトセラミックケース）"
         },
         {
           "id": "44mm-ceramic--gps-cellular",
+          "label": "44mm セラミック GPS + Cellular",
           "size": "44mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "セラミック",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "46.7g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（ホワイトセラミックケース）",
+          "specOverrides": {
+            "weight": "46.7g",
+            "displaySize": "44mmケース用 1.78インチ 常時表示 LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 11.0mm",
+            "material": "ホワイトセラミックケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2019-09-20",
@@ -3860,7 +4716,8 @@
               "source": "Series 6 発表に伴いセラミック廃止"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（ホワイトセラミックケース）"
         }
       ]
     },
@@ -3868,9 +4725,25 @@
       "releaseDate": "2018-09-21",
       "skus": [
         {
+          "label": "40mm アルミニウム GPS",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.1g",
+          "partNumbers": [
+            "MU662J/A",
+            "MU682J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.1g",
+            "displaySize": "40mmケース用 1.57インチ LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2018-09-21",
@@ -3892,15 +4765,28 @@
               "source": "AppleDB / apple.com (Series 5 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.1g"
+          "carrierPricing": null
         },
         {
+          "label": "44mm アルミニウム GPS",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.7g",
+          "partNumbers": [
+            "MU6D2J/A",
+            "MU6E2J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.7g",
+            "displaySize": "44mmケース用 1.78インチ LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2018-09-21",
@@ -3922,15 +4808,28 @@
               "source": "AppleDB / apple.com (Series 5 発表で販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.7g"
+          "carrierPricing": null
         },
         {
+          "label": "40mm アルミニウム GPS + Cellular",
           "size": "40mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.1g",
+          "partNumbers": [
+            "MTVA2J/A",
+            "MTVD2J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.1g",
+            "displaySize": "40mmケース用 1.57インチ LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2018-09-21",
@@ -4001,15 +4900,28 @@
                 "residualValue": 32300
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.1g"
+          }
         },
         {
+          "label": "44mm アルミニウム GPS + Cellular",
           "size": "44mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "36.7g",
+          "partNumbers": [
+            "MTVU2J/A",
+            "MTVW2J/A"
+          ],
+          "specOverrides": {
+            "weight": "36.7g",
+            "displaySize": "44mmケース用 1.78インチ LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2018-09-21",
@@ -4080,19 +4992,28 @@
                 "residualValue": 34000
               }
             }
-          },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "36.7g"
+          }
         },
         {
           "id": "40mm-stainless--gps-cellular",
+          "label": "40mm ステンレススチール GPS + Cellular",
           "size": "40mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "39.8g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MTWR2J/A"
+          ],
+          "specOverrides": {
+            "weight": "39.8g",
+            "displaySize": "40mmケース用 1.57インチ LTPO OLED Retina",
+            "resolution": "324 × 394ピクセル（759平方mm）",
+            "dimensions": "40.0 × 34.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2018-09-21",
@@ -4118,12 +5039,25 @@
         },
         {
           "id": "44mm-stainless--gps-cellular",
+          "label": "44mm ステンレススチール GPS + Cellular",
           "size": "44mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "47.9g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MTX32J/A",
+            "MTX52J/A"
+          ],
+          "specOverrides": {
+            "weight": "47.9g",
+            "displaySize": "44mmケース用 1.78インチ LTPO OLED Retina",
+            "resolution": "368 × 448ピクセル（977平方mm）",
+            "dimensions": "44.0 × 38.0 × 10.7mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2018-09-21",
@@ -4153,9 +5087,25 @@
       "releaseDate": "2017-09-22",
       "skus": [
         {
+          "label": "38mm アルミニウム GPS",
           "size": "38mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "26.7g",
+          "partNumbers": [
+            "MTF02J/A",
+            "MQKV2J/A"
+          ],
+          "specOverrides": {
+            "weight": "26.7g",
+            "displaySize": "38mmケース用 1.34インチ 第2世代 OLED Retina",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 11.4mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2017-09-22",
@@ -4225,15 +5175,28 @@
               "source": "iphone-mania.jp / wikipedia (2022-09-08 Series 8 等発表時に販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "26.7g"
+          "carrierPricing": null
         },
         {
+          "label": "42mm アルミニウム GPS",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "32.3g",
+          "partNumbers": [
+            "MTF22J/A",
+            "MTF32J/A"
+          ],
+          "specOverrides": {
+            "weight": "32.3g",
+            "displaySize": "42mmケース用 1.54インチ 第2世代 OLED Retina",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.5 × 36.4 × 11.4mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2017-09-22",
@@ -4303,15 +5266,28 @@
               "source": "iphone-mania.jp / wikipedia (2022-09-08 Series 8 等発表時に販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "32.3g"
+          "carrierPricing": null
         },
         {
+          "label": "38mm アルミニウム GPS + Cellular",
           "size": "38mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "28.7g",
+          "partNumbers": [
+            "MTH12J/A",
+            "MQKP2J/A"
+          ],
+          "specOverrides": {
+            "weight": "28.7g",
+            "displaySize": "38mmケース用 1.34インチ 第2世代 OLED Retina",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 11.4mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2017-09-22",
@@ -4360,7 +5336,6 @@
               "source": "apple.com/jp 2020-09"
             }
           ],
-          "note": "Cellular 版の販売終了日は未確認 (遅くとも 2022-09-08)",
           "carrierPricing": {
             "docomo": {
               "launchPrice": 56900,
@@ -4411,14 +5386,28 @@
               }
             }
           },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "28.7g"
+          "note": "Cellular 版の販売終了日は未確認 (遅くとも 2022-09-08)"
         },
         {
+          "label": "42mm アルミニウム GPS + Cellular",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS + Cellular",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "34.9g",
+          "partNumbers": [
+            "MTH22J/A",
+            "MQKR2J/A"
+          ],
+          "specOverrides": {
+            "weight": "34.9g",
+            "displaySize": "42mmケース用 1.54インチ 第2世代 OLED Retina",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.5 × 36.4 × 11.4mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2017-09-22",
@@ -4457,7 +5446,6 @@
               "source": "apple.com/jp 2020-09"
             }
           ],
-          "note": "2018-09 改定後価格は未確認。Cellular 版の販売終了日は未確認 (遅くとも 2022-09-08)",
           "carrierPricing": {
             "docomo": {
               "launchPrice": 60600,
@@ -4508,18 +5496,28 @@
               }
             }
           },
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "34.9g"
+          "note": "2018-09 改定後価格は未確認。Cellular 版の販売終了日は未確認 (遅くとも 2022-09-08)"
         },
         {
           "id": "38mm-stainless--gps-cellular",
+          "label": "38mm ステンレススチール GPS + Cellular",
           "size": "38mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "42.4g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MQK12J/A"
+          ],
+          "specOverrides": {
+            "weight": "42.4g",
+            "displaySize": "38mmケース用 1.34インチ 第2世代 OLED Retina",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 11.4mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2017-09-22",
@@ -4545,12 +5543,24 @@
         },
         {
           "id": "42mm-stainless--gps-cellular",
+          "label": "42mm ステンレススチール GPS + Cellular",
           "size": "42mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "52.8g",
-          "connectivity": "GPS + Cellular",
+          "partNumbers": [
+            "MQK32J/A"
+          ],
+          "specOverrides": {
+            "weight": "52.8g",
+            "displaySize": "42mmケース用 1.54インチ 第2世代 OLED Retina",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.5 × 36.4 × 11.4mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2017-09-22",
@@ -4576,13 +5586,24 @@
         },
         {
           "id": "38mm-ceramic--gps-cellular",
+          "label": "38mm セラミック GPS + Cellular",
           "size": "38mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "セラミック",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "39.6g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（ホワイト / グレイセラミックケース）",
+          "partNumbers": [
+            "MQK82J/A"
+          ],
+          "specOverrides": {
+            "weight": "39.6g",
+            "displaySize": "38mmケース用 1.34インチ 第2世代 OLED Retina",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "39.2 × 34.0 × 11.8mm",
+            "material": "セラミックケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2017-09-22",
@@ -4604,17 +5625,29 @@
               "source": "Series 4 発表時に終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（ホワイト / グレイセラミックケース）"
         },
         {
           "id": "42mm-ceramic--gps-cellular",
+          "label": "42mm セラミック GPS + Cellular",
           "size": "42mm",
           "storage": "-",
+          "connectivity": "GPS + Cellular",
           "caseMaterial": "セラミック",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "46.4g",
-          "connectivity": "GPS + Cellular",
-          "note": "Apple Watch Edition（ホワイト / グレイセラミックケース）",
+          "partNumbers": [
+            "MQK92J/A"
+          ],
+          "specOverrides": {
+            "weight": "46.4g",
+            "displaySize": "42mmケース用 1.54インチ 第2世代 OLED Retina",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.6 × 36.5 × 11.4mm",
+            "material": "セラミックケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2017-09-22",
@@ -4636,7 +5669,8 @@
               "source": "Series 4 発表時に終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（ホワイト / グレイセラミックケース）"
         }
       ]
     },
@@ -4644,9 +5678,25 @@
       "releaseDate": "2016-09-16",
       "skus": [
         {
+          "label": "38mm アルミニウム GPS",
           "size": "38mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "25.0g",
+          "partNumbers": [
+            "MP022J/A",
+            "MNNH2J/A"
+          ],
+          "specOverrides": {
+            "weight": "25.0g",
+            "displaySize": "38mmケース用 1.34インチ OLED Retina",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 10.5mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2016-09-16",
@@ -4668,16 +5718,29 @@
               "note": "2017-09 に米国価格は $269→$249 等に改定されたが、日本は税別価格据え置きで継続販売 (impress.co.jp / appbank.net)。2018-09 終了時までの改定は確認されず"
             }
           ],
-          "note": "Series 1 は GPS 非搭載だが Cellular 無しモデルのため connectivity は 'GPS' とした",
           "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "25.0g"
+          "note": "Series 1 は GPS 非搭載だが Cellular 無しモデルのため connectivity は 'GPS' とした"
         },
         {
+          "label": "42mm アルミニウム GPS",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.0g",
+          "partNumbers": [
+            "MNNL2J/A",
+            "MP032J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.0g",
+            "displaySize": "42mmケース用 1.54インチ OLED Retina",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.5 × 36.4 × 10.5mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2016-09-16",
@@ -4699,11 +5762,8 @@
               "note": "2017-09 に米国価格は $269→$249 等に改定されたが、日本は税別価格据え置きで継続販売 (impress.co.jp / appbank.net)。2018-09 終了時までの改定は確認されず"
             }
           ],
-          "note": "Series 1 は GPS 非搭載だが Cellular 無しモデルのため connectivity は 'GPS' とした",
           "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.0g"
+          "note": "Series 1 は GPS 非搭載だが Cellular 無しモデルのため connectivity は 'GPS' とした"
         }
       ]
     },
@@ -4711,9 +5771,25 @@
       "releaseDate": "2016-09-16",
       "skus": [
         {
+          "label": "38mm アルミニウム GPS",
           "size": "38mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "28.2g",
+          "partNumbers": [
+            "MNT22J/A",
+            "MP0D2J/A"
+          ],
+          "specOverrides": {
+            "weight": "28.2g",
+            "displaySize": "38mmケース用 1.34インチ 第2世代 OLED Retina",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 11.4mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2016-09-16",
@@ -4735,15 +5811,28 @@
               "source": "appbank.net / gigazine.net (Series 3 発表で Series 2 販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "28.2g"
+          "carrierPricing": null
         },
         {
+          "label": "42mm アルミニウム GPS",
           "size": "42mm",
           "storage": "-",
           "connectivity": "GPS",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "34.2g",
+          "partNumbers": [
+            "MNT72J/A",
+            "MP0G2J/A"
+          ],
+          "specOverrides": {
+            "weight": "34.2g",
+            "displaySize": "42mmケース用 1.54インチ 第2世代 OLED Retina",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.5 × 36.4 × 11.4mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2016-09-16",
@@ -4765,19 +5854,28 @@
               "source": "appbank.net / gigazine.net (Series 3 発表で Series 2 販売終了)"
             }
           ],
-          "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "34.2g"
+          "carrierPricing": null
         },
         {
           "id": "38mm-stainless--gps",
+          "label": "38mm ステンレススチール GPS",
           "size": "38mm",
           "storage": "-",
+          "connectivity": "GPS",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "41.9g",
-          "connectivity": "GPS",
+          "partNumbers": [
+            "MNPN2J/A"
+          ],
+          "specOverrides": {
+            "weight": "41.9g",
+            "displaySize": "38mmケース用 1.34インチ 第2世代 OLED Retina",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 11.4mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2016-09-16",
@@ -4803,12 +5901,24 @@
         },
         {
           "id": "42mm-stainless--gps",
+          "label": "42mm ステンレススチール GPS",
           "size": "42mm",
           "storage": "-",
+          "connectivity": "GPS",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "52.4g",
-          "connectivity": "GPS",
+          "partNumbers": [
+            "MNPU2J/A"
+          ],
+          "specOverrides": {
+            "weight": "52.4g",
+            "displaySize": "42mmケース用 1.54インチ 第2世代 OLED Retina",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.5 × 36.4 × 11.4mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2016-09-16",
@@ -4834,13 +5944,24 @@
         },
         {
           "id": "38mm-ceramic--gps",
+          "label": "38mm セラミック GPS",
           "size": "38mm",
           "storage": "-",
+          "connectivity": "GPS",
           "caseMaterial": "セラミック",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "39.6g",
-          "connectivity": "GPS",
-          "note": "Apple Watch Edition（ホワイトセラミックケース）",
+          "partNumbers": [
+            "MNPF2J/A"
+          ],
+          "specOverrides": {
+            "weight": "39.6g",
+            "displaySize": "38mmケース用 1.34インチ 第2世代 OLED Retina",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "39.2 × 34.0 × 11.8mm",
+            "material": "ホワイトセラミックケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2016-09-16",
@@ -4862,17 +5983,29 @@
               "source": "Series 3 発表時に終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（ホワイトセラミックケース）"
         },
         {
           "id": "42mm-ceramic--gps",
+          "label": "42mm セラミック GPS",
           "size": "42mm",
           "storage": "-",
+          "connectivity": "GPS",
           "caseMaterial": "セラミック",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "45.6g",
-          "connectivity": "GPS",
-          "note": "Apple Watch Edition（ホワイトセラミックケース）",
+          "partNumbers": [
+            "MNPG2J/A"
+          ],
+          "specOverrides": {
+            "weight": "45.6g",
+            "displaySize": "42mmケース用 1.54インチ 第2世代 OLED Retina",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.6 × 36.5 × 11.4mm",
+            "material": "ホワイトセラミックケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2016-09-16",
@@ -4894,7 +6027,8 @@
               "source": "Series 3 発表時に終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（ホワイトセラミックケース）"
         }
       ]
     },
@@ -4902,9 +6036,24 @@
       "releaseDate": "2015-04-24",
       "skus": [
         {
+          "label": "38mm アルミニウム",
           "size": "38mm",
           "storage": "-",
           "connectivity": "-",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "25.0g",
+          "partNumbers": [
+            "MJ2T2J/A"
+          ],
+          "specOverrides": {
+            "weight": "25.0g",
+            "displaySize": "38mmケース用 1.34インチ OLED Retina（感圧タッチ対応）",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 10.5mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2015-04-24",
@@ -4936,16 +6085,28 @@
               "source": "AppleDB / apple.com (Series 1/2 発表で Sport 販売終了)"
             }
           ],
-          "note": "GPS/Cellular の区別なし (connectivity '-')",
           "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "25.0g"
+          "note": "GPS/Cellular の区別なし (connectivity '-')"
         },
         {
+          "label": "42mm アルミニウム",
           "size": "42mm",
           "storage": "-",
           "connectivity": "-",
+          "caseMaterial": "アルミニウム",
+          "frontGlass": "Ion-X前面ガラス",
+          "weight": "30.0g",
+          "partNumbers": [
+            "MJ3N2J/A"
+          ],
+          "specOverrides": {
+            "weight": "30.0g",
+            "displaySize": "42mmケース用 1.54インチ OLED Retina（感圧タッチ対応）",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.0 × 35.9 × 10.5mm",
+            "material": "アルミニウムケース",
+            "frontGlass": "Ion-X前面ガラス"
+          },
           "history": [
             {
               "date": "2015-04-24",
@@ -4977,20 +6138,29 @@
               "source": "AppleDB / apple.com (Series 1/2 発表で Sport 販売終了)"
             }
           ],
-          "note": "GPS/Cellular の区別なし (connectivity '-')",
           "carrierPricing": null,
-          "caseMaterial": "アルミニウム",
-          "frontGlass": "Ion-X前面ガラス",
-          "weight": "30.0g"
+          "note": "GPS/Cellular の区別なし (connectivity '-')"
         },
         {
           "id": "38mm-stainless",
+          "label": "38mm ステンレススチール",
           "size": "38mm",
           "storage": "-",
+          "connectivity": "-",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "40.0g",
-          "connectivity": "-",
+          "partNumbers": [
+            "MJ302J/A"
+          ],
+          "specOverrides": {
+            "weight": "40.0g",
+            "displaySize": "38mmケース用 1.34インチ OLED Retina（感圧タッチ対応）",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 10.5mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2015-04-24",
@@ -5016,12 +6186,24 @@
         },
         {
           "id": "42mm-stainless",
+          "label": "42mm ステンレススチール",
           "size": "42mm",
           "storage": "-",
+          "connectivity": "-",
           "caseMaterial": "ステンレススチール",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "50.0g",
-          "connectivity": "-",
+          "partNumbers": [
+            "MJ3T2J/A"
+          ],
+          "specOverrides": {
+            "weight": "50.0g",
+            "displaySize": "42mmケース用 1.54インチ OLED Retina（感圧タッチ対応）",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.0 × 35.9 × 10.5mm",
+            "material": "ステンレススチールケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2015-04-24",
@@ -5047,13 +6229,21 @@
         },
         {
           "id": "38mm-gold-18k",
+          "label": "38mm 18Kゴールド",
           "size": "38mm",
           "storage": "-",
+          "connectivity": "-",
           "caseMaterial": "18Kゴールド",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "55.0g",
-          "connectivity": "-",
-          "note": "Apple Watch Edition（18Kイエローゴールド / ローズゴールド・アーカイブ参考データ）",
+          "specOverrides": {
+            "weight": "55.0g",
+            "displaySize": "38mmケース用 1.34インチ OLED Retina（感圧タッチ対応）",
+            "resolution": "272 × 340ピクセル（563平方mm）",
+            "dimensions": "38.6 × 33.3 × 10.5mm",
+            "material": "18Kゴールドケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2015-04-24",
@@ -5075,17 +6265,26 @@
               "source": "Series 2 セラミック Edition 移行に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（18Kイエローゴールド / ローズゴールド・アーカイブ参考データ）"
         },
         {
           "id": "42mm-gold-18k",
+          "label": "42mm 18Kゴールド",
           "size": "42mm",
           "storage": "-",
+          "connectivity": "-",
           "caseMaterial": "18Kゴールド",
           "frontGlass": "サファイアクリスタル前面ディスプレイ",
           "weight": "69.0g",
-          "connectivity": "-",
-          "note": "Apple Watch Edition（18Kイエローゴールド / ローズゴールド・アーカイブ参考データ）",
+          "specOverrides": {
+            "weight": "69.0g",
+            "displaySize": "42mmケース用 1.54インチ OLED Retina（感圧タッチ対応）",
+            "resolution": "312 × 390ピクセル（740平方mm）",
+            "dimensions": "42.0 × 35.9 × 10.5mm",
+            "material": "18Kゴールドケース",
+            "frontGlass": "サファイアクリスタル前面ディスプレイ"
+          },
           "history": [
             {
               "date": "2015-04-24",
@@ -5107,7 +6306,8 @@
               "source": "Series 2 セラミック Edition 移行に伴い終売"
             }
           ],
-          "carrierPricing": null
+          "carrierPricing": null,
+          "note": "Apple Watch Edition（18Kイエローゴールド / ローズゴールド・アーカイブ参考データ）"
         }
       ]
     }

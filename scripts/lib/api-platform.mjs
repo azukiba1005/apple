@@ -150,6 +150,7 @@ export const PRODUCT_SPEC_GROUPS = Object.freeze([
     rows: [
       { key: 'identifier', label: '内部識別子（Identifier）' },
       { key: 'modelNumbers', label: 'モデル番号（A番号）' },
+      { key: 'partNumbers', label: 'メーカー型番（J/A部品番号）' },
       { key: 'board', label: 'ボードID（Boardconfig）' },
       { key: 'arch', label: 'アーキテクチャ' },
       { key: 'colors', label: 'カラー' },
@@ -1156,6 +1157,50 @@ export function buildDetailedSpecSheet(product) {
     flat,
     groups,
   };
+}
+
+/**
+ * 選択した吊るしSKUの specOverrides / partNumbers / caseMaterial / frontGlass / weight を適用した解決済みスペック辞書を構築
+ */
+export function buildSkuEffectiveSpecs(product, sku) {
+  const specs = product?.specs ?? {};
+  const overrides = sku?.specOverrides && typeof sku.specOverrides === 'object' ? sku.specOverrides : {};
+  const multiSku = Array.isArray(product?.skus) && product.skus.length > 1;
+  const flat = {};
+
+  for (const group of PRODUCT_SPEC_GROUPS) {
+    for (const row of group.rows) {
+      let val = null;
+      if (row.key === 'partNumbers') {
+        val =
+          formatSpecVal(overrides.partNumbers) ||
+          formatSpecVal(sku?.partNumbers) ||
+          (!multiSku ? formatSpecVal(specs.partNumbers) : null);
+      } else {
+        for (const k of [row.key, ...(row.fallback ?? [])]) {
+          val = formatSpecVal(overrides[k]);
+          if (val) break;
+        }
+        if (!val) {
+          if (row.key === 'material' && sku?.caseMaterial) val = formatSpecVal(sku.caseMaterial);
+          else if (row.key === 'frontGlass' && sku?.frontGlass) val = formatSpecVal(sku.frontGlass);
+          else if (row.key === 'weight' && sku?.weight) val = formatSpecVal(sku.weight);
+        }
+        if (!val) {
+          for (const k of [row.key, ...(row.fallback ?? [])]) {
+            val = formatSpecVal(specs[k]);
+            if (val) break;
+          }
+        }
+        if (row.key === 'discontinued' && !val && (sku?.discontinuedDate || product?.discontinuedDate)) {
+          val = sku?.discontinuedDate || product?.discontinuedDate;
+        }
+      }
+      flat[row.key] = val;
+    }
+  }
+
+  return flat;
 }
 
 /**

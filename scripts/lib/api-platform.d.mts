@@ -54,4 +54,5 @@ export declare function loadStaticRefurbishedDataset(context: Record<string, any
 export declare function normalizeCategoryQuery(raw: string | null | undefined): string;
 export declare function findProductInCatalog(products: any[], rawIdOrQuery: string): any;
 export declare function buildDetailedSpecSheet(product: any): Record<string, any>;
+export declare function buildSkuEffectiveSpecs(product: any, sku: any): Record<string, string | null>;
 export declare function buildCarrierComparisonSummary(sku: any): Record<string, any>;

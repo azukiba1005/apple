@@ -299,7 +299,7 @@ Returns the Apple product catalog across all 8 categories with category filterin
 
 ### 6.2 `GET /api/v1/products/:id` — Full Product Specs, 4-Carrier Pricing & FX Analysis
 
-Returns the complete enriched record for a single Apple model, including its structured 8-group / 61-field `specSheet`, per-SKU 4-carrier + Apple Store net cost comparison (`carrierComparison`), launch vs. current exchange rate analysis (`fxAnalysis`), pre-collected used pricing (`usedPricing`), mall search links (`mallSearchLinks`), and matching Apple Certified Refurbished inventory (`refurbishedStock`).
+Returns the complete enriched record for a single Apple model, including its structured 8-group / 64-field `specSheet`, per-SKU resolved specs (`partNumbers`, `specOverrides`, `effectiveSpecs`), per-SKU 4-carrier + Apple Store net cost comparison (`carrierComparison`), launch vs. current exchange rate analysis (`fxAnalysis`), pre-collected used pricing (`usedPricing`), mall search links (`mallSearchLinks`), and matching Apple Certified Refurbished inventory (`refurbishedStock`).
 
 #### Path & Query Parameters
 
@@ -311,7 +311,7 @@ Returns the complete enriched record for a single Apple model, including its str
 #### Enriched Response Architecture
 
 1. **`product.specSheet` (Structured & Flat Spec Sheet)**
-   - `flat`: Key-value map of all 61 spec fields (`null` when not applicable to the product category). Clearly separates Apple Silicon **`soc`** from Intel / PowerPC Mac processor model numbers (**`cpu`**) and dedicated/integrated graphics (**`gpu`**).
+   - `flat`: Key-value map of all 64 spec fields (`null` when not applicable to the product category), including Japanese retail part numbers (**`partNumbers`**, e.g. `MC700J/A`, `MW123J/A`). Clearly separates Apple Silicon **`soc`** from Intel / PowerPC Mac processor model numbers (**`cpu`**) and dedicated/integrated graphics (**`gpu`**).
    - `groups`: Array of **8 spec groups** synchronized with the comparison UI:
      - `chip` (Chip, AI & OS)
      - `display` (Display & Chassis Design)
@@ -321,11 +321,14 @@ Returns the complete enriched record for a single Apple model, including its str
      - `connect` (Ports, Charging, Wireless & SIM)
      - `size` (Dimensions, Weight & Battery)
      - `tech` (Technical Identifiers & Launch Pricing)
-2. **`product.skus[]` (Enriched SKU Variants)**
-   - Category-specific SKU fields:
+2. **`product.skus[]` (Enriched SKU Variants & Dynamic Specs)**
+   - Per-SKU dynamic spec fields:
+     - **`partNumbers`**: Array of Japanese Apple retail part numbers for the SKU (e.g., `["MW123J/A"]`, `["MX2E3J/A", "MX2H3J/A"]`). Also indexed by `/api/v1/products?q=`.
+     - **`specOverrides`**: Dictionary of spec keys (`soc`, `cpu`, `cpuCores`, `gpu`, `ram`, `portSpeed`, `charging`, `hdmiEthernet`, `smartHomeHub`, `frontGlass`, `material`, `weight`, `displaySize`, `resolution`, `dimensions`, etc.) overridden by this specific stock SKU.
+     - **`effectiveSpecs`**: Flat map of all 64 spec fields with `specOverrides`, `partNumbers`, `caseMaterial`, `frontGlass`, and `weight` pre-resolved on top of `product.specs`.
      - Apple Watch case materials via **`caseMaterial`** (`"アルミニウム"`, `"チタニウム"`, `"ステンレススチール"`, etc.)
      - Multi-pack accessories (such as AirTag 4-Pack) via **`packCount`** and auto-computed per-unit price **`unitPriceJpy`** (populated when `packCount > 1`)
-     - Display glass options via **`glassType`** (`"標準ガラス"` / `"Nano-textureガラス"`)
+     - Display glass & stand options via **`glassType`** (`"標準ガラス"` / `"Nano-textureガラス"`) and **`standType`** (`"傾き調整スタンド"` / `"傾き・高さ調整スタンド"` / `"VESAマウントアダプタ"`)
    - **`carrierComparison`**: Compares `apple`, `docomo`, `au`, `softbank`, and `rakuten` across 4 effective cost metrics (`bulk`, `bulkWithMnp`, `return2Yr`, `return2YrWithMnp`), or `null` for carriers that do not carry the SKU.
    - **`fxAnalysis`**: Compares tax-included JPY launch price, tax-excluded USD launch price, historical market USD/JPY (`launchMarketUsdJpy`), Apple's implied JPY/USD rate (`launchImpliedAppleRate`), rate spread (`launchRateDiff`), and theoretical JPY price at the latest exchange rate (`currentFairJpyAtLatestFx`).
    - **`usedPricing`** & **`mallSearchLinks`**: Pre-collected used market summary/offers and search links for Rakuten, Yahoo! Shopping, and Amazon.co.jp.
@@ -340,8 +343,8 @@ Returns the complete enriched record for a single Apple model, including its str
     "schemaVersion": 1,
     "endpoint": "/api/v1/products/iphone-16",
     "affiliateMode": "raw",
-    "specFieldCount": 61,
-    "populatedSpecFieldCount": 42,
+    "specFieldCount": 64,
+    "populatedSpecFieldCount": 43,
     "skuCount": 3,
     "refurbishedCount": 0,
     "datasetGeneratedAt": "2026-12-09T13:32:23.618Z",
@@ -356,8 +359,8 @@ Returns the complete enriched record for a single Apple model, including its str
     "releaseDate": "2024-09-20",
     "isDiscontinued": false,
     "specSheet": {
-      "totalSpecFields": 61,
-      "populatedSpecFields": 42,
+      "totalSpecFields": 64,
+      "populatedSpecFields": 43,
       "flat": {
         "soc": "A18",
         "cpu": null,

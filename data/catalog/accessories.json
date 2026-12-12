@@ -3,8 +3,8 @@
     "title": "Apple 純正アクセサリ (AirTag / Apple Pencil / 純正ディスプレイ) 価格履歴マスター",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-09",
-    "notes": "日本 Apple Store 税込価格。AirTag はパック数（1個入り/4個入り）、純正ディスプレイは標準ガラス/Nano-textureガラスを SKU で区別。"
+    "updatedAt": "2026-12-12",
+    "notes": "日本 Apple Store 税込価格。AirTag はパック数（1個入り/4個入り）、Apple Pencil (第1世代) はアダプタ仕様別、純正ディスプレイはガラス仕様（標準ガラス/Nano-textureガラス）×スタンド/VESAマウント仕様をすべて個別標準SKUとして収録。"
   },
   "families": {
     "AirTag": {
@@ -27,6 +27,11 @@
           "storage": "1個入り",
           "packCount": 1,
           "connectivity": "-",
+          "partNumbers": ["MX532ZP/A"],
+          "weight": "11g",
+          "specOverrides": {
+            "weight": "11g（1個）"
+          },
           "history": [
             {
               "date": "2021-04-30",
@@ -73,6 +78,11 @@
           "storage": "4個入り",
           "packCount": 4,
           "connectivity": "-",
+          "partNumbers": ["MX542ZP/A"],
+          "weight": "44g",
+          "specOverrides": {
+            "weight": "11g × 4個（計44g）"
+          },
           "history": [
             {
               "date": "2021-04-30",
@@ -138,6 +148,11 @@
           "storage": "1個入り",
           "packCount": 1,
           "connectivity": "-",
+          "partNumbers": ["MFE94ZP/A"],
+          "weight": "11.8g",
+          "specOverrides": {
+            "weight": "11.8g（1個）"
+          },
           "history": [
             {
               "date": "2026-01-26",
@@ -166,6 +181,11 @@
           "storage": "4個入り",
           "packCount": 4,
           "connectivity": "-",
+          "partNumbers": ["MFEA4ZP/A"],
+          "weight": "47.2g",
+          "specOverrides": {
+            "weight": "11.8g × 4個（計47.2g）"
+          },
           "history": [
             {
               "date": "2026-01-26",
@@ -207,9 +227,16 @@
       },
       "skus": [
         {
-          "id": "standard",
-          "storage": "標準（USB-Cアダプタ同梱版含む）",
+          "id": "lightning-adapter",
+          "label": "Lightningアダプタ版 (旧パッケージ)",
+          "storage": "Lightningアダプタ版 (旧パッケージ)",
           "connectivity": "Bluetooth / Lightning",
+          "partNumbers": ["MK0C2J/A"],
+          "specOverrides": {
+            "chargingPairing": "Lightningコネクタ直挿し充電・ペアリング（Lightningアダプタ・予備チップ同梱 / USB-C iPadは別売USB-C - Apple Pencilアダプタが必要）",
+            "compatibleIpads": "iPad (第6〜第9世代) / iPad Air (第3世代) / iPad mini (第5世代) / iPad Pro 9.7・10.5・12.9 (第1・第2世代)（※別売USB-Cアダプタ併用で第10世代・A16も対応）"
+          },
+          "note": "Lightningアダプタ・予備チップ同梱の初代パッケージ（MK0C2J/A）",
           "history": [
             {
               "date": "2015-11-11",
@@ -251,13 +278,48 @@
               "source": "watch.impress.co.jp 2022-07-01"
             },
             {
-              "date": "2024-05-07",
+              "date": "2022-10-18",
+              "event": "販売終了",
+              "jpy": 14880,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "iPad (第10世代) 発表に伴い USB-C - Apple Pencilアダプタ同梱パッケージ (MQLY3J/A) へ移行・終売",
+              "source": "apple.com/jp/newsroom 2022-10-18"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "usb-c-adapter",
+          "label": "USB-Cアダプタ同梱版",
+          "storage": "USB-Cアダプタ同梱版",
+          "connectivity": "Bluetooth / Lightning (USB-Cアダプタ同梱)",
+          "partNumbers": ["MQLY3J/A", "MYQW3J/A"],
+          "specOverrides": {
+            "chargingPairing": "Lightningコネクタ直挿し または 同梱のUSB-C - Apple Pencilアダプタ経由でUSB-Cケーブル充電・ペアリング",
+            "compatibleIpads": "iPad (第10世代 / A16) [同梱USB-Cアダプタ使用] / iPad (第6〜第9世代) / iPad Air (第3世代) / iPad mini (第5世代) / iPad Pro 9.7・10.5・12.9 (第1・第2世代)"
+          },
+          "note": "USB-C - Apple Pencilアダプタ標準同梱パッケージ（MQLY3J/A → 2024-05改定後 MYQW3J/A）",
+          "history": [
+            {
+              "date": "2022-10-18",
+              "event": "発売時",
+              "jpy": 14880,
+              "usd": 99,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "USB-C - Apple Pencilアダプタ同梱パッケージ (MQLY3J/A) として販売開始",
+              "source": "apple.com/jp/newsroom 2022-10-18"
+            },
+            {
+              "date": "2024-05-15",
               "event": "価格改定",
               "jpy": 16800,
               "usd": 99,
               "taxRate": 0.1,
               "confidence": "high",
-              "note": "USB-C - Apple Pencilアダプタ同梱パッケージ",
+              "note": "USB-C - Apple Pencilアダプタ同梱新パッケージ (MYQW3J/A) 移行・価格改定",
               "source": "apple.com/jp 2024-05"
             },
             {
@@ -290,8 +352,10 @@
       "skus": [
         {
           "id": "standard",
-          "storage": "標準",
+          "label": "磁気ワイヤレス充電モデル",
+          "storage": "磁気ワイヤレス充電モデル",
           "connectivity": "Bluetooth / 磁気コネクタ",
+          "partNumbers": ["MU8F2J/A"],
           "history": [
             {
               "date": "2018-11-07",
@@ -361,8 +425,10 @@
       "skus": [
         {
           "id": "standard",
-          "storage": "標準",
+          "label": "USB-C充電モデル",
+          "storage": "USB-C充電モデル",
           "connectivity": "Bluetooth / USB-C",
+          "partNumbers": ["MUWA3ZA/A"],
           "history": [
             {
               "date": "2023-11-03",
@@ -412,8 +478,10 @@
       "skus": [
         {
           "id": "standard",
-          "storage": "標準",
+          "label": "Proモデル (磁気ワイヤレス充電)",
+          "storage": "Proモデル (磁気ワイヤレス充電)",
           "connectivity": "Bluetooth / 磁気ワイヤレス充電",
+          "partNumbers": ["MX2D3ZA/A"],
           "history": [
             {
               "date": "2024-05-15",
@@ -453,12 +521,20 @@
       },
       "skus": [
         {
-          "id": "standard-glass",
-          "label": "標準ガラス",
+          "id": "standard-glass-tilt",
+          "label": "標準ガラス・傾き調整",
           "storage": "標準ガラス",
           "glassType": "標準ガラス",
-          "frontGlass": "標準ガラス（反射防止コーティング）",
+          "standType": "傾き調整スタンド",
+          "frontGlass": "標準ガラス",
+          "weight": "6.3kg",
+          "partNumbers": ["MK0U3J/A"],
           "connectivity": "Thunderbolt 3 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "標準ガラス",
+            "weight": "6.3kg（傾き調整スタンド構成）",
+            "dimensions": "47.8 × 62.3 × 16.8cm（傾き調整スタンド構成）"
+          },
           "history": [
             {
               "date": "2022-03-18",
@@ -467,7 +543,7 @@
               "usd": 1599,
               "taxRate": 0.1,
               "confidence": "high",
-              "note": "傾きを調整できるスタンド（またはVESAマウントアダプタ）構成",
+              "note": "標準ガラス・傾きを調整できるスタンド構成 (MK0U3J/A)",
               "source": "apple.com/jp/newsroom 2022-03-08"
             },
             {
@@ -480,7 +556,7 @@
               "source": "watch.impress.co.jp 2022-07-01"
             },
             {
-              "date": "2026-03-04",
+              "date": "2026-03-11",
               "event": "販売終了",
               "jpy": 219800,
               "usd": 1599,
@@ -492,12 +568,114 @@
           "carrierPricing": null
         },
         {
-          "id": "nano-texture-glass",
-          "label": "Nano-textureガラス",
+          "id": "standard-glass-vesa",
+          "label": "標準ガラス・VESA",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "standType": "VESAマウントアダプタ",
+          "frontGlass": "標準ガラス",
+          "weight": "5.5kg",
+          "partNumbers": ["MMYV3J/A"],
+          "connectivity": "Thunderbolt 3 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "標準ガラス",
+            "weight": "5.5kg（VESAマウントアダプタ構成）",
+            "dimensions": "36.2 × 62.3 × 3.1cm（VESAマウントアダプタ構成）"
+          },
+          "history": [
+            {
+              "date": "2022-03-18",
+              "event": "発売時",
+              "jpy": 199800,
+              "usd": 1599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "標準ガラス・VESAマウントアダプタ構成 (MMYV3J/A)",
+              "source": "apple.com/jp/newsroom 2022-03-08"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 219800,
+              "usd": 1599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-03-11",
+              "event": "販売終了",
+              "jpy": 219800,
+              "usd": 1599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Studio Display (2026) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "standard-glass-tilt-height",
+          "label": "標準ガラス・高さ調整",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "standType": "傾き・高さ調整スタンド",
+          "frontGlass": "標準ガラス",
+          "weight": "7.7kg",
+          "partNumbers": ["MMYW3J/A"],
+          "connectivity": "Thunderbolt 3 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "標準ガラス",
+            "weight": "7.7kg（傾き・高さ調整スタンド構成）",
+            "dimensions": "47.8〜58.3 × 62.3 × 20.7cm（傾き・高さ調整スタンド構成）"
+          },
+          "history": [
+            {
+              "date": "2022-03-18",
+              "event": "発売時",
+              "jpy": 243800,
+              "usd": 1999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "標準ガラス・傾きと高さを調整できるスタンド構成 (MMYW3J/A)",
+              "source": "apple.com/jp/newsroom 2022-03-08"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 267800,
+              "usd": 1999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-03-11",
+              "event": "販売終了",
+              "jpy": 267800,
+              "usd": 1999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Studio Display (2026) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass-tilt",
+          "label": "Nano-texture・傾き調整",
           "storage": "Nano-textureガラス",
           "glassType": "Nano-textureガラス",
-          "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "standType": "傾き調整スタンド",
+          "frontGlass": "Nano-textureガラス",
+          "weight": "6.3kg",
+          "partNumbers": ["MK0Q3J/A"],
           "connectivity": "Thunderbolt 3 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス",
+            "weight": "6.3kg（傾き調整スタンド構成）",
+            "dimensions": "47.8 × 62.3 × 16.8cm（傾き調整スタンド構成）"
+          },
           "history": [
             {
               "date": "2022-03-18",
@@ -506,6 +684,7 @@
               "usd": 1899,
               "taxRate": 0.1,
               "confidence": "high",
+              "note": "Nano-textureガラス・傾きを調整できるスタンド構成 (MK0Q3J/A)",
               "source": "apple.com/jp/newsroom 2022-03-08"
             },
             {
@@ -518,10 +697,104 @@
               "source": "watch.impress.co.jp 2022-07-01"
             },
             {
-              "date": "2026-03-04",
+              "date": "2026-03-11",
               "event": "販売終了",
               "jpy": 267800,
               "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Studio Display (2026) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass-vesa",
+          "label": "Nano-texture・VESA",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "standType": "VESAマウントアダプタ",
+          "frontGlass": "Nano-textureガラス",
+          "weight": "5.5kg",
+          "partNumbers": ["MMYX3J/A"],
+          "connectivity": "Thunderbolt 3 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス",
+            "weight": "5.5kg（VESAマウントアダプタ構成）",
+            "dimensions": "36.2 × 62.3 × 3.1cm（VESAマウントアダプタ構成）"
+          },
+          "history": [
+            {
+              "date": "2022-03-18",
+              "event": "発売時",
+              "jpy": 242800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "Nano-textureガラス・VESAマウントアダプタ構成 (MMYX3J/A)",
+              "source": "apple.com/jp/newsroom 2022-03-08"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 267800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-03-11",
+              "event": "販売終了",
+              "jpy": 267800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "Studio Display (2026) 発売に伴い終売"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass-tilt-height",
+          "label": "Nano-texture・高さ調整",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "standType": "傾き・高さ調整スタンド",
+          "frontGlass": "Nano-textureガラス",
+          "weight": "7.7kg",
+          "partNumbers": ["MMYY3J/A"],
+          "connectivity": "Thunderbolt 3 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス",
+            "weight": "7.7kg（傾き・高さ調整スタンド構成）",
+            "dimensions": "47.8〜58.3 × 62.3 × 20.7cm（傾き・高さ調整スタンド構成）"
+          },
+          "history": [
+            {
+              "date": "2022-03-18",
+              "event": "発売時",
+              "jpy": 286800,
+              "usd": 2299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "Nano-textureガラス・傾きと高さを調整できるスタンド構成 (MMYY3J/A)",
+              "source": "apple.com/jp/newsroom 2022-03-08"
+            },
+            {
+              "date": "2022-07-01",
+              "event": "円安に伴う価格改定（値上げ）",
+              "jpy": 315800,
+              "usd": 2299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "source": "watch.impress.co.jp 2022-07-01"
+            },
+            {
+              "date": "2026-03-11",
+              "event": "販売終了",
+              "jpy": 315800,
+              "usd": 2299,
               "taxRate": 0.1,
               "confidence": "high",
               "source": "Studio Display (2026) 発売に伴い終売"
@@ -546,12 +819,20 @@
       },
       "skus": [
         {
-          "id": "standard-glass",
-          "label": "標準ガラス",
+          "id": "standard-glass-tilt",
+          "label": "標準ガラス・傾き調整",
           "storage": "標準ガラス",
           "glassType": "標準ガラス",
+          "standType": "傾き調整スタンド",
           "frontGlass": "標準ガラス（反射防止コーティング）",
+          "weight": "6.3kg",
+          "partNumbers": ["MFEX4J/A"],
           "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "標準ガラス（反射防止コーティング）",
+            "weight": "6.3kg（傾き調整スタンド構成）",
+            "dimensions": "47.8 × 62.3 × 16.8cm（傾き調整スタンド構成）"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -560,18 +841,85 @@
               "usd": 1599,
               "taxRate": 0.1,
               "confidence": "high",
+              "note": "標準ガラス・傾きを調整できるスタンド構成",
               "source": "apple.com/jp / impress.co.jp / gigazine.net 2026-03"
             }
           ],
           "carrierPricing": null
         },
         {
-          "id": "nano-texture-glass",
-          "label": "Nano-textureガラス",
+          "id": "standard-glass-vesa",
+          "label": "標準ガラス・VESA",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "standType": "VESAマウントアダプタ",
+          "frontGlass": "標準ガラス（反射防止コーティング）",
+          "weight": "5.5kg",
+          "partNumbers": ["MFEY4J/A"],
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "標準ガラス（反射防止コーティング）",
+            "weight": "5.5kg（VESAマウントアダプタ構成）",
+            "dimensions": "36.2 × 62.3 × 3.1cm（VESAマウントアダプタ構成）"
+          },
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 269800,
+              "usd": 1599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "標準ガラス・VESAマウントアダプタ構成",
+              "source": "apple.com/jp / impress.co.jp / gigazine.net 2026-03"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "standard-glass-tilt-height",
+          "label": "標準ガラス・高さ調整",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "standType": "傾き・高さ調整スタンド",
+          "frontGlass": "標準ガラス（反射防止コーティング）",
+          "weight": "7.7kg",
+          "partNumbers": ["MFEW4J/A"],
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "標準ガラス（反射防止コーティング）",
+            "weight": "7.7kg（傾き・高さ調整スタンド構成）",
+            "dimensions": "47.8〜58.3 × 62.3 × 20.7cm（傾き・高さ調整スタンド構成）"
+          },
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 335800,
+              "usd": 1999,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "標準ガラス・傾きと高さを調整できるスタンド構成 (+¥66,000 / +$400)",
+              "source": "apple.com/jp / impress.co.jp / gigazine.net 2026-03"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass-tilt",
+          "label": "Nano-texture・傾き調整",
           "storage": "Nano-textureガラス",
           "glassType": "Nano-textureガラス",
+          "standType": "傾き調整スタンド",
           "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "weight": "6.3kg",
+          "partNumbers": ["MFF14J/A"],
           "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+            "weight": "6.3kg（傾き調整スタンド構成）",
+            "dimensions": "47.8 × 62.3 × 16.8cm（傾き調整スタンド構成）"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -580,6 +928,65 @@
               "usd": 1899,
               "taxRate": 0.1,
               "confidence": "high",
+              "note": "Nano-textureガラス・傾きを調整できるスタンド構成",
+              "source": "apple.com/jp / impress.co.jp 2026-03"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass-vesa",
+          "label": "Nano-texture・VESA",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "standType": "VESAマウントアダプタ",
+          "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "weight": "5.5kg",
+          "partNumbers": ["MFF24J/A"],
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+            "weight": "5.5kg（VESAマウントアダプタ構成）",
+            "dimensions": "36.2 × 62.3 × 3.1cm（VESAマウントアダプタ構成）"
+          },
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 319800,
+              "usd": 1899,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "Nano-textureガラス・VESAマウントアダプタ構成",
+              "source": "apple.com/jp / impress.co.jp 2026-03"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass-tilt-height",
+          "label": "Nano-texture・高さ調整",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "standType": "傾き・高さ調整スタンド",
+          "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "weight": "7.7kg",
+          "partNumbers": ["MFF04J/A"],
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+            "weight": "7.7kg（傾き・高さ調整スタンド構成）",
+            "dimensions": "47.8〜58.3 × 62.3 × 20.7cm（傾き・高さ調整スタンド構成）"
+          },
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 385800,
+              "usd": 2299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "Nano-textureガラス・傾きと高さを調整できるスタンド構成 (+¥66,000 / +$400)",
               "source": "apple.com/jp / impress.co.jp 2026-03"
             }
           ],
@@ -602,12 +1009,20 @@
       },
       "skus": [
         {
-          "id": "standard-glass",
-          "label": "標準ガラス",
+          "id": "standard-glass-tilt-height",
+          "label": "標準ガラス・高さ調整",
           "storage": "標準ガラス",
           "glassType": "標準ガラス",
+          "standType": "傾き・高さ調整スタンド",
           "frontGlass": "標準ガラス（反射防止コーティング）",
+          "weight": "7.9kg",
+          "partNumbers": ["MFEL4J/A"],
           "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "標準ガラス（反射防止コーティング）",
+            "weight": "7.9kg（傾き・高さ調整スタンド構成）",
+            "dimensions": "47.8〜58.3 × 62.3 × 21.4cm（傾き・高さ調整スタンド構成）"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -616,19 +1031,56 @@
               "usd": 3299,
               "taxRate": 0.1,
               "confidence": "high",
-              "note": "傾きと高さを調整できるスタンド標準付属",
+              "note": "傾きと高さを調整できるスタンド標準構成（VESAマウントアダプタも同価格選択可）",
               "source": "apple.com/jp / impress.co.jp / gigazine.net 2026-03"
             }
           ],
           "carrierPricing": null
         },
         {
-          "id": "nano-texture-glass",
-          "label": "Nano-textureガラス",
+          "id": "standard-glass-vesa",
+          "label": "標準ガラス・VESA",
+          "storage": "標準ガラス",
+          "glassType": "標準ガラス",
+          "standType": "VESAマウントアダプタ",
+          "frontGlass": "標準ガラス（反射防止コーティング）",
+          "weight": "5.7kg",
+          "partNumbers": ["MFEN4J/A"],
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "標準ガラス（反射防止コーティング）",
+            "weight": "5.7kg（VESAマウントアダプタ構成）",
+            "dimensions": "36.2 × 62.3 × 3.3cm（VESAマウントアダプタ構成）"
+          },
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 549800,
+              "usd": 3299,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "VESAマウントアダプタ標準選択構成（傾き・高さ調整スタンドと同価格）",
+              "source": "apple.com/jp / impress.co.jp / gigazine.net 2026-03"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass-tilt-height",
+          "label": "Nano-texture・高さ調整",
           "storage": "Nano-textureガラス",
           "glassType": "Nano-textureガラス",
+          "standType": "傾き・高さ調整スタンド",
           "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "weight": "7.9kg",
+          "partNumbers": ["MFEP4J/A"],
           "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+            "weight": "7.9kg（傾き・高さ調整スタンド構成）",
+            "dimensions": "47.8〜58.3 × 62.3 × 21.4cm（傾き・高さ調整スタンド構成）"
+          },
           "history": [
             {
               "date": "2026-03-11",
@@ -637,7 +1089,36 @@
               "usd": 3599,
               "taxRate": 0.1,
               "confidence": "high",
-              "note": "傾きと高さを調整できるスタンド標準付属",
+              "note": "Nano-textureガラス・傾きと高さを調整できるスタンド標準構成",
+              "source": "apple.com/jp / impress.co.jp 2026-03"
+            }
+          ],
+          "carrierPricing": null
+        },
+        {
+          "id": "nano-texture-glass-vesa",
+          "label": "Nano-texture・VESA",
+          "storage": "Nano-textureガラス",
+          "glassType": "Nano-textureガラス",
+          "standType": "VESAマウントアダプタ",
+          "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+          "weight": "5.7kg",
+          "partNumbers": ["MFEQ4J/A"],
+          "connectivity": "Thunderbolt 5 (USB-C)",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング低反射仕様）",
+            "weight": "5.7kg（VESAマウントアダプタ構成）",
+            "dimensions": "36.2 × 62.3 × 3.3cm（VESAマウントアダプタ構成）"
+          },
+          "history": [
+            {
+              "date": "2026-03-11",
+              "event": "発売時",
+              "jpy": 599800,
+              "usd": 3599,
+              "taxRate": 0.1,
+              "confidence": "high",
+              "note": "Nano-textureガラス・VESAマウントアダプタ標準選択構成",
               "source": "apple.com/jp / impress.co.jp 2026-03"
             }
           ],
@@ -661,11 +1142,19 @@
       "skus": [
         {
           "id": "standard-glass",
-          "label": "標準ガラス",
+          "label": "標準ガラス (スタンド別売)",
           "storage": "標準ガラス",
           "glassType": "標準ガラス",
           "frontGlass": "標準ガラス（低反射コーティング）",
+          "weight": "7.48kg",
+          "partNumbers": ["MWPE2J/A"],
           "connectivity": "Thunderbolt 3 (USB-C)",
+          "note": "スタンド・マウント別売：Pro Stand（MWUG2J/A：発売時¥117,480→2022-07改定¥146,800 / $999、装着時総重量11.78kg）・VESAマウントアダプタ（MWUF2J/A：発売時¥23,980→2022-07改定¥29,800 / $199、装着時総重量7.66kg）",
+          "specOverrides": {
+            "frontGlass": "標準ガラス（低反射コーティング）",
+            "weight": "7.48kg（パネル単体）/ 11.78kg（別売Pro Stand MWUG2J/A装着時）/ 7.66kg（別売VESAマウントアダプタ MWUF2J/A装着時）",
+            "dimensions": "41.2 × 71.8 × 2.7cm（パネル単体）/ 53.3〜65.3 × 71.8 × 23.6cm（別売Pro Stand装着時）"
+          },
           "history": [
             {
               "date": "2019-12-10",
@@ -674,22 +1163,22 @@
               "usd": 4999,
               "taxRate": 0.1,
               "confidence": "high",
-              "note": "Pro Stand（¥117,480〜¥159,800）・VESAマウントアダプタ別売。税別529,800円（税込582,780円）",
+              "note": "税別529,800円（税込582,780円）。Pro Stand（MWUG2J/A）・VESAマウントアダプタ（MWUF2J/A）別売",
               "source": "apple.com/jp/newsroom 2019-12"
             },
             {
               "date": "2022-07-01",
               "event": "円安に伴う価格改定（値上げ）",
-              "jpy": 728400,
+              "jpy": 728800,
               "usd": 4999,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "watch.impress.co.jp 2022-07-01"
+              "source": "apple.com/jp / biccamera.com / watch.impress.co.jp 2022-07-01"
             },
             {
               "date": "2026-03-04",
               "event": "販売終了",
-              "jpy": 728400,
+              "jpy": 728800,
               "usd": 4999,
               "taxRate": 0.1,
               "confidence": "high",
@@ -700,11 +1189,19 @@
         },
         {
           "id": "nano-texture-glass",
-          "label": "Nano-textureガラス",
+          "label": "Nano-textureガラス (スタンド別売)",
           "storage": "Nano-textureガラス",
           "glassType": "Nano-textureガラス",
           "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング極低反射仕様）",
+          "weight": "7.48kg",
+          "partNumbers": ["MWPF2J/A"],
           "connectivity": "Thunderbolt 3 (USB-C)",
+          "note": "専用ポリッシングクロス同梱。スタンド・マウント別売：Pro Stand（MWUG2J/A：発売時¥117,480→2022-07改定¥146,800 / $999、装着時総重量11.78kg）・VESAマウントアダプタ（MWUF2J/A：発売時¥23,980→2022-07改定¥29,800 / $199、装着時総重量7.66kg）",
+          "specOverrides": {
+            "frontGlass": "Nano-textureガラス（ナノメートル単位エッチング極低反射仕様・専用ポリッシングクロス同梱）",
+            "weight": "7.48kg（パネル単体）/ 11.78kg（別売Pro Stand MWUG2J/A装着時）/ 7.66kg（別売VESAマウントアダプタ MWUF2J/A装着時）",
+            "dimensions": "41.2 × 71.8 × 2.7cm（パネル単体）/ 53.3〜65.3 × 71.8 × 23.6cm（別売Pro Stand装着時）"
+          },
           "history": [
             {
               "date": "2019-12-10",
@@ -713,22 +1210,22 @@
               "usd": 5999,
               "taxRate": 0.1,
               "confidence": "high",
-              "note": "税別599,800円（税込659,780円）。Pro Stand別売",
+              "note": "税別599,800円（税込659,780円）。Pro Stand（MWUG2J/A）・VESAマウントアダプタ（MWUF2J/A）別売",
               "source": "apple.com/jp/newsroom 2019-12"
             },
             {
               "date": "2022-07-01",
               "event": "円安に伴う価格改定（値上げ）",
-              "jpy": 868400,
+              "jpy": 828800,
               "usd": 5999,
               "taxRate": 0.1,
               "confidence": "high",
-              "source": "watch.impress.co.jp 2022-07-01"
+              "source": "apple.com/jp / biccamera.com / watch.impress.co.jp 2022-07-01"
             },
             {
               "date": "2026-03-04",
               "event": "販売終了",
-              "jpy": 868400,
+              "jpy": 828800,
               "usd": 5999,
               "taxRate": 0.1,
               "confidence": "high",

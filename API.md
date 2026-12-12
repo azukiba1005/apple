@@ -320,12 +320,15 @@ X-Affiliate-Mode: default
      - `accessory_spec`（アクセサリ・ディスプレイ専用仕様：UWB精密探索、防塵耐水、バッテリー規格、Apple Pencil 筆圧/傾き/ホバー/ジェスチャー、対応iPad、センターフレーム、Thunderbolt給電W数等）
      - `connect`（端子・充電・通信・SIM）
      - `size`（サイズ・重量・バッテリー）
-     - `tech`（技術仕様・発売情報）
-2. **`product.skus[]`（SKU別の価格・属性・キャリア・為替・中古統合データ）**
-   - カテゴリ固有のSKU属性：
+     - `tech`（技術仕様・発売情報：`identifier`, `modelNumbers`, **`partNumbers`（日本国内向けJ/A部品番号）** 等）
+2. **`product.skus[]`（SKU別の価格・属性・動的スペック・キャリア・為替・中古統合データ）**
+   - カテゴリ固有のSKU属性 ＆ 動的スペックオーバーライド：
+     - **`partNumbers`**: 選択SKUに対応する日本国内向け Apple 純正部品番号配列（例: `["MW123J/A"]`, `["MX2E3J/A", "MX2H3J/A"]`）。`/api/v1/products?q=MC700J/A` のような型番検索にも対応。
+     - **`specOverrides`**: 同一製品ファミリー内で吊るしSKUごとに異なるスペック項目（`soc`, `cpu`, `cpuCores`, `gpu`, `ram`, `portSpeed`, `charging`, `hdmiEthernet`, `smartHomeHub`, `frontGlass`, `material`, `weight`, `displaySize`, `resolution`, `dimensions` 等）の上書き辞書。
+     - **`effectiveSpecs`**: 本体共通 `product.specs` に対して当該SKUの `specOverrides` / `partNumbers` / `caseMaterial` / `frontGlass` / `weight` を適用済みの全64項目フラットスペック辞書。
      - Apple Watch のケース素材 **`caseMaterial`**（`"アルミニウム"`, `"チタニウム"`, `"ステンレススチール"` 等）
      - AirTag 等の入り数 **`packCount`**（例: `4`）と自動算出される1個あたり単価 **`unitPriceJpy`**（`packCount > 1` の場合に付与）
-     - Studio Display / Pro Display XDR / iPad Pro 等のガラス仕様 **`glassType`**（`"標準ガラス"`, `"Nano-textureガラス"`）
+     - Studio Display / Pro Display XDR / iPad Pro 等のガラス仕様 **`glassType`**（`"標準ガラス"`, `"Nano-textureガラス"`）およびスタンド仕様 **`standType`**（`"傾き調整スタンド"`, `"傾き・高さ調整スタンド"`, `"VESAマウントアダプタ"`）
    - **`carrierComparison`**: `apple`, `docomo`, `au`, `softbank`, `rakuten` の各販売ルートについて、通常一括（`bulk`）・MNP一括（`bulkWithMnp`）・2年返却実質負担額（`return2Yr`）・MNP併用2年返却実質負担額（`return2YrWithMnp`）を算出した比較オブジェクト（取扱がないルートは `null`）。
    - **`fxAnalysis`**: 発売当時の税込円価格・税抜USD価格・当時の実勢為替レート（`launchMarketUsdJpy`）・Apple設定レート（`launchImpliedAppleRate`）・レート乖離（`launchRateDiff`）および最新為替レート換算の理論円価格（`currentFairJpyAtLatestFx`）。
    - **`usedPricing`** ＆ **`mallSearchLinks`**: SKU単位の中古最安値サマリ・出品リストと、楽天市場・Yahoo!ショッピング・Amazon の検索URL。
@@ -340,8 +343,8 @@ X-Affiliate-Mode: default
     "schemaVersion": 1,
     "endpoint": "/api/v1/products/iphone-16",
     "affiliateMode": "raw",
-    "specFieldCount": 61,
-    "populatedSpecFieldCount": 42,
+    "specFieldCount": 64,
+    "populatedSpecFieldCount": 43,
     "skuCount": 3,
     "refurbishedCount": 0,
     "datasetGeneratedAt": "2026-12-09T13:32:23.618Z",
@@ -356,8 +359,8 @@ X-Affiliate-Mode: default
     "releaseDate": "2024-09-20",
     "isDiscontinued": false,
     "specSheet": {
-      "totalSpecFields": 61,
-      "populatedSpecFields": 42,
+      "totalSpecFields": 64,
+      "populatedSpecFields": 43,
       "flat": {
         "soc": "A18",
         "cpu": null,

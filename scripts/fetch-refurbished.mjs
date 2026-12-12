@@ -1019,11 +1019,23 @@ export function matchSkuStepB(rawTitle, product, refurbishedPrice = 0, explicitS
   }
 
   const norm = normalizeRefurbTitle(rawTitle);
+  const upper = norm.toUpperCase();
+  const titlePartCores = [...upper.matchAll(/\b[MFG]([A-Z0-9]{3}[0-9])(?:J|ZP|ZA|LL)?(?:\s*\/\s*A|\b)/g)].map(
+    (m) => m[1],
+  );
+  const titleCpuCores = norm.match(/(\d+)\s*(?:コア|C|-?core)\s*CPU/i)?.[1] ?? null;
+  const titleGpuCores = norm.match(/(\d+)\s*(?:コア|C|-?core)\s*GPU/i)?.[1] ?? null;
 
-  // 1) 通信方式・素材・パック・ガラス仕様の判定
+  // 1) 通信方式・素材・パック・ガラス・スタンド・充電ケース仕様の判定
   const hasCellular = /Cellular|セルラー/i.test(norm);
   const hasEthernet = /Ethernet|イーサネット/i.test(norm);
   const wantNanoTexture = /Nano-?texture|ナノテクスチャ/i.test(norm);
+  const wantVesa = /VESA/i.test(norm);
+  const wantHeightStand = /高さ調整|傾き・高さ/i.test(norm);
+  const wantUsbC = /USB-?C|Type-?C/i.test(norm);
+  const wantLightning = /Lightning|ライトニング/i.test(norm);
+  const wantMagSafeCase = /MagSafe/i.test(norm);
+  const wantWirelessCase = /ワイヤレス充電|Wireless\s*Charging/i.test(norm);
   const want4Pack = /4\s*個|4\s*パック|4\s*pack/i.test(norm);
   let targetWatchMaterial = null;
   if (/チタニウム|チタン|Titanium/i.test(norm)) targetWatchMaterial = 'チタニウム';
@@ -1077,6 +1089,15 @@ export function matchSkuStepB(rawTitle, product, refurbishedPrice = 0, explicitS
 
     if (skuApplePrice <= 0) continue;
 
+    // J/A・FxxxxJ/A 整備済製品部品番号コア4文字一致による決定的スコアリング
+    if (titlePartCores.length > 0 && Array.isArray(sku.partNumbers) && sku.partNumbers.length > 0) {
+      const skuCores = sku.partNumbers
+        .map((pn) => String(pn).toUpperCase().match(/\b[MFG]([A-Z0-9]{3}[0-9])/)?.[1])
+        .filter(Boolean);
+      if (skuCores.some((c) => titlePartCores.includes(c))) score += 160;
+      else if (skuCores.length > 0) score -= 120;
+    }
+
     // 通信方式の比較 (iPad / Apple Watch / Apple TV)
     if (product.category === 'iPad' || product.category === 'Apple Watch') {
       const skuIsCell = /Cellular/i.test(skuConn) || /Cellular/i.test(skuLabel);
@@ -1095,19 +1116,39 @@ export function matchSkuStepB(rawTitle, product, refurbishedPrice = 0, explicitS
       else score -= 80;
     }
 
-    // ディスプレイ ガラス仕様比較 (Studio Display / Pro Display XDR)
+    // ディスプレイ ガラス仕様・スタンド仕様比較 (Studio Display / Pro Display XDR / iPad Pro Nano-texture)
     if (sku.glassType) {
       const skuIsNano = /Nano-?texture/i.test(sku.glassType);
       if (wantNanoTexture === skuIsNano) score += 80;
       else score -= 80;
+    } else if (product.category === 'iPad' && wantNanoTexture) {
+      score -= 60;
+    }
+    if (sku.standType) {
+      const skuIsVesa = /VESA/i.test(sku.standType);
+      const skuIsHeight = /高さ/.test(sku.standType);
+      if (wantVesa) score += skuIsVesa ? 85 : -85;
+      else if (wantHeightStand) score += skuIsHeight ? 85 : -85;
+      else score += !skuIsVesa && !skuIsHeight ? 45 : -65;
     }
 
-    // Mac の RAM / SSD 比較
+    // AirPods ケース・端子仕様比較
+    if (product.category === 'AirPods') {
+      if (wantUsbC) score += /USB-?C/i.test(skuLabel) ? 80 : /Lightning/i.test(skuLabel) ? -80 : 0;
+      if (wantLightning) score += /Lightning|有線/i.test(skuLabel) ? 80 : /USB-?C/i.test(skuLabel) ? -80 : 0;
+      if (wantMagSafeCase && !wantUsbC && !wantLightning) score += /MagSafe/i.test(skuLabel) ? 55 : -35;
+      if (wantWirelessCase && !wantMagSafeCase) score += /ワイヤレス|Wireless/i.test(skuLabel) ? 65 : /有線/i.test(skuLabel) ? -65 : 0;
+    }
+
+    // Mac の RAM / SSD / CPU・GPUコア数比較
     if (product.category === 'Mac') {
       const skuSlash = skuLabel.match(/\b(\d{1,3})\s*GB\s*[/／]\s*(\d{1,4})\s*(GB|TB)\b/i);
       const skuRam = skuSlash
         ? parseInt(skuSlash[1], 10)
-        : parseInt(String(product.specs?.ram ?? '').match(/(\d+)/)?.[1] ?? '0', 10);
+        : parseInt(
+            String(sku.specOverrides?.ram ?? product.specs?.ram ?? '').match(/(\d+)/)?.[1] ?? '0',
+            10,
+          );
       const skuStor = skuSlash
         ? `${skuSlash[2]}${skuSlash[3].toUpperCase()}`
         : skuLabel.match(/\b(128GB|256GB|512GB|1TB|2TB|4TB|8TB)\b/i)?.[1]?.toUpperCase() ?? '';
@@ -1117,6 +1158,26 @@ export function matchSkuStepB(rawTitle, product, refurbishedPrice = 0, explicitS
 
       if (targetStorageToken && skuStor === targetStorageToken) score += 60;
       else if (targetStorageToken && skuStor && skuStor !== targetStorageToken) score -= 45;
+
+      const skuSpecHint = [
+        skuLabel,
+        sku.specOverrides?.soc || '',
+        sku.specOverrides?.cpuCores || '',
+        sku.specOverrides?.gpu || '',
+      ]
+        .join(' ')
+        .normalize('NFKC');
+      const skuCpuC =
+        skuSpecHint.match(/(\d+)\s*(?:C|コア)\s*CPU/i)?.[1] ??
+        String(sku.specOverrides?.cpuCores ?? '').match(/^(\d+)\s*コア/)?.[1] ??
+        null;
+      const skuGpuC = skuSpecHint.match(/(\d+)\s*(?:C|コア)\s*GPU/i)?.[1] ?? null;
+      if (titleCpuCores && skuCpuC) {
+        score += titleCpuCores === skuCpuC ? 65 : -65;
+      }
+      if (titleGpuCores && skuGpuC) {
+        score += titleGpuCores === skuGpuC ? 65 : -65;
+      }
     } else if (product.category === 'Apple Watch') {
       if (targetMm && skuLabel.toLowerCase().includes(targetMm.toLowerCase())) {
         score += 70;
@@ -1244,8 +1305,10 @@ export function enrichRefurbishedItemStepC(rawItem, product, sku) {
   }
 
   const skuRamMatch = `${effectiveSkuLabel} ${effectiveStorage}`.match(/\b(\d{1,3}GB)\s*[/／]/i);
+  const ov = sku.specOverrides && typeof sku.specOverrides === 'object' ? sku.specOverrides : {};
   const ram =
     rawItem.explicitRam ||
+    (typeof ov.ram === 'string' && ov.ram ? ov.ram : undefined) ||
     (skuRamMatch ? skuRamMatch[1].toUpperCase() : product.specs?.ram || undefined);
 
   const stockStatus = isLiveStock ? 'Live' : 'Reference';
@@ -1293,17 +1356,18 @@ export function enrichRefurbishedItemStepC(rawItem, product, sku) {
     source: rawItem.source || (isLiveStock ? 'apple_official_web' : 'catalog_reference'),
     publishedAt: rawItem.publishedAt || new Date().toISOString(),
     specs: {
-      soc: product.specs?.soc || undefined,
-      cpu: product.specs?.cpu || undefined,
-      gpu: product.specs?.gpu || undefined,
+      soc: (typeof ov.soc === 'string' && ov.soc) || product.specs?.soc || undefined,
+      cpu: (typeof ov.cpu === 'string' && ov.cpu) || product.specs?.cpu || undefined,
+      gpu: (typeof ov.gpu === 'string' && ov.gpu) || product.specs?.gpu || undefined,
       ram,
-      weight: sku.weight || product.specs?.weight || undefined,
+      weight: (typeof ov.weight === 'string' && ov.weight) || sku.weight || product.specs?.weight || undefined,
       releaseYear,
       releaseDate: product.releaseDate || undefined,
-      display: product.specs?.display || undefined,
+      display: (typeof ov.displaySize === 'string' && ov.displaySize) || product.specs?.display || undefined,
       battery: product.specs?.battery || undefined,
-      ports: product.specs?.ports || undefined,
+      ports: (typeof ov.portSpeed === 'string' && ov.portSpeed) || product.specs?.ports || undefined,
       os: product.specs?.os || undefined,
+      ...(Array.isArray(sku.partNumbers) && sku.partNumbers.length > 0 ? { partNumbers: sku.partNumbers } : {}),
     },
   };
 }
@@ -1323,7 +1387,7 @@ export function matchAndEnrichRefurbishedItem(rawItem, products) {
   if (!product) return null;
 
   const sku = matchSkuStepB(
-    rawItem.title,
+    [rawItem.title, rawItem.partNumber || ''].filter(Boolean).join(' '),
     product,
     rawItem.refurbishedPrice,
     rawItem.skuId,

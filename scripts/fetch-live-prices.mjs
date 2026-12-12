@@ -162,13 +162,30 @@ export function isTrustedShop(shopName) {
   return NORMALIZED_TRUSTED_SHOPS.some((k) => norm.includes(k.norm));
 }
 
+function extractPartCore4List(partNumbers) {
+  if (!partNumbers) return [];
+  const list = Array.isArray(partNumbers) ? partNumbers : [partNumbers];
+  const out = [];
+  for (const raw of list) {
+    for (const m of String(raw ?? '').toUpperCase().matchAll(/\b[MFG]([A-Z0-9]{3}[0-9])(?:J|ZP|ZA|LL)?\/A\b/g)) {
+      out.push(m[1]);
+    }
+  }
+  return [...new Set(out)];
+}
+
+function titleHasPartCore4(upperTitle, core4) {
+  if (!core4) return false;
+  return new RegExp(`\\b[MFG]${core4}(?:(?:J|ZP|ZA|LL)?\\/A|\\b)`, 'i').test(upperTitle);
+}
+
 /**
  * 厳密タイトル検証関数 (`isValidProductTitle`)
  * 1. NFKC正規化後にブラックリスト語句を完全除外
  * 2. 別モデル（Pro / Plus / Max / mini / e / Air 等）の誤爆を厳密に防止
- * 3. ストレージ容量の一致確認と他容量の除外
+ * 3. ストレージ容量・コア数・ケース仕様・スタンド仕様・J/A型番の一致確認と他SKUの除外
  */
-export function isValidProductTitle(title, productName, storage = '', category = '') {
+export function isValidProductTitle(title, productName, storage = '', category = '', skuContext = null) {
   if (!title || !productName) return false;
   const normTitle = String(title).normalize('NFKC');
   const upperTitle = normTitle.toUpperCase();
@@ -237,6 +254,17 @@ export function isValidProductTitle(title, productName, storage = '', category =
 
   if (isAirPodsProd && /片耳|右耳のみ|左耳のみ|Lのみ|Rのみ|イヤーチップのみ|ダストガード/i.test(upperTitle)) {
     return false;
+  }
+
+  // [条件0] J/A 部品番号（MxxxxJ/A・整備済 FxxxxJ/A）による兄弟SKU誤混入の厳密除外
+  if (skuContext && typeof skuContext === 'object') {
+    const ownCores = extractPartCore4List(skuContext.partNumbers);
+    const sibCores = extractPartCore4List(skuContext.siblingPartNumbers).filter((c) => !ownCores.includes(c));
+    if (sibCores.length > 0) {
+      const matchedOwn = ownCores.some((c) => titleHasPartCore4(upperTitle, c));
+      const matchedSib = sibCores.some((c) => titleHasPartCore4(upperTitle, c));
+      if (matchedSib && !matchedOwn) return false;
+    }
   }
 
   // [条件1] 別モデル（上位/下位機種）の誤爆防止
@@ -405,6 +433,11 @@ export function isValidProductTitle(title, productName, storage = '', category =
     } else if (/WI-?FI/i.test(normIpadStor)) {
       if (/CELLULAR|セルラー/i.test(upperTitle)) return false;
     }
+    if (/Nano-?texture/i.test(normIpadStor)) {
+      if (!/NANO-?TEXTURE|ナノテクスチャ/i.test(upperTitle)) return false;
+    } else if (/iPad\s*Pro/i.test(normProd) && /\bM[456]\b/i.test(normProd)) {
+      if (/NANO-?TEXTURE|ナノテクスチャ/i.test(upperTitle)) return false;
+    }
   } else if (/WATCH/i.test(normProd) || category === 'Apple Watch' || category === 'Watch') {
     if (!upperTitle.includes('WATCH')) return false;
     const wantUltra = /\bULTRA\b/i.test(normProd);
@@ -502,8 +535,10 @@ export function isValidProductTitle(title, productName, storage = '', category =
       if (!/\bIBOOK\b/i.test(upperTitle)) return false;
     } else if (/POWERBOOK/i.test(normProd)) {
       if (!/\bPOWERBOOK\b/i.test(upperTitle)) return false;
-    } else if (/POWER\s*MAC/i.test(normProd)) {
+    } else if (/POWER\s*MAC|POWER\s*MACINTOSH/i.test(normProd)) {
       if (!/POWER\s*MAC/i.test(upperTitle)) return false;
+    } else if (/\bEMAC\b/i.test(normProd)) {
+      if (!/\bEMAC\b/i.test(upperTitle)) return false;
     }
 
     const mChipTierMatch = normProd.match(/\b(M\d+)\s*(Pro|Max|Ultra)?\b/i);
@@ -541,6 +576,35 @@ export function isValidProductTitle(title, productName, storage = '', category =
         if (new RegExp(`(?<!\\d)${otherBase}(?:\\.\\d+)?\\s*(?:インチ|INCH|型)`, 'i').test(upperTitle)) return false;
       }
     }
+
+    // Mac 上位/下位吊るし構成（GPUコア数・CPUコア数・Intel Core i3/i5/i7/i9）の混入防止
+    const macSpecHint = [
+      String(storage ?? ''),
+      String(skuContext?.specOverrides?.soc ?? ''),
+      String(skuContext?.specOverrides?.cpuCores ?? ''),
+      String(skuContext?.specOverrides?.gpu ?? ''),
+      String(skuContext?.specOverrides?.cpu ?? ''),
+    ]
+      .join(' ')
+      .normalize('NFKC');
+    const gpuCoreHint = macSpecHint.match(/(\d+)\s*(?:C|コア|-?CORE)\s*GPU/i)?.[1];
+    if (gpuCoreHint) {
+      const titleGpuCores = [...upperTitle.matchAll(/(\d+)\s*(?:コア|C|-?CORE)\s*GPU/gi)].map((m) => m[1]);
+      if (titleGpuCores.length > 0 && !titleGpuCores.includes(gpuCoreHint)) return false;
+    }
+    const cpuCoreHint =
+      macSpecHint.match(/(\d+)\s*(?:C|コア|-?CORE)\s*CPU/i)?.[1] ??
+      String(skuContext?.specOverrides?.cpuCores ?? '').normalize('NFKC').match(/^(\d+)\s*コア/)?.[1];
+    if (cpuCoreHint) {
+      const titleCpuCores = [...upperTitle.matchAll(/(\d+)\s*(?:コア|C|-?CORE)\s*CPU/gi)].map((m) => m[1]);
+      if (titleCpuCores.length > 0 && !titleCpuCores.includes(cpuCoreHint)) return false;
+    }
+    const intelTiers = ['I3', 'I5', 'I7', 'I9'].filter((t) => new RegExp(`CORE\\s*${t}\\b`, 'i').test(macSpecHint));
+    if (intelTiers.length === 1) {
+      const wantTier = intelTiers[0];
+      const titleTiers = ['I3', 'I5', 'I7', 'I9'].filter((t) => new RegExp(`CORE\\s*${t}\\b`, 'i').test(upperTitle));
+      if (titleTiers.length > 0 && !titleTiers.includes(wantTier)) return false;
+    }
   } else if (isAirPodsProd) {
     if (!upperTitle.includes('AIRPODS')) return false;
     const wantPro = /\bPRO\b/i.test(normProd);
@@ -558,9 +622,21 @@ export function isValidProductTitle(title, productName, storage = '', category =
         if (!/PRO\s*3|第\s*3\s*世代|3\s*世代|3RD/i.test(upperTitle)) return false;
       } else if (/2nd|第2世代/i.test(normProd)) {
         if (!/PRO\s*2|第\s*2\s*世代|2\s*世代|2ND|MTJV3|MQD83|A2931|A2698|A3047|A3048/i.test(upperTitle)) return false;
+        if (/USB-?C/i.test(normApStor)) {
+          if (/LIGHTNING|ライトニング|MQD83|A2698|A2699|A2700/i.test(upperTitle)) return false;
+          if (!/USB-?C|TYPE-?C|MTJV3|A3047|A3048|A2968/i.test(upperTitle)) return false;
+        } else if (/LIGHTNING/i.test(normApStor)) {
+          if (/USB-?C|TYPE-?C|MTJV3|A3047|A3048|A2968/i.test(upperTitle)) return false;
+        }
       } else if (/1st|第1世代/i.test(normProd)) {
         if (/PRO\s*[23]|第\s*[23]\s*世代|[23]\s*世代|2ND|3RD|MTJV3|MQD83/i.test(upperTitle)) return false;
         if (!/第\s*1\s*世代|1\s*世代|1ST|初代|MWP22|MLWK3|A2084|A2083/i.test(upperTitle)) return false;
+        if (/MAGSAFE/i.test(normApStor)) {
+          if (/MWP22/i.test(upperTitle)) return false;
+          if (!/MAGSAFE|MLWK3|2021/i.test(upperTitle)) return false;
+        } else if (/WIRELESS|ワイヤレス/i.test(normApStor)) {
+          if (/MAGSAFE|MLWK3/i.test(upperTitle)) return false;
+        }
       }
     } else if (wantMax) {
       if (/Max\s*2/i.test(normProd)) {
@@ -581,9 +657,21 @@ export function isValidProductTitle(title, productName, storage = '', category =
         } else if (genNum === '2') {
           if (!/AIRPODS\s*2|第\s*2\s*世代|2\s*世代|2ND|MV7N2|MRXJ2|A2031|A2032/i.test(upperTitle)) return false;
           if (/第\s*[1345]\s*世代|AIRPODS\s*[345]/i.test(upperTitle)) return false;
+          if (/ワイヤレス|WIRELESS/i.test(normApStor)) {
+            if (/MV7N2|有線/i.test(upperTitle)) return false;
+            if (!/ワイヤレス|WIRELESS|MRXJ2|A1938/i.test(upperTitle)) return false;
+          } else if (/有線|LIGHTNING/i.test(normApStor)) {
+            if (/ワイヤレス|WIRELESS|MRXJ2|A1938/i.test(upperTitle)) return false;
+          }
         } else if (genNum === '3') {
           if (!/AIRPODS\s*3|第\s*3\s*世代|3\s*世代|3RD|MME73|MPNY3|A2564|A2565/i.test(upperTitle)) return false;
           if (/第\s*[1245]\s*世代|AIRPODS\s*[245]/i.test(upperTitle)) return false;
+          if (/MAGSAFE/i.test(normApStor)) {
+            if (/MPNY3|A2897/i.test(upperTitle)) return false;
+            if (/LIGHTNING/i.test(upperTitle) && !/MAGSAFE/i.test(upperTitle)) return false;
+          } else if (/LIGHTNING/i.test(normApStor)) {
+            if (/MAGSAFE|MME73|A2566/i.test(upperTitle)) return false;
+          }
         } else {
           const genRe = new RegExp(`(AIRPODS\\s*${genNum}|第\\s*${genNum}\\s*世代|${genNum}\\s*世代|${genNum}(?:ST|ND|RD|TH))`, 'i');
           if (!genRe.test(upperTitle)) return false;
@@ -778,6 +866,15 @@ export function isValidProductTitle(title, productName, storage = '', category =
     } else if (/標準ガラス/i.test(normStor)) {
       if (/NANO-?TEXTURE|ナノテクスチャ/i.test(upperTitle)) return false;
     }
+    if (/VESA/i.test(normStor)) {
+      if (!/VESA/i.test(upperTitle)) return false;
+      if (/高さ調整|傾き・高さ/i.test(upperTitle)) return false;
+    } else if (/高さ/i.test(normStor)) {
+      if (!/高さ|HEIGHT/i.test(upperTitle)) return false;
+      if (/VESA/i.test(upperTitle)) return false;
+    } else if (/傾き/i.test(normStor)) {
+      if (/VESA|高さ調整|傾き・高さ/i.test(upperTitle)) return false;
+    }
   } else if (isVisionProd) {
     if (!/VISION\s*PRO/i.test(upperTitle)) return false;
     if (/トラベルケースのみ|バンドのみ|バッテリーのみ|ライトシーリングのみ|レンズインサート|スタンド|ホルダー|保護カバー/i.test(upperTitle)) {
@@ -898,11 +995,22 @@ export function resolveSkuSearchStorage(sku, category = '') {
     const mm = combined.match(/(\d+\s*mm)/i)?.[1]?.replace(/\s+/g, '') ?? sku.size ?? '';
     return [mm, sku.caseMaterial || '', conn && conn !== '-' ? conn : ''].filter(Boolean).join(' ').trim() || label || storage;
   }
+  if (/ipad/i.test(category) && storage && storage !== '-') {
+    const baseConn = /Cellular/i.test(`${conn} ${label}`) ? `${storage} Cellular` : `${storage} Wi-Fi`;
+    if ((sku.glassType && /Nano-?texture/i.test(sku.glassType)) || /Nano-?texture/i.test(label)) {
+      return `${baseConn} Nano-texture`;
+    }
+    return baseConn;
+  }
   if (sku.glassType || /標準ガラス|Nano-?texture/i.test(combined)) {
-    return String(sku.glassType || storage || label).trim();
+    return [sku.glassType || storage || label, sku.standType || ''].filter(Boolean).join(' ').trim();
   }
   if (typeof sku.packCount === 'number' || /[14]\s*個入り|[14]pack/i.test(combined)) {
     return label || storage;
+  }
+  if (/airpods/i.test(category)) {
+    const apRaw = label && label !== '-' ? label : storage;
+    return /^(?:標準|-)$/i.test(apRaw) ? '' : apRaw;
   }
   if (/PRODUCT\)?RED/i.test(label)) {
     return 'PRODUCT RED';
@@ -910,11 +1018,11 @@ export function resolveSkuSearchStorage(sku, category = '') {
   if (conn && /Ethernet/i.test(conn) && /128\s*GB/i.test(combined)) {
     return '128GB Ethernet';
   }
-  if (/ipad/i.test(category) && storage && storage !== '-') {
-    return /Cellular/i.test(`${conn} ${label}`) ? `${storage} Cellular` : `${storage} Wi-Fi`;
-  }
   if (/キャッシュ/.test(combined)) {
     return '8GB (キャッシュ用)';
+  }
+  if (/mac/i.test(category) && label && /\d+\s*(?:MB|GB|TB)\s*[/／]\s*\d+/i.test(label)) {
+    return label;
   }
   const raw = storage && storage !== '-' ? storage : label;
   if (/^(?:Wi-Fi|標準|標準ベースモデル|標準（.*）|-)$/i.test(raw)) {
@@ -1134,8 +1242,18 @@ export function extractStorageToken(storage, category = '', productName = '') {
   if (/キャッシュ/.test(norm)) return '';
   if (/4\s*個入り|4pack/i.test(norm)) return '4';
   if (/1\s*個入り|1pack/i.test(norm)) return '';
-  if (/Nano-?texture/i.test(norm)) return 'Nano-texture';
-  if (/標準ガラス/i.test(norm)) return '';
+  if (!/ipad/i.test(category)) {
+    if (/Nano-?texture/i.test(norm) && /VESA/i.test(norm)) return 'Nano-texture VESA';
+    if (/Nano-?texture/i.test(norm)) return 'Nano-texture';
+    if (/標準ガラス/i.test(norm) && /VESA/i.test(norm)) return 'VESA';
+    if (/標準ガラス/i.test(norm)) return '';
+  }
+  if (/airpods/i.test(category)) {
+    if (/USB-?C/i.test(norm) && !/USB-?C/i.test(String(productName ?? ''))) return 'USB-C';
+    if (/ワイヤレス|Wireless/i.test(norm) && /2nd|第2世代/i.test(String(productName ?? ''))) return 'ワイヤレス';
+    if (/MagSafe/i.test(norm) && /1st|第1世代|3rd|第3世代/i.test(String(productName ?? ''))) return 'MagSafe';
+    return '';
+  }
   if (/PRODUCT\s*RED/i.test(norm)) return 'RED';
   if (/^(?:Wi-Fi|標準|標準ベースモデル|標準（.*）)$/i.test(norm)) return '';
 
@@ -1147,8 +1265,11 @@ export function extractStorageToken(storage, category = '', productName = '') {
 
   const m = norm.match(/\b(\d+\s*(?:GB|TB))\b/i);
   const cap = m ? m[1].replace(/\s+/g, '') : '';
-  if (cap && /ipad/i.test(category) && /Cellular/i.test(norm)) {
-    return `${cap} Cellular`;
+  if (cap && /ipad/i.test(category)) {
+    const parts = [cap];
+    if (/Cellular/i.test(norm)) parts.push('Cellular');
+    if (/Nano-?texture/i.test(norm)) parts.push('Nano-texture');
+    return parts.join(' ');
   }
   return cap;
 }
@@ -1456,6 +1577,7 @@ export function extractValidatedRakutenOffers(
   category = '',
   defaultRank = 'used',
   maxPrice = Infinity,
+  skuContext = null,
 ) {
   if (!Array.isArray(items)) return [];
   const offers = [];
@@ -1467,7 +1589,7 @@ export function extractValidatedRakutenOffers(
     const title = String(it.itemName ?? it.title ?? '');
     const shopName = String(it.shopName || '楽天市場ショップ');
     if (!Number.isFinite(price) || price < minPrice || (Number.isFinite(maxPrice) && price > maxPrice)) continue;
-    if (!isValidProductTitle(title, productName, storage, category)) continue;
+    if (!isValidProductTitle(title, productName, storage, category, skuContext)) continue;
     offers.push({
       platform: 'rakuten',
       price,
@@ -1491,9 +1613,10 @@ export function pickCheapestRakutenItem(
   today = new Date().toISOString().slice(0, 10),
   defaultRank = 'used',
   maxPrice = Infinity,
+  skuContext = null,
 ) {
   if (!Array.isArray(items)) return null;
-  const offers = extractValidatedRakutenOffers(items, minPrice, productName, storage, category, defaultRank, maxPrice);
+  const offers = extractValidatedRakutenOffers(items, minPrice, productName, storage, category, defaultRank, maxPrice, skuContext);
   const candidates = offers.map((o) => ({
     price: o.price,
     shopName: o.shopName,
@@ -1514,6 +1637,7 @@ export function extractValidatedYahooOffers(
   category = '',
   defaultRank = 'used',
   maxPrice = Infinity,
+  skuContext = null,
 ) {
   if (!Array.isArray(hits)) return [];
   const offers = [];
@@ -1523,7 +1647,7 @@ export function extractValidatedYahooOffers(
     const title = String(hit.name ?? '');
     const shopName = String(hit.seller?.name || 'Yahoo!ショッピング店');
     if (!Number.isFinite(price) || price < minPrice || (Number.isFinite(maxPrice) && price > maxPrice)) continue;
-    if (!isValidProductTitle(title, productName, storage, category)) continue;
+    if (!isValidProductTitle(title, productName, storage, category, skuContext)) continue;
     offers.push({
       platform: 'yahoo',
       price,
@@ -1547,9 +1671,10 @@ export function pickCheapestYahooItem(
   today = new Date().toISOString().slice(0, 10),
   defaultRank = 'used',
   maxPrice = Infinity,
+  skuContext = null,
 ) {
   if (!Array.isArray(hits)) return null;
-  const offers = extractValidatedYahooOffers(hits, minPrice, productName, storage, category, defaultRank, maxPrice);
+  const offers = extractValidatedYahooOffers(hits, minPrice, productName, storage, category, defaultRank, maxPrice, skuContext);
   const candidates = offers.map((o) => ({
     price: o.price,
     shopName: o.shopName,
@@ -1938,6 +2063,7 @@ export async function searchRakutenMarketOffers({
   condition = '中古',
   proxyUrl = '',
   useUrlCache = false,
+  skuContext = null,
 }) {
   const { minPrice, maxPrice } = calcPriceBounds({
     launchPrice,
@@ -1952,7 +2078,7 @@ export async function searchRakutenMarketOffers({
   const base = { productName, storage, category, launchPrice, currentPrice, releaseDate, condition };
   const pick = (items) =>
     items.length > 0
-      ? pickCheapestRakutenItem(items, minPrice, productName, storage, category, today, defaultRank, maxPrice)
+      ? pickCheapestRakutenItem(items, minPrice, productName, storage, category, today, defaultRank, maxPrice, skuContext)
       : null;
 
   let networkRequests = 0;
@@ -2058,6 +2184,7 @@ export async function fetchFromYahooApi({
   currentPrice = null,
   releaseDate = '',
   yahooAppId = '',
+  skuContext = null,
 }) {
   const cleanYahooAppId = resolveYahooClientId(yahooAppId);
   if (!cleanYahooAppId) return null;
@@ -2086,7 +2213,7 @@ export async function fetchFromYahooApi({
   const res = await fetchWithTimeout(`${YAHOO_API_ENDPOINT}?${params.toString()}`, {}, 10000);
   if (!res.ok) throw new Error(`Yahoo! Shopping API HTTP ${res.status}`);
   const json = await res.json();
-  return pickCheapestYahooItem(json?.hits ?? [], priceFrom, productName, storage, category, undefined, 'used', priceTo);
+  return pickCheapestYahooItem(json?.hits ?? [], priceFrom, productName, storage, category, undefined, 'used', priceTo, skuContext);
 }
 
 
@@ -2220,6 +2347,8 @@ export async function searchRakutenUsedPrice({
   proxyUrl = '',
   /** 連続する楽天市場ページ取得の間に挿入する待機時間(ms)（アクセス集中の回避） */
   rakutenGapMs = 0,
+  /** 任意: SKU型番・specOverrides コンテキスト */
+  skuContext = null,
 }) {
   const { minPrice } = calcPriceBounds({
     launchPrice,
@@ -2253,6 +2382,7 @@ export async function searchRakutenUsedPrice({
           releaseDate,
           condition: '中古',
           proxyUrl,
+          skuContext,
         });
         rakutenOffer = used.offer;
         rakutenStatus = used.status;
@@ -2273,6 +2403,7 @@ export async function searchRakutenUsedPrice({
           releaseDate,
           condition: '未使用',
           proxyUrl,
+          skuContext,
         });
       } catch {
         /* ignore */
@@ -2292,6 +2423,7 @@ export async function searchRakutenUsedPrice({
             currentPrice,
             releaseDate,
             yahooAppId: resolvedYahooId,
+            skuContext,
           });
           yahooStatus = yahooOffer ? 'ok' : 'empty';
         } catch (err) {

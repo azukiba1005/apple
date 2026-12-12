@@ -3,7 +3,7 @@
     "title": "Apple Vision Pro 日本 Apple Store 価格履歴マスター",
     "currency": "JPY",
     "taxIncluded": true,
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-12",
     "notes": "日本 Apple Store 税込価格。"
   },
   "families": {
@@ -23,8 +23,12 @@
       "skus": [
         {
           "id": "256gb",
+          "label": "256GB",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "partNumbers": [
+            "MQL83J/A"
+          ],
           "history": [
             {
               "date": "2024-06-28",
@@ -50,8 +54,12 @@
         },
         {
           "id": "512gb",
+          "label": "512GB",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "partNumbers": [
+            "MQL93J/A"
+          ],
           "history": [
             {
               "date": "2024-06-28",
@@ -76,8 +84,12 @@
         },
         {
           "id": "1tb",
+          "label": "1TB",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "partNumbers": [
+            "MQLA3J/A"
+          ],
           "history": [
             {
               "date": "2024-06-28",
@@ -118,8 +130,12 @@
       "skus": [
         {
           "id": "256gb",
+          "label": "256GB",
           "storage": "256GB",
           "connectivity": "Wi-Fi",
+          "partNumbers": [
+            "MFHE4J/A"
+          ],
           "history": [
             {
               "date": "2025-10-22",
@@ -145,8 +161,12 @@
         },
         {
           "id": "512gb",
+          "label": "512GB",
           "storage": "512GB",
           "connectivity": "Wi-Fi",
+          "partNumbers": [
+            "MFHF4J/A"
+          ],
           "history": [
             {
               "date": "2025-10-22",
@@ -171,8 +191,12 @@
         },
         {
           "id": "1tb",
+          "label": "1TB",
           "storage": "1TB",
           "connectivity": "Wi-Fi",
+          "partNumbers": [
+            "MFHG4J/A"
+          ],
           "history": [
             {
               "date": "2025-10-22",

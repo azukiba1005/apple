@@ -59,8 +59,21 @@ export async function onRequestGet(context) {
         p.specs?.frontGlass,
         p.specs?.identifier,
         p.specs?.modelNumbers,
+        p.specs?.partNumbers,
         p.specs?.colors,
-        ...(Array.isArray(p.skus) ? p.skus.map((s) => `${s.label || ''} ${s.caseMaterial || ''}`) : []),
+        ...(Array.isArray(p.skus)
+          ? p.skus.map((s) =>
+              [
+                s.label || '',
+                s.caseMaterial || '',
+                s.standType || '',
+                Array.isArray(s.partNumbers) ? s.partNumbers.join(' ') : '',
+                s.specOverrides && typeof s.specOverrides === 'object'
+                  ? Object.values(s.specOverrides).flat().join(' ')
+                  : '',
+              ].join(' '),
+            )
+          : []),
       ]
         .filter(Boolean)
         .join(' ')

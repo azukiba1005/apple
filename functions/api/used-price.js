@@ -63,10 +63,21 @@ export async function onRequestGet(context) {
   const storage = url.searchParams.get('storage') || '';
   const caseMaterial = url.searchParams.get('caseMaterial') || '';
   const connectivity = url.searchParams.get('connectivity') || '';
+  const partNumbersRaw = url.searchParams.get('partNumbers') || '';
+  const siblingPartNumbersRaw = url.searchParams.get('siblingPartNumbers') || '';
   const category = url.searchParams.get('category') || 'iPhone';
   const launchPrice = Number(url.searchParams.get('launchPrice') || 0) || 0;
   const currentPrice = Number(url.searchParams.get('currentPrice') || 0) || null;
   const releaseDate = url.searchParams.get('releaseDate') || '';
+  const skuContext =
+    partNumbersRaw || siblingPartNumbersRaw
+      ? {
+          partNumbers: partNumbersRaw ? partNumbersRaw.split(',').map((s) => s.trim()).filter(Boolean) : [],
+          siblingPartNumbers: siblingPartNumbersRaw
+            ? siblingPartNumbersRaw.split(',').map((s) => s.trim()).filter(Boolean)
+            : [],
+        }
+      : null;
 
   // process.env が使えない Workers ランタイム向けに env バインディングを共通ユーティリティへ注入
   const runtimeEnv = {};
@@ -110,6 +121,7 @@ export async function onRequestGet(context) {
       yahooAppId: String(env?.YAHOO_CLIENT_ID || env?.YAHOO_APP_ID || '').trim(),
       proxyUrl: String(env?.RAKUTEN_PROXY_URL ?? '').trim(),
       rakutenGapMs: RAKUTEN_GAP_MS,
+      skuContext,
     });
   } catch (err) {
     // 想定外の例外でも 5xx で止めず、事前収集キャッシュまたは もしも経由の3大モール検索リンクで応答

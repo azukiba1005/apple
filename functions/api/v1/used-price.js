@@ -111,6 +111,7 @@ export async function onRequestGet(context) {
   let launchPrice = Number(url.searchParams.get('launchPrice') || 0) || 98800;
   let currentPrice = Number(url.searchParams.get('currentPrice') || 0) || null;
   let releaseDate = url.searchParams.get('releaseDate') || '2023-09-22';
+  let skuContext = null;
 
   if (matchedProduct) {
     resolvedProductId = matchedProduct.id;
@@ -132,7 +133,9 @@ export async function onRequestGet(context) {
             String(k.id ?? '').toLowerCase() === lookupToken.toLowerCase() ||
             String(k.storage ?? '').toLowerCase() === lookupToken.toLowerCase() ||
             String(k.label ?? '').toLowerCase() === lookupToken.toLowerCase() ||
-            String(k.label ?? '').toLowerCase().includes(lookupToken.toLowerCase()),
+            String(k.label ?? '').toLowerCase().includes(lookupToken.toLowerCase()) ||
+            (Array.isArray(k.partNumbers) &&
+              k.partNumbers.some((pn) => String(pn).toLowerCase() === lookupToken.toLowerCase())),
         ) || effectivePool[0]
       : effectivePool[0];
 
@@ -140,6 +143,13 @@ export async function onRequestGet(context) {
       resolvedSkuId = targetSku.id || resolvedSkuId;
       resolvedSkuLabel = targetSku.label || '';
       storage = resolveSkuSearchStorage(targetSku, category);
+      skuContext = {
+        partNumbers: Array.isArray(targetSku.partNumbers) ? targetSku.partNumbers : [],
+        siblingPartNumbers: skus
+          .filter((k) => k.id !== targetSku.id)
+          .flatMap((k) => (Array.isArray(k.partNumbers) ? k.partNumbers : [])),
+        specOverrides: targetSku.specOverrides && typeof targetSku.specOverrides === 'object' ? targetSku.specOverrides : undefined,
+      };
       const firstPrice = targetSku.priceHistory?.[0]?.appleStorePrice;
       const lastPrice = targetSku.priceHistory?.at(-1)?.appleStorePrice;
       if (typeof firstPrice === 'number' && firstPrice > 0) {
@@ -193,6 +203,7 @@ export async function onRequestGet(context) {
         yahooAppId: readEnv(env, 'YAHOO_CLIENT_ID') || readEnv(env, 'YAHOO_APP_ID'),
         proxyUrl: readEnv(env, 'RAKUTEN_PROXY_URL'),
         rakutenGapMs: RAKUTEN_GAP_MS,
+        skuContext,
       });
 
       // ライブ取得が推定フォールバックだった場合、事前収集済みの実在庫キャッシュ (used-prices.json) があれば補完
