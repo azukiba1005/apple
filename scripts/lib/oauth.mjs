@@ -603,20 +603,30 @@ function renderBaseOAuthLayout(title, innerBodyHtml) {
     }
     .mode-option {
       position: relative;
-      display: block;
+      display: flex;
       cursor: pointer;
     }
     .mode-option input {
       position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
       opacity: 0;
       pointer-events: none;
     }
     .mode-card {
+      display: block;
+      width: 100%;
+      height: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid rgba(0, 0, 0, 0.1);
       background: #ffffff;
       transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mode-option input:focus-visible + .mode-card {
+      outline: 2px solid #1d1d1f;
+      outline-offset: 2px;
     }
     .mode-option input:checked + .mode-card {
       border-color: #1d1d1f;
