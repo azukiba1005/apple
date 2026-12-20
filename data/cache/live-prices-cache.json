@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T04:26:25.631Z",
+  "updatedAt": "2026-12-20T05:01:40.729Z",
   "sources": {
     "rakutenMobileScrape": "fallback",
     "carrierScraping": {
@@ -4253,7 +4253,7 @@
               "price": 3300,
               "shopName": "アークマーケット モバイル",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18741.html",
-              "updatedAt": "2026-12-17",
+              "updatedAt": "2026-12-20",
               "isTrustedShop": false,
               "itemName": "【訳アリ品】iPhone6s 32GB SIMフリー ゴールド 送料無料 即決 本体 c18741",
               "source": "api"
@@ -4270,14 +4270,144 @@
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18741.html"
               },
               {
-                "platform": "rakuten",
-                "price": 8980,
-                "title": "【中古】iPhone6s A1688 (MN0W2J/A) 32GB スペースグレイ 【国内版SIMフリー】 Apple スマホ スマートフォン 当社3ヶ月間保証 送料無料 イオシス",
-                "shopName": "中古スマホとタブレットのイオシス",
-                "isTrusted": true,
+                "platform": "yahoo",
+                "price": 3480,
+                "title": "【中古Jランク】iPhone6s 32GB レッド バッテリー最大容量100% SIMロック解除 SIMフリー MN1U2J/A A1688 スマホ スマートフォン 本体 Apple アップル",
+                "shopName": "測定の森Yahoo!ショッピング店",
+                "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fpc-good%2F119253%2F"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokuteikiya%2F355396084023889.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3500,
+                "title": "iPhone 6s 32GB ローズゴールド docomo 白ロム 動作確認済 93%【全額返金保証】【最速発送】",
+                "shopName": "YTH Store",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fythstore%2F202508-0043808-s.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3500,
+                "title": "【訳アリ品】iPhone6s 32GB SoftBank スペースブラック 送料無料 即決 本体 c16207",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc16207.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3580,
+                "title": "【中古Jランク】iPhone6s 32GB レッド バッテリー最大容量100% SIMロック解除 SIMフリー MN1U2J/A A1688 スマホ スマートフォン 本体 Apple アップル",
+                "shopName": "測定の森 2号店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokutei%2F355396084023889.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3900,
+                "title": "iPhone6s 32GB SoftBank スペースグレイ 送料無料 即決 本体 c15830",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc15830.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3900,
+                "title": "【訳アリ品】iPhone6s 32GB SIMフリー シルバー 送料無料 即決 本体 c18333",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18333.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4000,
+                "title": "【訳アリ品】iPhone6s 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c18771",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18771.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4000,
+                "title": "【訳アリ品】iPhone6s 32GB SoftBank ローズゴールド 送料無料 即決 本体 c18912",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18912.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4000,
+                "title": "【全額返金保証】【最速発送】Apple iPhone 6s 32GB ローズゴールド Softbank 白ロム 美品 動作確認済 87%",
+                "shopName": "YTH Store",
+                "isTrusted": false,
+                "conditionRank": "rankA",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fythstore%2F202504-0031637-s.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4000,
+                "title": "【全額返金保証】【最速発送】Apple iPhone 6s 32GB シルバー Softbank 白ロム 動作確認済 84%",
+                "shopName": "YTH Store",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fythstore%2F202504-0031631-s.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4500,
+                "title": "iPhone6s 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c18749",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18749.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4500,
+                "title": "iPhone6s 32GB SIMフリー ローズゴールド 送料無料 即決 本体 c19068",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19068.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4500,
+                "title": "iPhone6s 32GB SIMフリー シルバー 送料無料 即決 本体 c18559",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18559.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4500,
+                "title": "iPhone6s 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c18938",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18938.html"
               }
             ]
           }
@@ -5152,10 +5282,10 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 10264,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
+            "lowestPrice": 2980,
+            "lowestPlatform": "yahoo",
+            "resaleValuePercent": 5,
+            "isEstimated": false,
             "rakuten": {
               "price": 10264,
               "shopName": "",
@@ -5165,14 +5295,46 @@
               "source": "mock"
             },
             "yahoo": {
-              "price": 10264,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2BSE%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B16GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D15967%26pt%3D82685%26used%3D1%26X%3D2",
+              "price": 2980,
+              "shopName": "測定の森Yahoo!ショッピング店",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokuteikiya%2F353846080727638.html",
               "updatedAt": "2026-12-20",
               "isTrustedShop": false,
-              "source": "mock"
+              "itemName": "iPhoneSE 第1世代 16GB ゴールド 本体 中古 スマホ 中古スマホ 中古iPhone iPhoneSE1 se1 中古Jランク バッテリー最大容量85% SIMロック解除済 SIMフリー",
+              "source": "api"
             },
-            "offers": []
+            "offers": [
+              {
+                "platform": "yahoo",
+                "price": 2980,
+                "title": "iPhoneSE 第1世代 16GB ゴールド 本体 中古 スマホ 中古スマホ 中古iPhone iPhoneSE1 se1 中古Jランク バッテリー最大容量85% SIMロック解除済 SIMフリー",
+                "shopName": "測定の森Yahoo!ショッピング店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokuteikiya%2F353846080727638.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 2980,
+                "title": "iPhoneSE 第1世代 16GB ゴールド 本体 中古 スマホ 中古スマホ 中古iPhone iPhoneSE1 se1 中古Jランク バッテリー最大容量85% SIMロック解除済 SIMフリー",
+                "shopName": "測定の森 2号店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokutei%2F353846080727638.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4400,
+                "title": "■ Apple iPhone SE 第1世代 16GB ゴールド MLXM2ZP/A SIMフリー スマートフォン 本体",
+                "shopName": "買取マクス",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmakxasstore%2F3028551.html"
+              }
+            ]
           }
         },
         "32gb": {
@@ -47795,7 +47957,7 @@
       "id": "imac-20-inch-usb-2-0",
       "name": "iMac (20-inch USB 2.0)",
       "category": "Mac",
-      "releaseDate": "2003-11-18",
+      "releaseDate": "2003-11-01",
       "skus": {
         "256mb-80gb": {
           "skuId": "256mb-80gb",
@@ -56188,6 +56350,170 @@
         }
       }
     },
+    "imac-21-5-inch-late-2012": {
+      "id": "imac-21-5-inch-late-2012",
+      "name": "iMac (21.5-inch, Late 2012)",
+      "category": "Mac",
+      "releaseDate": "2012-10-23",
+      "skus": {
+        "8gb-1tb-hdd-2-7ghz": {
+          "skuId": "8gb-1tb-hdd-2-7ghz",
+          "label": "8GB/1TB HDD (4C Core i5 2.7GHz / GT 640M)",
+          "storage": "8GB/1TB HDD (2.7GHz)",
+          "connectivity": "-",
+          "carriers": {
+            "apple": {
+              "launchPrice": 108800,
+              "currentPrice": 128800,
+              "mnpPrice": null,
+              "returnProgram": null
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 19584,
+            "lowestPlatform": "yahoo",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 19800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D30464%26max%3D157760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 19584,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D30464%26pt%3D157760%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        },
+        "8gb-1tb-hdd-2-9ghz": {
+          "skuId": "8gb-1tb-hdd-2-9ghz",
+          "label": "8GB/1TB HDD (4C Core i5 2.9GHz / GT 650M)",
+          "storage": "8GB/1TB HDD (2.9GHz)",
+          "connectivity": "-",
+          "carriers": {
+            "apple": {
+              "launchPrice": 128800,
+              "currentPrice": 148800,
+              "mnpPrice": null,
+              "returnProgram": null
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 23184,
+            "lowestPlatform": "rakuten",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 23184,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D36064%26max%3D186760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 24184,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D36064%26pt%3D186760%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        }
+      }
+    },
+    "imac-27-inch-late-2012": {
+      "id": "imac-27-inch-late-2012",
+      "name": "iMac (27-inch, Late 2012)",
+      "category": "Mac",
+      "releaseDate": "2012-10-23",
+      "skus": {
+        "8gb-1tb-hdd-2-9ghz": {
+          "skuId": "8gb-1tb-hdd-2-9ghz",
+          "label": "8GB/1TB HDD (4C Core i5 2.9GHz / GTX 660M)",
+          "storage": "8GB/1TB HDD (2.9GHz)",
+          "connectivity": "-",
+          "carriers": {
+            "apple": {
+              "launchPrice": 154800,
+              "currentPrice": 178800,
+              "mnpPrice": null,
+              "returnProgram": null
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 27864,
+            "lowestPlatform": "rakuten",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 27864,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D43344%26max%3D224460%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 28864,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D43344%26pt%3D224460%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        },
+        "8gb-1tb-hdd-3-2ghz": {
+          "skuId": "8gb-1tb-hdd-3-2ghz",
+          "label": "8GB/1TB HDD (4C Core i5 3.2GHz / GTX 675MX)",
+          "storage": "8GB/1TB HDD (3.2GHz)",
+          "connectivity": "-",
+          "carriers": {
+            "apple": {
+              "launchPrice": 168800,
+              "currentPrice": 198800,
+              "mnpPrice": null,
+              "returnProgram": null
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 30384,
+            "lowestPlatform": "rakuten",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 30384,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D47264%26max%3D244760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 31384,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D47264%26pt%3D244760%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        }
+      }
+    },
     "mac-mini-late-2012-core-i5": {
       "id": "mac-mini-late-2012-core-i5",
       "name": "Mac mini (Late 2012, Core i5)",
@@ -56314,170 +56640,6 @@
               "price": 15984,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DMac%2Bmini%2BServer%2B2012%2B4GB%2B2TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D24864%26pt%3D128760%26used%3D1%26X%3D2",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "offers": []
-          }
-        }
-      }
-    },
-    "imac-21-5-inch-late-2012": {
-      "id": "imac-21-5-inch-late-2012",
-      "name": "iMac (21.5-inch, Late 2012)",
-      "category": "Mac",
-      "releaseDate": "2012-11-30",
-      "skus": {
-        "8gb-1tb-hdd-2-7ghz": {
-          "skuId": "8gb-1tb-hdd-2-7ghz",
-          "label": "8GB/1TB HDD (4C Core i5 2.7GHz / GT 640M)",
-          "storage": "8GB/1TB HDD (2.7GHz)",
-          "connectivity": "-",
-          "carriers": {
-            "apple": {
-              "launchPrice": 108800,
-              "currentPrice": 128800,
-              "mnpPrice": null,
-              "returnProgram": null
-            }
-          },
-          "usedPricing": {
-            "lowestPrice": 19584,
-            "lowestPlatform": "yahoo",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
-            "rakuten": {
-              "price": 19800,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D30464%26max%3D157760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "yahoo": {
-              "price": 19584,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D30464%26pt%3D157760%26used%3D1%26X%3D2",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "offers": []
-          }
-        },
-        "8gb-1tb-hdd-2-9ghz": {
-          "skuId": "8gb-1tb-hdd-2-9ghz",
-          "label": "8GB/1TB HDD (4C Core i5 2.9GHz / GT 650M)",
-          "storage": "8GB/1TB HDD (2.9GHz)",
-          "connectivity": "-",
-          "carriers": {
-            "apple": {
-              "launchPrice": 128800,
-              "currentPrice": 148800,
-              "mnpPrice": null,
-              "returnProgram": null
-            }
-          },
-          "usedPricing": {
-            "lowestPrice": 23184,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
-            "rakuten": {
-              "price": 23184,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D36064%26max%3D186760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "yahoo": {
-              "price": 24184,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D36064%26pt%3D186760%26used%3D1%26X%3D2",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "offers": []
-          }
-        }
-      }
-    },
-    "imac-27-inch-late-2012": {
-      "id": "imac-27-inch-late-2012",
-      "name": "iMac (27-inch, Late 2012)",
-      "category": "Mac",
-      "releaseDate": "2012-12-13",
-      "skus": {
-        "8gb-1tb-hdd-2-9ghz": {
-          "skuId": "8gb-1tb-hdd-2-9ghz",
-          "label": "8GB/1TB HDD (4C Core i5 2.9GHz / GTX 660M)",
-          "storage": "8GB/1TB HDD (2.9GHz)",
-          "connectivity": "-",
-          "carriers": {
-            "apple": {
-              "launchPrice": 154800,
-              "currentPrice": 178800,
-              "mnpPrice": null,
-              "returnProgram": null
-            }
-          },
-          "usedPricing": {
-            "lowestPrice": 27864,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
-            "rakuten": {
-              "price": 27864,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D43344%26max%3D224460%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "yahoo": {
-              "price": 28864,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D43344%26pt%3D224460%26used%3D1%26X%3D2",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "offers": []
-          }
-        },
-        "8gb-1tb-hdd-3-2ghz": {
-          "skuId": "8gb-1tb-hdd-3-2ghz",
-          "label": "8GB/1TB HDD (4C Core i5 3.2GHz / GTX 675MX)",
-          "storage": "8GB/1TB HDD (3.2GHz)",
-          "connectivity": "-",
-          "carriers": {
-            "apple": {
-              "launchPrice": 168800,
-              "currentPrice": 198800,
-              "mnpPrice": null,
-              "returnProgram": null
-            }
-          },
-          "usedPricing": {
-            "lowestPrice": 30384,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
-            "rakuten": {
-              "price": 30384,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D47264%26max%3D244760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "yahoo": {
-              "price": 31384,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D47264%26pt%3D244760%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-20",
               "isTrustedShop": false,
               "source": "mock"
