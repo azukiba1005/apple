@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T10:24:22.229Z",
+  "updatedAt": "2026-12-20T10:30:39.250Z",
   "sources": {
     "rakutenMobileScrape": "fallback",
     "carrierScraping": {
@@ -4746,26 +4746,6 @@
             "offers": [
               {
                 "platform": "yahoo",
-                "price": 3500,
-                "title": "iPhone6s 128GB SoftBank シルバー 送料無料 即決 本体 c19862",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19862.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4000,
-                "title": "iPhone6s 128GB SoftBank ローズゴールド 送料無料 即決 本体 c10205",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc10205.html"
-              },
-              {
-                "platform": "yahoo",
                 "price": 4300,
                 "title": "【中古】Apple docomo 【SIMロック解除済み】 iPhone 6s 128GB ゴールド MKQV2J/A【津田沼】保証期間１ヶ月【ランクB】",
                 "shopName": "じゃんぱら Yahoo!店",
@@ -4773,96 +4753,6 @@
                 "conditionRank": "rankB",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F228021183-228.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4710,
-                "title": "【中古】Apple docomo 【SIMロック解除済み】 iPhone 6s 128GB ゴールド MKQV2J/A【戸塚】保証期間１週間【ランクC】",
-                "shopName": "じゃんぱら Yahoo!店",
-                "isTrusted": true,
-                "conditionRank": "rankC",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F92113915-59.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4900,
-                "title": "【訳アリ】iPhone6s 128GB SoftBank シルバー 送料無料 即決 本体 c12724",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc12724.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5000,
-                "title": "★送料無料★SoftBank★iPhone 6s 128GB★ローズゴールド★0080280029550★SYS★08/27",
-                "shopName": "MASATOMI STORE",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280029550.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5000,
-                "title": "★送料無料★SoftBank★iPhone 6s 128GB★グレイ★0080280029548★SYS★08/27",
-                "shopName": "MASATOMI STORE",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280029548.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5000,
-                "title": "★送料無料★SoftBank★iPhone 6S 128GB★ゴールド★0080280021081★SYS★06/18",
-                "shopName": "MASATOMI STORE",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280021081.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5100,
-                "title": "iPhone6s 128GB SoftBank スペースグレイ 送料無料 即決 本体 c19860",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19860.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5100,
-                "title": "iPhone6s 128GB SoftBank ゴールド 送料無料 即決 本体 c19858",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19858.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5800,
-                "title": "★送料無料★SoftBank★iPhone 6s 128GB★ローズゴールド★0080280032307★SYS★09/19",
-                "shopName": "MASATOMI STORE",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280032307.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5820,
-                "title": "iPhone6s 128GB SoftBank シルバー 送料無料 即決 本体 c19861",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19861.html"
               }
             ]
           }
@@ -5438,66 +5328,6 @@
             "offers": [
               {
                 "platform": "yahoo",
-                "price": 5500,
-                "title": "iPhone6s Plus 64GB SIMフリー スペースグレイ 送料無料 即決 本体 c17897",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc17897.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5500,
-                "title": "iPhone6s Plus 64GB ドコモ ローズゴールド 送料無料 即決 本体 c18910",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18910.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5500,
-                "title": "【訳アリ品】iPhone6s Plus 64GB SIMフリー スペースグレイ 送料無料 即決 本体 c17904",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc17904.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5800,
-                "title": "iPhone6s Plus 64GB SIMフリー スペースグレイ 送料無料 即決 本体 c19294",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19294.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5800,
-                "title": "iPhone6s Plus 64GB SIMフリー スペースグレイ 送料無料 即決 本体 c17895",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc17895.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 8980,
-                "title": "docomo iPhone6s Plus 64GB ゴールド 本体 白ロム SIMロック解除済み SIMフリー C223835",
-                "shopName": "みえるモバイル旧hsmtoys",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhsmtoys-p%2F20260513-0073.html"
-              },
-              {
-                "platform": "yahoo",
                 "price": 10721,
                 "title": "iPhone6s Plus[64GB] au スペースグレイ【安心保証】",
                 "shopName": "ゲオオンラインストアYahoo!ショッピング店",
@@ -5505,36 +5335,6 @@
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2306730086870.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 10721,
-                "title": "iPhone6s Plus[64GB] docomo シルバー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2312450066818.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 11286,
-                "title": "iPhone6s Plus[64GB] SIMロック解除 au シルバー【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2339980147992.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 11286,
-                "title": "iPhone6s Plus[64GB] SIMロック解除 au ゴールド【安心保証】",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2308370112759.html"
               },
               {
                 "platform": "rakuten",
@@ -5545,16 +5345,6 @@
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fpc-good%2F133096%2F"
-              },
-              {
-                "platform": "yahoo",
-                "price": 12947,
-                "title": "iPhone6s Plus[64GB] SIMロック解除 docomo ゴールド【安心保 …",
-                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
-                "isTrusted": true,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850174857.html"
               }
             ]
           }
@@ -5665,144 +5455,14 @@
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F871114101-228.html"
               },
               {
-                "platform": "yahoo",
-                "price": 5600,
-                "title": "★送料無料★docomo★iPhone 6s Plus 128GB★グレイ★0008290000304★SYS★11/27",
-                "shopName": "MASATOMI STORE",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0008290000304.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 6000,
-                "title": "★送料無料★au★iPhone 6s Plus 128GB★ローズゴールド★0080280026305★SYS★08/03",
-                "shopName": "MASATOMI STORE",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280026305.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 7000,
-                "title": "★送料無料★docomo★iPhone 6s Plus 128GB★ローズゴールド★0080280030862★SYS★09/04",
-                "shopName": "MASATOMI STORE",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280030862.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 7980,
-                "title": "【中古】Apple docomo 【SIMロックあり】 iPhone 6s Plus 128GB ローズゴールド MKUG2J/A【川崎駅前】保証期間１ヶ月【ランクB】",
-                "shopName": "じゃんぱら Yahoo!店",
+                "platform": "rakuten",
+                "price": 16800,
+                "title": "【中古】【SIMロック解除済】Softbank iPhone6s Plus 128GB A1687 (MKUG2J/A) ローズゴールド Apple スマホ スマートフォン 当社3ヶ月間保証 送料無料 イオシス",
+                "shopName": "中古スマホとタブレットのイオシス",
                 "isTrusted": true,
-                "conditionRank": "rankB",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F236011056-236.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 7980,
-                "title": "【中古】Apple 国内版 【SIMフリー】 iPhone 6s Plus 128GB ゴールド MKUF2J/A【東池袋1丁目】保証期間１ヶ月【ランクB】",
-                "shopName": "じゃんぱら Yahoo!店",
-                "isTrusted": true,
-                "conditionRank": "rankB",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F221045533-221.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 7980,
-                "title": "【中古】Apple 海外版 【SIMフリー】 iPhone 6s Plus 128GB ローズゴールド【府中ル・シーニュ】保証期間１ヶ月【ランクC】",
-                "shopName": "じゃんぱら Yahoo!店",
-                "isTrusted": true,
-                "conditionRank": "rankC",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F237001242-237.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 8500,
-                "title": "iPhone6s Plus 128GB au シルバー 送料無料 即決 本体 c12459",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc12459.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 8500,
-                "title": "iPhone6s Plus 128GB SIMフリー ローズゴールド 送料無料 即決 本体 c02378",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc02378.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 8980,
-                "title": "【中古】Apple SoftBank 【SIMロックあり】 iPhone 6s Plus 128GB ゴールド MKUF2J/A【川崎駅前】保証期間１ヶ月【ランクC】",
-                "shopName": "じゃんぱら Yahoo!店",
-                "isTrusted": true,
-                "conditionRank": "rankC",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F236006383-236.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 8980,
-                "title": "【中古】Apple 国内版 【SIMフリー】 iPhone 6s Plus 128GB ローズゴールド MKUG2J/A【京都】保証期間１ヶ月【ランクC】",
-                "shopName": "じゃんぱら Yahoo!店",
-                "isTrusted": true,
-                "conditionRank": "rankC",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F69277117-69.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 9500,
-                "title": "iPhone6s Plus 128GB SIMフリー ローズゴールド 送料無料 即決 本体 c06550",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc06550.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 9500,
-                "title": "iPhone6s Plus 128GB SoftBank ローズゴールド 送料無料 即決 本体 c06553",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc06553.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 9980,
-                "title": "SoftBank iPhone6s Plus 128GB ゴールド 本体 白ロム SIMロック解除済み SIMフリー C590629",
-                "shopName": "みえるモバイル旧hsmtoys",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhsmtoys-p%2F20260513-0063.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 10000,
-                "title": "iPhone6s Plus 128GB SoftBank シルバー 送料無料 即決 本体 c04689",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc04689.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fpc-good%2F139023%2F"
               }
             ]
           }
@@ -6046,16 +5706,6 @@
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokuteikiya%2F353067091716953.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4980,
-                "title": "iPhoneSE 第1世代 32GB ゴールド 本体 中古 スマホ 中古スマホ 中古iPhone iPhoneSE1 se1 中古Jランク バッテリー最大容量96% SIMロック解除済 SIMフリー",
-                "shopName": "測定の森 2号店",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokutei%2F353067091716953.html"
               },
               {
                 "platform": "rakuten",
@@ -6384,26 +6034,6 @@
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdegifarm%2F98x1718.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 5800,
-                "title": "iOS iPhone7 A1779 Apple au SIMロック解除済み SIMフリー 残債なし 32GB",
-                "shopName": "DegiFarm",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdegifarm%2F98x1748.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 6300,
-                "title": "iOS iPhone7 A1779 Apple au SIMロック解除済み SIMフリー 残債なし 32GB",
-                "shopName": "DegiFarm",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdegifarm%2F98x1749.html"
               },
               {
                 "platform": "rakuten",
