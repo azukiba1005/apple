@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T05:01:40.729Z",
+  "updatedAt": "2026-12-20T10:24:22.229Z",
   "sources": {
     "rakutenMobileScrape": "fallback",
     "carrierScraping": {
@@ -1219,10 +1219,10 @@
             "yahoo": {
               "price": 4300,
               "shopName": "じゃんぱら Yahoo!店",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F239001039-239.html",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F114092942-114.html",
               "updatedAt": "2026-12-20",
               "isTrustedShop": true,
-              "itemName": "【中古】Apple au iPhone 4S 16GB ホワイト MD240J/A【スマーク伊勢崎】保証期間１週間【ランクC】",
+              "itemName": "【中古】Apple au iPhone 4S 16GB ブラック MD236J/A【静岡】保証期間１ヶ月【ランクC】",
               "source": "api"
             },
             "offers": [
@@ -1239,22 +1239,22 @@
               {
                 "platform": "yahoo",
                 "price": 4300,
-                "title": "【中古】Apple au iPhone 4S 16GB ホワイト MD240J/A【スマーク伊勢崎】保証期間１週間【ランクC】",
-                "shopName": "じゃんぱら Yahoo!店",
-                "isTrusted": true,
-                "conditionRank": "rankC",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F239001039-239.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4300,
                 "title": "【中古】Apple au iPhone 4S 16GB ブラック MD236J/A【静岡】保証期間１ヶ月【ランクC】",
                 "shopName": "じゃんぱら Yahoo!店",
                 "isTrusted": true,
                 "conditionRank": "rankC",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F114092942-114.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4300,
+                "title": "【中古】Apple au iPhone 4S 16GB ホワイト MD240J/A【スマーク伊勢崎】保証期間１週間【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F239001039-239.html"
               },
               {
                 "platform": "yahoo",
@@ -1966,6 +1966,16 @@
               {
                 "platform": "yahoo",
                 "price": 3500,
+                "title": "iPhone5c 16GB SoftBank ホワイト 送料無料 即決 本体 c01315",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc01315.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3500,
                 "title": "iPhone5c 16GB au イエロー 送料無料 即決 本体 c02065",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
@@ -1985,26 +1995,6 @@
               },
               {
                 "platform": "yahoo",
-                "price": 3500,
-                "title": "iPhone5c 16GB SoftBank ホワイト 送料無料 即決 本体 c01315",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc01315.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 3800,
-                "title": "iPhone5c 16GB docomo ピンク 送料無料 即決 本体 c01314",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc01314.html"
-              },
-              {
-                "platform": "yahoo",
                 "price": 3800,
                 "title": "iPhone5c 16GB docomo グリーン 送料無料 即決 本体 c01316",
                 "shopName": "アークマーケット モバイル",
@@ -2012,16 +2002,6 @@
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc01316.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 3800,
-                "title": "iPhone5c 16GB ドコモ ピンク 送料無料 即決 本体 c05951",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05951.html"
               },
               {
                 "platform": "yahoo",
@@ -2036,12 +2016,12 @@
               {
                 "platform": "yahoo",
                 "price": 3800,
-                "title": "iPhone5c 16GB ドコモ ピンク 送料無料 即決 本体 c05949",
+                "title": "iPhone5c 16GB ドコモ ピンク 送料無料 即決 本体 c05951",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05949.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05951.html"
               },
               {
                 "platform": "yahoo",
@@ -2056,12 +2036,32 @@
               {
                 "platform": "yahoo",
                 "price": 3800,
+                "title": "iPhone5c 16GB ドコモ ピンク 送料無料 即決 本体 c05949",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05949.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3800,
                 "title": "iPhone5c 16GB au ピンク Cランク",
                 "shopName": "ケースマ商店",
                 "isTrusted": false,
                 "conditionRank": "rankC",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fk-sma%2F5c-3681.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3800,
+                "title": "iPhone5c 16GB docomo ピンク 送料無料 即決 本体 c01314",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc01314.html"
               },
               {
                 "platform": "yahoo",
@@ -2086,22 +2086,22 @@
               {
                 "platform": "yahoo",
                 "price": 4300,
-                "title": "iPhone5c 16GB docomo ブルー 送料無料 即決 本体 c06517",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc06517.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4300,
                 "title": "iPhone5c 16GB ドコモ ブルー 送料無料 即決 本体 c05946",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05946.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4300,
+                "title": "iPhone5c 16GB ドコモ ブルー 送料無料 即決 本体 c05944",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05944.html"
               }
             ]
           }
@@ -2283,22 +2283,22 @@
               {
                 "platform": "yahoo",
                 "price": 4840,
-                "title": "softbank iPhone 5C 32GB ホワイト 本体 白ロム 882670",
-                "shopName": "みえるモバイル旧hsmtoys",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhsmtoys-p%2F20230618-0144.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4840,
                 "title": "softbank iPhone 5C 32GB ホワイト 本体 白ロム 077497",
                 "shopName": "みえるモバイル旧hsmtoys",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhsmtoys-p%2F20230618-0143.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4840,
+                "title": "softbank iPhone 5C 32GB ホワイト 本体 白ロム 882670",
+                "shopName": "みえるモバイル旧hsmtoys",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhsmtoys-p%2F20230618-0144.html"
               },
               {
                 "platform": "yahoo",
@@ -2448,13 +2448,33 @@
             "yahoo": {
               "price": 3200,
               "shopName": "アークマーケット モバイル",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07725.html",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07712.html",
               "updatedAt": "2026-12-20",
               "isTrustedShop": false,
-              "itemName": "iPhone5s 16GB au スペースグレイ 送料無料 即決 本体 n07725",
+              "itemName": "iPhone5s 16GB au スペースグレイ 送料無料 即決 本体 n07712",
               "source": "api"
             },
             "offers": [
+              {
+                "platform": "yahoo",
+                "price": 3200,
+                "title": "iPhone5s 16GB au スペースグレイ 送料無料 即決 本体 n07712",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07712.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3200,
+                "title": "iPhone5s 16GB docomo スペースグレイ 送料無料 即決 本体 n07716",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07716.html"
+              },
               {
                 "platform": "yahoo",
                 "price": 3200,
@@ -2464,16 +2484,6 @@
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07725.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 3200,
-                "title": "iPhone5s 16GB au ゴールド 送料無料 即決 本体 n07720",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07720.html"
               },
               {
                 "platform": "yahoo",
@@ -2548,22 +2558,12 @@
               {
                 "platform": "yahoo",
                 "price": 3200,
-                "title": "iPhone5s 16GB au スペースグレイ 送料無料 即決 本体 n07712",
+                "title": "iPhone5s 16GB au ゴールド 送料無料 即決 本体 n07720",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07712.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 3200,
-                "title": "iPhone5s 16GB docomo スペースグレイ 送料無料 即決 本体 n07716",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07716.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07720.html"
               },
               {
                 "platform": "yahoo",
@@ -2578,22 +2578,22 @@
               {
                 "platform": "yahoo",
                 "price": 3200,
-                "title": "iPhone5s 16GB docomo スペースグレイ 送料無料 即決 本体 n07723",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07723.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 3200,
                 "title": "iPhone5s 16GB au スペースグレイ 送料無料 即決 本体 n07713",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07713.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3200,
+                "title": "iPhone5s 16GB docomo スペースグレイ 送料無料 即決 本体 n07723",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07723.html"
               },
               {
                 "platform": "yahoo",
@@ -2705,22 +2705,22 @@
               {
                 "platform": "yahoo",
                 "price": 3500,
-                "title": "iPhone5s 32GB docomo シルバー 送料無料 即決 本体 n09327",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn09327.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 3500,
                 "title": "iPhone5s 32GB SoftBank ゴールド 送料無料 即決 本体 c00171",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc00171.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 3500,
+                "title": "iPhone5s 32GB docomo シルバー 送料無料 即決 本体 n09327",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn09327.html"
               },
               {
                 "platform": "yahoo",
@@ -2775,22 +2775,22 @@
               {
                 "platform": "yahoo",
                 "price": 4100,
-                "title": "iPhone5s 32GB docomo シルバー 送料無料 即決 本体 c05530",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05530.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4100,
                 "title": "iPhone5s 32GB docomo ゴールド 送料無料 即決 本体 c07090",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc07090.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4100,
+                "title": "iPhone5s 32GB docomo シルバー 送料無料 即決 本体 c05530",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05530.html"
               },
               {
                 "platform": "yahoo",
@@ -2942,10 +2942,10 @@
             "yahoo": {
               "price": 5400,
               "shopName": "じゃんぱら Yahoo!店",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F236009154-236.html",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F871114172-234.html",
               "updatedAt": "2026-12-20",
               "isTrustedShop": true,
-              "itemName": "【中古】Apple SoftBank iPhone 5s 64GB シルバー ME339J/A【川崎駅前】保証期間１ヶ月【ランクC】",
+              "itemName": "【中古】Apple SoftBank iPhone 5s 64GB シルバー ME339J/A【小倉駅前】保証期間１ヶ月【ランクC】",
               "source": "api"
             },
             "offers": [
@@ -3002,12 +3002,12 @@
               {
                 "platform": "yahoo",
                 "price": 5400,
-                "title": "【中古】Apple SoftBank iPhone 5s 64GB シルバー ME339J/A【川崎駅前】保証期間１ヶ月【ランクC】",
+                "title": "【中古】Apple SoftBank iPhone 5s 64GB シルバー ME339J/A【小倉駅前】保証期間１ヶ月【ランクC】",
                 "shopName": "じゃんぱら Yahoo!店",
                 "isTrusted": true,
                 "conditionRank": "rankC",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F236009154-236.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F871114172-234.html"
               },
               {
                 "platform": "yahoo",
@@ -3172,9 +3172,9 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 3730,
+            "lowestPrice": 6980,
             "lowestPlatform": "yahoo",
-            "resaleValuePercent": 5,
+            "resaleValuePercent": 10,
             "isEstimated": false,
             "rakuten": {
               "price": 13180,
@@ -3185,12 +3185,12 @@
               "source": "mock"
             },
             "yahoo": {
-              "price": 3730,
-              "shopName": "メディアワールドプラス",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmediaworld-plus%2F35000719001.html",
+              "price": 6980,
+              "shopName": "じゃんぱら Yahoo!店",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F116057913-116.html",
               "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "itemName": "『中古即納』{SP}iPhone6 16GB(シルバー) ドコモ(docomo) Apple(アップル)(MG482J)",
+              "isTrustedShop": true,
+              "itemName": "【中古】Apple au iPhone 6 16GB シルバー MG482J/A【浜松駅前】保証期間１ヶ月【ランクB】",
               "source": "api"
             },
             "offers": [
@@ -3213,6 +3213,16 @@
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fn07639.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 6980,
+                "title": "【中古】Apple au iPhone 6 16GB シルバー MG482J/A【浜松駅前】保証期間１ヶ月【ランクB】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankB",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F116057913-116.html"
               }
             ]
           }
@@ -3289,9 +3299,9 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 7999,
+            "lowestPrice": 6980,
             "lowestPlatform": "yahoo",
-            "resaleValuePercent": 9,
+            "resaleValuePercent": 8,
             "isEstimated": false,
             "rakuten": {
               "price": 15800,
@@ -3302,24 +3312,24 @@
               "source": "mock"
             },
             "yahoo": {
-              "price": 7999,
-              "shopName": "3Q生活館",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fpctky%2F50000018.html",
+              "price": 6980,
+              "shopName": "じゃんぱら Yahoo!店",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F116057860-116.html",
               "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "itemName": "中古 iPhone6 64GB スペースグレイ 4.7インチ A1586 (MG4F2J/A)  白ロム AUキャリア 中古スマホ アップル APPLE 本体のみ apple アップル【Bランク】",
+              "isTrustedShop": true,
+              "itemName": "【中古】Apple docomo iPhone 6 64GB ゴールド MG4J2J/A【浜松駅前】保証期間１ヶ月【ランクB】",
               "source": "api"
             },
             "offers": [
               {
                 "platform": "yahoo",
-                "price": 7999,
-                "title": "中古 iPhone6 64GB スペースグレイ 4.7インチ A1586 (MG4F2J/A)  白ロム AUキャリア 中古スマホ アップル APPLE 本体のみ apple アップル【Bランク】",
-                "shopName": "3Q生活館",
-                "isTrusted": false,
+                "price": 6980,
+                "title": "【中古】Apple docomo iPhone 6 64GB ゴールド MG4J2J/A【浜松駅前】保証期間１ヶ月【ランクB】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
                 "conditionRank": "rankB",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fpctky%2F50000018.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F116057860-116.html"
               }
             ]
           }
@@ -3554,22 +3564,12 @@
               {
                 "platform": "yahoo",
                 "price": 4800,
-                "title": "iPhone6 Plus 16GB ドコモ スペースグレー 送料無料 即決 本体 c05888",
+                "title": "iPhone6 Plus 16GB ドコモ ゴールド 送料無料 即決 本体 c05896",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05888.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4800,
-                "title": "iPhone6 Plus 16GB ドコモ ゴールド 送料無料 即決 本体 c05895",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05895.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05896.html"
               },
               {
                 "platform": "yahoo",
@@ -3580,6 +3580,16 @@
                 "conditionRank": "used",
                 "simFree": false,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05889.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4800,
+                "title": "iPhone6 Plus 16GB ドコモ スペースグレー 送料無料 即決 本体 c05888",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05888.html"
               },
               {
                 "platform": "yahoo",
@@ -3604,12 +3614,12 @@
               {
                 "platform": "yahoo",
                 "price": 4800,
-                "title": "iPhone6 Plus 16GB ドコモ ゴールド 送料無料 即決 本体 c05896",
+                "title": "iPhone6 Plus 16GB ドコモ ゴールド 送料無料 即決 本体 c05895",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05896.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc05895.html"
               },
               {
                 "platform": "yahoo",
@@ -3634,12 +3644,12 @@
               {
                 "platform": "yahoo",
                 "price": 5100,
-                "title": "iPhone6 Plus 16GB au ゴールド 送料無料 即決 本体 c02694",
+                "title": "iPhone6 Plus 16GB au シルバー 送料無料 即決 本体 c09964",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc02694.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc09964.html"
               },
               {
                 "platform": "yahoo",
@@ -4034,6 +4044,16 @@
               {
                 "platform": "yahoo",
                 "price": 4500,
+                "title": "iPhone6s 16GB SIMフリー シルバー 送料無料 即決 本体 c18038",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18038.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4500,
                 "title": "iPhone6s 16GB SIMフリー シルバー 送料無料 即決 本体 c17916",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
@@ -4073,23 +4093,13 @@
               },
               {
                 "platform": "yahoo",
-                "price": 4500,
-                "title": "iPhone6s 16GB SIMフリー シルバー 送料無料 即決 本体 c18038",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18038.html"
-              },
-              {
-                "platform": "yahoo",
                 "price": 4600,
-                "title": "iPhone6s 16GB SIMフリー シルバー 送料無料 即決 本体 c18063",
+                "title": "iPhone6s 16GB SIMフリー スペースグレイ 送料無料 即決 本体 c18019",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18063.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18019.html"
               },
               {
                 "platform": "yahoo",
@@ -4114,22 +4124,22 @@
               {
                 "platform": "yahoo",
                 "price": 4600,
+                "title": "iPhone6s 16GB SIMフリー スペースグレイ 送料無料 即決 本体 c19341",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19341.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4600,
                 "title": "iPhone6s 16GB SIMフリー スペースグレイ 送料無料 即決 本体 c19285",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19285.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4600,
-                "title": "iPhone6s 16GB SoftBank ゴールド 送料無料 即決 本体 c19083",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19083.html"
               },
               {
                 "platform": "yahoo",
@@ -4160,6 +4170,16 @@
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhsmtoys-p%2F20260513-0154.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 7980,
+                "title": "【中古】Apple au 【SIMロック解除済み】 iPhone 6s 16GB スペースグレイ MKQJ2J/A【浜松駅前】保証期間１ヶ月【ランクB】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankB",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F116057594-116.html"
               }
             ]
           }
@@ -4372,42 +4392,42 @@
               {
                 "platform": "yahoo",
                 "price": 4500,
-                "title": "iPhone6s 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c18749",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18749.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4500,
-                "title": "iPhone6s 32GB SIMフリー ローズゴールド 送料無料 即決 本体 c19068",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19068.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4500,
-                "title": "iPhone6s 32GB SIMフリー シルバー 送料無料 即決 本体 c18559",
-                "shopName": "アークマーケット モバイル",
-                "isTrusted": false,
-                "conditionRank": "used",
-                "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18559.html"
-              },
-              {
-                "platform": "yahoo",
-                "price": 4500,
                 "title": "iPhone6s 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c18938",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18938.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4500,
+                "title": "iPhone6s 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c18752",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18752.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4500,
+                "title": "iPhone6s 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c18761",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18761.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4500,
+                "title": "iPhone6s 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c18748",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18748.html"
               }
             ]
           }
@@ -4484,9 +4504,9 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 12980,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 12,
+            "lowestPrice": 5000,
+            "lowestPlatform": "yahoo",
+            "resaleValuePercent": 5,
             "isEstimated": false,
             "rakuten": {
               "price": 12980,
@@ -4498,14 +4518,125 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 20207,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2B6s%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D29877%26pt%3D154721%26used%3D1%26X%3D2",
+              "price": 5000,
+              "shopName": "じゃんぱら Yahoo!店",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F216062484-216.html",
               "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
+              "isTrustedShop": true,
+              "itemName": "【中古】Apple au 【SIMロック解除済み】 iPhone 6s 64GB シルバー MKQP2J/A【大宮東口】保証期間保証なし【ランクC】",
+              "source": "api"
             },
             "offers": [
+              {
+                "platform": "yahoo",
+                "price": 5000,
+                "title": "iPhone6s 64GB SIMフリー シルバー 送料無料 即決 本体 c18980",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18980.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5000,
+                "title": "【訳アリ】iPhone6s 64GB SoftBank ゴールド 送料無料 即決 本体 c09644",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc09644.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5000,
+                "title": "★送料無料★docomo★iPhone 6S 64GB★シルバー★0084280003034★SYS★07/08",
+                "shopName": "MASATOMI STORE",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0084280003034.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5000,
+                "title": "【中古】Apple au 【SIMロック解除済み】 iPhone 6s 64GB シルバー MKQP2J/A【大宮東口】保証期間保証なし【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F216062484-216.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5100,
+                "title": "iPhone6s 64GB SoftBank ゴールド 送料無料 即決 本体 c18754",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18754.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5100,
+                "title": "iPhone6s 64GB SoftBank ゴールド 送料無料 即決 本体 c18087",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18087.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5100,
+                "title": "iPhone6s 64GB SoftBank ゴールド 送料無料 即決 本体 c18549",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18549.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5100,
+                "title": "iPhone6s 64GB au ローズゴールド 送料無料 即決 本体 c20361",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc20361.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5100,
+                "title": "iPhone6s 64GB ドコモ シルバー 送料無料 即決 本体 c20552",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc20552.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 7980,
+                "title": "【中古】Apple docomo 【SIMロックあり】 iPhone 6s 64GB ローズゴールド MKQR2J/A【新宿東口】保証期間１ヶ月【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F871127530-220.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 7980,
+                "title": "【中古】Apple docomo 【SIMロックあり】 iPhone 6s 64GB ゴールド MKQQ2J/A【新宿東口】保証期間１ヶ月【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F871127512-220.html"
+              },
               {
                 "platform": "rakuten",
                 "price": 12980,
@@ -4591,10 +4722,10 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 21540,
+            "lowestPrice": 4300,
             "lowestPlatform": "yahoo",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
+            "resaleValuePercent": 4,
+            "isEstimated": false,
             "rakuten": {
               "price": 21800,
               "shopName": "",
@@ -4604,14 +4735,136 @@
               "source": "mock"
             },
             "yahoo": {
-              "price": 21540,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2B6s%2B128GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D33506%26pt%3D173513%26used%3D1%26X%3D2",
+              "price": 4300,
+              "shopName": "じゃんぱら Yahoo!店",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F228021183-228.html",
               "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
+              "isTrustedShop": true,
+              "itemName": "【中古】Apple docomo 【SIMロック解除済み】 iPhone 6s 128GB ゴールド MKQV2J/A【津田沼】保証期間１ヶ月【ランクB】",
+              "source": "api"
             },
-            "offers": []
+            "offers": [
+              {
+                "platform": "yahoo",
+                "price": 3500,
+                "title": "iPhone6s 128GB SoftBank シルバー 送料無料 即決 本体 c19862",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19862.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4000,
+                "title": "iPhone6s 128GB SoftBank ローズゴールド 送料無料 即決 本体 c10205",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc10205.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4300,
+                "title": "【中古】Apple docomo 【SIMロック解除済み】 iPhone 6s 128GB ゴールド MKQV2J/A【津田沼】保証期間１ヶ月【ランクB】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankB",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F228021183-228.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4710,
+                "title": "【中古】Apple docomo 【SIMロック解除済み】 iPhone 6s 128GB ゴールド MKQV2J/A【戸塚】保証期間１週間【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F92113915-59.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4900,
+                "title": "【訳アリ】iPhone6s 128GB SoftBank シルバー 送料無料 即決 本体 c12724",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc12724.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5000,
+                "title": "★送料無料★SoftBank★iPhone 6s 128GB★ローズゴールド★0080280029550★SYS★08/27",
+                "shopName": "MASATOMI STORE",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280029550.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5000,
+                "title": "★送料無料★SoftBank★iPhone 6s 128GB★グレイ★0080280029548★SYS★08/27",
+                "shopName": "MASATOMI STORE",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280029548.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5000,
+                "title": "★送料無料★SoftBank★iPhone 6S 128GB★ゴールド★0080280021081★SYS★06/18",
+                "shopName": "MASATOMI STORE",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280021081.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5100,
+                "title": "iPhone6s 128GB SoftBank スペースグレイ 送料無料 即決 本体 c19860",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19860.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5100,
+                "title": "iPhone6s 128GB SoftBank ゴールド 送料無料 即決 本体 c19858",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19858.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5800,
+                "title": "★送料無料★SoftBank★iPhone 6s 128GB★ローズゴールド★0080280032307★SYS★09/19",
+                "shopName": "MASATOMI STORE",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280032307.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5820,
+                "title": "iPhone6s 128GB SoftBank シルバー 送料無料 即決 本体 c19861",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19861.html"
+              }
+            ]
           }
         }
       }
@@ -4820,12 +5073,12 @@
               {
                 "platform": "yahoo",
                 "price": 6800,
-                "title": "iPhone6s Plus 16GB au ゴールド 送料無料 即決 本体 c14296",
+                "title": "iPhone6S Plus 16GB au ゴールド 送料無料 即決 本体 c06552",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc14296.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc06552.html"
               },
               {
                 "platform": "yahoo",
@@ -4860,12 +5113,12 @@
               {
                 "platform": "yahoo",
                 "price": 6800,
-                "title": "iPhone6S Plus 16GB au ゴールド 送料無料 即決 本体 c06552",
+                "title": "iPhone6s Plus 16GB au ゴールド 送料無料 即決 本体 c14296",
                 "shopName": "アークマーケット モバイル",
                 "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": false,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc06552.html"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc14296.html"
               }
             ]
           }
@@ -4959,12 +5212,52 @@
               "price": 10429,
               "shopName": "ゲオオンラインストアYahoo!ショッピング店",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332030065673.html",
-              "updatedAt": "2026-12-17",
+              "updatedAt": "2026-12-20",
               "isTrustedShop": true,
               "itemName": "iPhone6s Plus[32GB] SIMロック解除 au シルバー【安心保証】",
               "source": "api"
             },
             "offers": [
+              {
+                "platform": "yahoo",
+                "price": 5500,
+                "title": "iPhone6s Plus 32GB SIMフリー スペースグレイ 送料無料 即決 本体 c17890",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc17890.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 7800,
+                "title": "iPhone6s Plus 32GB SoftBank ピンクゴールド 送料無料 即決 本体 c03303",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc03303.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 9000,
+                "title": "バッテリー90%以上 iPhone6S Plus 32GB シルバー SIMフリー 中古 本体 良品 スマホ  7日間返品OK あすつく ip6spmtm404b",
+                "shopName": "ニューズドテック Yahoo!店",
+                "isTrusted": false,
+                "conditionRank": "rankB",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip6spmtm404b.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 10000,
+                "title": "iPhone6S Plus 32GB スペースグレイ SIMフリー 中古 本体 良品 スマホ  7日間返品OK あすつく ip6spmtm409",
+                "shopName": "ニューズドテック Yahoo!店",
+                "isTrusted": false,
+                "conditionRank": "rankB",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip6spmtm409.html"
+              },
               {
                 "platform": "rakuten",
                 "price": 10429,
@@ -4984,6 +5277,66 @@
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2332030065673.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 11980,
+                "title": "iPhone6S Plus 32GB ゴールド SIMフリー 中古 本体 良品 スマホ 7日間返品OK あすつく ip6spmtm399",
+                "shopName": "ニューズドテック Yahoo!店",
+                "isTrusted": false,
+                "conditionRank": "rankB",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip6spmtm399.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 12000,
+                "title": "iPhone6S Plus 32GB シルバー SIMフリー 中古 本体 スマホ 7日間返品OK あすつく ip6spmtm405",
+                "shopName": "ニューズドテック Yahoo!店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip6spmtm405.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 13980,
+                "title": "【中古】Apple iPhone 6s Plus 32GB ローズゴールド （国内版SIMロックフリー） MN2Y2J/A【秋葉本店】保証期間１ヶ月【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F59064419-60.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 14400,
+                "title": "バッテリー90%以上 iPhone6S Plus 32GB シルバー SIMフリー 中古 本体 スマホ 7日間返品OK あすつく ip6spmtm405b",
+                "shopName": "ニューズドテック Yahoo!店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip6spmtm405b.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 16980,
+                "title": "7日間返品OK iPhone6S Plus 32GB スペースグレイ SIMフリー ほぼ新品 中古 本体 スマホ あすつく ip6spmtm407",
+                "shopName": "ニューズドテック Yahoo!店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip6spmtm407.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 18000,
+                "title": "7日間返品OK iPhone6S Plus 32GB ゴールド SIMフリー 中古 本体 ほぼ新品 スマホ あすつく ip6spmtm397",
+                "shopName": "ニューズドテック Yahoo!店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgarakei%2Fip6spmtm397.html"
               }
             ]
           }
@@ -5060,9 +5413,9 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 11800,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 10,
+            "lowestPrice": 10721,
+            "lowestPlatform": "yahoo",
+            "resaleValuePercent": 9,
             "isEstimated": false,
             "rakuten": {
               "price": 11800,
@@ -5074,14 +5427,115 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 22800,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2B6s%2BPlus%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D33506%26pt%3D173513%26used%3D1%26X%3D2",
+              "price": 10721,
+              "shopName": "ゲオオンラインストアYahoo!ショッピング店",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2306730086870.html",
               "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
+              "isTrustedShop": true,
+              "itemName": "iPhone6s Plus[64GB] au スペースグレイ【安心保証】",
+              "source": "api"
             },
             "offers": [
+              {
+                "platform": "yahoo",
+                "price": 5500,
+                "title": "iPhone6s Plus 64GB SIMフリー スペースグレイ 送料無料 即決 本体 c17897",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc17897.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5500,
+                "title": "iPhone6s Plus 64GB ドコモ ローズゴールド 送料無料 即決 本体 c18910",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc18910.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5500,
+                "title": "【訳アリ品】iPhone6s Plus 64GB SIMフリー スペースグレイ 送料無料 即決 本体 c17904",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc17904.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5800,
+                "title": "iPhone6s Plus 64GB SIMフリー スペースグレイ 送料無料 即決 本体 c19294",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc19294.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5800,
+                "title": "iPhone6s Plus 64GB SIMフリー スペースグレイ 送料無料 即決 本体 c17895",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc17895.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 8980,
+                "title": "docomo iPhone6s Plus 64GB ゴールド 本体 白ロム SIMロック解除済み SIMフリー C223835",
+                "shopName": "みえるモバイル旧hsmtoys",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhsmtoys-p%2F20260513-0073.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 10721,
+                "title": "iPhone6s Plus[64GB] au スペースグレイ【安心保証】",
+                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
+                "isTrusted": true,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2306730086870.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 10721,
+                "title": "iPhone6s Plus[64GB] docomo シルバー【安心保証】",
+                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
+                "isTrusted": true,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2312450066818.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 11286,
+                "title": "iPhone6s Plus[64GB] SIMロック解除 au シルバー【安心保証】",
+                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
+                "isTrusted": true,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2339980147992.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 11286,
+                "title": "iPhone6s Plus[64GB] SIMロック解除 au ゴールド【安心保証】",
+                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
+                "isTrusted": true,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2308370112759.html"
+              },
               {
                 "platform": "rakuten",
                 "price": 11800,
@@ -5091,6 +5545,16 @@
                 "conditionRank": "used",
                 "simFree": true,
                 "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fpc-good%2F133096%2F"
+              },
+              {
+                "platform": "yahoo",
+                "price": 12947,
+                "title": "iPhone6s Plus[64GB] SIMロック解除 docomo ゴールド【安心保 …",
+                "shopName": "ゲオオンラインストアYahoo!ショッピング店",
+                "isTrusted": true,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgeoshopping%2F2337850174857.html"
               }
             ]
           }
@@ -5167,9 +5631,9 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 16800,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 13,
+            "lowestPrice": 5400,
+            "lowestPlatform": "yahoo",
+            "resaleValuePercent": 4,
             "isEstimated": false,
             "rakuten": {
               "price": 16800,
@@ -5181,23 +5645,164 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 23872,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2B6s%2BPlus%2B128GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D37135%26pt%3D192305%26used%3D1%26X%3D2",
+              "price": 5400,
+              "shopName": "じゃんぱら Yahoo!店",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F871114101-228.html",
               "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
+              "isTrustedShop": true,
+              "itemName": "【中古】Apple 国内版 【SIMフリー】 iPhone 6s Plus 128GB ローズゴールド MKUG2J/A【津田沼】保証期間１ヶ月【ランクC】",
+              "source": "api"
             },
             "offers": [
               {
-                "platform": "rakuten",
-                "price": 16800,
-                "title": "【中古】【SIMロック解除済】Softbank iPhone6s Plus 128GB A1687 (MKUG2J/A) ローズゴールド Apple スマホ スマートフォン 当社3ヶ月間保証 送料無料 イオシス",
-                "shopName": "中古スマホとタブレットのイオシス",
+                "platform": "yahoo",
+                "price": 5400,
+                "title": "【中古】Apple 国内版 【SIMフリー】 iPhone 6s Plus 128GB ローズゴールド MKUG2J/A【津田沼】保証期間１ヶ月【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
                 "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F871114101-228.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5600,
+                "title": "★送料無料★docomo★iPhone 6s Plus 128GB★グレイ★0008290000304★SYS★11/27",
+                "shopName": "MASATOMI STORE",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0008290000304.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 6000,
+                "title": "★送料無料★au★iPhone 6s Plus 128GB★ローズゴールド★0080280026305★SYS★08/03",
+                "shopName": "MASATOMI STORE",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280026305.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 7000,
+                "title": "★送料無料★docomo★iPhone 6s Plus 128GB★ローズゴールド★0080280030862★SYS★09/04",
+                "shopName": "MASATOMI STORE",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmasatomi%2F0080280030862.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 7980,
+                "title": "【中古】Apple docomo 【SIMロックあり】 iPhone 6s Plus 128GB ローズゴールド MKUG2J/A【川崎駅前】保証期間１ヶ月【ランクB】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankB",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F236011056-236.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 7980,
+                "title": "【中古】Apple 国内版 【SIMフリー】 iPhone 6s Plus 128GB ゴールド MKUF2J/A【東池袋1丁目】保証期間１ヶ月【ランクB】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankB",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F221045533-221.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 7980,
+                "title": "【中古】Apple 海外版 【SIMフリー】 iPhone 6s Plus 128GB ローズゴールド【府中ル・シーニュ】保証期間１ヶ月【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F237001242-237.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 8500,
+                "title": "iPhone6s Plus 128GB au シルバー 送料無料 即決 本体 c12459",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc12459.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 8500,
+                "title": "iPhone6s Plus 128GB SIMフリー ローズゴールド 送料無料 即決 本体 c02378",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
                 "conditionRank": "used",
                 "simFree": true,
-                "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fpc-good%2F139023%2F"
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc02378.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 8980,
+                "title": "【中古】Apple SoftBank 【SIMロックあり】 iPhone 6s Plus 128GB ゴールド MKUF2J/A【川崎駅前】保証期間１ヶ月【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F236006383-236.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 8980,
+                "title": "【中古】Apple 国内版 【SIMフリー】 iPhone 6s Plus 128GB ローズゴールド MKUG2J/A【京都】保証期間１ヶ月【ランクC】",
+                "shopName": "じゃんぱら Yahoo!店",
+                "isTrusted": true,
+                "conditionRank": "rankC",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjanpara%2F69277117-69.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 9500,
+                "title": "iPhone6s Plus 128GB SIMフリー ローズゴールド 送料無料 即決 本体 c06550",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc06550.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 9500,
+                "title": "iPhone6s Plus 128GB SoftBank ローズゴールド 送料無料 即決 本体 c06553",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc06553.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 9980,
+                "title": "SoftBank iPhone6s Plus 128GB ゴールド 本体 白ロム SIMロック解除済み SIMフリー C590629",
+                "shopName": "みえるモバイル旧hsmtoys",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhsmtoys-p%2F20260513-0063.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 10000,
+                "title": "iPhone6s Plus 128GB SoftBank シルバー 送料無料 即決 本体 c04689",
+                "shopName": "アークマーケット モバイル",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": false,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Farcmarketmobile%2Fc04689.html"
               }
             ]
           }
@@ -5423,14 +6028,35 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 8709,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2BSE%2B%25E7%25AC%25AC1%25E4%25B8%2596%25E4%25BB%25A3%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D13548%26pt%3D70157%26used%3D1%26X%3D2",
+              "price": 4980,
+              "shopName": "測定の森Yahoo!ショッピング店",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokuteikiya%2F353067091716953.html",
               "updatedAt": "2026-12-20",
               "isTrustedShop": false,
-              "source": "mock"
+              "itemName": "iPhoneSE 第1世代 32GB ゴールド 本体 中古 スマホ 中古スマホ 中古iPhone iPhoneSE1 se1 中古Jランク バッテリー最大容量96% SIMロック解除済 SIMフリー",
+              "source": "api"
             },
             "offers": [
+              {
+                "platform": "yahoo",
+                "price": 4980,
+                "title": "iPhoneSE 第1世代 32GB ゴールド 本体 中古 スマホ 中古スマホ 中古iPhone iPhoneSE1 se1 中古Jランク バッテリー最大容量96% SIMロック解除済 SIMフリー",
+                "shopName": "測定の森Yahoo!ショッピング店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokuteikiya%2F353067091716953.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 4980,
+                "title": "iPhoneSE 第1世代 32GB ゴールド 本体 中古 スマホ 中古スマホ 中古iPhone iPhoneSE1 se1 中古Jランク バッテリー最大容量96% SIMロック解除済 SIMフリー",
+                "shopName": "測定の森 2号店",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsokutei%2F353067091716953.html"
+              },
               {
                 "platform": "rakuten",
                 "price": 8980,
@@ -5740,14 +6366,45 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 14152,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2B7%2B32GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D22015%26pt%3D114005%26used%3D1%26X%3D2",
+              "price": 5300,
+              "shopName": "DegiFarm",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdegifarm%2F98x1718.html",
               "updatedAt": "2026-12-20",
               "isTrustedShop": false,
-              "source": "mock"
+              "itemName": "iOS iPhone7 A1779 Apple au SIMロック解除済み SIMフリー 残債なし 32GB 値下げ",
+              "source": "api"
             },
             "offers": [
+              {
+                "platform": "yahoo",
+                "price": 5300,
+                "title": "iOS iPhone7 A1779 Apple au SIMロック解除済み SIMフリー 残債なし 32GB 値下げ",
+                "shopName": "DegiFarm",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdegifarm%2F98x1718.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 5800,
+                "title": "iOS iPhone7 A1779 Apple au SIMロック解除済み SIMフリー 残債なし 32GB",
+                "shopName": "DegiFarm",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdegifarm%2F98x1748.html"
+              },
+              {
+                "platform": "yahoo",
+                "price": 6300,
+                "title": "iOS iPhone7 A1779 Apple au SIMロック解除済み SIMフリー 残債なし 32GB",
+                "shopName": "DegiFarm",
+                "isTrusted": false,
+                "conditionRank": "used",
+                "simFree": true,
+                "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdegifarm%2F98x1749.html"
+              },
               {
                 "platform": "rakuten",
                 "price": 8980,
@@ -7912,7 +8569,7 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 21800,
+              "price": 20800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2BXR%2B64GB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D25644%26pt%3D132797%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-20",
@@ -20137,7 +20794,7 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 380800,
+              "price": 379800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPhone%2BDuo%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38338%26pf%3D131544%26pt%3D681210%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-20",
@@ -34060,7 +34717,7 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 79800,
+              "price": 78800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPad%2BPro%2B11%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B%25E7%25AC%25AC4%25E4%25B8%2596%25E4%25BB%25A3%2B512GB%2BCellular%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38340%26pf%3D55104%26pt%3D285360%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-20",
@@ -41048,12 +41705,12 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 223800,
+            "lowestPrice": 222800,
             "lowestPlatform": "yahoo",
             "resaleValuePercent": 66,
             "isEstimated": true,
             "rakuten": {
-              "price": 224800,
+              "price": 223800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiPad%2BPro%2B13%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2BM5%2B1TB%2BNano%2Btexture%2B%25E4%25B8%25AD%25E5%258F%25A4%2F560029%2F%3Fs%3D2%26min%3D94864%26max%3D491260%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25AB%25E3%2583%2590%25E3%2583%25BC",
               "updatedAt": "2026-12-20",
@@ -41061,7 +41718,7 @@
               "source": "mock"
             },
             "yahoo": {
-              "price": 223800,
+              "price": 222800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiPad%2BPro%2B13%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2BM5%2B1TB%2BNano-texture%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D38340%26pf%3D94864%26pt%3D491260%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-20",
@@ -47957,7 +48614,7 @@
       "id": "imac-20-inch-usb-2-0",
       "name": "iMac (20-inch USB 2.0)",
       "category": "Mac",
-      "releaseDate": "2003-11-01",
+      "releaseDate": "2003-11-18",
       "skus": {
         "256mb-80gb": {
           "skuId": "256mb-80gb",
@@ -56350,170 +57007,6 @@
         }
       }
     },
-    "imac-21-5-inch-late-2012": {
-      "id": "imac-21-5-inch-late-2012",
-      "name": "iMac (21.5-inch, Late 2012)",
-      "category": "Mac",
-      "releaseDate": "2012-10-23",
-      "skus": {
-        "8gb-1tb-hdd-2-7ghz": {
-          "skuId": "8gb-1tb-hdd-2-7ghz",
-          "label": "8GB/1TB HDD (4C Core i5 2.7GHz / GT 640M)",
-          "storage": "8GB/1TB HDD (2.7GHz)",
-          "connectivity": "-",
-          "carriers": {
-            "apple": {
-              "launchPrice": 108800,
-              "currentPrice": 128800,
-              "mnpPrice": null,
-              "returnProgram": null
-            }
-          },
-          "usedPricing": {
-            "lowestPrice": 19584,
-            "lowestPlatform": "yahoo",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
-            "rakuten": {
-              "price": 19800,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D30464%26max%3D157760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "yahoo": {
-              "price": 19584,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D30464%26pt%3D157760%26used%3D1%26X%3D2",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "offers": []
-          }
-        },
-        "8gb-1tb-hdd-2-9ghz": {
-          "skuId": "8gb-1tb-hdd-2-9ghz",
-          "label": "8GB/1TB HDD (4C Core i5 2.9GHz / GT 650M)",
-          "storage": "8GB/1TB HDD (2.9GHz)",
-          "connectivity": "-",
-          "carriers": {
-            "apple": {
-              "launchPrice": 128800,
-              "currentPrice": 148800,
-              "mnpPrice": null,
-              "returnProgram": null
-            }
-          },
-          "usedPricing": {
-            "lowestPrice": 23184,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
-            "rakuten": {
-              "price": 23184,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D36064%26max%3D186760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "yahoo": {
-              "price": 24184,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D36064%26pt%3D186760%26used%3D1%26X%3D2",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "offers": []
-          }
-        }
-      }
-    },
-    "imac-27-inch-late-2012": {
-      "id": "imac-27-inch-late-2012",
-      "name": "iMac (27-inch, Late 2012)",
-      "category": "Mac",
-      "releaseDate": "2012-10-23",
-      "skus": {
-        "8gb-1tb-hdd-2-9ghz": {
-          "skuId": "8gb-1tb-hdd-2-9ghz",
-          "label": "8GB/1TB HDD (4C Core i5 2.9GHz / GTX 660M)",
-          "storage": "8GB/1TB HDD (2.9GHz)",
-          "connectivity": "-",
-          "carriers": {
-            "apple": {
-              "launchPrice": 154800,
-              "currentPrice": 178800,
-              "mnpPrice": null,
-              "returnProgram": null
-            }
-          },
-          "usedPricing": {
-            "lowestPrice": 27864,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
-            "rakuten": {
-              "price": 27864,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D43344%26max%3D224460%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "yahoo": {
-              "price": 28864,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D43344%26pt%3D224460%26used%3D1%26X%3D2",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "offers": []
-          }
-        },
-        "8gb-1tb-hdd-3-2ghz": {
-          "skuId": "8gb-1tb-hdd-3-2ghz",
-          "label": "8GB/1TB HDD (4C Core i5 3.2GHz / GTX 675MX)",
-          "storage": "8GB/1TB HDD (3.2GHz)",
-          "connectivity": "-",
-          "carriers": {
-            "apple": {
-              "launchPrice": 168800,
-              "currentPrice": 198800,
-              "mnpPrice": null,
-              "returnProgram": null
-            }
-          },
-          "usedPricing": {
-            "lowestPrice": 30384,
-            "lowestPlatform": "rakuten",
-            "resaleValuePercent": 18,
-            "isEstimated": true,
-            "rakuten": {
-              "price": 30384,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D47264%26max%3D244760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "yahoo": {
-              "price": 31384,
-              "shopName": "",
-              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D47264%26pt%3D244760%26used%3D1%26X%3D2",
-              "updatedAt": "2026-12-20",
-              "isTrustedShop": false,
-              "source": "mock"
-            },
-            "offers": []
-          }
-        }
-      }
-    },
     "mac-mini-late-2012-core-i5": {
       "id": "mac-mini-late-2012-core-i5",
       "name": "Mac mini (Late 2012, Core i5)",
@@ -56640,6 +57133,170 @@
               "price": 15984,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DMac%2Bmini%2BServer%2B2012%2B4GB%2B2TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D24864%26pt%3D128760%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        }
+      }
+    },
+    "imac-21-5-inch-late-2012": {
+      "id": "imac-21-5-inch-late-2012",
+      "name": "iMac (21.5-inch, Late 2012)",
+      "category": "Mac",
+      "releaseDate": "2012-11-30",
+      "skus": {
+        "8gb-1tb-hdd-2-7ghz": {
+          "skuId": "8gb-1tb-hdd-2-7ghz",
+          "label": "8GB/1TB HDD (4C Core i5 2.7GHz / GT 640M)",
+          "storage": "8GB/1TB HDD (2.7GHz)",
+          "connectivity": "-",
+          "carriers": {
+            "apple": {
+              "launchPrice": 108800,
+              "currentPrice": 128800,
+              "mnpPrice": null,
+              "returnProgram": null
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 19584,
+            "lowestPlatform": "yahoo",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 19800,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D30464%26max%3D157760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 19584,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D30464%26pt%3D157760%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        },
+        "8gb-1tb-hdd-2-9ghz": {
+          "skuId": "8gb-1tb-hdd-2-9ghz",
+          "label": "8GB/1TB HDD (4C Core i5 2.9GHz / GT 650M)",
+          "storage": "8GB/1TB HDD (2.9GHz)",
+          "connectivity": "-",
+          "carriers": {
+            "apple": {
+              "launchPrice": 128800,
+              "currentPrice": 148800,
+              "mnpPrice": null,
+              "returnProgram": null
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 23184,
+            "lowestPlatform": "rakuten",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 23184,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D36064%26max%3D186760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 24184,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B21.5%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D36064%26pt%3D186760%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        }
+      }
+    },
+    "imac-27-inch-late-2012": {
+      "id": "imac-27-inch-late-2012",
+      "name": "iMac (27-inch, Late 2012)",
+      "category": "Mac",
+      "releaseDate": "2012-12-13",
+      "skus": {
+        "8gb-1tb-hdd-2-9ghz": {
+          "skuId": "8gb-1tb-hdd-2-9ghz",
+          "label": "8GB/1TB HDD (4C Core i5 2.9GHz / GTX 660M)",
+          "storage": "8GB/1TB HDD (2.9GHz)",
+          "connectivity": "-",
+          "carriers": {
+            "apple": {
+              "launchPrice": 154800,
+              "currentPrice": 178800,
+              "mnpPrice": null,
+              "returnProgram": null
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 27864,
+            "lowestPlatform": "rakuten",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 27864,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D43344%26max%3D224460%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 28864,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D43344%26pt%3D224460%26used%3D1%26X%3D2",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "offers": []
+          }
+        },
+        "8gb-1tb-hdd-3-2ghz": {
+          "skuId": "8gb-1tb-hdd-3-2ghz",
+          "label": "8GB/1TB HDD (4C Core i5 3.2GHz / GTX 675MX)",
+          "storage": "8GB/1TB HDD (3.2GHz)",
+          "connectivity": "-",
+          "carriers": {
+            "apple": {
+              "launchPrice": 168800,
+              "currentPrice": 198800,
+              "mnpPrice": null,
+              "returnProgram": null
+            }
+          },
+          "usedPricing": {
+            "lowestPrice": 30384,
+            "lowestPlatform": "rakuten",
+            "resaleValuePercent": 18,
+            "isEstimated": true,
+            "rakuten": {
+              "price": 30384,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D47264%26max%3D244760%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
+              "updatedAt": "2026-12-20",
+              "isTrustedShop": false,
+              "source": "mock"
+            },
+            "yahoo": {
+              "price": 31384,
+              "shopName": "",
+              "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DiMac%2B27%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2B2012%2B8GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D47264%26pt%3D244760%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-20",
               "isTrustedShop": false,
               "source": "mock"
@@ -67978,12 +68635,12 @@
             }
           },
           "usedPricing": {
-            "lowestPrice": 445800,
+            "lowestPrice": 444800,
             "lowestPlatform": "yahoo",
             "resaleValuePercent": 72,
             "isEstimated": true,
             "rakuten": {
-              "price": 446800,
+              "price": 445800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900939&p_id=54&pc_id=54&pl_id=27059&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FMacBook%2BPro%2B14%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2BM5%2BPro%2B24GB%2B2TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2F100040%2F%3Fs%3D2%26min%3D173544%26max%3D898710%26nitem%3D%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%2B%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%25E5%2593%2581%2B%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%2B%25E3%2583%25A2%25E3%2583%2583%25E3%2582%25AF%2B%25E7%25A9%25BA%25E7%25AE%25B1%2B%25E6%259B%25BF%25E8%258A%25AF%2B%25E3%2583%259A%25E3%2583%25B3%25E5%2585%2588%2B%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC%25E4%25BA%25A4%25E6%258F%259B",
               "updatedAt": "2026-12-20",
@@ -67991,7 +68648,7 @@
               "source": "mock"
             },
             "yahoo": {
-              "price": 445800,
+              "price": 444800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DMacBook%2BPro%2B14%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2BM5%2BPro%2B24GB%2B2TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D173544%26pt%3D898710%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-20",
@@ -68094,7 +68751,7 @@
               "source": "api"
             },
             "yahoo": {
-              "price": 447800,
+              "price": 446800,
               "shopName": "",
               "url": "https://af.moshimo.com/af/c/click?a_id=5900940&p_id=1225&pc_id=1925&pl_id=27061&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DMacBook%2BPro%2B16%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2581%2BM5%2BPro%2B24GB%2B1TB%2B%25E4%25B8%25AD%25E5%258F%25A4%2B-%25E4%25BF%259D%25E8%25AD%25B7%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%2B-%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25B9%25E3%2581%25AE%25E3%2581%25BF%2B-%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25AB%25E3%2583%25A0%2B-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25AF%26cid%3D2514%26pf%3D167944%26pt%3D869710%26used%3D1%26X%3D2",
               "updatedAt": "2026-12-20",
