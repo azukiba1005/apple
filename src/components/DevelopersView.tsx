@@ -395,11 +395,15 @@ const API_ENDPOINTS_DOC = [
   {
     method: 'POST',
     path: '/api/mcp',
-    summary: '公式リモート MCP（Model Context Protocol）サーバーエンドポイント',
-    params: 'Streamable HTTP (JSON-RPC 2.0) / 全6ツール対応 / ?affiliate=default|raw 上書き可',
-    desc: 'Antigravity・Cursor・Claude Code 等の AI エージェントから既存の API キーで直接接続し、製品検索・詳細スペック・中古相場・整備済品在庫・複数機種比較・予算逆算検索の6ツールを呼び出せます（tools/call のみクォータ消費）。',
+    summary: '公式リモート MCP（Model Context Protocol）サーバーエンドポイント（OAuth 2.1 / APIキー両対応）',
+    params: 'Streamable HTTP (JSON-RPC 2.0) / OAuth 2.1 (PKCE S256 + RFC 7591) & Bearer APIキー / 全6ツール対応',
+    desc: 'Gemini App・Claude Web・Antigravity・Cursor・Claude Code 等の AI クライアントから OAuth 2.1（URL入力のみ・Client ID/Secret 空欄）または既存の API キーで直接接続し、全6ツールを呼び出せます（tools/call のみクォータ消費）。',
   },
 ];
+
+function isOAuthPortalKey(key: Pick<PortalApiKey, 'keyPrefix' | 'name'>): boolean {
+  return key.keyPrefix.startsWith('oauth_') || key.name.startsWith('OAuth:');
+}
 
 type McpConfigFormat = 'http' | 'bridge';
 
@@ -2117,6 +2121,7 @@ for (const offer of data.offers) {
               <div className="mt-4 divide-y divide-black/[0.08] border-t border-black/[0.08]">
                 {activeMyKeys.map((k) => {
                   const busy = busyKeyId === k.id;
+                  const oauthManaged = isOAuthPortalKey(k);
                   return (
                     <div
                       key={k.id}
@@ -2127,6 +2132,11 @@ for (const offer of data.offers) {
                           <span className="text-sm font-semibold text-[#1d1d1f]">
                             {k.name}
                           </span>
+                          {oauthManaged && (
+                            <span className="inline-flex items-center rounded border border-black/[0.12] bg-[#f5f5f7] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#1d1d1f]">
+                              OAuth
+                            </span>
+                          )}
                           <code className="rounded border border-black/[0.08] bg-[#f5f5f7] px-2 py-0.5 font-mono text-xs text-[#3a3a3c]">
                             {k.keyPrefix}
                           </code>
@@ -2176,15 +2186,24 @@ for (const offer of data.offers) {
                           </button>
                         </div>
 
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={() => handleReissueKey(k)}
-                          className={secondaryBtn}
-                          title="古いキーを失効させて新しいキーを再発行します"
-                        >
-                          <span>再発行</span>
-                        </button>
+                        {oauthManaged ? (
+                          <span
+                            className="rounded-lg border border-black/[0.08] bg-[#f5f5f7]/80 px-2.5 py-1.5 text-[11px] font-medium text-[#6e6e73]"
+                            title="再接続やトークン再発行を行う場合は、接続先のAIクライアント（Gemini / Claude / Antigravity 等）から再認可を実行してください"
+                          >
+                            再接続はアプリ側で再認可
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => handleReissueKey(k)}
+                            className={secondaryBtn}
+                            title="古いキーを失効させて新しいキーを再発行します"
+                          >
+                            <span>再発行</span>
+                          </button>
+                        )}
 
                         <button
                           type="button"
@@ -2224,6 +2243,11 @@ for (const offer of data.offers) {
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-medium line-through">{rk.name}</span>
+                          {isOAuthPortalKey(rk) && (
+                            <span className="inline-flex items-center rounded border border-black/[0.1] bg-white px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#6e6e73]">
+                              OAuth
+                            </span>
+                          )}
                           <code className="font-mono">{rk.keyPrefix}</code>
                           <span>({rk.requestCount.toLocaleString()} reqs)</span>
                           <span>失効: {formatDateTime(rk.revokedAt)}</span>
@@ -2675,7 +2699,14 @@ for (const offer of data.offers) {
                     return (
                       <tr key={ak.id} className={isRevoked ? 'opacity-50' : ''}>
                         <td className="py-3 pr-3">
-                          <div className="font-medium text-[#1d1d1f]">{ak.name}</div>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-medium text-[#1d1d1f]">{ak.name}</span>
+                            {isOAuthPortalKey(ak) && (
+                              <span className="inline-flex items-center rounded border border-black/[0.12] bg-[#f5f5f7] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#1d1d1f]">
+                                OAuth
+                              </span>
+                            )}
+                          </div>
                           <div className="text-xs text-[#6e6e73]">{ak.userEmail}</div>
                         </td>
                         <td className="px-3 py-3 font-mono text-xs text-[#3a3a3c]">
@@ -2882,11 +2913,47 @@ for (const offer of data.offers) {
               </a>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
+              {/* Remote OAuth 2.1 URL-only setup guide */}
+              <div className="rounded-lg border border-black/[0.08] bg-[#f5f5f7]/70 p-4 space-y-2">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-semibold text-[#1d1d1f]">
+                        リモート OAuth 2.1 接続（Gemini App / Claude Web / Antigravity 等）
+                      </span>
+                      <span className="rounded border border-black/[0.12] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#1d1d1f]">
+                        OAuth 2.1 · PKCE S256 · RFC 7591
+                      </span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-[#6e6e73]">
+                      接続先クライアントの MCP URL 欄に以下の URL を入力し、<strong>Client ID / Client Secret は空欄</strong>のまま接続を開始してください。ブラウザの認可画面から Cloudflare Access ワンクリック承認（または既存 API キー）で連携できます。
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopy('mcp-oauth-url', `${originExample}/api/mcp`, 'MCPサーバーURLをコピーしました')
+                    }
+                    className={`${secondaryBtn} shrink-0`}
+                  >
+                    {copiedId === 'mcp-oauth-url' ? (
+                      <Check strokeWidth={1.5} className="h-3.5 w-3.5" />
+                    ) : (
+                      <Copy strokeWidth={1.5} className="h-3.5 w-3.5" />
+                    )}
+                    <span>URLをコピー</span>
+                  </button>
+                </div>
+                <code className="block select-all overflow-x-auto rounded-md border border-black/[0.08] bg-white px-3 py-2 font-mono text-xs text-[#1d1d1f]">
+                  {`${originExample}/api/mcp`}
+                </code>
+              </div>
+
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-0.5">
                   <span className="text-xs font-medium text-[#1d1d1f]">
-                    MCP クライアント設定 JSON（/api/mcp）
+                    MCP クライアント設定 JSON（APIキー直接指定 / /api/mcp）
                   </span>
                   <p className="text-[11px] text-[#6e6e73]">
                     {mcpConfigFormat === 'http'

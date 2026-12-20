@@ -20,6 +20,8 @@
  *    - Retry-After: 3600 / Cache-Control: no-store / X-Robots-Tag: noindex
  */
 
+import { tryHandleOAuthWellKnownRequest } from '../scripts/lib/oauth.mjs';
+
 export const DEFAULT_SITE_STATUS_URL = 'https://azarin.me/api/site-status';
 export const SITE_STATUS_CACHE_TTL_SECONDS = 20;
 export const SITE_STATUS_FAIL_OPEN_TTL_MS = 10_000;
@@ -663,6 +665,12 @@ export function createMaintenanceResponse(statusData, method = 'GET') {
  */
 export async function onRequest(context) {
   const { request } = context;
+
+  // OAuth 2.1 / OIDC / Protected Resource Well-Known メタデータディスカバリを最優先インターセプト
+  const wellKnownResponse = tryHandleOAuthWellKnownRequest(request);
+  if (wellKnownResponse) {
+    return wellKnownResponse;
+  }
 
   // 静的アセット・API通信・非HTMLリクエストは一切遅延させず即通過
   if (!shouldCheckMaintenance(request)) {

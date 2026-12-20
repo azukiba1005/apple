@@ -319,6 +319,64 @@ export async function ensurePlatformSchema(db) {
       )
     `),
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_api_app_notifications_platform ON api_application_notifications(platform, updated_at DESC)`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS oauth_clients (
+        client_id TEXT PRIMARY KEY,
+        client_secret_hash TEXT,
+        client_name TEXT NOT NULL,
+        redirect_uris_json TEXT NOT NULL,
+        token_endpoint_auth_method TEXT NOT NULL DEFAULT 'none',
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+      )
+    `),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS oauth_auth_requests (
+        id TEXT PRIMARY KEY,
+        client_id TEXT NOT NULL,
+        redirect_uri TEXT NOT NULL,
+        state TEXT,
+        scope TEXT,
+        code_challenge TEXT NOT NULL,
+        code_challenge_method TEXT NOT NULL,
+        expires_at INTEGER NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+      )
+    `),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_oauth_auth_requests_expires_at ON oauth_auth_requests(expires_at)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_oauth_auth_requests_client_id ON oauth_auth_requests(client_id)`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS oauth_codes (
+        code_hash TEXT PRIMARY KEY,
+        client_id TEXT NOT NULL,
+        api_key_id TEXT NOT NULL,
+        redirect_uri TEXT NOT NULL,
+        scope TEXT,
+        code_challenge TEXT NOT NULL,
+        code_challenge_method TEXT NOT NULL,
+        expires_at INTEGER NOT NULL,
+        used_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+      )
+    `),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_oauth_codes_expires_at ON oauth_codes(expires_at)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_oauth_codes_api_key_id ON oauth_codes(api_key_id)`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS oauth_tokens (
+        id TEXT PRIMARY KEY,
+        access_token_hash TEXT NOT NULL UNIQUE,
+        refresh_token_hash TEXT UNIQUE,
+        client_id TEXT NOT NULL,
+        api_key_id TEXT NOT NULL,
+        scope TEXT,
+        access_expires_at INTEGER NOT NULL,
+        refresh_expires_at INTEGER,
+        revoked_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+      )
+    `),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_oauth_tokens_api_key_id ON oauth_tokens(api_key_id)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_oauth_tokens_access_expires_at ON oauth_tokens(access_expires_at)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_oauth_tokens_client_id ON oauth_tokens(client_id)`),
   ]);
 
   initializedDbs.add(db);
@@ -769,7 +827,11 @@ export function transformPayloadAffiliateUrls(node, affiliateMode = 'default', m
  * - admin: 300 req/min / user: 60 req/min（X-RateLimit-* ヘッダー付与）
  */
 export async function authenticateV1Request(context, options = {}) {
-  const { consumeQuota = true, corsHeaders = V1_CORS_HEADERS } = options ?? {};
+  const {
+    consumeQuota = true,
+    corsHeaders = V1_CORS_HEADERS,
+    unauthorizedHeaders = {},
+  } = options ?? {};
   const buildAuthErrorResponse = (body, status, extraHeaders = {}) =>
     new Response(JSON.stringify(body), {
       status,
@@ -778,6 +840,7 @@ export async function authenticateV1Request(context, options = {}) {
         'Cache-Control': 'no-store',
         Vary: 'Authorization, X-API-Key',
         ...corsHeaders,
+        ...(status === 401 ? unauthorizedHeaders : {}),
         ...extraHeaders,
       },
     });
@@ -818,47 +881,130 @@ export async function authenticateV1Request(context, options = {}) {
 
   const ownerEmail = await bootstrapOwnerInDb(db, env);
   const keyHash = await sha256Hex(rawKey);
+  let keyRow = null;
 
-  const keyRow = await db
-    .prepare(
-      `SELECT k.id, k.user_email, k.name, k.key_prefix, k.link_mode, k.request_count, k.revoked_at,
-              u.role AS user_role
-       FROM api_keys k
-       LEFT JOIN allowed_users u ON u.email = k.user_email
-       WHERE k.key_hash = ?1
-       LIMIT 1`,
-    )
-    .bind(keyHash)
-    .first();
+  if (rawKey.startsWith('apa_oat_')) {
+    const oauthRow = await db
+      .prepare(
+        `SELECT t.id AS oauth_token_id,
+                t.client_id AS oauth_client_id,
+                t.scope AS oauth_scope,
+                t.access_expires_at AS oauth_access_expires_at,
+                t.revoked_at AS oauth_revoked_at,
+                k.id, k.user_email, k.name, k.key_prefix, k.link_mode, k.request_count, k.revoked_at,
+                u.role AS user_role
+         FROM oauth_tokens t
+         JOIN api_keys k ON k.id = t.api_key_id
+         LEFT JOIN allowed_users u ON u.email = k.user_email
+         WHERE t.access_token_hash = ?1
+         LIMIT 1`,
+      )
+      .bind(keyHash)
+      .first();
 
-  if (!keyRow) {
-    return {
-      ok: false,
-      response: buildAuthErrorResponse(
-        {
-          error: {
-            code: 'INVALID_API_KEY',
-            message: '無効なAPIキーです。開発者コンソール（?view=developers）で発行した有効なキーを指定してください。',
+    if (!oauthRow) {
+      return {
+        ok: false,
+        response: buildAuthErrorResponse(
+          {
+            error: {
+              code: 'INVALID_OAUTH_TOKEN',
+              message: '無効なOAuthアクセストークンです。接続元アプリから再認可を行ってください。',
+            },
           },
-        },
-        401,
-      ),
-    };
-  }
+          401,
+        ),
+      };
+    }
 
-  if (keyRow.revoked_at) {
-    return {
-      ok: false,
-      response: buildAuthErrorResponse(
-        {
-          error: {
-            code: 'REVOKED_API_KEY',
-            message: 'このAPIキーは失効（Revoke）されています。新しいAPIキーを発行してください。',
+    if (oauthRow.oauth_revoked_at) {
+      return {
+        ok: false,
+        response: buildAuthErrorResponse(
+          {
+            error: {
+              code: 'REVOKED_OAUTH_TOKEN',
+              message: 'このOAuthアクセストークンは失効しています。再認可を行ってください。',
+            },
           },
-        },
-        401,
-      ),
-    };
+          401,
+        ),
+      };
+    }
+
+    if (Number(oauthRow.oauth_access_expires_at) <= Date.now()) {
+      return {
+        ok: false,
+        response: buildAuthErrorResponse(
+          {
+            error: {
+              code: 'EXPIRED_OAUTH_TOKEN',
+              message: 'OAuthアクセストークンの有効期限が切れています。リフレッシュまたは再認可を行ってください。',
+            },
+          },
+          401,
+        ),
+      };
+    }
+
+    if (oauthRow.revoked_at) {
+      return {
+        ok: false,
+        response: buildAuthErrorResponse(
+          {
+            error: {
+              code: 'REVOKED_API_KEY',
+              message: 'このOAuth連携に紐づくAPIキーは失効（Revoke）されています。再認可を行ってください。',
+            },
+          },
+          401,
+        ),
+      };
+    }
+
+    keyRow = oauthRow;
+  } else {
+    keyRow = await db
+      .prepare(
+        `SELECT k.id, k.user_email, k.name, k.key_prefix, k.link_mode, k.request_count, k.revoked_at,
+                u.role AS user_role
+         FROM api_keys k
+         LEFT JOIN allowed_users u ON u.email = k.user_email
+         WHERE k.key_hash = ?1
+         LIMIT 1`,
+      )
+      .bind(keyHash)
+      .first();
+
+    if (!keyRow) {
+      return {
+        ok: false,
+        response: buildAuthErrorResponse(
+          {
+            error: {
+              code: 'INVALID_API_KEY',
+              message: '無効なAPIキーです。開発者コンソール（?view=developers）で発行した有効なキーを指定してください。',
+            },
+          },
+          401,
+        ),
+      };
+    }
+
+    if (keyRow.revoked_at) {
+      return {
+        ok: false,
+        response: buildAuthErrorResponse(
+          {
+            error: {
+              code: 'REVOKED_API_KEY',
+              message: 'このAPIキーは失効（Revoke）されています。新しいAPIキーを発行してください。',
+            },
+          },
+          401,
+        ),
+      };
+    }
   }
 
   const isOwner = Boolean(ownerEmail && keyRow.user_email === ownerEmail) || keyRow.user_role === 'owner';

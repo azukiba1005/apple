@@ -52,12 +52,14 @@ export declare function authenticateV1Request(
   options?: {
     consumeQuota?: boolean;
     corsHeaders?: Record<string, string>;
+    unauthorizedHeaders?: Record<string, string>;
   },
 ): Promise<Record<string, any>>;
 export declare function loadProductsDataset(context: Record<string, any>): Promise<Record<string, any>>;
 export declare function loadUsedPricesDataset(context: Record<string, any>): Promise<Record<string, any>>;
 export declare function loadStaticRefurbishedDataset(context: Record<string, any>): Promise<Record<string, any>>;
 export declare function normalizeCategoryQuery(raw: string | null | undefined): string;
+export declare function toSlug(s: unknown): string;
 export declare function findProductInCatalog(products: any[], rawIdOrQuery: string): any;
 export declare function buildDetailedSpecSheet(product: any): Record<string, any>;
 export declare function buildSkuEffectiveSpecs(product: any, sku: any): Record<string, string | null>;

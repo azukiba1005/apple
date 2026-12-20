@@ -54,7 +54,7 @@ export const MCP_CORS_HEADERS = Object.freeze({
   'Access-Control-Allow-Headers':
     'Content-Type, Accept, Authorization, X-API-Key, Mcp-Session-Id, MCP-Protocol-Version',
   'Access-Control-Expose-Headers':
-    'X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Role, X-Affiliate-Mode, MCP-Protocol-Version',
+    'WWW-Authenticate, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Role, X-Affiliate-Mode, MCP-Protocol-Version',
   'Access-Control-Max-Age': '86400',
 });
 
@@ -1947,11 +1947,15 @@ export async function handleMcpHttpRequest(context) {
   }
 
   const shouldConsumeQuota = !jsonParseFailed && messageBatchContainsToolsCall(parsedBody);
+  const origin = new URL(request.url).origin;
 
-  // APIキー検証（tools/call を含むリクエストのみクォータ・レート制限を消費）
+  // APIキー / OAuthアクセストークン検証（tools/call を含むリクエストのみクォータ・レート制限を消費）
   const auth = await authenticateV1Request(context, {
     consumeQuota: shouldConsumeQuota,
     corsHeaders: MCP_CORS_HEADERS,
+    unauthorizedHeaders: {
+      'WWW-Authenticate': `Bearer realm="apple-price-atlas", resource_metadata="${origin}/.well-known/oauth-protected-resource"`,
+    },
   });
   if (!auth.ok) {
     return auth.response;

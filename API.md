@@ -984,7 +984,7 @@ if __name__ == "__main__":
 
 ## 9. 公式リモート MCP サーバー（`POST /api/mcp`）連携リファレンス
 
-Apple Price Atlas は、既存の API キー（`apa_live_...`）で外部の AI エージェント（Antigravity / Cursor / Claude Code / Claude Desktop 等）から直接接続できる公式リモート **MCP（Model Context Protocol）サーバーエンドポイント** を提供しています。
+Apple Price Atlas は、**OAuth 2.1（Authorization Code + PKCE `S256` / 動的クライアント登録 RFC 7591 / メタデータディスカバリ RFC 8414 & RFC 9728）** および既存の API キー（`apa_live_...`）の両方に対応した公式リモート **MCP（Model Context Protocol）サーバーエンドポイント** を提供しています。Google Gemini App（Connected Apps Platform）・Claude Web・Antigravity・Cursor・Claude Code 等から URL 入力のみ（または API キー直接指定）で即座に接続できます。
 
 ### 9.1 エンドポイント基本仕様・プロトコル概要
 
@@ -994,9 +994,10 @@ Apple Price Atlas は、既存の API キー（`apa_live_...`）で外部の AI 
 | **トランスポート方式** | **ステートレス Streamable HTTP**（JSON-RPC 2.0 単一オブジェクトおよびバッチ配列対応） |
 | **対応プロトコルバージョン** | `2025-06-18` / `2025-03-26`（それ以外のバージョン要求時は `2025-03-26` でネゴシエーション） |
 | **サーバー情報 (`serverInfo`)** | `{ "name": "apple-price-atlas", "version": "1.0.0" }` |
-| **認証ヘッダー** | REST API v1 と完全共通（`Authorization: Bearer <API_KEY>` または `X-API-Key: <API_KEY>`） |
+| **認証方式** | • **リモート OAuth 2.1**：`Authorization: Bearer apa_oat_...`（PKCE `S256`・RFC 7591 自動登録・有効期限30日 / リフレッシュトークン `apa_ort_...` 180日ローテーション対応）<br>• **API キー直接指定**：REST API v1 と完全共通（`Authorization: Bearer apa_live_...` または `X-API-Key: apa_live_...`）<br>• 未認証時は `401 Unauthorized` と共に `WWW-Authenticate: Bearer realm="apple-price-atlas", resource_metadata="https://apple.azarin.me/.well-known/oauth-protected-resource"` を返却 |
+| **OAuth ディスカバリ / エンドポイント** | • Protected Resource Metadata (RFC 9728): `/.well-known/oauth-protected-resource`<br>• Authorization Server Metadata (RFC 8414 / OIDC): `/.well-known/oauth-authorization-server`, `/.well-known/openid-configuration`<br>• OAuth 2.1 エンドポイント: `POST /api/oauth/register`, `GET/POST /api/oauth/authorize`, `POST /api/oauth/token`, `POST /api/oauth/revoke` |
 | **HTTPメソッド挙動** | • `POST`: JSON-RPC 2.0 リクエスト処理（`id` を持たない `notifications/*` 通知はボディなし `202 Accepted`）<br>• `OPTIONS`: CORS プリフライト応答（`204 No Content`）<br>• `GET` / `DELETE`: ステートレス仕様に従い CORS ヘッダー付き `405 Method Not Allowed` を返却 |
-| **リンク出力モード連動** | 全ツールの返却データ内コマース URL（楽天市場・Yahoo!ショッピング・Amazon.co.jp）は、API キーの `link_mode`（`default` / `direct`→`raw`）または `?affiliate=` クエリに従って自動変換されます（Apple 公式 URL は非改変）。 |
+| **リンク出力モード連動** | 全ツールの返却データ内コマース URL（楽天市場・Yahoo!ショッピング・Amazon.co.jp）は、紐づく API キー（OAuth 連携キー含む）の `link_mode`（`default` / `direct`→`raw`）または `?affiliate=` クエリに従って自動変換されます（Apple 公式 URL は非改変）。 |
 
 ### 9.2 クォータ消費・レート制限ルール（`tools/call` のみ消費）
 
@@ -1010,13 +1011,23 @@ AI クライアント起動時のハンドシェイクやツール定義取得�
 | `tools/list` | 実施 | **消費しない（`consumeQuota: false`）** |
 | **`tools/call`**（バッチ内に1件以上含む場合） | 実施 | **消費する（`consumeQuota: true`）**<br>`user`: 60 req/min / `admin`: 300 req/min / `owner`: 無制限（超過時は HTTP `429`） |
 
-### 9.3 クライアント設定 JSON 例
+### 9.3 クライアント接続方法・設定 JSON 例
 
-開発者コンソール（`https://apple.azarin.me/?view=developers`）のキー発行直後バナー、または「APIリファレンス・テスト」タブから自分の API キーを埋め込んだ設定 JSON をワンクリックでコピーできます。
+#### A. リモート OAuth 2.1 接続（Google Gemini App / Claude Web / Antigravity 等）
 
-#### A. Streamable HTTP 直結（Antigravity / Cursor / Claude Code 等）
+OAuth 2.1 動的クライアント登録（RFC 7591）およびメタデータディスカバリ（RFC 8414 / RFC 9728）に対応しているクライアントでは、設定ファイルの編集や事前キー入力なしで URL のみから接続できます。
 
-リモート HTTP MCP サーバーにネイティブ対応しているクライアント向けの設定です。
+1. クライアントのカスタム MCP / Connected App 追加画面で以下を入力します：
+   - **MCP Server URL**：`https://apple.azarin.me/api/mcp`
+   - **Client ID / Client Secret**：**空欄**（自動検出・動的クライアント登録により自動発行されます）
+2. 自動的に開く認可画面で、以下のいずれかの方法で許可します：
+   - **方法1（推奨）**：リンク出力モード（`標準出力 / default` または `直リンク / direct`）を選択し、**「Cloudflare Access で認可する」** をクリック（承認済みメンバーのメールアドレスでワンクリック連携）。
+   - **方法2**：発行済みの API キー（`apa_live_...`）を入力して認可。
+3. 連携完了後、開発者コンソール（`https://apple.azarin.me/?view=developers`）のキー一覧に `OAuth` バッジ付きで表示され、手動キーと同様に**利用回数確認・リンク出力モード切替・強制失効（Revoke）**をいつでも行えます。
+
+#### B. Streamable HTTP 直結（API キー直接指定：Antigravity / Cursor / Claude Code 等）
+
+開発者コンソールのキー発行直後バナー、または「APIリファレンス・テスト」タブから自分の API キーを埋め込んだ設定 JSON をワンクリックでコピーできます。
 
 ```json
 {
@@ -1031,7 +1042,7 @@ AI クライアント起動時のハンドシェイクやツール定義取得�
 }
 ```
 
-#### B. `mcp-remote` ブリッジ経由（Claude Desktop 等のローカル `stdio` 専用クライアント向け）
+#### C. `mcp-remote` ブリッジ経由（Claude Desktop 等のローカル `stdio` 専用クライアント向け）
 
 ローカル標準入出力（`stdio`）のみに対応するクライアントからは、`npx mcp-remote` を経由して接続できます。
 

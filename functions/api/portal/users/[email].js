@@ -167,6 +167,13 @@ export async function onRequestDelete(context) {
   await db.batch([
     db.prepare('DELETE FROM allowed_users WHERE email = ?1').bind(targetEmail),
     db
+      .prepare(
+        `UPDATE oauth_tokens
+         SET revoked_at = COALESCE(revoked_at, ?1)
+         WHERE api_key_id IN (SELECT id FROM api_keys WHERE user_email = ?2)`,
+      )
+      .bind(now, targetEmail),
+    db
       .prepare('UPDATE api_keys SET revoked_at = COALESCE(revoked_at, ?1) WHERE user_email = ?2')
       .bind(now, targetEmail),
   ]);

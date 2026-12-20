@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { configureRuntimeEnv, searchRakutenUsedPrice } from './scripts/fetch-live-prices.mjs';
 import { MOSHIMO_DEFAULT_AIDS } from './scripts/lib/moshimo.mjs';
+import { tryHandleOAuthWellKnownRequest } from './scripts/lib/oauth.mjs';
 
 /**
  * 開発/プレビューサーバー用 API ミドルウェア
@@ -30,6 +31,8 @@ function usedPriceProxy(envConfig: {
     middlewares.use(async (req: any, res: any, next: any) => {
       const rawUrl = String(req.url ?? '');
       if (
+        !rawUrl.startsWith('/.well-known') &&
+        !rawUrl.startsWith('/api/oauth') &&
         !rawUrl.startsWith('/api/portal') &&
         !rawUrl.startsWith('/api/v1') &&
         !rawUrl.startsWith('/api/mcp') &&
@@ -41,7 +44,6 @@ function usedPriceProxy(envConfig: {
         return next();
       }
       try {
-        const db = await getLocalDb();
         const fullUrl = new URL(rawUrl, `http://${req.headers.host || 'localhost:5173'}`);
         const pathname = fullUrl.pathname.replace(/\/+$/, '') || '/';
         const method = String(req.method || 'GET').toUpperCase();
@@ -63,6 +65,20 @@ function usedPriceProxy(envConfig: {
           body: chunks.length > 0 ? Buffer.concat(chunks) : undefined,
         });
 
+        // OAuth 2.1 / OIDC / Protected Resource Well-Known メタデータを本番 _middleware.js と同様に最優先返却
+        const wellKnownRes = tryHandleOAuthWellKnownRequest(webReq);
+        if (wellKnownRes) {
+          res.statusCode = wellKnownRes.status;
+          wellKnownRes.headers.forEach((val, key) => {
+            res.setHeader(key, val);
+          });
+          const wkBuf = Buffer.from(await wellKnownRes.arrayBuffer());
+          res.end(wkBuf);
+          return;
+        }
+
+        const db = await getLocalDb();
+
         const runtimeEnv = {
           ...envConfig.fullEnv,
           YAHOO_CLIENT_ID: envConfig.yahooClientId || envConfig.fullEnv.YAHOO_CLIENT_ID || '',
@@ -83,10 +99,20 @@ function usedPriceProxy(envConfig: {
           mod = await import('./functions/api/discord/interactions.js');
         } else if (pathname === '/api/slack/interactions') {
           mod = await import('./functions/api/slack/interactions.js');
+        } else if (pathname === '/api/oauth/register') {
+          mod = await import('./functions/api/oauth/register.js');
+        } else if (pathname === '/api/oauth/authorize') {
+          mod = await import('./functions/api/oauth/authorize.js');
+        } else if (pathname === '/api/oauth/token') {
+          mod = await import('./functions/api/oauth/token.js');
+        } else if (pathname === '/api/oauth/revoke') {
+          mod = await import('./functions/api/oauth/revoke.js');
         } else if (pathname === '/api/portal/me') {
           mod = await import('./functions/api/portal/me.js');
         } else if (pathname === '/api/portal/login') {
           mod = await import('./functions/api/portal/login.js');
+        } else if (pathname === '/api/portal/oauth-approve') {
+          mod = await import('./functions/api/portal/oauth-approve.js');
         } else if (pathname === '/api/portal/applications') {
           mod = await import('./functions/api/portal/applications.js');
         } else if (pathname === '/api/portal/sync-access') {

@@ -983,7 +983,7 @@ if __name__ == "__main__":
 
 ## 9. Official Remote MCP Server (`POST /api/mcp`)
 
-Apple Price Atlas provides an official remote **MCP (Model Context Protocol)** server endpoint that allows external AI coding and research agents (Antigravity, Cursor, Claude Code, Claude Desktop, etc.) to connect directly using your existing `apa_live_...` API key.
+Apple Price Atlas provides an official remote **MCP (Model Context Protocol)** server endpoint supporting both **OAuth 2.1 (Authorization Code + PKCE `S256`, RFC 7591 Dynamic Client Registration, and RFC 8414 / RFC 9728 Metadata Discovery)** and direct `apa_live_...` API key authentication. You can connect from Google Gemini App (Connected Apps Platform), Claude Web, Antigravity, Cursor, Claude Code, and more simply by entering the server URL.
 
 ### 9.1 Endpoint Overview & Protocol Specification
 
@@ -993,9 +993,10 @@ Apple Price Atlas provides an official remote **MCP (Model Context Protocol)** s
 | **Transport** | **Stateless Streamable HTTP** (JSON-RPC 2.0 single request objects and batch arrays) |
 | **Supported Protocol Versions** | `2025-06-18` and `2025-03-26` (falls back to `2025-03-26` for other requested versions) |
 | **Server Info (`serverInfo`)** | `{ "name": "apple-price-atlas", "version": "1.0.0" }` |
-| **Authentication** | Same API key headers as REST API v1 (`Authorization: Bearer <API_KEY>` or `X-API-Key: <API_KEY>`) |
+| **Authentication** | • **Remote OAuth 2.1**: `Authorization: Bearer apa_oat_...` (PKCE `S256`, RFC 7591 Dynamic Client Registration, 30-day access tokens + 180-day rotating `apa_ort_...` refresh tokens)<br>• **Direct API Key**: Same headers as REST API v1 (`Authorization: Bearer apa_live_...` or `X-API-Key: apa_live_...`)<br>• Unauthenticated requests return `401 Unauthorized` with `WWW-Authenticate: Bearer realm="apple-price-atlas", resource_metadata="https://apple.azarin.me/.well-known/oauth-protected-resource"` |
+| **OAuth Discovery & Endpoints** | • Protected Resource Metadata (RFC 9728): `/.well-known/oauth-protected-resource`<br>• Authorization Server Metadata (RFC 8414 / OIDC): `/.well-known/oauth-authorization-server`, `/.well-known/openid-configuration`<br>• OAuth 2.1 Endpoints: `POST /api/oauth/register`, `GET/POST /api/oauth/authorize`, `POST /api/oauth/token`, `POST /api/oauth/revoke` |
 | **HTTP Method Behavior** | • `POST`: Executes JSON-RPC 2.0 requests (notifications without `id`, such as `notifications/*`, return empty `202 Accepted`)<br>• `OPTIONS`: CORS preflight (`204 No Content`)<br>• `GET` / `DELETE`: Returns `405 Method Not Allowed` with CORS headers per stateless Streamable HTTP spec |
-| **Affiliate Link Mode** | Every commerce URL (Rakuten Ichiba, Yahoo! Shopping, Amazon.co.jp) in tool outputs automatically respects the API key's `link_mode` (`default` vs. `direct`→`raw`) or `?affiliate=` query parameter. Official `apple.com` links are never modified. |
+| **Affiliate Link Mode** | Every commerce URL (Rakuten Ichiba, Yahoo! Shopping, Amazon.co.jp) in tool outputs automatically respects the underlying API key's `link_mode` (`default` vs. `direct`→`raw`, including OAuth-managed keys) or `?affiliate=` query parameter. Official `apple.com` links are never modified. |
 
 ### 9.2 Quota & Rate-Limit Rules (`tools/call` Only)
 
@@ -1009,13 +1010,23 @@ To prevent AI client handshakes and tool discovery from consuming your per-minut
 | `tools/list` | Enforced | **Zero quota consumed (`consumeQuota: false`)** |
 | **`tools/call`** (single or batch containing 1+ calls) | Enforced | **Consumes quota (`consumeQuota: true`)**<br>`user`: 60 req/min / `admin`: 300 req/min / `owner`: unlimited (HTTP `429` when exceeded) |
 
-### 9.3 Client Configuration JSON Examples
+### 9.3 Client Connection & Configuration Examples
+
+#### A. Remote OAuth 2.1 Clients (Google Gemini App / Claude Web / Antigravity, etc.)
+
+Clients that support MCP OAuth 2.1 Metadata Discovery (RFC 8414 / RFC 9728) and Dynamic Client Registration (RFC 7591) can connect with just the server URL:
+
+1. In your client's Add Custom MCP Server / Connected App dialog, enter:
+   - **MCP Server URL**: `https://apple.azarin.me/api/mcp`
+   - **Client ID / Client Secret**: **Leave blank** (automatically discovered and registered via RFC 7591)
+2. In the browser authorization page that opens, approve access using either:
+   - **Method 1 (Recommended)**: Choose your link output mode (`default` or `direct`) and click **"Approve with Cloudflare Access"** using your approved member email.
+   - **Method 2**: Paste an existing `apa_live_...` API key.
+3. Once connected, the OAuth key appears in the Developer Console (`https://apple.azarin.me/?view=developers`) with an `OAuth` badge, where you can monitor usage counts, switch link output modes (`default` / `direct`), or revoke access anytime.
+
+#### B. Direct Streamable HTTP with API Key (Antigravity / Cursor / Claude Code, etc.)
 
 You can copy pre-filled MCP configuration JSON snippets directly from the Developer Console (`https://apple.azarin.me/?view=developers`) right after issuing a key or inside the **API Reference & Sandbox** tab.
-
-#### A. Direct Streamable HTTP (Antigravity / Cursor / Claude Code, etc.)
-
-For MCP clients that natively support Streamable HTTP remote servers:
 
 ```json
 {
@@ -1030,7 +1041,7 @@ For MCP clients that natively support Streamable HTTP remote servers:
 }
 ```
 
-#### B. Via `mcp-remote` Bridge (Local `stdio`-Only Clients such as Claude Desktop)
+#### C. Via `mcp-remote` Bridge (Local `stdio`-Only Clients such as Claude Desktop)
 
 For local `stdio`-only MCP clients, bridge over `npx mcp-remote`:
 

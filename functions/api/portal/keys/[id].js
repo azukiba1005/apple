@@ -141,12 +141,26 @@ export async function onRequestPost(context) {
     );
   }
 
+  if (String(target.key_prefix ?? '').startsWith('oauth_')) {
+    return portalJsonResponse(
+      {
+        error:
+          'OAuth連携キーは平文APIキーの再発行対象外です。トークンを再取得する場合は接続先のAIクライアントから再認可を行ってください。',
+        code: 'CANNOT_REISSUE_OAUTH_KEY',
+      },
+      400,
+    );
+  }
+
   const { id: newId, rawKey, keyPrefix, keyHash } = await generateApiKeyRecord();
   const now = new Date().toISOString();
 
   await db.batch([
     db
       .prepare('UPDATE api_keys SET revoked_at = COALESCE(revoked_at, ?1) WHERE id = ?2')
+      .bind(now, target.id),
+    db
+      .prepare('UPDATE oauth_tokens SET revoked_at = COALESCE(revoked_at, ?1) WHERE api_key_id = ?2')
       .bind(now, target.id),
     db
       .prepare(
@@ -220,14 +234,21 @@ export async function onRequestDelete(context) {
   const now = new Date().toISOString();
 
   if (hardDelete && target.revoked_at) {
-    await db.prepare('DELETE FROM api_keys WHERE id = ?1').bind(keyId).run();
+    await db.batch([
+      db.prepare('DELETE FROM oauth_tokens WHERE api_key_id = ?1').bind(keyId),
+      db.prepare('DELETE FROM api_keys WHERE id = ?1').bind(keyId),
+    ]);
     return portalJsonResponse({ deleted: true, id: keyId });
   }
 
-  await db
-    .prepare('UPDATE api_keys SET revoked_at = COALESCE(revoked_at, ?1) WHERE id = ?2')
-    .bind(now, keyId)
-    .run();
+  await db.batch([
+    db
+      .prepare('UPDATE api_keys SET revoked_at = COALESCE(revoked_at, ?1) WHERE id = ?2')
+      .bind(now, keyId),
+    db
+      .prepare('UPDATE oauth_tokens SET revoked_at = COALESCE(revoked_at, ?1) WHERE api_key_id = ?2')
+      .bind(now, keyId),
+  ]);
 
   return portalJsonResponse({
     revoked: true,
