@@ -54,6 +54,39 @@ export declare function sendSlackNotification(args: {
   messageTs: string | null;
 }>;
 
+export interface DataHealthIssueProduct {
+  id: string;
+  name?: string;
+  category?: string;
+  releaseDate?: string | null;
+  isDiscontinued?: boolean;
+  missingFields?: string[];
+}
+
+export declare function buildDataHealthAlertSlackPayload(args?: {
+  missingMasterProducts?: DataHealthIssueProduct[];
+  incompleteCurrentProducts?: DataHealthIssueProduct[];
+  source?: string;
+}): {
+  text: string;
+  blocks: Array<Record<string, any>>;
+};
+
+export declare function sendDataHealthAlertSlack(
+  env?: Record<string, unknown>,
+  args?: {
+    missingMasterProducts?: DataHealthIssueProduct[];
+    incompleteCurrentProducts?: DataHealthIssueProduct[];
+    source?: string;
+  },
+): Promise<{
+  sent: boolean;
+  skipped: boolean;
+  mode: 'bot' | 'webhook' | 'none';
+  channelId: string | null;
+  messageTs: string | null;
+}>;
+
 export declare function sendSlackApplicationNotification(args: {
   application: Record<string, any>;
   env?: Record<string, unknown>;

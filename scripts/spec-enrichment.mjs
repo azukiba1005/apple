@@ -81,13 +81,13 @@ function inferMaterialAndFrontGlass(product, s) {
 
   if (product.category === 'iPhone') {
     if (!s.frontGlass) {
-      if (/^iphone-(17|air)/.test(id)) s.frontGlass = 'Ceramic Shield 2（耐擦傷性能3倍・反射低減コーティング）';
+      if (/^iphone-(17|18|air|duo)/.test(id)) s.frontGlass = 'Ceramic Shield 2（耐擦傷性能3倍・反射低減コーティング）';
       else if (/^iphone-(12|13|14|15|16)/.test(id) && !/se/.test(id)) s.frontGlass = 'Ceramic Shield 前面';
       else if (rel >= '2014-09-01') s.frontGlass = 'Ion-X強化ガラス（耐指紋性撥油コーティング）';
       else s.frontGlass = 'アルミノケイ酸強化ガラス';
     }
     if (!s.material) {
-      if (/^iphone-(15-pro|16-pro|air)/.test(id)) s.material = 'チタニウムフレーム + ガラス';
+      if (/^iphone-(15-pro|16-pro|air|duo)/.test(id)) s.material = 'チタニウムフレーム + ガラス';
       else if (/^iphone-(x|xs|11-pro|12-pro|13-pro|14-pro)/.test(id)) s.material = 'ステンレススチールフレーム + ガラス';
       else if (/^iphone-5c$/.test(id) || /^iphone-3g/.test(id)) s.material = 'ポリカーボネート筐体';
       else if (/^iphone-4/.test(id)) s.material = 'ステンレススチールフレーム + 前背面ガラス';
@@ -223,7 +223,6 @@ export function enrichProductSpecs(product, db) {
         s.appleIntelligence = String(value);
         continue;
       }
-      if (key === 'weight' && s.weight) continue;
       put(key, String(value));
     }
   }
@@ -233,10 +232,11 @@ export function enrichProductSpecs(product, db) {
     delete s.soc;
   }
 
-  // ②-b Apple Silicon / SoC 機の GPU（グラフィックス）表記を生成
+  // ②-b Apple Silicon / SoC 機の GPU（グラフィックス）表記を生成（マスター辞書で gpu コア数指定時は強制再生成）
+  const hasMasterGpuCores = Boolean(master && master.gpu && !master.gpuSpec);
   if (
-    !s.gpu &&
-    s.soc &&
+    (!s.gpu || hasMasterGpuCores) &&
+    (s.soc || chipKey) &&
     product.category !== 'アクセサリ' &&
     product.category !== 'AirPods' &&
     !/HomePod/i.test(product.name || '')
@@ -247,7 +247,7 @@ export function enrichProductSpecs(product, db) {
 
   // ④ 筐体素材・前面ガラスの自動補完
   inferMaterialAndFrontGlass(product, s);
-  if (!s.display && s.displaySize) s.display = s.displaySize;
+  if ((master?.sz || !s.display) && s.displaySize) s.display = s.displaySize;
   if (!s.ports && (s.portSpeed || s.chargingPairing || s.charging)) s.ports = s.portSpeed || s.chargingPairing || s.charging;
   if (!s.battery && (s.batteryLife || s.batteryType)) s.battery = s.batteryLife || s.batteryType;
   if (product.category === 'Vision' && !s.ram) s.ram = '16GB';
@@ -255,12 +255,91 @@ export function enrichProductSpecs(product, db) {
   return product;
 }
 
+export function hasMasterSpec(product) {
+  if (!product || !product.id) return false;
+  if (MASTER[product.category]?.[product.id]) return true;
+  if (product.category === 'Mac' && DISCRETE_MAC_SPECS[product.id]) return true;
+  return false;
+}
+
+function requiresBuiltInDisplaySize(product) {
+  const cat = product?.category;
+  const name = String(product?.name ?? '');
+  if (['iPhone', 'iPad', 'Apple Watch', 'Vision'].includes(cat)) return true;
+  if (cat === 'Mac' && /^(MacBook|iMac|PowerBook|iBook|eMac)/i.test(name)) return true;
+  if (cat === 'アクセサリ' && /Display/i.test(name)) return true;
+  if (cat === 'TV & Home' && /HomeView/i.test(name)) return true;
+  return false;
+}
+
+function inspectCurrentProductCompleteness(product) {
+  if (!product || product.isDiscontinued) return null;
+  const s = product.specs ?? {};
+  const skus = Array.isArray(product.skus) ? product.skus : [];
+  const missingFields = [];
+
+  const validPricedSkus = skus.filter((sk) => {
+    if (!sk || sk.isDiscontinued) return false;
+    const hasHistoryJpy =
+      Array.isArray(sk.priceHistory) &&
+      sk.priceHistory.some((pt) => typeof pt?.appleStorePrice === 'number' && pt.appleStorePrice > 0);
+    const hasCarrierAppleJpy =
+      typeof sk.carriers?.apple?.currentPrice === 'number' && sk.carriers.apple.currentPrice > 0;
+    return hasHistoryJpy || hasCarrierAppleJpy;
+  });
+
+  if (validPricedSkus.length === 0) {
+    missingFields.push('validPricedSku');
+  }
+  if (requiresBuiltInDisplaySize(product) && (!s.displaySize || s.displaySize === '—')) {
+    missingFields.push('displaySize');
+  }
+  if (!s.weight || s.weight === '—') {
+    missingFields.push('weight');
+  }
+  if (['iPhone', 'iPad', 'Mac', 'Apple Watch', 'Vision'].includes(product.category) && !s.soc && !s.cpu) {
+    missingFields.push('soc/cpu');
+  }
+
+  if (missingFields.length === 0) return null;
+  return {
+    id: product.id,
+    name: product.name,
+    category: product.category,
+    releaseDate: product.releaseDate ?? null,
+    isDiscontinued: false,
+    missingFields,
+  };
+}
+
 export function enrichAllProducts(products, db) {
   const devices = Array.isArray(db) ? db : [];
   let withMaster = 0;
+  const missingMasterProducts = [];
+  const incompleteCurrentProducts = [];
+
   for (const p of products) {
     enrichProductSpecs(p, devices);
-    if (MASTER[p.category]?.[p.id]) withMaster++;
+    if (hasMasterSpec(p)) {
+      withMaster++;
+    } else {
+      missingMasterProducts.push({
+        id: p.id,
+        name: p.name,
+        category: p.category,
+        releaseDate: p.releaseDate ?? null,
+        isDiscontinued: Boolean(p.isDiscontinued),
+      });
+    }
+    const incomplete = inspectCurrentProductCompleteness(p);
+    if (incomplete) {
+      incompleteCurrentProducts.push(incomplete);
+    }
   }
-  return { withMaster, total: products.length };
+  return {
+    withMaster,
+    total: products.length,
+    missingMasterProducts,
+    incompleteCurrentProducts,
+  };
 }

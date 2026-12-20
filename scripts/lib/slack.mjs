@@ -410,6 +410,157 @@ export async function sendSlackNotification({
 }
 
 /**
+ * データ更新バッチ（build-products.mjs 等）向けの欠損・未登録検知 Slack Block Kit ペイロードを構築する。
+ * 対象製品は最大15件まで一覧表示し、超過分は件数サマリーで表示する。
+ */
+export function buildDataHealthAlertSlackPayload({
+  missingMasterProducts = [],
+  incompleteCurrentProducts = [],
+  source = 'scripts/build-products.mjs',
+} = {}) {
+  const missingList = Array.isArray(missingMasterProducts) ? missingMasterProducts : [];
+  const incompleteList = Array.isArray(incompleteCurrentProducts) ? incompleteCurrentProducts : [];
+  const MAX_DISPLAY_ITEMS = 15;
+
+  const itemLines = [
+    ...missingList.map((p) => {
+      const safeId = escapeSlackMrkdwn(p?.id || 'unknown');
+      const safeName = escapeSlackMrkdwn(truncateText(p?.name || p?.id || '—', 80));
+      const safeCat = escapeSlackMrkdwn(p?.category || '—');
+      const relLabel = p?.releaseDate ? ` / ${escapeSlackMrkdwn(p.releaseDate)}` : '';
+      const statusLabel = p?.isDiscontinued ? '終売' : '現行';
+      return `• \`[辞書未登録]\` *${safeName}* (\`${safeId}\` / ${safeCat}${relLabel} / ${statusLabel})`;
+    }),
+    ...incompleteList.map((p) => {
+      const safeId = escapeSlackMrkdwn(p?.id || 'unknown');
+      const safeName = escapeSlackMrkdwn(truncateText(p?.name || p?.id || '—', 80));
+      const safeCat = escapeSlackMrkdwn(p?.category || '—');
+      const fieldsLabel =
+        Array.isArray(p?.missingFields) && p.missingFields.length > 0
+          ? escapeSlackMrkdwn(p.missingFields.join(', '))
+          : '直販価格または主要スペック欠損';
+      return `• \`[現行データ欠損]\` *${safeName}* (\`${safeId}\` / ${safeCat}) — 欠損: \`${fieldsLabel}\``;
+    }),
+  ];
+
+  const shownLines = itemLines.slice(0, MAX_DISPLAY_ITEMS);
+  const overflowCount = Math.max(0, itemLines.length - MAX_DISPLAY_ITEMS);
+  if (overflowCount > 0) {
+    shownLines.push(`…他 *${overflowCount}件*（合計 *${itemLines.length}件*）`);
+  }
+
+  const headerText = '⚠️ Apple Price Atlas データ欠損・未登録検知';
+  const fallbackText = `${headerText} | 辞書未登録: ${missingList.length}件 / 現行モデル欠損: ${incompleteList.length}件`;
+  const safeSource = escapeSlackMrkdwn(truncateText(source || 'scripts/build-products.mjs', 120));
+  const timestampIso = new Date().toISOString();
+
+  const blocks = [
+    {
+      type: 'header',
+      text: {
+        type: 'plain_text',
+        text: headerText,
+        emoji: true,
+      },
+    },
+    {
+      type: 'section',
+      fields: [
+        {
+          type: 'mrkdwn',
+          text: `*マスター辞書未登録*\n*${missingList.length}件*`,
+        },
+        {
+          type: 'mrkdwn',
+          text: `*現行モデルの価格/スペック欠損*\n*${incompleteList.length}件*`,
+        },
+      ],
+    },
+    {
+      type: 'divider',
+    },
+    {
+      type: 'section',
+      text: {
+        type: 'mrkdwn',
+        text: truncateText(
+          `*検知対象モデル一覧（最大${MAX_DISPLAY_ITEMS}件表示）*\n${shownLines.join('\n') || 'なし'}`,
+          2900,
+        ),
+      },
+    },
+    {
+      type: 'context',
+      elements: [
+        {
+          type: 'mrkdwn',
+          text: `Source: \`${safeSource}\`  •  Timestamp: \`${escapeSlackMrkdwn(timestampIso)}\``,
+        },
+      ],
+    },
+  ];
+
+  return {
+    text: fallbackText,
+    blocks,
+  };
+}
+
+/**
+ * データ更新バッチでスペック辞書未登録や現行モデルの価格・主要スペック欠損を検知した際に Slack 通知を送信する。
+ * Slack トークン／Webhook が未設定（または NOTIFICATION_PROVIDER で無効化）の場合は例外を投げず `{ sent: false, skipped: true }` を返す。
+ */
+export async function sendDataHealthAlertSlack(
+  env = {},
+  {
+    missingMasterProducts = [],
+    incompleteCurrentProducts = [],
+    source = 'scripts/build-products.mjs',
+  } = {},
+) {
+  const missingList = Array.isArray(missingMasterProducts) ? missingMasterProducts : [];
+  const incompleteList = Array.isArray(incompleteCurrentProducts) ? incompleteCurrentProducts : [];
+
+  if (missingList.length === 0 && incompleteList.length === 0) {
+    return {
+      sent: false,
+      skipped: true,
+      mode: 'none',
+      channelId: null,
+      messageTs: null,
+    };
+  }
+
+  const botToken = resolveSlackBotToken(env);
+  const channelId = resolveSlackChannelId(env);
+  const webhookUrl = resolveSlackWebhookUrl(env);
+  const targets = resolveNotificationTargets(env);
+
+  if (!targets.slack || (!(botToken && channelId) && !webhookUrl)) {
+    return {
+      sent: false,
+      skipped: true,
+      mode: 'none',
+      channelId: null,
+      messageTs: null,
+    };
+  }
+
+  const payload = buildDataHealthAlertSlackPayload({
+    missingMasterProducts: missingList,
+    incompleteCurrentProducts: incompleteList,
+    source,
+  });
+
+  return sendSlackNotification({
+    text: payload.text,
+    blocks: payload.blocks,
+    channelId,
+    env,
+  });
+}
+
+/**
  * 新規API利用申請の Slack Block Kit 通知を送信する
  * - パターンA: SLACK_BOT_TOKEN + SLACK_CHANNEL_ID → chat.postMessage でインタラクティブ承認・却下ボタン付き送信（channel + ts を返却）
  * - パターンB: SLACK_WEBHOOK_URL のみ → Incoming Webhook で送信（SLACK_SIGNING_SECRET 設定時はボタン付き、未設定時は管理画面リンクのみ）

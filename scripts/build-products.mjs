@@ -9,6 +9,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { IPHONE, IPAD, WATCH, AIRPODS, MAC } from '../data/presets.mjs';
 import { enrichAllProducts } from './spec-enrichment.mjs';
+import { resolveNotificationTargets, sendDataHealthAlertSlack } from './lib/slack.mjs';
 import {
   estimatePlatformOffers,
   buildUsedPricingObject,
@@ -1556,7 +1557,9 @@ function compareProducts(a, b) {
 
 /* ---------- ⑥ スペック拡充 (scripts/spec-enrichment.mjs + data/specs/*.mjs + AppleDB 自動マッピング) ---------- */
 const specEnrichStats = enrichAllProducts(products, db);
-console.log(`スペック拡充: マスター辞書適用 ${specEnrichStats.withMaster} / ${specEnrichStats.total} 製品 (残りは AppleDB・チップ辞書の自動マッピング)`);
+console.log(
+  `スペック拡充: マスター辞書適用 ${specEnrichStats.withMaster} / ${specEnrichStats.total} 製品 (未登録: ${specEnrichStats.missingMasterProducts.length}件 / 現行モデル欠損: ${specEnrichStats.incompleteCurrentProducts.length}件)`,
+);
 
 products.forEach((p) => {
   p.skus.sort(compareSkus);
@@ -1606,5 +1609,43 @@ console.log(`総製品数: ${products.length} / 詳細あり: ${products.filter(
 for (const c of cats) {
   const ps = products.filter((p) => p.category === c);
   console.log(`${c.padEnd(12)} ${String(ps.length).padStart(3)}機種 | ` + fields.map((f) => `${f}:${ps.filter((p) => p.specs[f]).length}`).join(' ') + ` | JPY価格:${ps.filter((p) => p.skus.some((s) => s.priceHistory.length)).length} 改定履歴:${ps.filter((p) => p.skus.some((s) => s.priceHistory.length > 1)).length}`);
+}
+
+/* ---------- スペック辞書未登録・現行モデル欠損チェック ＆ Slack 通知 ---------- */
+const { missingMasterProducts = [], incompleteCurrentProducts = [] } = specEnrichStats;
+const hasDataHealthIssues =
+  missingMasterProducts.length > 0 || incompleteCurrentProducts.length > 0;
+
+if (missingMasterProducts.length > 0) {
+  console.warn(
+    `[warn] マスタースペック辞書未登録の製品 (${missingMasterProducts.length}件): ${missingMasterProducts
+      .map((p) => p.id)
+      .join(', ')}`,
+  );
+}
+if (incompleteCurrentProducts.length > 0) {
+  console.warn(
+    `[warn] 現行販売中モデルで直販価格または主要スペックが欠損している製品 (${incompleteCurrentProducts.length}件): ${incompleteCurrentProducts
+      .map((p) => `${p.id}[${(p.missingFields ?? []).join(',')}]`)
+      .join(', ')}`,
+  );
+}
+
+const noNotify = process.argv.includes('--no-notify');
+if (hasDataHealthIssues && !noNotify && resolveNotificationTargets(process.env).slack) {
+  try {
+    const notifyResult = await sendDataHealthAlertSlack(process.env, {
+      missingMasterProducts,
+      incompleteCurrentProducts,
+      source: 'scripts/build-products.mjs',
+    });
+    if (notifyResult.sent) {
+      console.log(`[info] Slack へデータ欠損アラートを通知しました (mode: ${notifyResult.mode})`);
+    }
+  } catch (err) {
+    console.warn(
+      `[warn] Slack データ欠損アラートの通知に失敗しました（ビルドは継続します）: ${err?.message || err}`,
+    );
+  }
 }
 

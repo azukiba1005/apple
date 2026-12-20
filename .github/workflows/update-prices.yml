@@ -71,6 +71,12 @@ jobs:
           VITE_MOSHIMO_RAKUTEN_AID: ${{ secrets.VITE_MOSHIMO_RAKUTEN_AID || secrets.MOSHIMO_RAKUTEN_AID || '5900939' }}
           VITE_MOSHIMO_YAHOO_AID: ${{ secrets.VITE_MOSHIMO_YAHOO_AID || secrets.MOSHIMO_YAHOO_AID || '5900940' }}
           VITE_MOSHIMO_AMAZON_AID: ${{ secrets.VITE_MOSHIMO_AMAZON_AID || secrets.MOSHIMO_AMAZON_AID || '' }}
+          # データ欠損・辞書未登録検知時の Slack アラート通知（未設定時は自動スキップ）
+          NOTIFICATION_PROVIDER: ${{ secrets.NOTIFICATION_PROVIDER }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          APPLE_SLACK_CHANNEL_ID: ${{ secrets.APPLE_SLACK_CHANNEL_ID }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |
           node scripts/fetch-live-prices.mjs
           node scripts/build-products.mjs
