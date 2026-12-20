@@ -725,6 +725,11 @@ const COMMERCE_URL_FIELD_NAMES = new Set([
   'rakutenSearchUrl',
   'yahooSearchUrl',
   'amazonSearchUrl',
+  'purchaseUrl',
+  'qualifyingUrl',
+  'shopUrl',
+  'lowestUsedUrl',
+  'unusedUrl',
   'rakuten',
   'yahoo',
   'amazon',
@@ -757,17 +762,32 @@ export function transformPayloadAffiliateUrls(node, affiliateMode = 'default', m
 }
 
 /**
- * /api/v1/* 共通の APIキー検証＋ロール別レート制限チェック
+ * /api/v1/* および /api/mcp 共通の APIキー検証＋ロール別レート制限チェック
+ * - options.consumeQuota === false の場合はキー有効性と affiliateMode のみ検証し、
+ *   rate_limits および api_keys.request_count を一切消費しない（MCP の initialize / tools/list 等）
  * - owner ロールのキーはレート制限チェックを完全にバイパスして即時応答
  * - admin: 300 req/min / user: 60 req/min（X-RateLimit-* ヘッダー付与）
  */
-export async function authenticateV1Request(context) {
+export async function authenticateV1Request(context, options = {}) {
+  const { consumeQuota = true, corsHeaders = V1_CORS_HEADERS } = options ?? {};
+  const buildAuthErrorResponse = (body, status, extraHeaders = {}) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        Vary: 'Authorization, X-API-Key',
+        ...corsHeaders,
+        ...extraHeaders,
+      },
+    });
+
   const { request, env } = context;
   const db = env?.DB;
   if (!db) {
     return {
       ok: false,
-      response: v1JsonResponse(
+      response: buildAuthErrorResponse(
         {
           error: {
             code: 'SERVICE_UNAVAILABLE',
@@ -783,7 +803,7 @@ export async function authenticateV1Request(context) {
   if (!rawKey) {
     return {
       ok: false,
-      response: v1JsonResponse(
+      response: buildAuthErrorResponse(
         {
           error: {
             code: 'MISSING_API_KEY',
@@ -814,7 +834,7 @@ export async function authenticateV1Request(context) {
   if (!keyRow) {
     return {
       ok: false,
-      response: v1JsonResponse(
+      response: buildAuthErrorResponse(
         {
           error: {
             code: 'INVALID_API_KEY',
@@ -829,7 +849,7 @@ export async function authenticateV1Request(context) {
   if (keyRow.revoked_at) {
     return {
       ok: false,
-      response: v1JsonResponse(
+      response: buildAuthErrorResponse(
         {
           error: {
             code: 'REVOKED_API_KEY',
@@ -846,7 +866,7 @@ export async function authenticateV1Request(context) {
   if (!role || !VALID_ROLES.includes(role)) {
     return {
       ok: false,
-      response: v1JsonResponse(
+      response: buildAuthErrorResponse(
         {
           error: {
             code: 'MEMBER_ACCESS_REVOKED',
@@ -860,6 +880,56 @@ export async function authenticateV1Request(context) {
 
   const url = new URL(request.url);
   const affiliateMode = resolveAffiliateMode(keyRow.link_mode, url.searchParams.get('affiliate'));
+
+  // 0) クォータ非消費モード（MCP の initialize / notifications/initialized / ping / tools/list）
+  if (!consumeQuota) {
+    if (role === 'owner') {
+      return {
+        ok: true,
+        key: keyRow,
+        role: 'owner',
+        affiliateMode,
+        quotaConsumed: false,
+        rateHeaders: {
+          'X-RateLimit-Limit': 'unlimited',
+          'X-RateLimit-Remaining': 'unlimited',
+          'X-RateLimit-Role': 'owner',
+          'X-Affiliate-Mode': affiliateMode,
+        },
+      };
+    }
+
+    const limit = ROLE_RATE_LIMITS[role] ?? 60;
+    const windowMinute = Math.floor(Date.now() / 60_000);
+    const resetEpochSeconds = (windowMinute + 1) * 60;
+    let currentCount = 0;
+    try {
+      const existingWindow = await db
+        .prepare('SELECT count FROM rate_limits WHERE key_id = ?1 AND window_minute = ?2')
+        .bind(keyRow.id, windowMinute)
+        .first();
+      currentCount = Number(existingWindow?.count ?? 0);
+    } catch {
+      currentCount = 0;
+    }
+    const remaining = Math.max(0, limit - currentCount);
+
+    return {
+      ok: true,
+      key: keyRow,
+      role,
+      affiliateMode,
+      quotaConsumed: false,
+      rateHeaders: {
+        'X-RateLimit-Limit': String(limit),
+        'X-RateLimit-Remaining': String(remaining),
+        'X-RateLimit-Reset': String(resetEpochSeconds),
+        'X-RateLimit-Role': role,
+        'X-Affiliate-Mode': affiliateMode,
+      },
+    };
+  }
+
   const nowIso = new Date().toISOString();
 
   // 1) owner ロール: レート制限を完全免除して即時応答（利用回数カウントのみ非同期記録）
@@ -880,6 +950,7 @@ export async function authenticateV1Request(context) {
       key: keyRow,
       role: 'owner',
       affiliateMode,
+      quotaConsumed: true,
       rateHeaders: {
         'X-RateLimit-Limit': 'unlimited',
         'X-RateLimit-Remaining': 'unlimited',
@@ -921,7 +992,7 @@ export async function authenticateV1Request(context) {
     const retryAfterSec = Math.max(1, resetEpochSeconds - Math.floor(Date.now() / 1000));
     return {
       ok: false,
-      response: v1JsonResponse(
+      response: buildAuthErrorResponse(
         {
           error: {
             code: 'RATE_LIMIT_EXCEEDED',
@@ -962,6 +1033,7 @@ export async function authenticateV1Request(context) {
     key: keyRow,
     role,
     affiliateMode,
+    quotaConsumed: true,
     rateHeaders,
   };
 }
@@ -1104,6 +1176,14 @@ export function findProductInCatalog(products, rawIdOrQuery) {
         .split(';')
         .map((x) => x.trim())
         .includes(qLower),
+    ) ||
+    products.find((p) =>
+      Array.isArray(p.skus) &&
+      p.skus.some(
+        (k) =>
+          Array.isArray(k.partNumbers) &&
+          k.partNumbers.some((pn) => String(pn).toLowerCase() === qLower),
+      ),
     ) ||
     null
   );

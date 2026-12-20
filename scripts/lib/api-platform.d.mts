@@ -47,7 +47,13 @@ export declare function transformPayloadAffiliateUrls<T>(
   affiliateMode?: 'default' | 'raw',
   moshimoOpts?: Record<string, string>,
 ): T;
-export declare function authenticateV1Request(context: Record<string, any>): Promise<Record<string, any>>;
+export declare function authenticateV1Request(
+  context: Record<string, any>,
+  options?: {
+    consumeQuota?: boolean;
+    corsHeaders?: Record<string, string>;
+  },
+): Promise<Record<string, any>>;
 export declare function loadProductsDataset(context: Record<string, any>): Promise<Record<string, any>>;
 export declare function loadUsedPricesDataset(context: Record<string, any>): Promise<Record<string, any>>;
 export declare function loadStaticRefurbishedDataset(context: Record<string, any>): Promise<Record<string, any>>;

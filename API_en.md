@@ -21,7 +21,8 @@ Retrieve structured JSON data covering 400+ historical and current Apple product
    - [6.4 `GET /api/v1/refurbished` — Live Apple Certified Refurbished Stock & Discounts](#64-get-apiv1refurbished--live-apple-certified-refurbished-stock--discounts)
 7. [Error Response Format & Error Codes](#7-error-response-format--error-codes)
 8. [Code Examples (curl / TypeScript / Python)](#8-code-examples-curl--typescript--python)
-9. [Terms of Service & Privacy Policy](#9-terms-of-service--privacy-policy)
+9. [Official Remote MCP Server (`POST /api/mcp`)](#9-official-remote-mcp-server-post-apimcp)
+10. [Terms of Service & Privacy Policy](#10-terms-of-service--privacy-policy)
 
 ---
 
@@ -980,7 +981,92 @@ if __name__ == "__main__":
 
 ---
 
-## 9. Terms of Service & Privacy Policy
+## 9. Official Remote MCP Server (`POST /api/mcp`)
+
+Apple Price Atlas provides an official remote **MCP (Model Context Protocol)** server endpoint that allows external AI coding and research agents (Antigravity, Cursor, Claude Code, Claude Desktop, etc.) to connect directly using your existing `apa_live_...` API key.
+
+### 9.1 Endpoint Overview & Protocol Specification
+
+| Property | Specification |
+| :--- | :--- |
+| **Endpoint URL** | `POST https://apple.azarin.me/api/mcp` (supports optional `?affiliate=default\|raw` query override) |
+| **Transport** | **Stateless Streamable HTTP** (JSON-RPC 2.0 single request objects and batch arrays) |
+| **Supported Protocol Versions** | `2025-06-18` and `2025-03-26` (falls back to `2025-03-26` for other requested versions) |
+| **Server Info (`serverInfo`)** | `{ "name": "apple-price-atlas", "version": "1.0.0" }` |
+| **Authentication** | Same API key headers as REST API v1 (`Authorization: Bearer <API_KEY>` or `X-API-Key: <API_KEY>`) |
+| **HTTP Method Behavior** | • `POST`: Executes JSON-RPC 2.0 requests (notifications without `id`, such as `notifications/*`, return empty `202 Accepted`)<br>• `OPTIONS`: CORS preflight (`204 No Content`)<br>• `GET` / `DELETE`: Returns `405 Method Not Allowed` with CORS headers per stateless Streamable HTTP spec |
+| **Affiliate Link Mode** | Every commerce URL (Rakuten Ichiba, Yahoo! Shopping, Amazon.co.jp) in tool outputs automatically respects the API key's `link_mode` (`default` vs. `direct`→`raw`) or `?affiliate=` query parameter. Official `apple.com` links are never modified. |
+
+### 9.2 Quota & Rate-Limit Rules (`tools/call` Only)
+
+To prevent AI client handshakes and tool discovery from consuming your per-minute rate limit or request counters, **API key authentication is decoupled from quota consumption**:
+
+| JSON-RPC Method | API Key Validation (`401`/`403` on failure) | Rate-Limit Window (`rate_limits`) & `request_count` |
+| :--- | :---: | :--- |
+| `initialize` | Enforced | **Zero quota consumed (`consumeQuota: false`)** |
+| `notifications/initialized` (and `notifications/*`) | Enforced | **Zero quota consumed (`consumeQuota: false`)** |
+| `ping` | Enforced | **Zero quota consumed (`consumeQuota: false`)** |
+| `tools/list` | Enforced | **Zero quota consumed (`consumeQuota: false`)** |
+| **`tools/call`** (single or batch containing 1+ calls) | Enforced | **Consumes quota (`consumeQuota: true`)**<br>`user`: 60 req/min / `admin`: 300 req/min / `owner`: unlimited (HTTP `429` when exceeded) |
+
+### 9.3 Client Configuration JSON Examples
+
+You can copy pre-filled MCP configuration JSON snippets directly from the Developer Console (`https://apple.azarin.me/?view=developers`) right after issuing a key or inside the **API Reference & Sandbox** tab.
+
+#### A. Direct Streamable HTTP (Antigravity / Cursor / Claude Code, etc.)
+
+For MCP clients that natively support Streamable HTTP remote servers:
+
+```json
+{
+  "mcpServers": {
+    "apple-price-atlas": {
+      "url": "https://apple.azarin.me/api/mcp",
+      "headers": {
+        "Authorization": "Bearer apa_live_your_api_key_here"
+      }
+    }
+  }
+}
+```
+
+#### B. Via `mcp-remote` Bridge (Local `stdio`-Only Clients such as Claude Desktop)
+
+For local `stdio`-only MCP clients, bridge over `npx mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "apple-price-atlas": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://apple.azarin.me/api/mcp",
+        "--header",
+        "Authorization: Bearer apa_live_your_api_key_here"
+      ]
+    }
+  }
+}
+```
+
+### 9.4 Available MCP Tools (All 6 Tools)
+
+All 6 tools return concise, context-window-friendly JSON payloads and report invalid arguments or missing product IDs using actionable `{ isError: true, content: [...] }` tool results so AI agents can self-correct without protocol errors.
+
+| Tool Name | Description | Parameters |
+| :--- | :--- | :--- |
+| **`search_products`** | Search the Apple product catalog across all 8 categories (historical to current) by keyword, category, and sales status; returns product IDs, names, release dates, SoC, and lowest direct/used prices. | • `category` *(optional string)*: `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `tv-home`, `accessories`, `all`<br>• `query` *(optional string)*: Space-separated AND query (name, SoC, A-number, J/A part number, etc.)<br>• `discontinued` *(optional boolean)*: `false` = active only, `true` = discontinued only<br>• `limit` *(optional int)*: Default `20` (max `100`)<br>• `offset` *(optional int)*: Default `0` |
+| **`get_product_detail`** | Retrieve 32+ structured hardware specs (`specSheet`), per-SKU Apple Store pricing & price history, FX analysis, 4-carrier net cost breakdown, and used/refurbished summaries for a single model. | • `productId` *(**required** string)*: Product ID, product name, or internal Identifier (e.g., `"iphone-16"`, `"watch-s10"`)<br>• `storage` *(optional string)*: Filter to a specific capacity/SKU label/part number (e.g., `"128GB"`, `"42mm"`) |
+| **`get_used_prices`** | Fetch real-time cross-mall used and unused shop inventory and lowest-price rankings for a model/capacity or search query (backed by 10-min edge cache & pre-collected fallback). | • `productId` *(optional string)*: Catalog product ID or name<br>• `storage` *(optional string)*: Capacity or SKU filter (e.g., `"128GB"`, `"256GB"`)<br>• `query` *(conditional string)*: Search query (required when `productId` is omitted)<br>• `limit` *(optional int)*: Default `15` (max `50`) |
+| **`get_refurbished_stock`** | Fetch live Apple Certified Refurbished stock, retail discount amounts/percentages, and price deltas vs. used market lows (backed by 15-min edge cache & static snapshot fallback). | • `category` *(optional string)*: Category filter (`mac`, `ipad`, `iphone`, `watch`, `airpods`, `tv-home`, `accessories`, `vision`, `all`)<br>• `query` *(optional string)*: Space-separated AND search query (e.g., `"M3"`, `"MacBook Air"`)<br>• `limit` *(optional int)*: Default `20` (max `100`) |
+| **`compare_products`** | Compare 2–4 Apple models side-by-side across spec differences (`differences` vs. `common`) and lowest prices (Apple Store direct, used market, Certified Refurbished, and 4-carrier 2-yr return / MNP). | • `productIds` *(**required** string[])*: Array of 2–4 product IDs (e.g., `["iphone-15", "iphone-16"]`; supports `"iphone-16:256GB"` SKU suffix)<br>• `onlyDifferences` *(optional boolean)*: Default `true` (separates differing specs into `differences` and shared specs into `common`)<br>• `mnp` *(optional boolean)*: Apply MNP discount to carrier pricing (default `true`) |
+| **`search_by_budget`** | Find the highest-performing Apple products within a maximum JPY budget, ranked by `computePerformanceScore` (ties broken by lowest price), with best purchase route and URL. | • `maxBudgetJpy` *(**required** number)*: Max tax-included budget in JPY (e.g., `100000`)<br>• `category` *(optional string)*: Default `"all"`<br>• `includeUsed` *(optional boolean)*: Include used/unused listings (default `true`)<br>• `onlyNew` *(optional boolean)*: Restrict to active Apple Store new models only (default `false`)<br>• `includeCarrierProgram` *(optional boolean)*: Include 4-carrier 2-yr return net costs (default `false`)<br>• `mnp` *(optional boolean)*: Apply MNP discount to carrier programs (default `true`)<br>• `limit` *(optional int)*: Default `12` (max `30`) |
+
+---
+
+## 10. Terms of Service & Privacy Policy
 
 Use of the Apple Price Atlas Public REST API and Developer Console is governed by the following policies:
 

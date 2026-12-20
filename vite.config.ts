@@ -9,6 +9,7 @@ import { MOSHIMO_DEFAULT_AIDS } from './scripts/lib/moshimo.mjs';
  * - /api/used-price : 既存フロントエンド用中古検索
  * - /api/portal/*   : Zero Trust 開発者コンソール（ローカル SQLite D1 互換 DB + DEV_USER_EMAIL 対応）
  * - /api/v1/*       : 外部公開 REST API v1（認証・レート制限・アフィリエイト出し分け対応）
+ * - /api/mcp        : 公式リモート MCP サーバー（ステートレス Streamable HTTP / JSON-RPC 2.0）
  */
 function usedPriceProxy(envConfig: {
   yahooClientId: string;
@@ -31,6 +32,7 @@ function usedPriceProxy(envConfig: {
       if (
         !rawUrl.startsWith('/api/portal') &&
         !rawUrl.startsWith('/api/v1') &&
+        !rawUrl.startsWith('/api/mcp') &&
         !rawUrl.startsWith('/api/apply') &&
         !rawUrl.startsWith('/api/application-status') &&
         !rawUrl.startsWith('/api/discord/interactions') &&
@@ -63,6 +65,8 @@ function usedPriceProxy(envConfig: {
 
         const runtimeEnv = {
           ...envConfig.fullEnv,
+          YAHOO_CLIENT_ID: envConfig.yahooClientId || envConfig.fullEnv.YAHOO_CLIENT_ID || '',
+          RAKUTEN_PROXY_URL: envConfig.rakutenProxyUrl || envConfig.fullEnv.RAKUTEN_PROXY_URL || '',
           OWNER_EMAIL: envConfig.fullEnv.OWNER_EMAIL || 'owner@example.com',
           DEV_USER_EMAIL: envConfig.fullEnv.DEV_USER_EMAIL || envConfig.fullEnv.OWNER_EMAIL || 'owner@example.com',
           DB: db,
@@ -106,6 +110,8 @@ function usedPriceProxy(envConfig: {
           mod = await import('./functions/api/v1/used-price.js');
         } else if (pathname === '/api/v1/refurbished') {
           mod = await import('./functions/api/v1/refurbished.js');
+        } else if (pathname === '/api/mcp') {
+          mod = await import('./functions/api/mcp.js');
         } else {
           return next();
         }

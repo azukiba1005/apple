@@ -21,7 +21,8 @@
    - [6.4 `GET /api/v1/refurbished` — Apple認定整備済品リアルタイム在庫・割引率取得](#64-get-apiv1refurbished--apple認定整備済品リアルタイム在庫割引率取得)
 7. [エラーレスポンス仕様・エラーコード一覧](#7-エラーレスポンス仕様エラーコード一覧)
 8. [実装コードサンプル（curl / TypeScript / Python）](#8-実装コードサンプルcurl--typescript--python)
-9. [利用規約・プライバシーポリシー](#9-利用規約プライバシーポリシー)
+9. [公式リモート MCP サーバー（`POST /api/mcp`）連携リファレンス](#9-公式リモート-mcp-サーバーpost-apimcp連携リファレンス)
+10. [利用規約・プライバシーポリシー](#10-利用規約プライバシーポリシー)
 
 ---
 
@@ -981,7 +982,92 @@ if __name__ == "__main__":
 
 ---
 
-## 9. 利用規約・プライバシーポリシー
+## 9. 公式リモート MCP サーバー（`POST /api/mcp`）連携リファレンス
+
+Apple Price Atlas は、既存の API キー（`apa_live_...`）で外部の AI エージェント（Antigravity / Cursor / Claude Code / Claude Desktop 等）から直接接続できる公式リモート **MCP（Model Context Protocol）サーバーエンドポイント** を提供しています。
+
+### 9.1 エンドポイント基本仕様・プロトコル概要
+
+| 項目 | 仕様 |
+| :--- | :--- |
+| **エンドポイント URL** | `POST https://apple.azarin.me/api/mcp`（クエリ `?affiliate=default\|raw` によるリンクモード一時上書き対応） |
+| **トランスポート方式** | **ステートレス Streamable HTTP**（JSON-RPC 2.0 単一オブジェクトおよびバッチ配列対応） |
+| **対応プロトコルバージョン** | `2025-06-18` / `2025-03-26`（それ以外のバージョン要求時は `2025-03-26` でネゴシエーション） |
+| **サーバー情報 (`serverInfo`)** | `{ "name": "apple-price-atlas", "version": "1.0.0" }` |
+| **認証ヘッダー** | REST API v1 と完全共通（`Authorization: Bearer <API_KEY>` または `X-API-Key: <API_KEY>`） |
+| **HTTPメソッド挙動** | • `POST`: JSON-RPC 2.0 リクエスト処理（`id` を持たない `notifications/*` 通知はボディなし `202 Accepted`）<br>• `OPTIONS`: CORS プリフライト応答（`204 No Content`）<br>• `GET` / `DELETE`: ステートレス仕様に従い CORS ヘッダー付き `405 Method Not Allowed` を返却 |
+| **リンク出力モード連動** | 全ツールの返却データ内コマース URL（楽天市場・Yahoo!ショッピング・Amazon.co.jp）は、API キーの `link_mode`（`default` / `direct`→`raw`）または `?affiliate=` クエリに従って自動変換されます（Apple 公式 URL は非改変）。 |
+
+### 9.2 クォータ消費・レート制限ルール（`tools/call` のみ消費）
+
+AI クライアント起動時のハンドシェイクやツール定義取得でレート制限枠やリクエスト数が無駄に消費されないよう、**API キー検証とクォータ消費が分離**されています。
+
+| JSON-RPC メソッド | API キー検証（未認証時 `401`/`403`） | レート制限枠（`rate_limits`）＆累計利用数（`request_count`） |
+| :--- | :---: | :--- |
+| `initialize` | 実施 | **消費しない（`consumeQuota: false`）** |
+| `notifications/initialized`（他 `notifications/*`） | 実施 | **消費しない（`consumeQuota: false`）** |
+| `ping` | 実施 | **消費しない（`consumeQuota: false`）** |
+| `tools/list` | 実施 | **消費しない（`consumeQuota: false`）** |
+| **`tools/call`**（バッチ内に1件以上含む場合） | 実施 | **消費する（`consumeQuota: true`）**<br>`user`: 60 req/min / `admin`: 300 req/min / `owner`: 無制限（超過時は HTTP `429`） |
+
+### 9.3 クライアント設定 JSON 例
+
+開発者コンソール（`https://apple.azarin.me/?view=developers`）のキー発行直後バナー、または「APIリファレンス・テスト」タブから自分の API キーを埋め込んだ設定 JSON をワンクリックでコピーできます。
+
+#### A. Streamable HTTP 直結（Antigravity / Cursor / Claude Code 等）
+
+リモート HTTP MCP サーバーにネイティブ対応しているクライアント向けの設定です。
+
+```json
+{
+  "mcpServers": {
+    "apple-price-atlas": {
+      "url": "https://apple.azarin.me/api/mcp",
+      "headers": {
+        "Authorization": "Bearer apa_live_your_api_key_here"
+      }
+    }
+  }
+}
+```
+
+#### B. `mcp-remote` ブリッジ経由（Claude Desktop 等のローカル `stdio` 専用クライアント向け）
+
+ローカル標準入出力（`stdio`）のみに対応するクライアントからは、`npx mcp-remote` を経由して接続できます。
+
+```json
+{
+  "mcpServers": {
+    "apple-price-atlas": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://apple.azarin.me/api/mcp",
+        "--header",
+        "Authorization: Bearer apa_live_your_api_key_here"
+      ]
+    }
+  }
+}
+```
+
+### 9.4 提供ツール一覧（全6ツール）とパラメータ概要
+
+すべてのツールは AI のコンテキストウィンドウを圧迫しないよう要点フィールドへ最適化されており、引数不備や対象製品未検出時にはプロトコルエラーではなく自己修正用ヒント付きの `{ isError: true, content: [...] }` を返します。
+
+| ツール名 | 概要 | パラメータ |
+| :--- | :--- | :--- |
+| **`search_products`** | 全8カテゴリ（歴代〜現行モデル）をキーワード・カテゴリ・販売状況で検索し、製品ID・名称・発売日・主要SoC・現行直販最安価格・中古最安サマリの一覧を返す。 | • `category` *(任意 string)*: `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `tv-home`, `accessories`, `all`<br>• `query` *(任意 string)*: スペース区切りAND検索語（製品名・SoC・A番号・J/A型番 等）<br>• `discontinued` *(任意 boolean)*: `false`=現行のみ / `true`=終売のみ<br>• `limit` *(任意 int)*: 既定 `20`（最大 `100`）<br>• `offset` *(任意 int)*: 既定 `0` |
+| **`get_product_detail`** | 単一モデルの32項目以上の詳細スペック（`specSheet`）、SKU別直販価格・価格改定履歴、為替分析、4大キャリア実質負担額、中古・認定整備済品サマリを返す。 | • `productId` *(**必須** string)*: 製品ID・製品名・内部識別子（例: `"iphone-16"`, `"watch-s10"`）<br>• `storage` *(任意 string)*: 特定容量・SKUラベル・型番への絞り込み（例: `"128GB"`, `"42mm"`） |
+| **`get_used_prices`** | 指定モデル・容量（または検索キーワード）のリアルタイム中古・未使用品ショップ横断在庫と最安ランキングを返す（10分エッジキャッシュ＋事前収集補完対応）。 | • `productId` *(任意 string)*: 製品IDまたは製品名<br>• `storage` *(任意 string)*: 容量・SKU指定（例: `"128GB"`, `"256GB"`）<br>• `query` *(条件付き必須 string)*: 自由検索語（`productId` 未指定時は必須）<br>• `limit` *(任意 int)*: 既定 `15`（最大 `50`） |
+| **`get_refurbished_stock`** | Apple 認定整備済品の最新在庫リスト・新品定価比の割引額・割引率・中古最安との差額を返す（15分エッジキャッシュ＋静的スナップショットフォールバック対応）。 | • `category` *(任意 string)*: カテゴリ絞り込み（`mac`, `ipad`, `iphone`, `watch`, `airpods`, `tv-home`, `accessories`, `vision`, `all`）<br>• `query` *(任意 string)*: スペース区切りAND検索語（例: `"M3"`, `"MacBook Air"`）<br>• `limit` *(任意 int)*: 既定 `20`（最大 `100`） |
+| **`compare_products`** | 指定した2〜4機種のスペック差分（`differences` / `common`）および価格（Apple直販最安・中古最安・認定整備済品最安・4キャリア2年返却/MNP最安）を横並び比較する。 | • `productIds` *(**必須** string[])*: 2〜4件の製品ID配列（例: `["iphone-15", "iphone-16"]`、`"iphone-16:256GB"` 形式の容量指定も可）<br>• `onlyDifferences` *(任意 boolean)*: 既定 `true`（差異項目を `differences`、共通項目を `common` に整理）<br>• `mnp` *(任意 boolean)*: キャリア価格計算時の MNP 割引適用（既定 `true`） |
+| **`search_by_budget`** | 上限予算（円）と購入条件から、フロントエンド共通の性能スコア（`computePerformanceScore`）順・同点時は価格の安い順で上位候補と最安購入ルート・URLを返す。 | • `maxBudgetJpy` *(**必須** number)*: 税込上限予算（円、例: `100000`）<br>• `category` *(任意 string)*: 既定 `"all"`<br>• `includeUsed` *(任意 boolean)*: 中古・未使用品を含める（既定 `true`）<br>• `onlyNew` *(任意 boolean)*: Apple直販現行新品のみに限定（既定 `false`）<br>• `includeCarrierProgram` *(任意 boolean)*: キャリア2年返却実質額を含める（既定 `false`）<br>• `mnp` *(任意 boolean)*: キャリア返却の MNP 割引適用（既定 `true`）<br>• `limit` *(任意 int)*: 既定 `12`（最大 `30`） |
+
+---
+
+## 10. 利用規約・プライバシーポリシー
 
 Apple Price Atlas API および開発者コンソールのご利用にあたっては、以下の規約およびプライバシーポリシーが適用されます。
 

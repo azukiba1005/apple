@@ -392,7 +392,54 @@ const API_ENDPOINTS_DOC = [
     params: '?category=mac|ipad|iphone|watch|airpods &q=M3 &affiliate=default|raw',
     desc: 'Apple公式整備済製品ページの現在庫、新品定価からの割引額・割引率（%）、中古最安相場との価格差を取得します（エッジキャッシュ15分）。',
   },
+  {
+    method: 'POST',
+    path: '/api/mcp',
+    summary: '公式リモート MCP（Model Context Protocol）サーバーエンドポイント',
+    params: 'Streamable HTTP (JSON-RPC 2.0) / 全6ツール対応 / ?affiliate=default|raw 上書き可',
+    desc: 'Antigravity・Cursor・Claude Code 等の AI エージェントから既存の API キーで直接接続し、製品検索・詳細スペック・中古相場・整備済品在庫・複数機種比較・予算逆算検索の6ツールを呼び出せます（tools/call のみクォータ消費）。',
+  },
 ];
+
+type McpConfigFormat = 'http' | 'bridge';
+
+function buildMcpHttpConfigJson(origin: string, apiKey: string): string {
+  return JSON.stringify(
+    {
+      mcpServers: {
+        'apple-price-atlas': {
+          url: `${origin}/api/mcp`,
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+          },
+        },
+      },
+    },
+    null,
+    2,
+  );
+}
+
+function buildMcpBridgeConfigJson(origin: string, apiKey: string): string {
+  return JSON.stringify(
+    {
+      mcpServers: {
+        'apple-price-atlas': {
+          command: 'npx',
+          args: [
+            '-y',
+            'mcp-remote',
+            `${origin}/api/mcp`,
+            '--header',
+            `Authorization: Bearer ${apiKey}`,
+          ],
+        },
+      },
+    },
+    null,
+    2,
+  );
+}
 
 type ConsoleSubTab = 'keys' | 'applications' | 'members' | 'docs';
 
@@ -1566,6 +1613,12 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
       : 'https://apple.azarin.me';
 
   const sampleKeyForDocs = revealedKey?.rawKey || sandboxKey.trim() || 'apa_live_your_api_key_here';
+  const [mcpConfigFormat, setMcpConfigFormat] = useState<McpConfigFormat>('http');
+
+  const mcpConfigSnippet =
+    mcpConfigFormat === 'http'
+      ? buildMcpHttpConfigJson(originExample, sampleKeyForDocs)
+      : buildMcpBridgeConfigJson(originExample, sampleKeyForDocs);
 
   const curlSnippet = `curl -sS "${originExample}/api/v1/products/iphone-16?affiliate=raw" \\
   -H "Authorization: Bearer ${sampleKeyForDocs}"`;
@@ -1880,7 +1933,7 @@ for (const offer of data.offers) {
             <code className="flex-1 select-all overflow-x-auto rounded-lg border border-black/[0.12] bg-[#f5f5f7] px-3.5 py-2.5 font-mono text-xs sm:text-sm text-[#1d1d1f]">
               {revealedKey.rawKey}
             </code>
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => handleCopy('raw-key', revealedKey.rawKey, 'APIキーをコピーしました')}
@@ -1892,6 +1945,24 @@ for (const offer of data.offers) {
                   <Copy strokeWidth={1.5} className="h-3.5 w-3.5" />
                 )}
                 <span>キーをコピー</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopy(
+                    'revealed-mcp',
+                    buildMcpHttpConfigJson(originExample, revealedKey.rawKey),
+                    'MCP設定JSONをコピーしました',
+                  )
+                }
+                className={secondaryBtn}
+              >
+                {copiedId === 'revealed-mcp' ? (
+                  <Check strokeWidth={1.5} className="h-3.5 w-3.5" />
+                ) : (
+                  <Copy strokeWidth={1.5} className="h-3.5 w-3.5" />
+                )}
+                <span>MCP設定をコピー</span>
               </button>
               <button
                 type="button"
@@ -2769,7 +2840,9 @@ for (const offer of data.offers) {
           {/* Endpoint Reference */}
           <div className={`${cardCls} p-6 space-y-4`}>
             <div className="border-b border-black/[0.08] pb-3">
-              <h2 className="text-base font-semibold text-[#1d1d1f]">エンドポイント一覧（/api/v1/*）</h2>
+              <h2 className="text-base font-semibold text-[#1d1d1f]">
+                エンドポイント一覧（/api/v1/* ・ /api/mcp）
+              </h2>
               <p className="mt-1 text-xs text-[#6e6e73]">
                 すべてのリクエストに <code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 font-mono text-[11px] text-[#1d1d1f]">Authorization: Bearer &lt;API_KEY&gt;</code> または <code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 font-mono text-[11px] text-[#1d1d1f]">X-API-Key: &lt;API_KEY&gt;</code> ヘッダーを付与してください。
               </p>
@@ -2807,6 +2880,71 @@ for (const offer of data.offers) {
                 <span>リンク出力仕様の規約を確認</span>
                 <ExternalLink strokeWidth={1.5} className="h-3 w-3" />
               </a>
+            </div>
+
+            <div className="space-y-2.5">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-0.5">
+                  <span className="text-xs font-medium text-[#1d1d1f]">
+                    MCP クライアント設定 JSON（/api/mcp）
+                  </span>
+                  <p className="text-[11px] text-[#6e6e73]">
+                    {mcpConfigFormat === 'http'
+                      ? 'Streamable HTTP 直結（Antigravity / Cursor / Claude Code 等）'
+                      : 'mcp-remote ブリッジ経由（Claude Desktop 等のローカル stdio 専用クライアント向け）'}
+                    ・ハンドシェイクやツール一覧取得はクォータ非消費（tools/call のみ消費）
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div
+                    className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] bg-[#f5f5f7] p-0.5 text-xs"
+                    role="group"
+                    aria-label="MCP設定形式の切り替え"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setMcpConfigFormat('http')}
+                      className={`rounded-md px-2.5 py-1 font-medium transition ${
+                        mcpConfigFormat === 'http'
+                          ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                          : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                      }`}
+                    >
+                      Streamable HTTP 直結
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMcpConfigFormat('bridge')}
+                      className={`rounded-md px-2.5 py-1 font-medium transition ${
+                        mcpConfigFormat === 'bridge'
+                          ? 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                          : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                      }`}
+                    >
+                      mcp-remote ブリッジ
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopy('mcp-config', mcpConfigSnippet, 'MCP設定JSONをコピーしました')
+                    }
+                    className={secondaryBtn}
+                  >
+                    {copiedId === 'mcp-config' ? (
+                      <Check strokeWidth={1.5} className="h-3.5 w-3.5" />
+                    ) : (
+                      <Copy strokeWidth={1.5} className="h-3.5 w-3.5" />
+                    )}
+                    <span>コピー</span>
+                  </button>
+                </div>
+              </div>
+              <pre className="overflow-x-auto rounded-lg bg-[#1d1d1f] p-4 font-mono text-xs leading-relaxed text-[#f5f5f7]">
+                {mcpConfigSnippet}
+              </pre>
             </div>
 
             <div className="space-y-2">
