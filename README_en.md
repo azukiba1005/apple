@@ -13,7 +13,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 🔗 **Live Website:** [https://apple.azarin.me](https://apple.azarin.me)  
-🔑 **Developer Console & API Access:** [https://apple.azarin.me/?view=developers](https://apple.azarin.me/?view=developers)
+🔑 **Developer Console & API Access:** [https://apple.azarin.me/developers/](https://apple.azarin.me/developers/)
 
 ---
 
@@ -81,7 +81,7 @@ When comparing and purchasing Apple products (iPhone, iPad, Mac, Apple Watch, Ai
 flowchart TB
     subgraph Client["Browser / External API Clients"]
         UI["Apple HIG / Liquid Glass UI\n(Compare / Trade-In / Refurbished / FX Views)"]
-        DevConsole["Developer Console (?view=developers)\n(Application Form / Key Management / Review UI)"]
+        DevConsole["Developer Console (/developers/)\n(Application Form / Key Management / Review UI)"]
         ExtClient["External Apps & Scripts\n(REST API v1 Consumers)"]
     end
 

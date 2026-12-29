@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Apple, Check, ChevronDown, ChevronUp, Coins, Copy, Download, ExternalLink, FileSpreadsheet,
-  Headphones, Info, Laptop, Link2, Minus, Scale, Search, ShoppingBag, Smartphone, Sparkles,
+  Gift, Headphones, Info, Laptop, Link2, Minus, Scale, Search, ShoppingBag, Smartphone, Sparkles,
   Tablet, TrendingDown, TrendingUp, Trophy, Watch, X,
 } from 'lucide-react';
 import { toBlob, toPng } from 'html-to-image';
@@ -52,6 +52,7 @@ import {
   formatFxComparisonText,
   FxRatePairChip,
   getCarrierUnavailableInfo,
+  getCleanCurrentShareUrl,
   getColSpecDisplayValue,
   getDisplayGlassNames,
   getDisplayGlassOptions,
@@ -123,6 +124,12 @@ import {
 } from '../usedPrice';
 import { UsedShopOffersModal } from './UsedOffersModal';
 import { toMoshimoUrl } from '../utils/moshimo';
+import {
+  buildSkuNewYearSaleInfo,
+  isNewYearSaleProduct,
+  NEW_YEAR_SALE_ITEMS,
+  type NewYearSalePhase,
+} from '../../scripts/lib/new-year-sale.mjs';
 
 /* ---------- 🔄 買い替え追い金（実質差額）＆スペック進化シミュレーター ---------- */
 export interface TradeInEstimate {
@@ -1293,6 +1300,8 @@ export const CompareView = React.memo(function CompareView({
   setSpecExpanded,
   toast,
   onOpenBudgetTab,
+  salePhase,
+  onOpenNewYearSale,
 }: {
   products: Product[];
   all: Product[];
@@ -1316,8 +1325,13 @@ export const CompareView = React.memo(function CompareView({
   setSpecExpanded: React.Dispatch<React.SetStateAction<boolean>>;
   toast: (m: string) => void;
   onOpenBudgetTab?: () => void;
+  salePhase?: NewYearSalePhase;
+  onOpenNewYearSale?: () => void;
 }) {
   const dark = useDark();
+  const showSaleUI = salePhase != null && salePhase !== 'ended';
+  const [hatsuuriOnly, setHatsuuriOnly] = useState(false);
+  const hatsuuriFilterActive = showSaleUI && hatsuuriOnly;
   const cols = sels.filter((s) => all.some((x) => x.id === s.pid)).map((s) => { const p = all.find((x) => x.id === s.pid)!; return { sel: s, p, sku: p.skus.find((k) => k.id === s.sid) ?? p.skus[0] }; });
   const myProduct = useMemo(() => (mySel ? all.find((x) => x.id === mySel.pid) ?? null : null), [all, mySel]);
   const mySku = useMemo(
@@ -1412,6 +1426,7 @@ export const CompareView = React.memo(function CompareView({
       available
         .filter(
           (p) =>
+            (!hatsuuriFilterActive || isNewYearSaleProduct(p.id)) &&
             (!catF || p.category === catF) &&
             matchesSubCategory(p, subCatF) &&
             (!q.trim() ||
@@ -1427,7 +1442,7 @@ export const CompareView = React.memo(function CompareView({
               )),
         )
         .sort(compareProducts),
-    [available, catF, subCatF, q],
+    [available, hatsuuriFilterActive, catF, subCatF, q],
   );
 
   // 選択中の各機種・容量（＋下取り対象機種）に対して楽天市場API（未設定時は推定フォールバック）から中古・未使用品最安値を取得
@@ -1493,10 +1508,7 @@ export const CompareView = React.memo(function CompareView({
   };
 
   const doCopyShareUrl = async () => {
-    const shareUrl =
-      typeof window !== 'undefined'
-        ? window.location.href
-        : '';
+    const shareUrl = getCleanCurrentShareUrl();
     const ok = await copyText(shareUrl);
     if (ok) {
       setUrlCopied(true);
@@ -1656,7 +1668,7 @@ export const CompareView = React.memo(function CompareView({
   const xPostIntentUrl = useMemo(() => {
     const base =
       typeof window !== 'undefined'
-        ? `${window.location.origin}${window.location.pathname}`
+        ? `${window.location.origin}/`
         : '';
     const search = buildShareSearchString(
       all,
@@ -1767,11 +1779,15 @@ export const CompareView = React.memo(function CompareView({
   };
 
   const categoryQuickModels = useMemo(() => {
-    if (!catF) return [];
-    return sortedAllProducts
-      .filter((x) => x.category === catF && matchesSubCategory(x, subCatF))
-      .slice(-12);
-  }, [sortedAllProducts, catF, subCatF]);
+    if (!catF && !hatsuuriFilterActive) return [];
+    const filtered = sortedAllProducts.filter(
+      (x) =>
+        (!catF || x.category === catF) &&
+        matchesSubCategory(x, subCatF) &&
+        (!hatsuuriFilterActive || isNewYearSaleProduct(x.id)),
+    );
+    return hatsuuriFilterActive ? filtered : filtered.slice(-12);
+  }, [sortedAllProducts, catF, subCatF, hatsuuriFilterActive]);
 
   const toggleProductInCompare = (p: Product) => {
     const exists = sels.some((s) => s.pid === p.id);
@@ -1937,6 +1953,21 @@ export const CompareView = React.memo(function CompareView({
               </button>
             );
           })}
+          {showSaleUI && (
+            <button
+              type="button"
+              aria-pressed={hatsuuriOnly}
+              onClick={() => setHatsuuriOnly((v) => !v)}
+              className={`ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-tight transition sm:px-4 sm:text-sm ${
+                hatsuuriOnly
+                  ? 'bg-[#0071e3] text-white shadow-[0_2px_8px_rgba(0,113,227,0.22)]'
+                  : 'border border-[#0071e3]/25 bg-[#0071e3]/[0.06] text-[#0071e3] hover:bg-[#0071e3]/[0.12]'
+              }`}
+            >
+              <Gift className="h-3.5 w-3.5 shrink-0" />
+              <span>初売り対象のみ ({NEW_YEAR_SALE_ITEMS.length})</span>
+            </button>
+          )}
         </div>
 
         {SUBCATEGORY_CHIPS[catF] && (
@@ -1962,9 +1993,11 @@ export const CompareView = React.memo(function CompareView({
           </div>
         )}
 
-        {catF && categoryQuickModels.length > 0 && (
+        {(catF || hatsuuriFilterActive) && categoryQuickModels.length > 0 && (
           <div className="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-[#e5e5ea] pt-2.5">
-            <span className="shrink-0 pl-1 text-[11px] font-medium text-[#86868b]">ラインナップ:</span>
+            <span className="shrink-0 pl-1 text-[11px] font-medium text-[#86868b]">
+              {hatsuuriFilterActive ? '初売り対象:' : 'ラインナップ:'}
+            </span>
             {categoryQuickModels.map((m) => {
               const selected = sels.some((s) => s.pid === m.id);
               return (
@@ -2320,6 +2353,26 @@ export const CompareView = React.memo(function CompareView({
                               Apple Store比 {signedYen(ch.min - apple)}
                             </div>
                           )}
+                          {showSaleUI && !isDisc && (() => {
+                            const saleInfo = buildSkuNewYearSaleInfo(c.p, c.sku, salePhase, isDisc);
+                            if (!saleInfo) return null;
+                            return (
+                              <div className="mt-2.5">
+                                <button
+                                  type="button"
+                                  data-export-ignore={onOpenNewYearSale ? undefined : undefined}
+                                  onClick={() => onOpenNewYearSale?.()}
+                                  className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-black/[0.06] bg-[#f5f5f7] px-2.5 py-1.5 text-left text-xs font-medium leading-snug text-[#1d1d1f] transition hover:bg-[#ebebf0]"
+                                >
+                                  <Gift className="h-3.5 w-3.5 shrink-0 text-[#0071e3]" />
+                                  <span className="tabular-nums">
+                                    初売り2027: <strong className="font-semibold text-[#1d1d1f]">{yen(saleInfo.giftCardJpy)}分</strong>ギフトカード還元（実質目安 <strong className="font-semibold text-[#3d6b4e]">{yen(saleInfo.effectivePriceJpy)}</strong>）
+                                    {saleInfo.specialAirTag ? '＋だるまAirTag' : ''}
+                                  </span>
+                                </button>
+                              </div>
+                            );
+                          })()}
                         </div>
                       )}
 
@@ -2392,13 +2445,22 @@ export const CompareView = React.memo(function CompareView({
                           aria-label="機種を追加"
                         >
                           <option value="">＋ 機種を選択</option>
-                          {allProductCats.map((cat) => (
-                            <optgroup key={cat} label={cat}>
-                              {sortedAllProducts.filter((x) => x.category === cat && !cols.some((cc) => cc.p.id === x.id)).map((x) => (
-                                <option key={x.id} value={x.id}>{x.name}</option>
-                              ))}
-                            </optgroup>
-                          ))}
+                          {allProductCats.map((cat) => {
+                            const opts = sortedAllProducts.filter(
+                              (x) =>
+                                x.category === cat &&
+                                (!hatsuuriFilterActive || isNewYearSaleProduct(x.id)) &&
+                                !cols.some((cc) => cc.p.id === x.id),
+                            );
+                            if (!opts.length) return null;
+                            return (
+                              <optgroup key={cat} label={cat}>
+                                {opts.map((x) => (
+                                  <option key={x.id} value={x.id}>{x.name}</option>
+                                ))}
+                              </optgroup>
+                            );
+                          })}
                         </select>
                       </div>
                     );
@@ -2431,13 +2493,22 @@ export const CompareView = React.memo(function CompareView({
                               {cols.map((cc) => <option key={cc.p.id} value={cc.p.id}>{cc.p.name}</option>)}
                             </optgroup>
                           )}
-                          {allProductCats.map((cat) => (
-                            <optgroup key={cat} label={cat}>
-                              {sortedAllProducts.filter((x) => x.category === cat && !cols.some((cc) => cc.p.id === x.id && cc.p.id !== c.p.id)).map((x) => (
-                                <option key={x.id} value={x.id}>{x.name}</option>
-                              ))}
-                            </optgroup>
-                          ))}
+                          {allProductCats.map((cat) => {
+                            const opts = sortedAllProducts.filter(
+                              (x) =>
+                                x.category === cat &&
+                                (!hatsuuriFilterActive || isNewYearSaleProduct(x.id)) &&
+                                !cols.some((cc) => cc.p.id === x.id && cc.p.id !== c.p.id),
+                            );
+                            if (!opts.length) return null;
+                            return (
+                              <optgroup key={cat} label={cat}>
+                                {opts.map((x) => (
+                                  <option key={x.id} value={x.id}>{x.name}</option>
+                                ))}
+                              </optgroup>
+                            );
+                          })}
                         </select>
                         <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#86868b]" />
                       </div>
@@ -2531,6 +2602,23 @@ export const CompareView = React.memo(function CompareView({
                         <div className="mt-0.5 text-[11px] text-[#6e6e73]">
                           {discInfo.isDiscontinued ? '販売終了・最終価格' : `${mode === 'bulk' ? '一括' : '実質'}最安`}
                         </div>
+                        {showSaleUI && !discInfo.isDiscontinued && (() => {
+                          const saleInfo = buildSkuNewYearSaleInfo(c.p, c.sku, salePhase, discInfo.isDiscontinued);
+                          if (!saleInfo) return null;
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => onOpenNewYearSale?.()}
+                              className="mt-1.5 inline-flex flex-wrap items-center justify-center gap-1 rounded-xl bg-[#f5f5f7] px-2 py-1 text-[10px] font-medium leading-tight tabular-nums text-[#1d1d1f] transition hover:bg-[#ebebf0]"
+                            >
+                              <Gift className="h-3 w-3 shrink-0 text-[#0071e3]" />
+                              <span>
+                                初売り2027: {yen(saleInfo.giftCardJpy)}分還元（実質目安 {yen(saleInfo.effectivePriceJpy)}）
+                                {saleInfo.specialAirTag ? '＋だるまAirTag' : ''}
+                              </span>
+                            </button>
+                          );
+                        })()}
                       </div>
                     </div>
                   );

@@ -983,7 +983,7 @@ export async function authenticateV1Request(context, options = {}) {
           {
             error: {
               code: 'INVALID_API_KEY',
-              message: '無効なAPIキーです。開発者コンソール（?view=developers）で発行した有効なキーを指定してください。',
+              message: '無効なAPIキーです。開発者コンソール（/developers/）で発行した有効なキーを指定してください。',
             },
           },
           401,

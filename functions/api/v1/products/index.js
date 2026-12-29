@@ -9,6 +9,11 @@ import {
   v1JsonResponse,
   v1OptionsResponse,
 } from '../../../../scripts/lib/api-platform.mjs';
+import {
+  buildProductNewYearSaleInfo,
+  isNewYearSaleProduct,
+  resolveNewYearSalePhase,
+} from '../../../../scripts/lib/new-year-sale.mjs';
 
 export function onRequestOptions() {
   return v1OptionsResponse();
@@ -25,11 +30,25 @@ export async function onRequestGet(context) {
   const categoryFilter = normalizeCategoryQuery(url.searchParams.get('category'));
   const qRaw = String(url.searchParams.get('q') ?? '').trim().normalize('NFKC').toLowerCase();
   const discontinuedParam = url.searchParams.get('discontinued');
+  const hatsuuriParam = String(url.searchParams.get('hatsuuri') ?? '').trim().toLowerCase();
+  const includeExpiredSaleParam = String(url.searchParams.get('includeExpiredSale') ?? '')
+    .trim()
+    .toLowerCase();
+  const includeExpiredSale =
+    includeExpiredSaleParam === '1' || includeExpiredSaleParam === 'true';
+  const salePhase = resolveNewYearSalePhase({ nowMs: context?.nowMs });
+  const shouldAttachNewYearSale = salePhase !== 'ended' || includeExpiredSale;
   const limitRaw = url.searchParams.get('limit');
   const offsetRaw = url.searchParams.get('offset');
 
   const dataset = await loadProductsDataset(context);
   let filtered = Array.isArray(dataset.products) ? dataset.products : [];
+
+  if (hatsuuriParam === 'true' || hatsuuriParam === '1') {
+    filtered = filtered.filter((p) => isNewYearSaleProduct(p.id));
+  } else if (hatsuuriParam === 'false' || hatsuuriParam === '0') {
+    filtered = filtered.filter((p) => !isNewYearSaleProduct(p.id));
+  }
 
   if (categoryFilter) {
     filtered = filtered.filter(
@@ -93,7 +112,26 @@ export async function onRequestGet(context) {
       ? Math.min(500, Math.floor(Number(limitRaw)))
       : total;
 
-  const sliced = filtered.slice(offset, offset + limit);
+  const sliced = filtered.slice(offset, offset + limit).map((p) => {
+    if (!shouldAttachNewYearSale) return p;
+    const saleInfo = buildProductNewYearSaleInfo(p, salePhase);
+    if (!saleInfo) return p;
+    return {
+      ...p,
+      newYearSale: {
+        campaignId: saleInfo.campaignId,
+        phase: saleInfo.phase,
+        saleStartAt: saleInfo.saleStartAt,
+        saleEndAt: saleInfo.saleEndAt,
+        giftCardJpy: saleInfo.giftCardJpy,
+        minEffectivePriceJpy: saleInfo.minEffectivePriceJpy,
+        maxReturnRatePct: saleInfo.maxReturnRatePct,
+        isCashDiscount: false,
+        specialAirTag: saleInfo.specialAirTag,
+        note: saleInfo.note,
+      },
+    };
+  });
   const transformedProducts = transformPayloadAffiliateUrls(
     sliced,
     auth.affiliateMode,
@@ -113,6 +151,8 @@ export async function onRequestGet(context) {
         offset,
         category: categoryFilter || 'all',
         query: qRaw || null,
+        ...(hatsuuriParam === 'true' || hatsuuriParam === '1' ? { hatsuuriOnly: true } : {}),
+        ...(shouldAttachNewYearSale ? { newYearSalePhase: salePhase } : {}),
         datasetGeneratedAt: dataset.meta?.generatedAt || null,
         latestUsdJpy: dataset.meta?.latestUsdJpy || null,
         latestFxDate: dataset.meta?.latestFxDate || null,

@@ -13,7 +13,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 🔗 **ウェブサイトはこちら** [https://apple.azarin.me](https://apple.azarin.me)  
-🔑 **開発者コンソール・API利用申請** [https://apple.azarin.me/?view=developers](https://apple.azarin.me/?view=developers)
+🔑 **開発者コンソール・API利用申請** [https://apple.azarin.me/developers/](https://apple.azarin.me/developers/)
 
 ---
 
@@ -81,7 +81,7 @@ Apple製品（iPhone / iPad / Mac / Apple Watch / AirPods / TV & Home / アク�
 flowchart TB
     subgraph Client["Browser / External API Clients"]
         UI["Apple HIG / Liquid Glass UI\n(比較ビュー / 追い金計算 / 整備済品 / 為替分析)"]
-        DevConsole["開発者コンソール (?view=developers)\n(利用申請フォーム / APIキー管理 / 審査管理)"]
+        DevConsole["開発者コンソール (/developers/)\n(利用申請フォーム / APIキー管理 / 審査管理)"]
         ExtClient["External Apps & Scripts\n(REST API v1 Consumers)"]
     end
 

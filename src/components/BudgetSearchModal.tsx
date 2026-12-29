@@ -13,6 +13,7 @@ import {
   CatIcon,
   computePerformanceScore,
   copyText,
+  getCleanCurrentShareUrl,
   hasPrice,
   isProductDiscontinued,
   lastOf,
@@ -429,7 +430,7 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
   };
 
   const copyBudgetShareUrl = async () => {
-    const ok = await copyText(window.location.href);
+    const ok = await copyText(getCleanCurrentShareUrl());
     if (ok) {
       setUrlCopied(true);
       window.clearTimeout(urlCopyTimer.current);

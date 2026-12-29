@@ -16,14 +16,15 @@ import CookieConsent, { openCookieSettings } from './components/CookieConsent';
 import { FxView, LaunchFxView } from './components/LaunchFxView';
 import { DevelopersView } from './components/DevelopersView';
 import { PrivacyView, TermsView } from './components/LegalViews';
+import { NewYearSaleView } from './components/NewYearSaleView';
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ComposedChart, Bar,
 } from 'recharts';
 import {
   Smartphone, Tablet, Watch, Laptop, Sun, Moon, TrendingUp, TrendingDown, Minus, Copy, Download,
   Check, Scale, LineChart as LineIcon, Coins, X, Link2, FileSpreadsheet,
-  Info, Trophy, Apple, Headphones, Search, ExternalLink, Sparkles, ChevronDown, ChevronUp, Code2,
-  Tv, Glasses, Cable,
+  Info, Trophy, Apple, Headphones, Search, ExternalLink, Sparkles, ChevronDown, ChevronUp, ChevronRight, Code2,
+  Tv, Glasses, Cable, Gift,
 } from 'lucide-react';
 import { toBlob, toPng } from 'html-to-image';
 import {
@@ -47,6 +48,11 @@ import {
   skuStorRank,
   type PerformanceScoreBreakdown,
 } from '../scripts/lib/performance-score.mjs';
+import {
+  parseSalePhaseOverride,
+  resolveNewYearSalePhase,
+  type NewYearSalePhase,
+} from '../scripts/lib/new-year-sale.mjs';
 
 export type { PerformanceScoreBreakdown };
 export { normalizeSpecForCompare };
@@ -2504,8 +2510,17 @@ const EmptyNote = ({ text }: { text: string }) => <div className={`${card} p-12 
 
 const useChartColors = () => { const d = useDark(); return { axis: d ? '#9ca0ab' : '#555863', grid: d ? '#262830' : '#e6e7ec', tipBg: d ? '#1c1d22' : '#ffffff', tipBorder: d ? '#2c2e36' : '#e6e7ec', text: d ? '#ececef' : '#1d1d1f' }; };
 
-/* ---------- URLクエリパラメータの双方向同期ユーティリティ ---------- */
-export type Tab = 'compare' | 'budget' | 'refurbished' | 'timeline' | 'fx';
+/* ---------- URLパス・クエリパラメータの双方向同期ユーティリティ ---------- */
+export type Tab = 'compare' | 'hatsuuri_2027' | 'budget' | 'refurbished' | 'timeline' | 'fx';
+
+export const TAB_PATH_MAP: Record<Tab, string> = {
+  compare: '/',
+  hatsuuri_2027: '/hatsuuri_2027/',
+  budget: '/budget/',
+  refurbished: '/refurbished/',
+  timeline: '/timeline/',
+  fx: '/fx/',
+};
 
 const DEFAULT_COMPARE_IDS = ['iphone-14', 'iphone-15', 'iphone-16'] as const;
 
@@ -2800,6 +2815,12 @@ function loadInitialSpecPrefs(
 
 export type PageView = 'app' | 'developers' | 'terms' | 'privacy';
 
+export const VIEW_PATH_MAP: Record<Exclude<PageView, 'app'>, string> = {
+  developers: '/developers/',
+  terms: '/terms/',
+  privacy: '/privacy/',
+};
+
 function parsePageViewParam(raw: string | null): PageView {
   const v = (raw ?? '').trim().toLowerCase();
   if (v === 'developers' || v === 'developer' || v === 'portal') return 'developers';
@@ -2808,18 +2829,168 @@ function parsePageViewParam(raw: string | null): PageView {
   return 'app';
 }
 
-export function buildViewQueryString(view: Exclude<PageView, 'app'>, section?: string | null): string {
-  const params = new URLSearchParams();
-  params.set('view', view);
+export function buildViewPathAndQuery(
+  view: Exclude<PageView, 'app'>,
+  section?: string | null,
+): string {
+  const basePath = VIEW_PATH_MAP[view];
   if (section && section.trim()) {
+    const params = new URLSearchParams();
     params.set('section', section.trim().toLowerCase());
+    return `${basePath}?${params.toString()}`;
   }
-  return `?${params.toString()}`;
+  return basePath;
 }
 
-function parseUrlSearchParams(search: string) {
+export function buildViewQueryString(view: Exclude<PageView, 'app'>, section?: string | null): string {
+  return buildViewPathAndQuery(view, section);
+}
+
+/**
+ * 共有URL用: 一時確認用の salePhase や旧式の tab / view パラメータを完全除去したクリーンURLを返す
+ */
+export function getCleanCurrentShareUrl(): string {
+  if (typeof window === 'undefined') return '';
+  const u = new URL(window.location.href);
+  u.searchParams.delete('salePhase');
+  u.searchParams.delete('tab');
+  u.searchParams.delete('view');
+  return u.toString();
+}
+
+/**
+ * pathname と search の両方から正規化された画面状態 (view, tab, canonicalPath) を判定する
+ */
+export function resolveLocationRoute(
+  pathname: string,
+  search: string,
+): { view: PageView; tab: Tab; canonicalPath: string } {
+  const cleanPath =
+    (pathname || '/')
+      .replace(/\/index\.html$/i, '/')
+      .replace(/\/+$/, '')
+      .toLowerCase() || '/';
+
+  if (cleanPath === '/hatsuuri_2027' || cleanPath === '/hatsuuri') {
+    return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+  }
+  if (cleanPath === '/budget') {
+    return { view: 'app', tab: 'budget', canonicalPath: '/budget/' };
+  }
+  if (cleanPath === '/refurbished' || cleanPath === '/refurb') {
+    return { view: 'app', tab: 'refurbished', canonicalPath: '/refurbished/' };
+  }
+  if (cleanPath === '/timeline') {
+    return { view: 'app', tab: 'timeline', canonicalPath: '/timeline/' };
+  }
+  if (cleanPath === '/fx') {
+    return { view: 'app', tab: 'fx', canonicalPath: '/fx/' };
+  }
+  if (cleanPath === '/developers' || cleanPath === '/developer' || cleanPath === '/portal') {
+    return { view: 'developers', tab: 'compare', canonicalPath: '/developers/' };
+  }
+  if (cleanPath === '/terms') {
+    return { view: 'terms', tab: 'compare', canonicalPath: '/terms/' };
+  }
+  if (cleanPath === '/privacy') {
+    return { view: 'privacy', tab: 'compare', canonicalPath: '/privacy/' };
+  }
+
+  // ルート '/' アクセス時は後方互換の ?view= / ?tab= を解釈してパスベースへ昇格
   const params = new URLSearchParams(search);
-  const view = parsePageViewParam(params.get('view'));
+  const rawView = (params.get('view') ?? '').trim().toLowerCase();
+  if (rawView === 'developers' || rawView === 'developer' || rawView === 'portal') {
+    return { view: 'developers', tab: 'compare', canonicalPath: '/developers/' };
+  }
+  if (rawView === 'terms') {
+    return { view: 'terms', tab: 'compare', canonicalPath: '/terms/' };
+  }
+  if (rawView === 'privacy') {
+    return { view: 'privacy', tab: 'compare', canonicalPath: '/privacy/' };
+  }
+  if (rawView === 'hatsuuri' || rawView === 'hatsuuri_2027') {
+    return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+  }
+
+  const rawTab = (params.get('tab') ?? '').trim().toLowerCase();
+  if (rawTab === 'hatsuuri' || rawTab === 'hatsuuri_2027') {
+    return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+  }
+  if (rawTab === 'budget') {
+    return { view: 'app', tab: 'budget', canonicalPath: '/budget/' };
+  }
+  if (rawTab === 'refurbished' || rawTab === 'refurb') {
+    return { view: 'app', tab: 'refurbished', canonicalPath: '/refurbished/' };
+  }
+  if (rawTab === 'timeline') {
+    return { view: 'app', tab: 'timeline', canonicalPath: '/timeline/' };
+  }
+  if (rawTab === 'fx') {
+    return { view: 'app', tab: 'fx', canonicalPath: '/fx/' };
+  }
+
+  return { view: 'app', tab: 'compare', canonicalPath: '/' };
+}
+
+function normalizeIncomingSearchForRoute(
+  route: { view: PageView; tab: Tab },
+  search: string,
+): string {
+  const incoming = new URLSearchParams(search);
+  const out = new URLSearchParams();
+
+  if (route.view === 'terms' || route.view === 'privacy') {
+    const sec = (incoming.get('section') ?? '').trim().toLowerCase();
+    if (sec) out.set('section', sec);
+  } else if (route.view === 'developers') {
+    const devTab = (incoming.get('tab') ?? '').trim().toLowerCase();
+    if (['applications', 'members', 'docs', 'keys'].includes(devTab)) {
+      out.set('tab', devTab);
+    }
+  } else if (route.tab === 'compare') {
+    for (const k of [
+      'compare',
+      'my',
+      'sellMode',
+      'sellCustom',
+      'mode',
+      'mnp',
+      'show',
+      'diffOnly',
+      'specs',
+    ]) {
+      const v = incoming.get(k);
+      if (v !== null && v !== '') out.set(k, v);
+    }
+  } else if (route.tab === 'budget') {
+    for (const k of ['maxPrice', 'cat', 'mnp']) {
+      const v = incoming.get(k);
+      if (v !== null && v !== '') out.set(k, v);
+    }
+  }
+
+  const phaseOverride = parseSalePhaseOverride(search);
+  if (phaseOverride) {
+    out.set('salePhase', phaseOverride);
+  }
+
+  const str = out.toString();
+  return str ? `?${str}` : '';
+}
+
+function withSalePhaseQuery(baseSearch: string, salePhaseOverride: NewYearSalePhase | null): string {
+  if (!salePhaseOverride) return baseSearch;
+  return baseSearch
+    ? `${baseSearch}&salePhase=${salePhaseOverride}`
+    : `?salePhase=${salePhaseOverride}`;
+}
+
+function parseUrlSearchParams(search: string, pathname = '/') {
+  const params = new URLSearchParams(search);
+  const route = resolveLocationRoute(pathname, search);
+  const view = route.view;
+  const tab = route.tab;
+  const salePhaseOverride = parseSalePhaseOverride(search);
   const sectionRaw = (params.get('section') ?? '').trim().toLowerCase();
   const section: string | null = sectionRaw || null;
   const compareRaw = params.get('compare');
@@ -2827,17 +2998,6 @@ function parseUrlSearchParams(search: string) {
   const mode: Mode = modeRaw === 'program' || modeRaw === 'return' ? 'return' : 'bulk';
   const mnpRaw = (params.get('mnp') ?? '').toLowerCase();
   const mnp = mnpRaw === '1' || mnpRaw === 'true';
-  const tabRaw = (params.get('tab') ?? '').toLowerCase();
-  const tab: Tab =
-    tabRaw === 'budget'
-      ? 'budget'
-      : tabRaw === 'refurbished' || tabRaw === 'refurb'
-        ? 'refurbished'
-        : tabRaw === 'timeline'
-          ? 'timeline'
-          : tabRaw === 'fx'
-            ? 'fx'
-            : 'compare';
   const maxPriceNum = parseInt(params.get('maxPrice') ?? '', 10);
   const maxPrice =
     Number.isFinite(maxPriceNum) && maxPriceNum >= 10000 && maxPriceNum <= 300000
@@ -2877,6 +3037,8 @@ function parseUrlSearchParams(search: string) {
     showFlags,
     diffOnly,
     specExpanded,
+    salePhaseOverride,
+    canonicalPath: route.canonicalPath,
   };
 }
 
@@ -2895,6 +3057,24 @@ function buildShareSearchString(
   diffOnly = false,
   specExpanded = false,
 ): string {
+  // /budget/ では予算検索条件クエリのみを発行（不要な tab= や compare= は含めない）
+  if (tab === 'budget') {
+    const bParts: string[] = [];
+    if (budgetMaxPrice !== 80000 || budgetCat !== 'all') {
+      bParts.push(`maxPrice=${budgetMaxPrice}`);
+      bParts.push(`cat=${encodeBudgetCategoryParam(budgetCat)}`);
+    }
+    if (mnp) {
+      bParts.push('mnp=1');
+    }
+    return bParts.length ? `?${bParts.join('&')}` : '';
+  }
+
+  // /hatsuuri_2027/ ・ /refurbished/ ・ /timeline/ ・ /fx/ はパス自体で画面を表すためクリーンURL
+  if (tab !== 'compare') {
+    return '';
+  }
+
   const parts: string[] = [];
   const compareTokens = sels
     .map((s) => {
@@ -2936,13 +3116,6 @@ function buildShareSearchString(
   if (specExpanded) {
     parts.push('specs=all');
   }
-  if (tab !== 'compare') {
-    parts.push(`tab=${encodeURIComponent(tab)}`);
-  }
-  if (tab === 'budget') {
-    parts.push(`maxPrice=${budgetMaxPrice}`);
-    parts.push(`cat=${encodeBudgetCategoryParam(budgetCat)}`);
-  }
   return parts.length ? `?${parts.join('&')}` : '';
 }
 
@@ -2953,6 +3126,7 @@ export function isProductDiscontinued(p: Product, sku: Sku): boolean {
 
 export {
   CompareView,
+  NewYearSaleView,
   UsedOffersModal,
   UsedShopOffersModal,
   BudgetSearchModal,
@@ -3110,7 +3284,7 @@ const LS_AUTODB = 'apple-price-atlas:appledb-auto';
 export default function App() {
   const initialQueryRef = useRef(() =>
     typeof window !== 'undefined'
-      ? parseUrlSearchParams(window.location.search)
+      ? parseUrlSearchParams(window.location.search, window.location.pathname)
       : {
           view: 'app' as PageView,
           section: null as string | null,
@@ -3126,6 +3300,8 @@ export default function App() {
           showFlags: null as CompareShowFlags | null,
           diffOnly: null as boolean | null,
           specExpanded: null as boolean | null,
+          salePhaseOverride: null as NewYearSalePhase | null,
+          canonicalPath: '/',
         },
   );
   const initQuery = useMemo(() => initialQueryRef.current(), []);
@@ -3142,6 +3318,14 @@ export default function App() {
   const [pageView, setPageView] = useState<PageView>(() => initQuery.view);
   const [viewSection, setViewSection] = useState<string | null>(() => initQuery.section);
   const [tab, setTab] = useState<Tab>(() => initQuery.tab);
+  const [salePhaseOverride, setSalePhaseOverride] = useState<NewYearSalePhase | null>(
+    () => initQuery.salePhaseOverride,
+  );
+  const salePhase = useMemo<NewYearSalePhase>(
+    () => resolveNewYearSalePhase({ overridePhase: salePhaseOverride }),
+    [salePhaseOverride],
+  );
+  const showSalePromotion = salePhase !== 'ended';
   const [mode, setMode] = useState<Mode>(() => initQuery.mode);
   const [mnp, setMnp] = useState<boolean>(() => initQuery.mnp);
   const [budgetMaxPrice, setBudgetMaxPrice] = useState<number>(() => initQuery.maxPrice);
@@ -3189,7 +3373,62 @@ export default function App() {
   const toastTimer = useRef<number>();
 
   const toast = useCallback((m: string) => { setToastMsg(m); window.clearTimeout(toastTimer.current); toastTimer.current = window.setTimeout(() => setToastMsg(''), 2200); }, []);
-  const handleOpenBudgetTab = useCallback(() => setTab('budget'), []);
+
+  // 旧URL（/?tab=..., /?view=...）および短縮・末尾スラッシュなしパス（/hatsuuri, /refurbished 等）の初期自動正規化
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined') return;
+    const route = resolveLocationRoute(window.location.pathname, window.location.search);
+    const cleanSearch = normalizeIncomingSearchForRoute(route, window.location.search);
+    if (window.location.pathname !== route.canonicalPath || window.location.search !== cleanSearch) {
+      window.history.replaceState(
+        null,
+        '',
+        `${route.canonicalPath}${cleanSearch}${window.location.hash}`,
+      );
+    }
+  }, []);
+
+  // ルート切替に応じた document.title の自動設定
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (pageView === 'developers') {
+      document.title = 'API・開発者コンソール | Apple Price Atlas';
+      return;
+    }
+    if (pageView === 'terms') {
+      document.title =
+        viewSection === 'api'
+          ? 'API利用規約・利用規約 | Apple Price Atlas'
+          : '利用規約 | Apple Price Atlas';
+      return;
+    }
+    if (pageView === 'privacy') {
+      document.title = 'プライバシーポリシー | Apple Price Atlas';
+      return;
+    }
+    switch (tab) {
+      case 'hatsuuri_2027':
+        document.title =
+          'Appleの初売り2027 損得比較・実質価格 vs 整備済品・中古早見表 | Apple Price Atlas';
+        break;
+      case 'budget':
+        document.title = '予算から探す（最高スペック逆算検索） | Apple Price Atlas';
+        break;
+      case 'refurbished':
+        document.title = 'Apple認定整備済品 在庫・割引率・中古最安値比較 | Apple Price Atlas';
+        break;
+      case 'timeline':
+        document.title = 'Apple製品 価格改定タイムライン | Apple Price Atlas';
+        break;
+      case 'fx':
+        document.title = '発売時価格×為替レート推移分析 | Apple Price Atlas';
+        break;
+      default:
+        document.title =
+          'Apple Price Atlas | 歴代Apple製品のスペック・キャリア価格・中古相場・整備済品の完全比較データベース';
+        break;
+    }
+  }, [pageView, viewSection, tab]);
 
   // 比較テーブルの機種名ヘッダー行を、グローバルヘッダーの直下に固定するため高さを CSS 変数へ反映
   const appHeaderRef = useRef<HTMLElement>(null);
@@ -3227,8 +3466,8 @@ export default function App() {
   }, [diffOnly, specExpanded]);
 
   // 起動時の自動読み込み:
-  //  1) ./products.json (同梱の実データ) を generatedAt が変わったとき、または未ロード時にマージ
-  //  2) ./refurbished.json (Apple認定整備済品データ) を読み込み
+  //  1) /products.json (同梱の実データ) を generatedAt が変わったとき、または未ロード時にマージ
+  //  2) /refurbished.json (Apple認定整備済品データ) を読み込み
   //  3) AppleDB が有効なら api.appledb.dev から取得してスペック/販売終了日を補強
   //  いずれも失敗時は静かに無視 (オフライン・未配置でも動作)
   useEffect(() => {
@@ -3236,7 +3475,7 @@ export default function App() {
     (async () => {
       let cur = productsRef.current; let dirty = false; const notes: string[] = [];
       try {
-        const r = await fetch('./products.json');
+        const r = await fetch('/products.json');
         if (r.ok) {
           const j = await r.json(); const ver = String(j?.meta?.generatedAt ?? '');
           if (ver && (localStorage.getItem(LS_EXT) !== ver || cur.length <= SAMPLE_PRODUCTS.length)) {
@@ -3246,7 +3485,7 @@ export default function App() {
         }
       } catch { /* noop */ }
       try {
-        const rr = await fetch('./refurbished.json');
+        const rr = await fetch('/refurbished.json');
         if (rr.ok) {
           const rj = await rr.json();
           if (rj && Array.isArray(rj.items)) {
@@ -3312,12 +3551,22 @@ export default function App() {
     });
   }, [products]);
 
-  // ブラウザの戻る・進む操作 (popstate) 時に URL から状態を復元
+  // ブラウザの戻る・進む操作 (popstate) 時に pathname + search の両方から状態を復元
   useEffect(() => {
     const onPopState = () => {
-      const q = parseUrlSearchParams(window.location.search);
+      const q = parseUrlSearchParams(window.location.search, window.location.pathname);
+      const route = resolveLocationRoute(window.location.pathname, window.location.search);
+      const cleanSearch = normalizeIncomingSearchForRoute(route, window.location.search);
+      if (window.location.pathname !== route.canonicalPath || window.location.search !== cleanSearch) {
+        window.history.replaceState(
+          null,
+          '',
+          `${route.canonicalPath}${cleanSearch}${window.location.hash}`,
+        );
+      }
       setPageView(q.view);
       setViewSection(q.section);
+      setSalePhaseOverride(q.salePhaseOverride);
       setMode(q.mode);
       setMnp(q.mnp);
       setTab(q.tab);
@@ -3344,10 +3593,13 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // 選択状態 (pageView === 'app' のときのみ) を URL クエリパラメータへリアルタイム同期 (リロードなし)
+  // 選択状態 (pageView === 'app' のときのみ) を正規パス + 条件クエリへリアルタイム同期 (リロードなし)
   useEffect(() => {
-    if (typeof window === 'undefined' || pageView !== 'app' || pendingCompareRef.current || pendingMyRef.current) return;
-    const nextSearch = buildShareSearchString(
+    if (typeof window === 'undefined' || pageView !== 'app') return;
+    if (tab === 'compare' && (pendingCompareRef.current || pendingMyRef.current)) return;
+
+    const targetPath = TAB_PATH_MAP[tab];
+    const baseSearch = buildShareSearchString(
       products,
       sels,
       mode,
@@ -3362,62 +3614,41 @@ export default function App() {
       diffOnly,
       specExpanded,
     );
-    if (window.location.search !== nextSearch) {
-      const nextUrl = `${window.location.pathname}${nextSearch}${window.location.hash}`;
+    const effectiveSearch = withSalePhaseQuery(baseSearch, salePhaseOverride);
+    if (
+      window.location.pathname !== targetPath ||
+      window.location.search !== effectiveSearch
+    ) {
+      const nextUrl = `${targetPath}${effectiveSearch}${window.location.hash}`;
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [pageView, products, sels, mode, mnp, tab, budgetMaxPrice, budgetCat, mySel, sellMode, sellCustom, showFlags, diffOnly, specExpanded]);
+  }, [
+    pageView,
+    products,
+    sels,
+    mode,
+    mnp,
+    tab,
+    budgetMaxPrice,
+    budgetCat,
+    mySel,
+    sellMode,
+    sellCustom,
+    showFlags,
+    diffOnly,
+    specExpanded,
+    salePhaseOverride,
+  ]);
 
-  // ?view=developers / ?view=terms / ?view=privacy への画面遷移（pushState 履歴連動）
-  const navigateToView = useCallback(
-    (nextView: PageView, nextSection: string | null = null) => {
-      setPageView(nextView);
-      setViewSection(nextSection);
-      if (typeof window === 'undefined') return;
-      const nextSearch =
-        nextView === 'app'
-          ? buildShareSearchString(
-              productsRef.current,
-              sels,
-              mode,
-              mnp,
-              tab,
-              budgetMaxPrice,
-              budgetCat,
-              mySel,
-              sellMode,
-              sellCustom,
-              showFlags,
-              diffOnly,
-              specExpanded,
-            )
-          : buildViewQueryString(nextView, nextSection);
-      const nextUrl = `${window.location.pathname}${nextSearch}`;
-      if (window.location.search !== nextSearch) {
-        window.history.pushState(null, '', nextUrl);
-      }
-      if (!nextSection) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    },
-    [sels, mode, mnp, tab, budgetMaxPrice, budgetCat, mySel, sellMode, sellCustom, showFlags, diffOnly, specExpanded],
-  );
-
-  // メインナビゲーション（4タブ）。「予算から探す」はモデル比較タブの「条件・ツール」から開く
-  const tabs: { id: Tab; label: string; shortLabel: string; icon: React.ReactNode }[] = [
-    { id: 'compare', label: 'モデル比較', shortLabel: '比較', icon: <Scale className="h-[18px] w-[18px] shrink-0" /> },
-    { id: 'refurbished', label: '認定整備済品', shortLabel: '整備済品', icon: <Apple className="h-[18px] w-[18px] shrink-0" /> },
-    { id: 'timeline', label: '価格タイムライン', shortLabel: '価格推移', icon: <LineIcon className="h-[18px] w-[18px] shrink-0" /> },
-    { id: 'fx', label: '発売時×為替', shortLabel: '為替', icon: <Coins className="h-[18px] w-[18px] shrink-0" /> },
-  ];
-  const activeNavTab: Tab | null = pageView !== 'app' ? null : tab === 'budget' ? 'compare' : tab;
-  const selectTab = (t: Tab) => {
-    if (pageView !== 'app') {
+  // アプリ内各タブ（/, /hatsuuri_2027/, /budget/, /refurbished/, /timeline/, /fx/）への遷移（pushState 連動）
+  const selectTab = useCallback(
+    (t: Tab) => {
       setPageView('app');
       setViewSection(null);
       setTab(t);
       if (typeof window !== 'undefined') {
-        const nextSearch = buildShareSearchString(
+        const targetPath = TAB_PATH_MAP[t];
+        const baseSearch = buildShareSearchString(
           productsRef.current,
           sels,
           mode,
@@ -3432,13 +3663,96 @@ export default function App() {
           diffOnly,
           specExpanded,
         );
-        window.history.pushState(null, '', `${window.location.pathname}${nextSearch}`);
+        const effectiveSearch = withSalePhaseQuery(baseSearch, salePhaseOverride);
+        if (
+          window.location.pathname !== targetPath ||
+          window.location.search !== effectiveSearch
+        ) {
+          window.history.pushState(null, '', `${targetPath}${effectiveSearch}`);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      return;
+    },
+    [
+      sels,
+      mode,
+      mnp,
+      budgetMaxPrice,
+      budgetCat,
+      mySel,
+      sellMode,
+      sellCustom,
+      showFlags,
+      diffOnly,
+      specExpanded,
+      salePhaseOverride,
+    ],
+  );
+
+  const handleOpenBudgetTab = useCallback(() => selectTab('budget'), [selectTab]);
+  const handleOpenNewYearSaleTab = useCallback(() => selectTab('hatsuuri_2027'), [selectTab]);
+
+  // /developers/ ・ /terms/ ・ /privacy/ ・ / への画面遷移（pushState 履歴連動）
+  const navigateToView = useCallback(
+    (nextView: PageView, nextSection: string | null = null) => {
+      if (nextView === 'app') {
+        selectTab('compare');
+        return;
+      }
+      setPageView(nextView);
+      setViewSection(nextSection);
+      if (typeof window === 'undefined') return;
+
+      const targetPath = VIEW_PATH_MAP[nextView];
+      const baseSearch =
+        nextSection && nextSection.trim()
+          ? `?section=${encodeURIComponent(nextSection.trim().toLowerCase())}`
+          : '';
+      const effectiveSearch = withSalePhaseQuery(baseSearch, salePhaseOverride);
+      if (
+        window.location.pathname !== targetPath ||
+        window.location.search !== effectiveSearch
+      ) {
+        window.history.pushState(null, '', `${targetPath}${effectiveSearch}`);
+      }
+      if (!nextSection) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [selectTab, salePhaseOverride],
+  );
+
+  // メインナビゲーション（初売り期間中は5タブ、ended フェーズでは自動4タブ）
+  const tabs = useMemo<
+    { id: Tab; path: string; label: string; shortLabel: string; icon: React.ReactNode }[]
+  >(() => {
+    const iconCls = showSalePromotion ? 'h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0' : 'h-[18px] w-[18px] shrink-0';
+    const base: { id: Tab; path: string; label: string; shortLabel: string; icon: React.ReactNode }[] = [
+      { id: 'compare', path: '/', label: 'モデル比較', shortLabel: '比較', icon: <Scale className={iconCls} /> },
+    ];
+    if (showSalePromotion) {
+      base.push({
+        id: 'hatsuuri_2027',
+        path: '/hatsuuri_2027/',
+        label: '初売り2027',
+        shortLabel: '初売り',
+        icon: <Gift className={iconCls} />,
+      });
     }
-    setTab(t);
-    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+    base.push(
+      { id: 'refurbished', path: '/refurbished/', label: '認定整備済品', shortLabel: '整備済品', icon: <Apple className={iconCls} /> },
+      { id: 'timeline', path: '/timeline/', label: '価格タイムライン', shortLabel: '価格推移', icon: <LineIcon className={iconCls} /> },
+      { id: 'fx', path: '/fx/', label: '発売時×為替', shortLabel: '為替', icon: <Coins className={iconCls} /> },
+    );
+    return base;
+  }, [showSalePromotion]);
+
+  const activeNavTab: Tab | null = pageView !== 'app' ? null : tab === 'budget' ? 'compare' : tab;
+
+  const onTabLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetTab: Tab) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    selectTab(targetTab);
   };
 
   const onSpaLinkClick = (
@@ -3458,7 +3772,7 @@ export default function App() {
         <header ref={appHeaderRef} className="px-3 pt-3 pb-2 sm:px-6">
           <div className={`${glassCls} mx-auto flex max-w-7xl items-center gap-2 rounded-full py-1.5 pl-2 pr-2 sm:gap-3`}>
             <a
-              href="./"
+              href="/"
               onClick={(e) => onSpaLinkClick(e, 'app')}
               className="group flex min-w-0 items-center gap-2 rounded-full py-0.5 pl-0.5 pr-2"
             >
@@ -3467,19 +3781,19 @@ export default function App() {
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold leading-tight tracking-tight text-[#1d1d1f]">Apple Price Atlas</span>
-                <span className="hidden truncate text-[11px] leading-tight text-[#6e6e73] lg:block">スペック・キャリア価格・価格改定の完全比較</span>
+                <span className="hidden truncate text-[11px] leading-tight text-[#6e6e73] xl:block">スペック・キャリア価格・価格改定の完全比較</span>
               </span>
             </a>
             <nav aria-label="メインナビゲーション" className="mx-auto hidden items-center gap-0.5 rounded-full bg-black/[0.04] p-1 md:flex">
               {tabs.map((t) => {
                 const active = activeNavTab === t.id;
                 return (
-                  <button
+                  <a
                     key={t.id}
-                    type="button"
-                    onClick={() => selectTab(t.id)}
+                    href={t.path}
+                    onClick={(e) => onTabLinkClick(e, t.id)}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium tracking-tight transition-all duration-300 focus:outline-none ${
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 lg:px-4 py-1.5 text-sm font-medium tracking-tight transition-all duration-300 focus:outline-none ${
                       active
                         ? 'bg-white text-[#1d1d1f] shadow-sm'
                         : 'text-[#6e6e73] hover:text-[#1d1d1f]'
@@ -3487,13 +3801,13 @@ export default function App() {
                   >
                     {t.icon}
                     <span>{t.label}</span>
-                  </button>
+                  </a>
                 );
               })}
             </nav>
             <div className="ml-auto md:ml-0 flex shrink-0 items-center">
               <a
-                href="?view=developers"
+                href="/developers/"
                 onClick={(e) => onSpaLinkClick(e, 'developers')}
                 className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-tight transition ${
                   pageView === 'developers'
@@ -3508,34 +3822,66 @@ export default function App() {
           </div>
         </header>
 
+        {/* 期間限定（preview / active 時のみ・/hatsuuri_2027/ 以外のアプリ画面で表示）薄型 Liquid Glass 誘導バナー */}
+        {showSalePromotion && pageView === 'app' && tab !== 'hatsuuri_2027' && (
+          <div className="px-3 pb-1 sm:px-6">
+            <div className="mx-auto max-w-7xl">
+              <a
+                href="/hatsuuri_2027/"
+                onClick={(e) => onTabLinkClick(e, 'hatsuuri_2027')}
+                className={`${glassCls} group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-xs font-medium text-[#1d1d1f] transition hover:bg-white/95 sm:rounded-full sm:px-4`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0071e3]/10 text-[#0071e3]">
+                    <Gift className="h-3 w-3" />
+                  </span>
+                  <span className="truncate sm:whitespace-normal">
+                    {salePhase === 'preview'
+                      ? '1/2〜1/5 Appleの初売り2027｜最大48,000円還元 vs 整備済品・中古の損得早見表（リーベイツは1/1事前エントリー必須）'
+                      : '1/5まで開催中｜Appleの初売り2027 実質額 vs 整備済品・中古 損得早見表'}
+                  </span>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-[#0071e3] group-hover:underline">
+                  <span className="hidden sm:inline">早見表を見る</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </span>
+              </a>
+            </div>
+          </div>
+        )}
+
         {/* スマホ: 画面下部中央に浮かぶ Liquid Glass ボトムドック */}
         <nav
           aria-label="メインナビゲーション（モバイル）"
-          className={`${glassCls} fixed left-1/2 z-50 flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-stretch gap-1 rounded-full p-1.5 md:hidden`}
+          className={`${glassCls} fixed left-1/2 z-50 flex w-[calc(100%-1.25rem)] max-w-md -translate-x-1/2 items-stretch rounded-full md:hidden ${
+            showSalePromotion ? 'gap-0.5 p-1' : 'gap-1 p-1.5'
+          }`}
           style={{ bottom: 'max(16px, calc(env(safe-area-inset-bottom) + 8px))' }}
         >
           {tabs.map((t) => {
             const active = activeNavTab === t.id;
             return (
-              <button
+              <a
                 key={t.id}
-                type="button"
-                onClick={() => selectTab(t.id)}
+                href={t.path}
+                onClick={(e) => onTabLinkClick(e, t.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10px] font-semibold tracking-tight transition-all duration-300 active:scale-95 ${
+                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 font-semibold tracking-tight transition-all duration-300 active:scale-95 ${
+                  showSalePromotion ? 'px-0.5 text-[9.5px]' : 'px-1 text-[10px]'
+                } ${
                   active
                     ? 'bg-white text-[#0071e3] shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
                     : 'text-[#6e6e73]'
                 }`}
               >
                 {t.icon}
-                <span className="leading-none">{t.shortLabel}</span>
-              </button>
+                <span className="truncate leading-none">{t.shortLabel}</span>
+              </a>
             );
           })}
         </nav>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-3 pb-28 pt-3 sm:px-6 sm:pt-6 md:pb-10">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-3 pb-28 pt-3 sm:px-6 sm:pt-5 md:pb-10">
           {pageView === 'developers' && (
             <DevelopersView onNavigateView={navigateToView} toast={toast} />
           )}
@@ -3571,6 +3917,19 @@ export default function App() {
                   setSpecExpanded={setSpecExpanded}
                   toast={toast}
                   onOpenBudgetTab={handleOpenBudgetTab}
+                  salePhase={salePhase}
+                  onOpenNewYearSale={handleOpenNewYearSaleTab}
+                />
+              )}
+              {tab === 'hatsuuri_2027' && (
+                <NewYearSaleView
+                  products={products}
+                  refurbDataset={refurbDataset}
+                  salePhase={salePhase}
+                  sels={sels}
+                  setSels={setSels}
+                  setTab={selectTab}
+                  toast={toast}
                 />
               )}
               {tab === 'budget' && (
@@ -3578,7 +3937,7 @@ export default function App() {
                   products={products}
                   sels={sels}
                   setSels={setSels}
-                  setTab={setTab}
+                  setTab={selectTab}
                   maxPrice={budgetMaxPrice}
                   setMaxPrice={setBudgetMaxPrice}
                   catFilter={budgetCat}
@@ -3593,7 +3952,7 @@ export default function App() {
                   refurbDataset={refurbDataset}
                   sels={sels}
                   setSels={setSels}
-                  setTab={setTab}
+                  setTab={selectTab}
                   toast={toast}
                 />
               )}
@@ -3621,8 +3980,22 @@ export default function App() {
               </div>
 
               <nav aria-label="フッターナビゲーション" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#424245]">
+                {showSalePromotion && (
+                  <>
+                    <a
+                      href="/hatsuuri_2027/"
+                      onClick={(e) => onTabLinkClick(e, 'hatsuuri_2027')}
+                      className={`transition hover:text-[#0071e3] hover:underline ${
+                        pageView === 'app' && tab === 'hatsuuri_2027' ? 'font-semibold text-[#0071e3]' : ''
+                      }`}
+                    >
+                      初売り2027 損得比較
+                    </a>
+                    <span className="hidden text-black/15 sm:inline">|</span>
+                  </>
+                )}
                 <a
-                  href="?view=developers"
+                  href="/developers/"
                   onClick={(e) => onSpaLinkClick(e, 'developers')}
                   className={`transition hover:text-[#0071e3] hover:underline ${
                     pageView === 'developers' ? 'font-semibold text-[#0071e3]' : ''
@@ -3632,7 +4005,7 @@ export default function App() {
                 </a>
                 <span className="hidden text-black/15 sm:inline">|</span>
                 <a
-                  href="?view=terms"
+                  href="/terms/"
                   onClick={(e) => onSpaLinkClick(e, 'terms')}
                   className={`transition hover:text-[#0071e3] hover:underline ${
                     pageView === 'terms' && !viewSection ? 'font-semibold text-[#0071e3]' : ''
@@ -3642,7 +4015,7 @@ export default function App() {
                 </a>
                 <span className="hidden text-black/15 sm:inline">|</span>
                 <a
-                  href="?view=terms&section=api"
+                  href="/terms/?section=api"
                   onClick={(e) => onSpaLinkClick(e, 'terms', 'api')}
                   className={`transition hover:text-[#0071e3] hover:underline ${
                     pageView === 'terms' && viewSection === 'api' ? 'font-semibold text-[#0071e3]' : ''
@@ -3652,7 +4025,7 @@ export default function App() {
                 </a>
                 <span className="hidden text-black/15 sm:inline">|</span>
                 <a
-                  href="?view=privacy"
+                  href="/privacy/"
                   onClick={(e) => onSpaLinkClick(e, 'privacy')}
                   className={`transition hover:text-[#0071e3] hover:underline ${
                     pageView === 'privacy' ? 'font-semibold text-[#0071e3]' : ''

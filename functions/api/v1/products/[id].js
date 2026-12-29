@@ -15,6 +15,12 @@ import {
   v1OptionsResponse,
 } from '../../../../scripts/lib/api-platform.mjs';
 import { buildRawMallSearchUrls } from '../../../../scripts/lib/moshimo.mjs';
+import { getSkuDiscontinuedInfo } from '../../../../scripts/lib/performance-score.mjs';
+import {
+  buildProductNewYearSaleInfo,
+  buildSkuNewYearSaleInfo,
+  resolveNewYearSalePhase,
+} from '../../../../scripts/lib/new-year-sale.mjs';
 
 export function onRequestOptions() {
   return v1OptionsResponse();
@@ -24,7 +30,15 @@ export async function onRequestGet(context) {
   const auth = await authenticateV1Request(context);
   if (!auth.ok) return auth.response;
 
-  const { env, params } = context;
+  const { request, env, params } = context;
+  const url = new URL(request.url);
+  const includeExpiredSaleParam = String(url.searchParams.get('includeExpiredSale') ?? '')
+    .trim()
+    .toLowerCase();
+  const includeExpiredSale =
+    includeExpiredSaleParam === '1' || includeExpiredSaleParam === 'true';
+  const salePhase = resolveNewYearSalePhase({ nowMs: context?.nowMs });
+  const shouldAttachNewYearSale = salePhase !== 'ended' || includeExpiredSale;
   const rawId = decodeURIComponent(String(params?.id ?? '')).trim();
   if (!rawId) {
     return v1JsonResponse(
@@ -95,6 +109,11 @@ export async function onRequestGet(context) {
       typeof sku.packCount === 'number' && sku.packCount > 1 && latestPoint?.appleStorePrice
         ? Math.round(latestPoint.appleStorePrice / sku.packCount)
         : null;
+    const discInfo = getSkuDiscontinuedInfo(product, sku);
+    const skuSaleInfo =
+      shouldAttachNewYearSale && !discInfo.isDiscontinued
+        ? buildSkuNewYearSaleInfo(product, sku, salePhase, false)
+        : null;
 
     return {
       ...sku,
@@ -102,6 +121,16 @@ export async function onRequestGet(context) {
       specOverrides: sku.specOverrides && typeof sku.specOverrides === 'object' ? sku.specOverrides : {},
       effectiveSpecs: buildSkuEffectiveSpecs(product, sku),
       ...(unitPriceJpy != null ? { unitPriceJpy } : {}),
+      ...(skuSaleInfo
+        ? {
+            newYearSale: {
+              giftCardJpy: skuSaleInfo.giftCardJpy,
+              effectivePriceJpy: skuSaleInfo.effectivePriceJpy,
+              returnRatePct: skuSaleInfo.returnRatePct,
+              isCashDiscount: false,
+            },
+          }
+        : {}),
       carrierComparison: buildCarrierComparisonSummary(sku),
       fxAnalysis: {
         latestUsdJpy,
@@ -123,10 +152,29 @@ export async function onRequestGet(context) {
   const matchingRefurbished = (refurbDataset?.items || []).filter(
     (item) => item.productId === product.id,
   );
+  const productSaleInfo = shouldAttachNewYearSale
+    ? buildProductNewYearSaleInfo(product, salePhase)
+    : null;
 
   const enrichedProduct = transformPayloadAffiliateUrls(
     {
       ...product,
+      ...(productSaleInfo
+        ? {
+            newYearSale: {
+              campaignId: productSaleInfo.campaignId,
+              phase: productSaleInfo.phase,
+              saleStartAt: productSaleInfo.saleStartAt,
+              saleEndAt: productSaleInfo.saleEndAt,
+              giftCardJpy: productSaleInfo.giftCardJpy,
+              minEffectivePriceJpy: productSaleInfo.minEffectivePriceJpy,
+              maxReturnRatePct: productSaleInfo.maxReturnRatePct,
+              isCashDiscount: false,
+              specialAirTag: productSaleInfo.specialAirTag,
+              note: productSaleInfo.note,
+            },
+          }
+        : {}),
       specSheet,
       skus: enrichedSkus,
       refurbishedStock: matchingRefurbished,

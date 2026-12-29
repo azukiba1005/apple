@@ -80,8 +80,9 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
 
         <div className="flex flex-wrap items-center gap-2">
           <a
-            href="?view=developers"
+            href="/developers/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('developers');
             }}
@@ -91,8 +92,9 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
             <span>API・開発者コンソール</span>
           </a>
           <a
-            href="?view=privacy"
+            href="/privacy/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('privacy');
             }}
@@ -124,8 +126,9 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-4">
           <span className="text-xs font-medium text-[#6e6e73]">セクション直リンク:</span>
           <a
-            href="?view=terms"
+            href="/terms/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('terms', null);
             }}
@@ -136,8 +139,9 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
             規約全体
           </a>
           <a
-            href="?view=terms&section=api"
+            href="/terms/?section=api"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('terms', 'api');
             }}
@@ -151,8 +155,9 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
             <span>API利用規約・ロール権限</span>
           </a>
           <a
-            href="?view=terms&section=affiliate"
+            href="/terms/?section=affiliate"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('terms', 'affiliate');
             }}
@@ -202,16 +207,17 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
         </ol>
       </section>
 
-      {/* 第3条: API利用規約・ロール権限 (?view=terms&section=api) */}
+      {/* 第3条: API利用規約・ロール権限 (/terms/?section=api) */}
       <section id="terms-section-api" className={sectionCardCls('api')}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
             <KeyRound className="h-3.5 w-3.5" />
-            <span>Section: API Governance &amp; Roles (?view=terms&amp;section=api)</span>
+            <span>Section: API Governance &amp; Roles (/terms/?section=api)</span>
           </div>
           <a
-            href="?view=developers"
+            href="/developers/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('developers');
             }}
@@ -288,11 +294,11 @@ export function TermsView({ section, onNavigateView }: LegalViewProps) {
         </div>
       </section>
 
-      {/* 第4条: アフィリエイトリンクおよび直リンク出力仕様 (?view=terms&section=affiliate) */}
+      {/* 第4条: アフィリエイトリンクおよび直リンク出力仕様 (/terms/?section=affiliate) */}
       <section id="terms-section-affiliate" className={sectionCardCls('affiliate')}>
         <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
           <Link2 className="h-3.5 w-3.5" />
-          <span>Section: Affiliate &amp; Direct Raw URL Specification (?view=terms&amp;section=affiliate)</span>
+          <span>Section: Affiliate &amp; Direct Raw URL Specification (/terms/?section=affiliate)</span>
         </div>
 
         <h2 className="mt-3 text-lg sm:text-xl font-bold text-[#1d1d1f]">
@@ -393,8 +399,9 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
 
         <div className="flex flex-wrap items-center gap-2">
           <a
-            href="?view=developers"
+            href="/developers/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('developers');
             }}
@@ -404,8 +411,9 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
             <span>API・開発者コンソール</span>
           </a>
           <a
-            href="?view=terms"
+            href="/terms/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('terms');
             }}
@@ -437,8 +445,9 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-4">
           <span className="text-xs font-medium text-[#6e6e73]">セクション直リンク:</span>
           <a
-            href="?view=privacy"
+            href="/privacy/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('privacy', null);
             }}
@@ -449,8 +458,9 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
             ポリシー全体
           </a>
           <a
-            href="?view=privacy&section=api"
+            href="/privacy/?section=api"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('privacy', 'api');
             }}
@@ -508,11 +518,11 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
         </div>
       </section>
 
-      {/* 3. Cloudflare Access認証・APIログの取り扱い (?view=privacy&section=api) */}
+      {/* 3. Cloudflare Access認証・APIログの取り扱い (/privacy/?section=api) */}
       <section id="privacy-section-api" className={sectionCardCls('api')}>
         <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">
           <Lock className="h-3.5 w-3.5" />
-          <span>Section: Cloudflare Access &amp; API Logs (?view=privacy&amp;section=api)</span>
+          <span>Section: Cloudflare Access &amp; API Logs (/privacy/?section=api)</span>
         </div>
 
         <h2 className="mt-3 text-lg sm:text-xl font-bold text-[#1d1d1f]">
@@ -521,7 +531,7 @@ export function PrivacyView({ section, onNavigateView }: LegalViewProps) {
 
         <div className="mt-3 space-y-4 text-sm leading-relaxed text-[#3a3a3c]">
           <p>
-            開発者コンソール（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">?view=developers</code> / <code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/api/portal/*</code>）および公開REST API（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/api/v1/*</code>）をご利用いただく際、認証・権限管理・セキュリティ維持のため Cloudflare, Inc. の基盤（Cloudflare Zero Trust / Cloudflare D1 / Cloudflare Pages Functions）上で以下の情報を取得・保存します。
+            開発者コンソール（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/developers/</code> / <code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/api/portal/*</code>）および公開REST API（<code className="rounded bg-[#f5f5f7] px-1.5 py-0.5 text-xs">/api/v1/*</code>）をご利用いただく際、認証・権限管理・セキュリティ維持のため Cloudflare, Inc. の基盤（Cloudflare Zero Trust / Cloudflare D1 / Cloudflare Pages Functions）上で以下の情報を取得・保存します。
           </p>
 
           <div className="rounded-2xl border border-black/[0.06] bg-[#f5f5f7]/70 p-4 space-y-3">

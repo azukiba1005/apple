@@ -27,6 +27,20 @@ import {
   readEnv,
   transformPayloadAffiliateUrls,
 } from './api-platform.mjs';
+import {
+  appleStoreUrlForCategory,
+  isProductDiscontinued,
+} from './performance-score.mjs';
+import {
+  buildNewYearSaleCampaignMeta,
+  buildSkuNewYearSaleInfo,
+  evaluateNewYearSaleBestOption,
+  extractSkuCurrentApplePrice,
+  NEW_YEAR_SALE_ITEMS,
+  NOTABLE_SALE_EXCLUSIONS,
+  resolveNewYearSalePhase,
+  UNCATALOGED_NEW_YEAR_SALE_ITEMS,
+} from './new-year-sale.mjs';
 
 export const USED_PRICE_CACHE_TTL_SECONDS = 600;
 const RAKUTEN_GAP_MS = 600;
@@ -543,5 +557,378 @@ export async function queryRefurbishedStock(context, options = {}) {
     totalMatched,
     limit: effectiveLimit,
     items: transformedItems,
+  };
+}
+
+const APPLE_REFURB_CATEGORY_URLS = Object.freeze({
+  Mac: 'https://www.apple.com/jp/shop/refurbished/mac',
+  iPad: 'https://www.apple.com/jp/shop/refurbished/ipad',
+  iPhone: 'https://www.apple.com/jp/shop/refurbished/iphone',
+  'Apple Watch': 'https://www.apple.com/jp/shop/refurbished/watch',
+  Vision: 'https://www.apple.com/jp/shop/refurbished',
+  AirPods: 'https://www.apple.com/jp/shop/refurbished/airpods',
+  'TV & Home': 'https://www.apple.com/jp/shop/refurbished/appletv',
+  'アクセサリ': 'https://www.apple.com/jp/shop/refurbished/accessories',
+});
+
+function hashCode32(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h);
+}
+
+function getSkuLaunchApplePrice(sku) {
+  const fromCarrier = sku?.carriers?.apple?.launchPrice;
+  if (typeof fromCarrier === 'number' && fromCarrier > 0) return fromCarrier;
+  const firstPt =
+    Array.isArray(sku?.priceHistory) && sku.priceHistory.length > 0 ? sku.priceHistory[0] : null;
+  if (typeof firstPt?.appleStorePrice === 'number' && firstPt.appleStorePrice > 0) {
+    return firstPt.appleStorePrice;
+  }
+  return null;
+}
+
+/**
+ * 事前収集済み中古相場（sku.usedPricing + used-prices.json）または減価償却推計値から最安スナップショットを取得
+ */
+export function resolveCatalogSkuUsedSnapshot(product, sku, usedItemsMap = {}) {
+  const precollected =
+    usedItemsMap[`${product.id}:${sku.id}`] ||
+    usedItemsMap[`${product.id}:${sku.storage}`] ||
+    usedItemsMap[`${product.id}:${sku.label}`] ||
+    null;
+
+  const mergedUp = sku?.usedPricing
+    ? {
+        ...sku.usedPricing,
+        offers:
+          Array.isArray(sku.usedPricing.offers) && sku.usedPricing.offers.length > 0
+            ? sku.usedPricing.offers
+            : precollected?.offers || [],
+      }
+    : precollected?.usedPricing || null;
+
+  const launchPrice = getSkuLaunchApplePrice(sku);
+  const latestPrice = extractSkuCurrentApplePrice(sku);
+  const storageLabel = resolveSkuSearchStorage(sku, product.category);
+  const fallbackLinks = buildMallFallbackLinks({
+    productName: product.name,
+    storage: storageLabel,
+    category: product.category,
+    launchPrice: launchPrice || latestPrice || 98800,
+  });
+
+  if (mergedUp && typeof mergedUp.lowestPrice === 'number' && mergedUp.lowestPrice > 0) {
+    const rSource = mergedUp.rakuten?.source;
+    const ySource = mergedUp.yahoo?.source;
+    const hasRealApi =
+      !mergedUp.isEstimated &&
+      (rSource === 'api' || ySource === 'api' || (mergedUp.offers?.length ?? 0) > 0);
+    const isYahooLowest = mergedUp.lowestPlatform === 'yahoo';
+    const bestOffer = isYahooLowest
+      ? (mergedUp.yahoo ?? mergedUp.rakuten)
+      : (mergedUp.rakuten ?? mergedUp.yahoo);
+    const bestUrl =
+      bestOffer?.url ||
+      (isYahooLowest ? fallbackLinks?.yahoo?.url : fallbackLinks?.rakuten?.url) ||
+      appleStoreUrlForCategory(product.category);
+    const offers = Array.isArray(mergedUp.offers) ? mergedUp.offers : [];
+    const unusedOffer = hasRealApi
+      ? offers.find((o) => o && o.conditionRank === 'unused' && o.price > 0) || null
+      : null;
+
+    return {
+      priceJpy: mergedUp.lowestPrice,
+      platform: isYahooLowest ? 'yahoo' : 'rakuten',
+      shopName: hasRealApi ? bestOffer?.shopName || null : null,
+      isEstimated: !hasRealApi,
+      resaleValuePercent: mergedUp.resaleValuePercent ?? null,
+      unusedPriceJpy: unusedOffer ? unusedOffer.price : null,
+      url: bestUrl,
+    };
+  }
+
+  const basePrice = launchPrice ?? latestPrice;
+  if (!basePrice || basePrice <= 0) return null;
+
+  const relMs = Date.parse(`${product.releaseDate || '2023-09-22'}T00:00:00Z`);
+  const nowMs = Date.now();
+  const ageYears = Math.max(
+    0,
+    (nowMs - (Number.isFinite(relMs) ? relMs : nowMs)) / (365.25 * 864e5),
+  );
+  const catFactor =
+    product.category === 'iPhone'
+      ? 0.84
+      : product.category === 'iPad'
+        ? 0.78
+        : product.category === 'Mac'
+          ? 0.75
+          : 0.68;
+  const seed = hashCode32(`${product.id}:${sku.id}`);
+  const decay = Math.pow(0.86, ageYears);
+  const jitter = ((seed % 7) - 3) * 0.008;
+  const rawRatio = Math.min(0.9, Math.max(0.18, catFactor * decay + jitter));
+  const estimatedLowest = Math.max(3000, Math.round((basePrice * rawRatio) / 1000) * 1000 - 200);
+  const isYahooLowest = seed % 2 === 0;
+
+  return {
+    priceJpy: isYahooLowest ? Math.max(3000, estimatedLowest - 1000) : estimatedLowest,
+    platform: isYahooLowest ? 'yahoo' : 'rakuten',
+    shopName: null,
+    isEstimated: true,
+    resaleValuePercent: launchPrice ? Math.round((estimatedLowest / launchPrice) * 100) : null,
+    unusedPriceJpy: null,
+    url:
+      (isYahooLowest ? fallbackLinks?.yahoo?.url : fallbackLinks?.rakuten?.url) ||
+      appleStoreUrlForCategory(product.category),
+  };
+}
+
+/**
+ * /api/v1/new-year-sale および MCP get_new_year_sale 共通の「Appleの初売り2027 損得比較」データ構築関数
+ */
+export async function queryNewYearSaleComparison(context, options = {}) {
+  const { env } = context;
+  const moshimoCfg = options.moshimoCfg || injectMoshimoEnv(env);
+  const affiliateMode = options.affiliateMode === 'raw' ? 'raw' : 'default';
+  const categoryFilter = normalizeCategoryQuery(options.category);
+  const rawSort = String(options.sortBy || options.sort || 'return_rate')
+    .trim()
+    .toLowerCase();
+  const sortBy =
+    rawSort === 'gift_card' || rawSort === 'gift-card'
+      ? 'gift_card'
+      : rawSort === 'effective_price' || rawSort === 'effective-price'
+        ? 'effective_price'
+        : rawSort === 'advantage'
+          ? 'advantage'
+          : 'return_rate';
+
+  const phase = resolveNewYearSalePhase({
+    nowMs: options.nowMs ?? context?.nowMs,
+    overridePhase: options.overridePhase ?? null,
+  });
+
+  const [productsDataset, usedDataset, refurbResult] = await Promise.all([
+    loadProductsDataset(context),
+    loadUsedPricesDataset(context),
+    queryRefurbishedStock(context, { affiliateMode: 'raw', moshimoCfg }),
+  ]);
+
+  const products = Array.isArray(productsDataset.products) ? productsDataset.products : [];
+  const productMap = new Map(products.map((p) => [p.id, p]));
+  const usedItemsMap = usedDataset?.items ?? {};
+  const liveRefurbItems = (Array.isArray(refurbResult.items) ? refurbResult.items : []).filter(
+    (it) => it && it.isLiveStock !== false && it.stockStatus !== 'Reference',
+  );
+
+  const items = [];
+  for (const entry of NEW_YEAR_SALE_ITEMS) {
+    const product = productMap.get(entry.productId);
+    if (!product) continue;
+    if (
+      categoryFilter &&
+      String(product.category ?? '').toLowerCase() !== categoryFilter.toLowerCase()
+    ) {
+      continue;
+    }
+
+    const activeSkus = (Array.isArray(product.skus) ? product.skus : [])
+      .filter((s) => !isProductDiscontinued(product, s) && extractSkuCurrentApplePrice(s) != null)
+      .sort(
+        (a, b) =>
+          (extractSkuCurrentApplePrice(a) ?? Number.POSITIVE_INFINITY) -
+          (extractSkuCurrentApplePrice(b) ?? Number.POSITIVE_INFINITY),
+      );
+    if (activeSkus.length === 0) continue;
+
+    const baseSku = activeSkus[0];
+    const baseSale = buildSkuNewYearSaleInfo(product, baseSku, phase, false);
+    if (!baseSale) continue;
+
+    const matchingRefurbs = liveRefurbItems
+      .filter((it) => it.productId === product.id)
+      .sort((a, b) => a.refurbishedPrice - b.refurbishedPrice);
+    const exactSkuRefurbs = matchingRefurbs.filter(
+      (it) => !it.skuId || it.skuId === baseSku.id,
+    );
+    const bestRefurb = exactSkuRefurbs[0] ?? matchingRefurbs[0] ?? null;
+
+    const usedSnap = resolveCatalogSkuUsedSnapshot(product, baseSku, usedItemsMap);
+
+    const bestOption = evaluateNewYearSaleBestOption({
+      effectivePriceJpy: baseSale.effectivePriceJpy,
+      refurbishedPriceJpy: bestRefurb?.refurbishedPrice ?? null,
+      refurbishedInStock: Boolean(bestRefurb),
+      usedPriceJpy: usedSnap?.priceJpy ?? null,
+      usedIsEstimated: Boolean(usedSnap?.isEstimated),
+    });
+
+    const skuBreakdown = activeSkus
+      .map((s) => {
+        const si = buildSkuNewYearSaleInfo(product, s, phase, false);
+        if (!si) return null;
+        return {
+          id: s.id,
+          label: s.label,
+          storage: s.storage || null,
+          connectivity: s.connectivity && s.connectivity !== '-' ? s.connectivity : null,
+          appleStorePriceJpy: si.appleStorePriceJpy,
+          giftCardJpy: si.giftCardJpy,
+          effectivePriceJpy: si.effectivePriceJpy,
+          returnRatePct: si.returnRatePct,
+          isCashDiscount: false,
+        };
+      })
+      .filter(Boolean);
+
+    items.push({
+      productId: product.id,
+      name: product.name,
+      category: product.category,
+      releaseDate: product.releaseDate || null,
+      soc: product.specs?.soc || product.specs?.cpu || null,
+      representativeSku: {
+        id: baseSku.id,
+        label: baseSku.label,
+        storage: baseSku.storage || null,
+      },
+      appleStorePriceJpy: baseSale.appleStorePriceJpy,
+      giftCardJpy: baseSale.giftCardJpy,
+      effectivePriceJpy: baseSale.effectivePriceJpy,
+      returnRatePct: baseSale.returnRatePct,
+      isCashDiscount: false,
+      specialAirTag: Boolean(entry.specialAirTag),
+      note: entry.note || null,
+      appleStoreUrl: appleStoreUrlForCategory(product.category),
+      refurbishedLowest: bestRefurb
+        ? {
+            inStock: true,
+            priceJpy: bestRefurb.refurbishedPrice,
+            skuId: bestRefurb.skuId || null,
+            skuLabel: bestRefurb.skuLabel || null,
+            originalNewPriceJpy: bestRefurb.originalNewPrice ?? null,
+            discountAmountJpy: bestRefurb.discountAmount ?? null,
+            discountPercent: bestRefurb.discountPercent ?? null,
+            inStockCount: matchingRefurbs.length,
+            url: bestRefurb.url,
+          }
+        : {
+            inStock: false,
+            priceJpy: null,
+            skuId: null,
+            skuLabel: null,
+            originalNewPriceJpy: null,
+            discountAmountJpy: null,
+            discountPercent: null,
+            inStockCount: 0,
+            url:
+              APPLE_REFURB_CATEGORY_URLS[product.category] ||
+              'https://www.apple.com/jp/shop/refurbished',
+          },
+      usedLowest: usedSnap
+        ? {
+            priceJpy: usedSnap.priceJpy,
+            platform: usedSnap.platform,
+            shopName: usedSnap.shopName,
+            isEstimated: usedSnap.isEstimated,
+            unusedPriceJpy: usedSnap.unusedPriceJpy,
+            url: usedSnap.url,
+          }
+        : null,
+      bestOption,
+      skus: skuBreakdown,
+    });
+  }
+
+  items.sort((a, b) => {
+    if (sortBy === 'gift_card') {
+      return (
+        b.giftCardJpy - a.giftCardJpy ||
+        b.returnRatePct - a.returnRatePct ||
+        a.effectivePriceJpy - b.effectivePriceJpy
+      );
+    }
+    if (sortBy === 'effective_price') {
+      return a.effectivePriceJpy - b.effectivePriceJpy || b.returnRatePct - a.returnRatePct;
+    }
+    if (sortBy === 'advantage') {
+      return (
+        b.bestOption.advantageVsAlternativeJpy - a.bestOption.advantageVsAlternativeJpy ||
+        b.returnRatePct - a.returnRatePct
+      );
+    }
+    return (
+      b.returnRatePct - a.returnRatePct ||
+      b.giftCardJpy - a.giftCardJpy ||
+      a.effectivePriceJpy - b.effectivePriceJpy
+    );
+  });
+
+  const notableExclusions = NOTABLE_SALE_EXCLUSIONS.filter((ex) => {
+    if (!categoryFilter) return true;
+    const p = productMap.get(ex.productId);
+    return p && String(p.category ?? '').toLowerCase() === categoryFilter.toLowerCase();
+  }).map((ex) => {
+    const p = productMap.get(ex.productId);
+    if (!p) {
+      return {
+        productId: ex.productId,
+        name: ex.productId,
+        category: null,
+        appleStoreLowestPriceJpy: null,
+        usedLowestPriceJpy: null,
+        reason: ex.reason,
+        compareUrl: `https://apple.azarin.me/?compare=${encodeURIComponent(ex.productId)}`,
+      };
+    }
+    const priced = (Array.isArray(p.skus) ? p.skus : [])
+      .filter((s) => extractSkuCurrentApplePrice(s) != null)
+      .sort(
+        (a, b) =>
+          (extractSkuCurrentApplePrice(a) ?? Number.POSITIVE_INFINITY) -
+          (extractSkuCurrentApplePrice(b) ?? Number.POSITIVE_INFINITY),
+      );
+    const baseSku = priced[0] ?? p.skus?.[0];
+    const appleLowest = baseSku ? extractSkuCurrentApplePrice(baseSku) : null;
+    const usedSnap = baseSku ? resolveCatalogSkuUsedSnapshot(p, baseSku, usedItemsMap) : null;
+
+    return {
+      productId: p.id,
+      name: p.name,
+      category: p.category,
+      appleStoreLowestPriceJpy: appleLowest,
+      usedLowestPriceJpy: usedSnap?.priceJpy ?? null,
+      usedIsEstimated: usedSnap ? usedSnap.isEstimated : null,
+      usedUrl: usedSnap?.url ?? null,
+      reason: ex.reason,
+      compareUrl: `https://apple.azarin.me/?compare=${encodeURIComponent(p.id)}`,
+      refurbishedUrl:
+        APPLE_REFURB_CATEGORY_URLS[p.category] || 'https://www.apple.com/jp/shop/refurbished',
+    };
+  });
+
+  const transformedItems = transformPayloadAffiliateUrls(items, affiliateMode, moshimoCfg);
+  const transformedExclusions = transformPayloadAffiliateUrls(
+    notableExclusions,
+    affiliateMode,
+    moshimoCfg,
+  );
+
+  return {
+    schemaVersion: productsDataset.schemaVersion ?? 1,
+    phase,
+    categoryFilter,
+    sortBy,
+    refurbishedCacheStatus: refurbResult.cacheStatus,
+    refurbishedUpdatedAt: refurbResult.updatedAt || null,
+    datasetGeneratedAt: productsDataset.meta?.generatedAt || null,
+    campaign: buildNewYearSaleCampaignMeta(phase),
+    items: transformedItems,
+    uncatalogedItems: UNCATALOGED_NEW_YEAR_SALE_ITEMS,
+    notableExclusions: transformedExclusions,
   };
 }

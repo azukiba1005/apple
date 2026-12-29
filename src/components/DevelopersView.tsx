@@ -367,16 +367,23 @@ const API_ENDPOINTS_DOC = [
   {
     method: 'GET',
     path: '/api/v1/products',
-    summary: '全製品カタログ取得（380機種超）',
-    params: '?category=iphone|ipad|mac|watch|airpods &q=検索語 &limit=50 &offset=0 &affiliate=default|raw',
-    desc: '歴代iPhone・iPad・Mac・Apple Watch・AirPodsの製品一覧、SKU構成、キャリア価格、価格改定履歴、中古相場を一括取得します。',
+    summary: '全製品カタログ取得（380機種超・初売り対象フィルタ対応）',
+    params: '?category=iphone|ipad|mac|watch|airpods &q=検索語 &hatsuuri=true &limit=50 &offset=0 &affiliate=default|raw',
+    desc: '歴代iPhone・iPad・Mac・Apple Watch・AirPodsの製品一覧、SKU構成、キャリア価格、価格改定履歴、中古相場を一括取得します。初売り期間中（2027/1/5まで）は対象33機種に newYearSale 還元情報が付与されます。',
   },
   {
     method: 'GET',
     path: '/api/v1/products/:id',
     summary: '指定モデルの32項目詳細スペック・4キャリア価格・為替データ取得',
     params: '例: /api/v1/products/iphone-16?affiliate=raw',
-    desc: '32項目以上の構造化スペック（specSheet）、docomo/au/SoftBank/楽天モバイルの一括・2年返却・MNP実質負担額、全価格改定履歴、発売時為替＆現在レート理論価格、認定整備済品在庫を単一JSONで返します。',
+    desc: '32項目以上の構造化スペック（specSheet）、docomo/au/SoftBank/楽天モバイルの一括・2年返却・MNP実質負担額、全価格改定履歴、発売時為替＆現在レート理論価格、認定整備済品在庫（＋初売り期間中は現行SKU別の実質目安額）を単一JSONで返します。',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/new-year-sale',
+    summary: '【期間限定】Appleの初売り2027 対象33機種の直販実質 vs 整備済品 vs 中古 損得比較データ',
+    params: '?category=iphone|mac|ipad|watch|airpods|tv-home|accessories &sort=return_rate|gift_card|effective_price &affiliate=default|raw',
+    desc: '対象全33モデルの現行直販価格・Apple Gift Card 還元額・初売り実質目安・認定整備済品在庫最安・中古最安・最安ルート判定（bestOption）・カタログ外対象4品目・主な対象外13モデルを一括取得します（期間終了後もアーカイブデータとして取得可能）。',
   },
   {
     method: 'GET',
@@ -396,8 +403,8 @@ const API_ENDPOINTS_DOC = [
     method: 'POST',
     path: '/api/mcp',
     summary: '公式リモート MCP（Model Context Protocol）サーバーエンドポイント（OAuth 2.1 / APIキー両対応）',
-    params: 'Streamable HTTP (JSON-RPC 2.0) / OAuth 2.1 (PKCE S256 + RFC 7591) & Bearer APIキー / 全6ツール対応',
-    desc: 'Gemini App・Claude Web・Antigravity・Cursor・Claude Code 等の AI クライアントから OAuth 2.1（URL入力のみ・Client ID/Secret 空欄）または既存の API キーで直接接続し、全6ツールを呼び出せます（tools/call のみクォータ消費）。',
+    params: 'Streamable HTTP (JSON-RPC 2.0) / OAuth 2.1 (PKCE S256 + RFC 7591) & Bearer APIキー / 全7ツール対応',
+    desc: 'Gemini App・Claude Web・Antigravity・Cursor・Claude Code 等の AI クライアントから OAuth 2.1（URL入力のみ・Client ID/Secret 空欄）または既存の API キーで直接接続し、全7ツール（get_new_year_sale 含む）を呼び出せます（tools/call のみクォータ消費）。',
   },
 ];
 
@@ -1028,11 +1035,11 @@ function PublicApiApplicationForm({
             />
             <span className="leading-relaxed">
               <a
-                href="?view=terms&section=api"
+                href="/terms/?section=api"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey) return;
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
                   onNavigateView('terms', 'api');
                 }}
@@ -1042,11 +1049,11 @@ function PublicApiApplicationForm({
               </a>
               および
               <a
-                href="?view=privacy&section=api"
+                href="/privacy/?section=api"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey) return;
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
                   onNavigateView('privacy', 'api');
                 }}
@@ -1242,7 +1249,8 @@ export function DevelopersView({ onNavigateView, toast }: DevelopersViewProps) {
     setActiveSubTab(nextTab);
     if (typeof window !== 'undefined') {
       const u = new URL(window.location.href);
-      u.searchParams.set('view', 'developers');
+      u.pathname = '/developers/';
+      u.searchParams.delete('view');
       if (nextTab === 'applications') {
         u.searchParams.set('tab', 'applications');
       } else {
@@ -1663,8 +1671,9 @@ for (const offer of data.offers) {
 
         <div className="flex flex-wrap items-center gap-4 text-xs text-[#6e6e73]">
           <a
-            href="?view=terms&section=api"
+            href="/terms/?section=api"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('terms', 'api');
             }}
@@ -1673,8 +1682,9 @@ for (const offer of data.offers) {
             API利用規約
           </a>
           <a
-            href="?view=terms&section=affiliate"
+            href="/terms/?section=affiliate"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('terms', 'affiliate');
             }}
@@ -1683,8 +1693,9 @@ for (const offer of data.offers) {
             リンク出力仕様
           </a>
           <a
-            href="?view=privacy&section=api"
+            href="/privacy/?section=api"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onNavigateView('privacy', 'api');
             }}
@@ -2027,8 +2038,9 @@ for (const offer of data.offers) {
                     既定のリンク出力設定（発行後も切り替え可能）
                   </label>
                   <a
-                    href="?view=terms&section=affiliate"
+                    href="/terms/?section=affiliate"
                     onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                       e.preventDefault();
                       onNavigateView('terms', 'affiliate');
                     }}
@@ -2822,6 +2834,7 @@ for (const offer of data.offers) {
                   {[
                     { label: 'iPhone一覧', path: '/api/v1/products?category=iphone&limit=3' },
                     { label: 'iPhone 16 詳細', path: '/api/v1/products/iphone-16' },
+                    { label: '初売り2027 損得比較', path: '/api/v1/new-year-sale?category=iphone' },
                     {
                       label: '中古在庫リスト',
                       path: '/api/v1/used-price?id=iphone-16&storage=128GB',
@@ -2901,8 +2914,9 @@ for (const offer of data.offers) {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] pb-3">
               <h2 className="text-base font-semibold text-[#1d1d1f]">実装サンプルコード</h2>
               <a
-                href="?view=terms&section=affiliate"
+                href="/terms/?section=affiliate"
                 onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
                   onNavigateView('terms', 'affiliate');
                 }}

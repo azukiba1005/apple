@@ -752,7 +752,7 @@ function renderBaseOAuthLayout(title, innerBodyHtml) {
     ${innerBodyHtml}
   </main>
   <footer class="footer-note">
-    <a href="/?view=developers">開発者コンソール（キー管理・利用申請）</a> · apple.azarin.me
+    <a href="/developers/">開発者コンソール（キー管理・利用申請）</a> · apple.azarin.me
   </footer>
 </body>
 </html>`;
@@ -770,7 +770,7 @@ export function renderOAuthErrorHtml({ title = '認可リクエストエラー',
     ${
       showConsoleLink
         ? `<div class="section">
-             <a href="/?view=developers" class="btn btn-secondary">開発者コンソールを開く</a>
+             <a href="/developers/" class="btn btn-secondary">開発者コンソールを開く</a>
            </div>`
         : ''
     }

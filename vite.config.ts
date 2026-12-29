@@ -27,9 +27,44 @@ function usedPriceProxy(envConfig: {
     return localDbPromise;
   };
 
+  const SPA_INDEX_FALLBACK_PATHS = new Set([
+    '/hatsuuri_2027',
+    '/hatsuuri',
+    '/budget',
+    '/refurbished',
+    '/refurb',
+    '/timeline',
+    '/fx',
+    '/developers',
+    '/developer',
+    '/portal',
+  ]);
+
   const attachMiddleware = (middlewares: any) => {
     middlewares.use(async (req: any, res: any, next: any) => {
       const rawUrl = String(req.url ?? '');
+      const methodUpper = String(req.method || 'GET').toUpperCase();
+      if (methodUpper === 'GET' || methodUpper === 'HEAD') {
+        try {
+          const parsedUrl = new URL(rawUrl, `http://${req.headers?.host || 'localhost:5173'}`);
+          const cleanPath = parsedUrl.pathname.replace(/\/+$/, '') || '/';
+          if (SPA_INDEX_FALLBACK_PATHS.has(cleanPath)) {
+            req.url = `/index.html${parsedUrl.search}`;
+            return next();
+          }
+          if (cleanPath === '/terms' || cleanPath === '/terms/index.html') {
+            req.url = `/terms/index.html${parsedUrl.search}`;
+            return next();
+          }
+          if (cleanPath === '/privacy' || cleanPath === '/privacy/index.html') {
+            req.url = `/privacy/index.html${parsedUrl.search}`;
+            return next();
+          }
+        } catch {
+          /* ignore malformed URL */
+        }
+      }
+
       if (
         !rawUrl.startsWith('/.well-known') &&
         !rawUrl.startsWith('/api/oauth') &&
@@ -136,6 +171,8 @@ function usedPriceProxy(envConfig: {
           mod = await import('./functions/api/v1/used-price.js');
         } else if (pathname === '/api/v1/refurbished') {
           mod = await import('./functions/api/v1/refurbished.js');
+        } else if (pathname === '/api/v1/new-year-sale') {
+          mod = await import('./functions/api/v1/new-year-sale.js');
         } else if (pathname === '/api/mcp') {
           mod = await import('./functions/api/mcp.js');
         } else {
@@ -241,7 +278,7 @@ export default defineConfig(({ mode }) => {
   });
 
   return {
-    base: './',
+    base: '/',
     envPrefix: ['VITE_', 'YAHOO_', 'MOSHIMO_'],
     define: {
       'import.meta.env.YAHOO_APP_ID': JSON.stringify(yahooClientId),

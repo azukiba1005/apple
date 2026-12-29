@@ -6,7 +6,7 @@
  * - APIキー検証とクォータ消費の分離:
  *     initialize / notifications/* / ping / tools/list -> consumeQuota: false
  *     tools/call を1つ以上含むリクエスト -> consumeQuota: true（レート制限 & request_count 加算）
- * - 全6ツール実装 + APIキーの affiliateMode ('default' | 'raw') に従った全コマースURL一括変換
+ * - 全7ツール実装 + APIキーの affiliateMode ('default' | 'raw') に従った全コマースURL一括変換
  */
 import {
   authenticateV1Request,
@@ -33,7 +33,17 @@ import {
   isProductDiscontinued,
   normalizeSpecForCompare,
 } from './performance-score.mjs';
-import { queryRefurbishedStock, queryUsedPrices } from './v1-data.mjs';
+import {
+  queryNewYearSaleComparison,
+  queryRefurbishedStock,
+  queryUsedPrices,
+} from './v1-data.mjs';
+import {
+  buildProductNewYearSaleInfo,
+  buildSkuNewYearSaleInfo,
+  isNewYearSaleProduct,
+  resolveNewYearSalePhase,
+} from './new-year-sale.mjs';
 import { buildMallFallbackLinks, resolveSkuSearchStorage } from '../fetch-live-prices.mjs';
 
 /* ============================================================================
@@ -98,6 +108,11 @@ export const MCP_TOOLS = Object.freeze([
           type: 'boolean',
           description:
             'false で現行販売中モデルのみ、true で販売終了モデルのみを抽出。省略時は全モデル対象。',
+        },
+        hatsuuriOnly: {
+          type: 'boolean',
+          description:
+            'true で「Appleの初売り2027」（2027/1/2〜1/5）ギフトカード還元対象モデル（全33機種）のみに絞り込む。省略時は全モデル対象。',
         },
         limit: {
           type: 'integer',
@@ -313,6 +328,36 @@ export const MCP_TOOLS = Object.freeze([
         },
       },
       required: ['maxBudgetJpy'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'get_new_year_sale',
+    description:
+      '「Appleの初売り2027」（2027年1月2日〜1月5日開催）の対象全33モデルについて、現行Apple直販価格・Apple Gift Card 還元額・初売り実質目安額・認定整備済品在庫最安・中古最安・最安購入ルート判定（bestOption）、カタログ外対象4品目、および間違えやすい主な対象外13モデルを一括取得する（終了後もアーカイブ比較データとして返却）。',
+    annotations: {
+      title: 'Appleの初売り2027 損得比較データ取得',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        category: {
+          type: 'string',
+          description:
+            'カテゴリ絞り込み（all, iphone, mac, ipad, watch, airpods, tv-home, accessories）。省略時は全対象モデル。',
+        },
+        sortBy: {
+          type: 'string',
+          enum: ['return_rate', 'gift_card', 'effective_price'],
+          default: 'return_rate',
+          description:
+            '並び替え順（return_rate: 還元率が高い順 [既定] / gift_card: 還元額が大きい順 / effective_price: 実質目安額が安い順）。',
+        },
+      },
       additionalProperties: false,
     },
   },
@@ -670,6 +715,9 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
   const discCheck = parseOptionalBoolean(args?.discontinued, null, 'discontinued');
   if (!discCheck.ok) return toolErrorResult(discCheck.error);
 
+  const hatsuuriCheck = parseOptionalBoolean(args?.hatsuuriOnly, false, 'hatsuuriOnly');
+  if (!hatsuuriCheck.ok) return toolErrorResult(hatsuuriCheck.error);
+
   const limitCheck = parseBoundedInt(args?.limit, {
     defaultVal: 20,
     min: 1,
@@ -686,9 +734,16 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
   });
   if (!offsetCheck.ok) return toolErrorResult(offsetCheck.error);
 
+  const salePhase = resolveNewYearSalePhase({ nowMs: context?.nowMs });
+  const attachSale = salePhase !== 'ended';
+
   const qRaw = String(args?.query ?? '').trim().normalize('NFKC').toLowerCase();
   const dataset = await loadProductsDataset(context);
   let filtered = Array.isArray(dataset.products) ? dataset.products : [];
+
+  if (hatsuuriCheck.value === true) {
+    filtered = filtered.filter((p) => isNewYearSaleProduct(p.id));
+  }
 
   if (catCheck.categoryFilter) {
     filtered = filtered.filter(
@@ -778,6 +833,8 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
       }
     }
 
+    const saleInfo = attachSale ? buildProductNewYearSaleInfo(p, salePhase) : null;
+
     return {
       id: p.id,
       name: p.name,
@@ -793,6 +850,22 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
       launchLowestPriceJpy,
       usedLowestPriceJpy,
       ...(usedLowestPriceJpy != null ? { usedLowestIsEstimated } : {}),
+      ...(saleInfo
+        ? {
+            newYearSale: {
+              campaignId: saleInfo.campaignId,
+              phase: saleInfo.phase,
+              saleStartAt: saleInfo.saleStartAt,
+              saleEndAt: saleInfo.saleEndAt,
+              giftCardJpy: saleInfo.giftCardJpy,
+              minEffectivePriceJpy: saleInfo.minEffectivePriceJpy,
+              maxReturnRatePct: saleInfo.maxReturnRatePct,
+              isCashDiscount: false,
+              specialAirTag: saleInfo.specialAirTag,
+              note: saleInfo.note,
+            },
+          }
+        : {}),
       skuCount: skus.length,
       skuLabels: skus.slice(0, 10).map((s) => s.label || s.storage || s.id),
     };
@@ -811,6 +884,8 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
         hasMore: offset + compactProducts.length < total,
         category: catCheck.categoryFilter || 'all',
         query: qRaw || null,
+        ...(hatsuuriCheck.value ? { hatsuuriOnly: true } : {}),
+        ...(attachSale ? { newYearSalePhase: salePhase } : {}),
         datasetGeneratedAt: dataset.meta?.generatedAt || null,
         latestUsdJpy: dataset.meta?.latestUsdJpy || null,
       },
@@ -863,6 +938,9 @@ async function executeGetProductDetail(context, args, affiliateMode, moshimoCfg)
   const specSheet = buildDetailedSpecSheet(product);
   const latestUsdJpy = dataset.meta?.latestUsdJpy ?? 152.8;
   const usedItemsMap = usedDataset?.items ?? {};
+  const salePhase = resolveNewYearSalePhase({ nowMs: context?.nowMs });
+  const attachSale = salePhase !== 'ended';
+  const productSaleInfo = attachSale ? buildProductNewYearSaleInfo(product, salePhase) : null;
 
   const enrichedSkus = targetSkus.map((sku) => {
     const precollectedUsed =
@@ -908,6 +986,10 @@ async function executeGetProductDetail(context, args, affiliateMode, moshimoCfg)
     const topOffers = Array.isArray(mergedUsedPricing?.offers)
       ? mergedUsedPricing.offers.slice(0, 3)
       : [];
+    const skuSaleInfo =
+      attachSale && isCurrentlySoldNew
+        ? buildSkuNewYearSaleInfo(product, sku, salePhase, false)
+        : null;
 
     return {
       id: sku.id,
@@ -925,6 +1007,16 @@ async function executeGetProductDetail(context, args, affiliateMode, moshimoCfg)
         : {}),
       isDiscontinued: discInfo.isDiscontinued,
       ...(discInfo.discontinuedDate ? { discontinuedDate: discInfo.discontinuedDate } : {}),
+      ...(skuSaleInfo
+        ? {
+            newYearSale: {
+              giftCardJpy: skuSaleInfo.giftCardJpy,
+              effectivePriceJpy: skuSaleInfo.effectivePriceJpy,
+              returnRatePct: skuSaleInfo.returnRatePct,
+              isCashDiscount: false,
+            },
+          }
+        : {}),
       performanceScore: computePerformanceScore(product, sku),
       appleDirectPricing: {
         launchPriceJpy: getSkuLaunchApplePrice(sku),
@@ -1030,6 +1122,22 @@ async function executeGetProductDetail(context, args, affiliateMode, moshimoCfg)
         releaseDate: product.releaseDate || null,
         isDiscontinued: Boolean(product.isDiscontinued),
         ...(product.discontinuedDate ? { discontinuedDate: product.discontinuedDate } : {}),
+        ...(productSaleInfo
+          ? {
+              newYearSale: {
+                campaignId: productSaleInfo.campaignId,
+                phase: productSaleInfo.phase,
+                saleStartAt: productSaleInfo.saleStartAt,
+                saleEndAt: productSaleInfo.saleEndAt,
+                giftCardJpy: productSaleInfo.giftCardJpy,
+                minEffectivePriceJpy: productSaleInfo.minEffectivePriceJpy,
+                maxReturnRatePct: productSaleInfo.maxReturnRatePct,
+                isCashDiscount: false,
+                specialAirTag: productSaleInfo.specialAirTag,
+                note: productSaleInfo.note,
+              },
+            }
+          : {}),
         appleStoreUrl: appleStoreUrlForCategory(product.category),
         specSheet: {
           totalSpecFields: specSheet.totalSpecFields,
@@ -1255,6 +1363,8 @@ async function executeCompareProducts(context, args, affiliateMode, moshimoCfg) 
 
   const products = dataset.products || [];
   const usedItemsMap = usedDataset?.items ?? {};
+  const salePhase = resolveNewYearSalePhase({ nowMs: context?.nowMs });
+  const attachSale = salePhase !== 'ended';
 
   const targets = [];
   const usedColumnKeys = new Set();
@@ -1415,6 +1525,11 @@ async function executeCompareProducts(context, args, affiliateMode, moshimoCfg) 
       }
     }
 
+    const repDisc = isProductDiscontinued(product, repSku);
+    const repSaleInfo =
+      attachSale && !repDisc ? buildSkuNewYearSaleInfo(product, repSku, salePhase, false) : null;
+    const productSaleInfo = attachSale ? buildProductNewYearSaleInfo(product, salePhase) : null;
+
     return {
       key: colKey,
       productId: product.id,
@@ -1422,14 +1537,56 @@ async function executeCompareProducts(context, args, affiliateMode, moshimoCfg) 
       category: product.category,
       releaseDate: product.releaseDate || null,
       isDiscontinued: Boolean(product.isDiscontinued),
+      ...(productSaleInfo
+        ? {
+            newYearSale: {
+              campaignId: productSaleInfo.campaignId,
+              phase: productSaleInfo.phase,
+              saleStartAt: productSaleInfo.saleStartAt,
+              saleEndAt: productSaleInfo.saleEndAt,
+              giftCardJpy: productSaleInfo.giftCardJpy,
+              minEffectivePriceJpy: productSaleInfo.minEffectivePriceJpy,
+              maxReturnRatePct: productSaleInfo.maxReturnRatePct,
+              isCashDiscount: false,
+              specialAirTag: productSaleInfo.specialAirTag,
+              note: productSaleInfo.note,
+            },
+          }
+        : {}),
       representativeSku: {
         id: repSku.id,
         label: repSku.label,
         storage: repSku.storage,
+        ...(repSaleInfo
+          ? {
+              newYearSale: {
+                giftCardJpy: repSaleInfo.giftCardJpy,
+                effectivePriceJpy: repSaleInfo.effectivePriceJpy,
+                returnRatePct: repSaleInfo.returnRatePct,
+                isCashDiscount: false,
+              },
+            }
+          : {}),
       },
       performanceScore: computePerformanceScore(product, repSku),
       pricing: {
         appleDirectLowest: bestAppleDirect,
+        ...(bestAppleDirect && productSaleInfo
+          ? {
+              appleNewYearSaleEffectiveLowest: {
+                effectivePriceJpy: Math.max(0, bestAppleDirect.priceJpy - productSaleInfo.giftCardJpy),
+                appleStorePriceJpy: bestAppleDirect.priceJpy,
+                giftCardJpy: productSaleInfo.giftCardJpy,
+                returnRatePct:
+                  Math.round((productSaleInfo.giftCardJpy / bestAppleDirect.priceJpy) * 1000) / 10,
+                isCashDiscount: false,
+                specialAirTag: productSaleInfo.specialAirTag,
+                skuId: bestAppleDirect.skuId,
+                skuLabel: bestAppleDirect.skuLabel,
+                url: bestAppleDirect.url,
+              },
+            }
+          : {}),
         ...(bestAppleDirect == null && lastKnownAppleDirect
           ? { discontinuedLastAppleDirect: lastKnownAppleDirect }
           : {}),
@@ -1566,6 +1723,8 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
   ]);
 
   const usedItemsMap = usedDataset?.items ?? {};
+  const salePhase = resolveNewYearSalePhase({ nowMs: context?.nowMs });
+  const attachSale = salePhase !== 'ended';
   const allProducts = Array.isArray(dataset.products) ? dataset.products : [];
   const targetProducts = allProducts.filter((p) => {
     const hasPricedSku = Array.isArray(p.skus) && p.skus.some(isSkuPriced);
@@ -1586,6 +1745,10 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
       const isCurrentlySoldNew = !isProductDiscontinued(p, sku);
       const rawApplePrice = getSkuLatestApplePrice(sku);
       const appleNewPrice = isCurrentlySoldNew ? rawApplePrice : null;
+      const skuSaleInfo =
+        attachSale && isCurrentlySoldNew
+          ? buildSkuNewYearSaleInfo(p, sku, salePhase, false)
+          : null;
 
       if (appleNewPrice != null && appleNewPrice > maxBudgetJpy) {
         if (
@@ -1640,6 +1803,19 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
             url: appleStoreUrlForCategory(p.category),
           });
         }
+        if (skuSaleInfo && skuSaleInfo.effectivePriceJpy <= maxBudgetJpy) {
+          routes.push({
+            route: 'new_year_sale',
+            label: 'Appleの初売り2027 実質目安（ギフトカード還元後）',
+            shopName: 'Apple Store',
+            priceJpy: skuSaleInfo.effectivePriceJpy,
+            appleStorePriceJpy: skuSaleInfo.appleStorePriceJpy,
+            giftCardJpy: skuSaleInfo.giftCardJpy,
+            isCashDiscount: false,
+            isEstimated: false,
+            url: appleStoreUrlForCategory(p.category),
+          });
+        }
       } else {
         if (appleNewPrice != null && appleNewPrice <= maxBudgetJpy) {
           routes.push({
@@ -1647,6 +1823,19 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
             label: 'Apple Store新品',
             shopName: 'Apple Store',
             priceJpy: appleNewPrice,
+            isEstimated: false,
+            url: appleStoreUrlForCategory(p.category),
+          });
+        }
+        if (skuSaleInfo && skuSaleInfo.effectivePriceJpy <= maxBudgetJpy) {
+          routes.push({
+            route: 'new_year_sale',
+            label: 'Appleの初売り2027 実質目安（ギフトカード還元後）',
+            shopName: 'Apple Store',
+            priceJpy: skuSaleInfo.effectivePriceJpy,
+            appleStorePriceJpy: skuSaleInfo.appleStorePriceJpy,
+            giftCardJpy: skuSaleInfo.giftCardJpy,
+            isCashDiscount: false,
             isEstimated: false,
             url: appleStoreUrlForCategory(p.category),
           });
@@ -1711,12 +1900,27 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
           storage: sku.storage,
           connectivity: sku.connectivity !== '-' ? sku.connectivity : null,
         },
+        ...(skuSaleInfo
+          ? {
+              newYearSale: {
+                campaignId: skuSaleInfo.campaignId,
+                phase: skuSaleInfo.phase,
+                giftCardJpy: skuSaleInfo.giftCardJpy,
+                effectivePriceJpy: skuSaleInfo.effectivePriceJpy,
+                returnRatePct: skuSaleInfo.returnRatePct,
+                isCashDiscount: false,
+                specialAirTag: skuSaleInfo.specialAirTag,
+                note: skuSaleInfo.note,
+              },
+            }
+          : {}),
         performanceScore: score,
         bestRoute: chosen,
         budgetRemainingJpy: maxBudgetJpy - chosen.priceJpy,
         qualifyingRoutes: routes,
         referencePrices: {
           appleNewPriceJpy: appleNewPrice,
+          ...(skuSaleInfo ? { newYearSaleEffectivePriceJpy: skuSaleInfo.effectivePriceJpy } : {}),
           usedLowestPriceJpy: usedSnap?.lowestPrice ?? null,
           usedIsEstimated: usedSnap?.isEstimated ?? null,
           unusedPriceJpy: usedSnap?.unusedOffer?.price ?? null,
@@ -1773,6 +1977,53 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
   return toolSuccessResult(payload);
 }
 
+async function executeGetNewYearSale(context, args, affiliateMode, moshimoCfg) {
+  const catCheck = validateCategoryOption(args?.category);
+  if (!catCheck.ok) return toolErrorResult(catCheck.error);
+
+  const rawSort = args?.sortBy != null ? String(args.sortBy).trim().toLowerCase() : 'return_rate';
+  const validSorts = new Set(['return_rate', 'gift_card', 'effective_price']);
+  if (!validSorts.has(rawSort)) {
+    return toolErrorResult(
+      `無効な sortBy '${rawSort}' です。指定可能な値: return_rate, gift_card, effective_price`,
+    );
+  }
+
+  const res = await queryNewYearSaleComparison(context, {
+    category: catCheck.categoryFilter || '',
+    sortBy: rawSort,
+    affiliateMode,
+    moshimoCfg,
+  });
+
+  const payload = transformPayloadAffiliateUrls(
+    {
+      affiliateMode,
+      meta: {
+        tool: 'get_new_year_sale',
+        affiliateMode,
+        phase: res.phase,
+        isArchived: res.phase === 'ended',
+        category: res.categoryFilter || 'all',
+        sortBy: res.sortBy,
+        returnedCount: res.items.length,
+        uncatalogedCount: res.uncatalogedItems.length,
+        notableExclusionCount: res.notableExclusions.length,
+        refurbishedUpdatedAt: res.refurbishedUpdatedAt,
+        datasetGeneratedAt: res.datasetGeneratedAt,
+      },
+      campaign: res.campaign,
+      items: res.items,
+      uncatalogedItems: res.uncatalogedItems,
+      notableExclusions: res.notableExclusions,
+    },
+    affiliateMode,
+    moshimoCfg,
+  );
+
+  return toolSuccessResult(payload);
+}
+
 /* ============================================================================
  * 4. JSON-RPC 2.0 メソッドディスパッチ ＆ Streamable HTTP リクエストハンドラ
  * ============================================================================ */
@@ -1780,7 +2031,7 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
 async function dispatchToolCall(context, params, auth, moshimoCfg) {
   if (!params || typeof params !== 'object' || typeof params.name !== 'string' || !params.name.trim()) {
     return toolErrorResult(
-      "tools/call の params.name にツール名を指定してください。利用可能なツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget",
+      "tools/call の params.name にツール名を指定してください。利用可能なツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale",
     );
   }
 
@@ -1807,9 +2058,11 @@ async function dispatchToolCall(context, params, auth, moshimoCfg) {
         return await executeCompareProducts(context, args, auth.affiliateMode, moshimoCfg);
       case 'search_by_budget':
         return await executeSearchByBudget(context, args, auth.affiliateMode, moshimoCfg);
+      case 'get_new_year_sale':
+        return await executeGetNewYearSale(context, args, auth.affiliateMode, moshimoCfg);
       default:
         return toolErrorResult(
-          `未知のツール '${toolName}' です。利用可能な6ツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget`,
+          `未知のツール '${toolName}' です。利用可能な7ツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale`,
         );
     }
   } catch (err) {
@@ -1868,7 +2121,7 @@ async function handleSingleRpcMessage(context, msg, auth, moshimoCfg) {
         },
         serverInfo: { ...MCP_SERVER_INFO },
         instructions:
-          'Apple Price Atlas 公式リモート MCP サーバー（apple.azarin.me）。Apple全8カテゴリの製品検索（search_products）、32項目以上の詳細スペック・4キャリア実質価格・為替分析（get_product_detail）、リアルタイム中古相場（get_used_prices）、認定整備済品在庫（get_refurbished_stock）、2〜4機種の横並び比較（compare_products）、予算上限からの最高スペック逆算検索（search_by_budget）を利用できます。',
+          'Apple Price Atlas 公式リモート MCP サーバー（apple.azarin.me）。Apple全8カテゴリの製品検索（search_products）、32項目以上の詳細スペック・4キャリア実質価格・為替分析（get_product_detail）、リアルタイム中古相場（get_used_prices）、認定整備済品在庫（get_refurbished_stock）、2〜4機種の横並び比較（compare_products）、予算上限からの最高スペック逆算検索（search_by_budget）、および期間限定の Appleの初売り2027 損得比較（get_new_year_sale）を利用できます。',
       },
     };
   }

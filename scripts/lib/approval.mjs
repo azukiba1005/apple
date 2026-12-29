@@ -23,7 +23,7 @@ import {
 } from './slack.mjs';
 
 export const DEFAULT_PORTAL_APPLICATIONS_URL =
-  'https://apple.azarin.me/?view=developers&tab=applications';
+  'https://apple.azarin.me/developers/?tab=applications';
 
 export function mapApplicationRow(row) {
   if (!row) return null;
@@ -68,8 +68,8 @@ export function isResendConfigured(env) {
 export function buildApprovalEmailContent({
   applicantName,
   email,
-  developersUrl = 'https://apple.azarin.me/?view=developers',
-  termsUrl = 'https://apple.azarin.me/?view=terms&section=api',
+  developersUrl = 'https://apple.azarin.me/developers/',
+  termsUrl = 'https://apple.azarin.me/terms/?section=api',
 }) {
   const displayName = String(applicantName || '開発者').trim() || '開発者';
   const safeName = escapeHtml(displayName);
@@ -129,7 +129,7 @@ export function buildApprovalEmailContent({
           <tr>
             <td style="padding:18px 0;">
               <p style="margin:0 0 10px 0;font-size:13px;line-height:1.7;color:#1d1d1f;">
-                1. 開発者コンソール（<a href="${safeDevUrl}" style="color:#1d1d1f;text-decoration:underline;">apple.azarin.me/?view=developers</a>）を開きます。
+                1. 開発者コンソール（<a href="${safeDevUrl}" style="color:#1d1d1f;text-decoration:underline;">apple.azarin.me/developers/</a>）を開きます。
               </p>
               <p style="margin:0 0 10px 0;font-size:13px;line-height:1.7;color:#1d1d1f;">
                 2. 「Cloudflare Access でログイン」を選択し、申請されたメールアドレス（${safeEmail}）で認証します。
@@ -223,8 +223,8 @@ export async function sendApprovalEmailViaResend({
   const { subject, text, html } = buildApprovalEmailContent({
     applicantName,
     email,
-    developersUrl: `${cleanOrigin}/?view=developers`,
-    termsUrl: `${cleanOrigin}/?view=terms&section=api`,
+    developersUrl: `${cleanOrigin}/developers/`,
+    termsUrl: `${cleanOrigin}/terms/?section=api`,
   });
 
   const emailPayload = {
@@ -333,7 +333,7 @@ export function buildPortalApplicationsUrl(originUrl) {
   if (!base || base.includes('localhost') || base.includes('127.0.0.1')) {
     return DEFAULT_PORTAL_APPLICATIONS_URL;
   }
-  return `${base}/?view=developers&tab=applications`;
+  return `${base}/developers/?tab=applications`;
 }
 
 export function buildDiscordApplicationPayload({

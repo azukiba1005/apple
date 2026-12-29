@@ -14,11 +14,12 @@ Retrieve structured JSON data covering 400+ historical and current Apple product
 3. [API Key Format, Security & Authentication](#3-api-key-format-security--authentication)
 4. [Role Tiers, Permissions & Rate Limits](#4-role-tiers-permissions--rate-limits)
 5. [Link Output Modes (Affiliate URLs vs. Clean Direct URLs)](#5-link-output-modes-affiliate-urls-vs-clean-direct-urls)
-6. [Endpoint Reference (All 4 Endpoints)](#6-endpoint-reference-all-4-endpoints)
+6. [Endpoint Reference (All 5 Endpoints)](#6-endpoint-reference-all-5-endpoints)
    - [6.1 `GET /api/v1/products` — List & Search Product Catalog](#61-get-apiv1products--list--search-product-catalog)
    - [6.2 `GET /api/v1/products/:id` — Full Product Specs, 4-Carrier Pricing & FX Analysis](#62-get-apiv1productsid--full-product-specs-4-carrier-pricing--fx-analysis)
    - [6.3 `GET /api/v1/used-price` — Real-Time Cross-Mall Used & Unused Listings](#63-get-apiv1used-price--real-time-cross-mall-used--unused-listings)
    - [6.4 `GET /api/v1/refurbished` — Live Apple Certified Refurbished Stock & Discounts](#64-get-apiv1refurbished--live-apple-certified-refurbished-stock--discounts)
+   - [6.5 `GET /api/v1/new-year-sale` — Limited-Time Apple New Year Sale 2027 Comparison](#65-get-apiv1new-year-sale--limited-time-apple-new-year-sale-2027-comparison)
 7. [Error Response Format & Error Codes](#7-error-response-format--error-codes)
 8. [Code Examples (curl / TypeScript / Python)](#8-code-examples-curl--typescript--python)
 9. [Official Remote MCP Server (`POST /api/mcp`)](#9-official-remote-mcp-server-post-apimcp)
@@ -31,7 +32,7 @@ Retrieve structured JSON data covering 400+ historical and current Apple product
 | Property | Specification |
 | :--- | :--- |
 | **Base URL** | `https://apple.azarin.me/api/v1` |
-| **Developer Console URL** | `https://apple.azarin.me/?view=developers` |
+| **Developer Console URL** | `https://apple.azarin.me/developers/` |
 | **Data Format / Encoding** | JSON (`Content-Type: application/json; charset=utf-8`) |
 | **Supported HTTP Methods** | `GET`, `OPTIONS` (CORS preflight supported) |
 | **Authentication** | API Key (`Authorization: Bearer <API_KEY>` or `X-API-Key: <API_KEY>`) |
@@ -56,25 +57,25 @@ Access-Control-Max-Age: 86400
 
 ## 2. Getting an API Key (Application to Issuance)
 
-API keys are requested, issued, and managed through the Developer Console ([https://apple.azarin.me/?view=developers](https://apple.azarin.me/?view=developers)).
+API keys are requested, issued, and managed through the Developer Console ([https://apple.azarin.me/developers/](https://apple.azarin.me/developers/)).
 
 ```mermaid
 flowchart LR
-    Apply["1. Submit Public Form\n(?view=developers / Turnstile Protected)"] --> Review["2. Admin Review\n(Web Console / Slack & Discord)"]
+    Apply["1. Submit Public Form\n(/developers/ / Turnstile Protected)"] --> Review["2. Admin Review\n(Web Console / Slack & Discord)"]
     Review --> Notify["3. Approval & Sync\n(Resend Email / Access Policy Sync)"]
     Notify --> Login["4. Zero Trust Login\n(Cloudflare Access Email Auth)"]
     Login --> Issue["5. Manage API Keys\n(Issue / Link Mode / Reissue / Revoke)"]
 ```
 
 1. **Submit an Access Application (No Login Required)**
-   - Open the Developer Console (`https://apple.azarin.me/?view=developers`) and submit your email address (used for Zero Trust login after approval), name/handle, target website URL or social handle, and intended use case.
+   - Open the Developer Console (`https://apple.azarin.me/developers/`) and submit your email address (used for Zero Trust login after approval), name/handle, target website URL or social handle, and intended use case.
    - The public application endpoint (`POST /api/apply`) is protected by **Cloudflare Turnstile** bot verification and per-IP hash rate limiting (up to 3 submissions per hour).
 2. **Review & Approval Notification**
    - Administrators (`owner` / `admin`) review applications via the Web Console or interactive Slack Block Kit / Discord notifications.
    - Upon approval, your email is registered in Cloudflare D1 (`allowed_users`), automatically synced to the **Cloudflare Zero Trust (Access)** policy, and notified via an automated approval email sent through **Resend**.
-   - You can also check your current application status (`approved` / `pending` / `rejected` / `not_found`) at any time using the **Application Status Checker** on `?view=developers` (designed with strict privacy safeguards so no personal details are exposed).
+   - You can also check your current application status (`approved` / `pending` / `rejected` / `not_found`) at any time using the **Application Status Checker** on `/developers/` (designed with strict privacy safeguards so no personal details are exposed).
 3. **Sign In with Cloudflare Zero Trust (Access)**
-   - Click **"Sign in with Cloudflare Access"** on `?view=developers` and authenticate using your approved email address (one-time PIN or configured IdP).
+   - Click **"Sign in with Cloudflare Access"** on `/developers/` and authenticate using your approved email address (one-time PIN or configured IdP).
 4. **Issue, Configure, Reissue & Revoke Keys**
    - Inside the console, you can generate API keys, rename keys, switch default link output modes (`default` vs. `direct`) in real time, rotate keys (`reissue`), or immediately revoke compromised/unused keys.
 
@@ -202,7 +203,7 @@ An explicit `?affiliate=` query parameter always overrides the key's saved `link
 
 ---
 
-## 6. Endpoint Reference (All 4 Endpoints)
+## 6. Endpoint Reference (All 5 Endpoints)
 
 ### 6.1 `GET /api/v1/products` — List & Search Product Catalog
 
@@ -215,6 +216,8 @@ Returns the Apple product catalog across all 8 categories with category filterin
 | `category` | `string` | Optional | `"all"` (all categories) | Filter by product category. Accepts any of the 8 category slugs (and convenient aliases):<br>• `iphone` → `iPhone`<br>• `ipad` → `iPad`<br>• `mac` (`macbook`) → `Mac`<br>• `watch` (`apple-watch`, `apple_watch`) → `Apple Watch`<br>• `airpods` → `AirPods`<br>• `tv-home` (`tv_home`, `tv`, `homepod`, `apple-tv`) → `TV & Home`<br>• `accessories` (`accessory`, `アクセサリ`, `airtag`, `pencil`, `apple-pencil`, `display`) → `アクセサリ`<br>• `vision` (`vision-pro`, `vision_pro`) → `Vision`<br>• `all` → All categories |
 | `q` | `string` | Optional | `null` | Space-separated AND search (NFKC-normalized, case-insensitive).<br>Searches across: product `id`, `name`, `category`, `generation`, `releaseDate`, SoC (`soc`), CPU model (`cpu`), GPU (`gpu`), chassis material (`material`), cover glass (`frontGlass`), internal `identifier` (e.g., `iPhone17,3`), `modelNumbers` (A-numbers), `colors`, SKU labels, and `caseMaterial`. |
 | `discontinued` | `string` | Optional | *(all models)* | `"true"` (or `"1"`) returns discontinued models only; `"false"` (or `"0"`) returns currently sold models only. |
+| `hatsuuri` | `string` | Optional | *(all models)* | `"true"` (or `"1"`) filters to the 33 models eligible for **Apple Japan's New Year Sale 2027** (Jan 2–5, 2027 JST). While `phase !== "ended"` (or when `includeExpiredSale=1` is passed), eligible products include a `newYearSale` object (`campaignId`, `phase`, `saleStartAt`, `saleEndAt`, `giftCardJpy`, `minEffectivePriceJpy`, `maxReturnRatePct`, `isCashDiscount: false`, `specialAirTag`, `note`). |
+| `includeExpiredSale` | `string` | Optional | `"0"` | Pass `"1"` (or `"true"`) to still include archived `newYearSale` metadata on eligible models after `2027-01-05T23:59:59.999+09:00`. |
 | `limit` | `integer` | Optional | All matched / Max `500` | Maximum number of products to return (`1`–`500`). Defaults to all matching products if omitted. |
 | `offset` | `integer` | Optional | `0` | Zero-based pagination offset (`>= 0`). Combine with `limit` for pagination. |
 | `affiliate` | `string` | Optional | Key's `link_mode` | Override link output mode (`default` \| `raw`; aliases: `direct`, `none`). |
@@ -308,6 +311,7 @@ Returns the complete enriched record for a single Apple model, including its str
 | :--- | :---: | :--- | :---: | :--- |
 | `:id` | Path | `string` | **Required** | Automatically resolves any of the following identifiers (URL-encoded values supported):<br>• **Product ID**: e.g., `iphone-16`, `watch-s10`, `studio-display`, `airtag-2nd-generation`<br>• **Product Name / Slug**: e.g., `apple-watch-series-10`, `iPhone 16`<br>• **Internal Identifier**: e.g., `iPhone17,3` |
 | `affiliate` | Query | `string` | Optional | Override link output mode (`default` \| `raw`; aliases: `direct`, `none`). |
+| `includeExpiredSale` | Query | `string` | Optional | Through `2027-01-05T23:59:59.999+09:00`, eligible models automatically include `product.newYearSale` and per-active-SKU `sku.newYearSale` (`giftCardJpy`, `effectivePriceJpy`, `returnRatePct`, `isCashDiscount: false`). Pass `"1"` to force archive attachment after the sale ends. |
 
 #### Enriched Response Architecture
 
@@ -754,6 +758,22 @@ Parses live Apple Certified Refurbished Japan store pages and RSS feeds, matches
 
 ---
 
+### 6.5 `GET /api/v1/new-year-sale` — Limited-Time Apple New Year Sale 2027 Comparison
+
+Returns a complete comparison dataset for **Apple Japan's New Year Sale 2027** (January 2–5, 2027 JST) across all 33 eligible catalog models—comparing current Apple Store direct price, Apple Gift Card reward (`giftCardJpy`), effective price (`effectivePriceJpy = appleStorePriceJpy - giftCardJpy`), live Apple Certified Refurbished stock (`refurbishedLowest`), lowest used/unused price (`usedLowest`), best purchase route verdict (`bestOption`), 4 uncataloged eligible accessories/Beats items (`uncatalogedItems`), and 13 notable excluded models (`notableExclusions`).
+
+> **Phase Lifecycle (`preview` → `active` → `ended`)**: Based on Japan Standard Time (`+09:00`), `campaign.phase` automatically transitions from `preview` (before Jan 2) to `active` (Jan 2 00:00 through Jan 5 23:59:59.999 JST) and `ended` (Jan 6 onward). While `/api/v1/products*` stops auto-attaching `newYearSale` once `ended` is reached, `GET /api/v1/new-year-sale` continues returning the historical archive (`phase: "ended", isArchived: true`) compared against current refurbished and used prices.
+
+#### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :---: | :--- | :--- |
+| `category` | `string` | Optional | `"all"` | Filter by category (`iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`, `all`). |
+| `sort` | `string` | Optional | `"return_rate"` | Sort order (`return_rate` \| `gift_card` \| `effective_price` \| `advantage`). |
+| `affiliate` | `string` | Optional | Key's `link_mode` | Override link output mode (`default` \| `raw`). |
+
+---
+
 ## 7. Error Response Format & Error Codes
 
 All `/api/v1/*` error responses return an appropriate HTTP status code, `Cache-Control: no-store`, and a consistent JSON envelope:
@@ -764,7 +784,7 @@ All `/api/v1/*` error responses return an appropriate HTTP status code, `Cache-C
 {
   "error": {
     "code": "INVALID_API_KEY",
-    "message": "無効なAPIキーです。開発者コンソール（?view=developers）で発行した有効なキーを指定してください。"
+    "message": "無効なAPIキーです。開発者コンソール（/developers/）で発行した有効なキーを指定してください。"
   }
 }
 ```
@@ -776,7 +796,7 @@ All `/api/v1/*` error responses return an appropriate HTTP status code, `Cache-C
 | Error Code (`error.code`) | HTTP Status | Cause | Resolution |
 | :--- | :---: | :--- | :--- |
 | `MISSING_API_KEY` | `401 Unauthorized` | No API key header was provided in the request. | Pass `Authorization: Bearer apa_live_...` or `X-API-Key: apa_live_...`. |
-| `INVALID_API_KEY` | `401 Unauthorized` | The SHA-256 hash of the supplied key does not match any registered key. | Check for extra whitespace/typos and verify that the key was issued on `?view=developers`. |
+| `INVALID_API_KEY` | `401 Unauthorized` | The SHA-256 hash of the supplied key does not match any registered key. | Check for extra whitespace/typos and verify that the key was issued on `/developers/`. |
 | `REVOKED_API_KEY` | `401 Unauthorized` | The API key has been revoked or superseded by a key reissue. | Issue a new API key in the Developer Console and update your environment variable. |
 | `MEMBER_ACCESS_REVOKED` | `403 Forbidden` | The member account associated with this API key has been removed from `allowed_users`. | Account access has been disabled. Contact the platform administrator if needed. |
 | `MISSING_PRODUCT_ID` | `400 Bad Request` | Path parameter `:id` on `/api/v1/products/:id` is empty. | Provide a valid product ID, slug, or Identifier (e.g., `/api/v1/products/iphone-16`). |
@@ -1022,11 +1042,11 @@ Clients that support MCP OAuth 2.1 Metadata Discovery (RFC 8414 / RFC 9728) and 
 2. In the browser authorization page that opens, approve access using either:
    - **Method 1 (Recommended)**: Choose your link output mode (`default` or `direct`) and click **"Approve with Cloudflare Access"** using your approved member email.
    - **Method 2**: Paste an existing `apa_live_...` API key.
-3. Once connected, the OAuth key appears in the Developer Console (`https://apple.azarin.me/?view=developers`) with an `OAuth` badge, where you can monitor usage counts, switch link output modes (`default` / `direct`), or revoke access anytime.
+3. Once connected, the OAuth key appears in the Developer Console (`https://apple.azarin.me/developers/`) with an `OAuth` badge, where you can monitor usage counts, switch link output modes (`default` / `direct`), or revoke access anytime.
 
 #### B. Direct Streamable HTTP with API Key (Antigravity / Cursor / Claude Code, etc.)
 
-You can copy pre-filled MCP configuration JSON snippets directly from the Developer Console (`https://apple.azarin.me/?view=developers`) right after issuing a key or inside the **API Reference & Sandbox** tab.
+You can copy pre-filled MCP configuration JSON snippets directly from the Developer Console (`https://apple.azarin.me/developers/`) right after issuing a key or inside the **API Reference & Sandbox** tab.
 
 ```json
 {
@@ -1062,18 +1082,19 @@ For local `stdio`-only MCP clients, bridge over `npx mcp-remote`:
 }
 ```
 
-### 9.4 Available MCP Tools (All 6 Tools)
+### 9.4 Available MCP Tools (All 7 Tools)
 
-All 6 tools return concise, context-window-friendly JSON payloads and report invalid arguments or missing product IDs using actionable `{ isError: true, content: [...] }` tool results so AI agents can self-correct without protocol errors.
+All 7 tools return concise, context-window-friendly JSON payloads and report invalid arguments or missing product IDs using actionable `{ isError: true, content: [...] }` tool results so AI agents can self-correct without protocol errors. Before the New Year Sale ends (`phase !== "ended"`), `search_products`, `get_product_detail`, `compare_products`, and `search_by_budget` also automatically attach `newYearSale` metadata to eligible models.
 
 | Tool Name | Description | Parameters |
 | :--- | :--- | :--- |
-| **`search_products`** | Search the Apple product catalog across all 8 categories (historical to current) by keyword, category, and sales status; returns product IDs, names, release dates, SoC, and lowest direct/used prices. | • `category` *(optional string)*: `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `tv-home`, `accessories`, `all`<br>• `query` *(optional string)*: Space-separated AND query (name, SoC, A-number, J/A part number, etc.)<br>• `discontinued` *(optional boolean)*: `false` = active only, `true` = discontinued only<br>• `limit` *(optional int)*: Default `20` (max `100`)<br>• `offset` *(optional int)*: Default `0` |
+| **`search_products`** | Search the Apple product catalog across all 8 categories (historical to current) by keyword, category, and sales status; returns product IDs, names, release dates, SoC, and lowest direct/used prices. | • `category` *(optional string)*: `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `tv-home`, `accessories`, `all`<br>• `query` *(optional string)*: Space-separated AND query (name, SoC, A-number, J/A part number, etc.)<br>• `discontinued` *(optional boolean)*: `false` = active only, `true` = discontinued only<br>• `hatsuuriOnly` *(optional boolean)*: `true` = New Year Sale 2027 eligible models (33 models) only<br>• `limit` *(optional int)*: Default `20` (max `100`)<br>• `offset` *(optional int)*: Default `0` |
 | **`get_product_detail`** | Retrieve 32+ structured hardware specs (`specSheet`), per-SKU Apple Store pricing & price history, FX analysis, 4-carrier net cost breakdown, and used/refurbished summaries for a single model. | • `productId` *(**required** string)*: Product ID, product name, or internal Identifier (e.g., `"iphone-16"`, `"watch-s10"`)<br>• `storage` *(optional string)*: Filter to a specific capacity/SKU label/part number (e.g., `"128GB"`, `"42mm"`) |
 | **`get_used_prices`** | Fetch real-time cross-mall used and unused shop inventory and lowest-price rankings for a model/capacity or search query (backed by 10-min edge cache & pre-collected fallback). | • `productId` *(optional string)*: Catalog product ID or name<br>• `storage` *(optional string)*: Capacity or SKU filter (e.g., `"128GB"`, `"256GB"`)<br>• `query` *(conditional string)*: Search query (required when `productId` is omitted)<br>• `limit` *(optional int)*: Default `15` (max `50`) |
 | **`get_refurbished_stock`** | Fetch live Apple Certified Refurbished stock, retail discount amounts/percentages, and price deltas vs. used market lows (backed by 15-min edge cache & static snapshot fallback). | • `category` *(optional string)*: Category filter (`mac`, `ipad`, `iphone`, `watch`, `airpods`, `tv-home`, `accessories`, `vision`, `all`)<br>• `query` *(optional string)*: Space-separated AND search query (e.g., `"M3"`, `"MacBook Air"`)<br>• `limit` *(optional int)*: Default `20` (max `100`) |
 | **`compare_products`** | Compare 2–4 Apple models side-by-side across spec differences (`differences` vs. `common`) and lowest prices (Apple Store direct, used market, Certified Refurbished, and 4-carrier 2-yr return / MNP). | • `productIds` *(**required** string[])*: Array of 2–4 product IDs (e.g., `["iphone-15", "iphone-16"]`; supports `"iphone-16:256GB"` SKU suffix)<br>• `onlyDifferences` *(optional boolean)*: Default `true` (separates differing specs into `differences` and shared specs into `common`)<br>• `mnp` *(optional boolean)*: Apply MNP discount to carrier pricing (default `true`) |
 | **`search_by_budget`** | Find the highest-performing Apple products within a maximum JPY budget, ranked by `computePerformanceScore` (ties broken by lowest price), with best purchase route and URL. | • `maxBudgetJpy` *(**required** number)*: Max tax-included budget in JPY (e.g., `100000`)<br>• `category` *(optional string)*: Default `"all"`<br>• `includeUsed` *(optional boolean)*: Include used/unused listings (default `true`)<br>• `onlyNew` *(optional boolean)*: Restrict to active Apple Store new models only (default `false`)<br>• `includeCarrierProgram` *(optional boolean)*: Include 4-carrier 2-yr return net costs (default `false`)<br>• `mnp` *(optional boolean)*: Apply MNP discount to carrier programs (default `true`)<br>• `limit` *(optional int)*: Default `12` (max `30`) |
+| **`get_new_year_sale`** | Fetch Apple Japan's New Year Sale 2027 (Jan 2–5) comparison across all 33 eligible models (direct price, Apple Gift Card reward, effective price, live Certified Refurbished low, used low, `bestOption` verdict, 4 uncataloged items, and 13 notable exclusions; returns archive after Jan 5). | • `category` *(optional string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `sortBy` *(optional string)*: `"return_rate"` (default) \| `"gift_card"` \| `"effective_price"` |
 
 ---
 
@@ -1081,6 +1102,6 @@ All 6 tools return concise, context-window-friendly JSON payloads and report inv
 
 Use of the Apple Price Atlas Public REST API and Developer Console is governed by the following policies:
 
-- **API Terms of Service**: [https://apple.azarin.me/?view=terms&section=api](https://apple.azarin.me/?view=terms&section=api)
-- **Link Output & Affiliate Mode Policy**: [https://apple.azarin.me/?view=terms&section=affiliate](https://apple.azarin.me/?view=terms&section=affiliate)
-- **Privacy Policy (API & Developer Console Data Handling)**: [https://apple.azarin.me/?view=privacy&section=api](https://apple.azarin.me/?view=privacy&section=api)
+- **API Terms of Service**: [https://apple.azarin.me/terms/?section=api](https://apple.azarin.me/terms/?section=api)
+- **Link Output & Affiliate Mode Policy**: [https://apple.azarin.me/terms/?section=affiliate](https://apple.azarin.me/terms/?section=affiliate)
+- **Privacy Policy (API & Developer Console Data Handling)**: [https://apple.azarin.me/privacy/?section=api](https://apple.azarin.me/privacy/?section=api)

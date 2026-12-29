@@ -14,11 +14,12 @@
 3. [APIキーの仕様・セキュリティ・認証方法](#3-apiキーの仕様セキュリティ認証方法)
 4. [ロール別の権限・レート制限仕様（3段階）](#4-ロール別の権限レート制限仕様3段階)
 5. [リンク出力モード（アフィリエイトURL vs 正規化済み直リンク）](#5-リンク出力モードアフィリエイトurl-vs-正規化済み直リンク)
-6. [エンドポイント詳細リファレンス（全4エンドポイント）](#6-エンドポイント詳細リファレンス全4エンドポイント)
+6. [エンドポイント詳細リファレンス（全5エンドポイント）](#6-エンドポイント詳細リファレンス全5エンドポイント)
    - [6.1 `GET /api/v1/products` — 全製品カタログ検索・一覧取得](#61-get-apiv1products--全製品カタログ検索一覧取得)
    - [6.2 `GET /api/v1/products/:id` — 単一モデルの完全詳細スペック・4キャリア価格・為替分析取得](#62-get-apiv1productsid--単一モデルの完全詳細スペック4キャリア価格為替分析取得)
    - [6.3 `GET /api/v1/used-price` — リアルタイム中古・未使用品ショップ横断在庫取得](#63-get-apiv1used-price--リアルタイム中古未使用品ショップ横断在庫取得)
    - [6.4 `GET /api/v1/refurbished` — Apple認定整備済品リアルタイム在庫・割引率取得](#64-get-apiv1refurbished--apple認定整備済品リアルタイム在庫割引率取得)
+   - [6.5 `GET /api/v1/new-year-sale` — 【期間限定】Appleの初売り2027 損得比較データ取得](#65-get-apiv1new-year-sale--期間限定appleの初売り2027-損得比較データ取得)
 7. [エラーレスポンス仕様・エラーコード一覧](#7-エラーレスポンス仕様エラーコード一覧)
 8. [実装コードサンプル（curl / TypeScript / Python）](#8-実装コードサンプルcurl--typescript--python)
 9. [公式リモート MCP サーバー（`POST /api/mcp`）連携リファレンス](#9-公式リモート-mcp-サーバーpost-apimcp連携リファレンス)
@@ -31,7 +32,7 @@
 | 項目 | 仕様 |
 | :--- | :--- |
 | **ベースURL** | `https://apple.azarin.me/api/v1` |
-| **開発者コンソールURL** | `https://apple.azarin.me/?view=developers` |
+| **開発者コンソールURL** | `https://apple.azarin.me/developers/` |
 | **データ形式 / 文字コード** | JSON（`Content-Type: application/json; charset=utf-8`） |
 | **対応HTTPメソッド** | `GET`, `OPTIONS`（CORS プリフライト対応） |
 | **認証方式** | APIキー認証（`Authorization: Bearer <API_KEY>` または `X-API-Key: <API_KEY>`） |
@@ -56,25 +57,25 @@ Access-Control-Max-Age: 86400
 
 ## 2. APIキーの取得フロー（利用申請 〜 発行）
 
-APIキーの発行・管理はすべて開発者コンソール（[https://apple.azarin.me/?view=developers](https://apple.azarin.me/?view=developers)）で行います。
+APIキーの発行・管理はすべて開発者コンソール（[https://apple.azarin.me/developers/](https://apple.azarin.me/developers/)）で行います。
 
 ```mermaid
 flowchart LR
-    Apply["1. 公開フォームから利用申請\n(?view=developers / Turnstile保護)"] --> Review["2. 運営審査\n(Web管理画面 / Slack・Discord連携)"]
+    Apply["1. 公開フォームから利用申請\n(/developers/ / Turnstile保護)"] --> Review["2. 運営審査\n(Web管理画面 / Slack・Discord連携)"]
     Review --> Notify["3. 承認完了・自動同期\n(Resend通知メール / Accessポリシー反映)"]
     Notify --> Login["4. Zero Trust ログイン\n(Cloudflare Access メール認証)"]
     Login --> Issue["5. APIキー発行・管理\n(発行 / リンクモード切替 / 再発行 / 失効)"]
 ```
 
 1. **利用申請の送信（未ログイン可）**
-   - 開発者コンソール（`https://apple.azarin.me/?view=developers`）の公開申請フォームから、メールアドレス（承認後のログイン用）・お名前（またはハンドルネーム）・利用予定のWebサイトURL / SNSアカウント・利用目的を入力し、規約に同意のうえ送信します。
+   - 開発者コンソール（`https://apple.azarin.me/developers/`）の公開申請フォームから、メールアドレス（承認後のログイン用）・お名前（またはハンドルネーム）・利用予定のWebサイトURL / SNSアカウント・利用目的を入力し、規約に同意のうえ送信します。
    - 申請フォームは **Cloudflare Turnstile**（ボット防止検証）および IP ハッシュ単位の連投制限（1時間あたり最大3件）で保護されています。
 2. **運営審査 ＆ 承認通知**
    - 運営者（`owner` / `admin`）が管理コンソールまたは Slack（Block Kit インタラクティブ通知 ／ Discord 切り替え・併用対応）から審査を行います。
    - 承認されると Cloudflare D1 の許可メンバー（`allowed_users`）および **Cloudflare Zero Trust（Access）** のアクセスポリシーへ自動同期され、**Resend** を通じて承認完了メールが自動送信されます。
-   - メールが届かない場合でも、`?view=developers` ページ内の **「審査ステータス確認欄」** に申請メールアドレスを入力することで、個人情報を含まない審査状況（`approved` / `pending` / `rejected` / `not_found`）をいつでも照会できます。
+   - メールが届かない場合でも、`/developers/` ページ内の **「審査ステータス確認欄」** に申請メールアドレスを入力することで、個人情報を含まない審査状況（`approved` / `pending` / `rejected` / `not_found`）をいつでも照会できます。
 3. **Cloudflare Access でログイン**
-   - 承認後、`?view=developers` の「Cloudflare Access でログイン」ボタンから、申請したメールアドレス（ワンタイムPINまたは外部IdP）でゼロトラスト認証を行います。
+   - 承認後、`/developers/` の「Cloudflare Access でログイン」ボタンから、申請したメールアドレス（ワンタイムPINまたは外部IdP）でゼロトラスト認証を行います。
 4. **APIキーの発行・リンクモード切替・失効（Revoke）**
    - ログイン後のコンソール画面上で、用途ごとのAPIキー新規発行、キー識別名の変更、リンク出力モード（`default` / `direct`）のリアルタイム切り替え、キーの再発行（Reissue）、および不要になったキーの即時失効（Revoke）を行えます。
 
@@ -202,7 +203,7 @@ X-Affiliate-Mode: default
 
 ---
 
-## 6. エンドポイント詳細リファレンス（全4エンドポイント）
+## 6. エンドポイント詳細リファレンス（全5エンドポイント）
 
 ### 6.1 `GET /api/v1/products` — 全製品カタログ検索・一覧取得
 
@@ -215,6 +216,8 @@ X-Affiliate-Mode: default
 | `category` | `string` | 任意 | `"all"`（全件） | カテゴリ絞り込み。以下の全8カテゴリのスラッグ（およびエイリアス）に対応：<br>• `iphone` → `iPhone`<br>• `ipad` → `iPad`<br>• `mac`（`macbook`）→ `Mac`<br>• `watch`（`apple-watch`, `apple_watch`）→ `Apple Watch`<br>• `airpods` → `AirPods`<br>• `tv-home`（`tv_home`, `tv`, `homepod`, `apple-tv`）→ `TV & Home`<br>• `accessories`（`accessory`, `アクセサリ`, `airtag`, `pencil`, `apple-pencil`, `display`）→ `アクセサリ`<br>• `vision`（`vision-pro`, `vision_pro`）→ `Vision`<br>• `all` → 全カテゴリ |
 | `q` | `string` | 任意 | `null` | スペース区切りAND横断検索（NFKC正規化・大小文字区別なし）。<br>検索対象：製品ID・製品名・カテゴリ・世代・発売日・SoC（`soc`）・CPU型番（`cpu`）・GPU（`gpu`）・筐体素材（`material`）・前面ガラス（`frontGlass`）・内部識別子（`identifier`）・モデル番号（`modelNumbers` / A番号）・カラー・SKUラベル・ケース素材（`caseMaterial`）。 |
 | `discontinued` | `string` | 任意 | 指定なし（全件） | `"true"`（または `"1"`）で販売終了モデルのみ、`"false"`（または `"0"`）で現行販売中モデルのみを抽出。 |
+| `hatsuuri` | `string` | 任意 | 指定なし（全件） | `"true"`（または `"1"`）で「Appleの初売り 2027」ギフトカード還元対象モデル（全33機種）のみに絞り込み。開催前・開催中（2027年1月5日 23:59 JSTまで、または `includeExpiredSale=1` 指定時）は対象モデルに `newYearSale` オブジェクト（`campaignId`, `phase`, `saleStartAt`, `saleEndAt`, `giftCardJpy`, `minEffectivePriceJpy`, `maxReturnRatePct`, `isCashDiscount: false`, `specialAirTag`, `note`）が付与されます。 |
+| `includeExpiredSale` | `string` | 任意 | `"0"` | `"1"`（または `"true"`）指定時は初売り終了後（`phase === "ended"`）も過去アーカイブとして `newYearSale` フィールドを付与します。 |
 | `limit` | `integer` | 任意 | 該当全件 / 最大 `500` | 取得する最大件数（`1` 〜 `500`）。未指定時はフィルタ後の全件を返却。 |
 | `offset` | `integer` | 任意 | `0` | 取得開始位置（`0` 以上の整数）。ページネーション時に `limit` と併用。 |
 | `affiliate` | `string` | 任意 | キーの `link_mode` | リンク出力モードの上書き（`default` \| `raw`、エイリアス: `direct`, `none`）。 |
@@ -308,6 +311,7 @@ X-Affiliate-Mode: default
 | :--- | :---: | :--- | :---: | :--- |
 | `:id` | Path | `string` | **必須** | 以下のいずれの形式でも自動解決されます（URLエンコード可）：<br>• **製品ID**：例 `iphone-16`, `watch-s10`, `studio-display`, `airtag-2nd-generation`<br>• **製品名 / スラッグ**：例 `apple-watch-series-10`, `iPhone 16`<br>• **内部識別子（Identifier）**：例 `iPhone17,3` |
 | `affiliate` | Query | `string` | 任意 | リンク出力モードの上書き（`default` \| `raw`、エイリアス: `direct`, `none`）。 |
+| `includeExpiredSale` | Query | `string` | 任意 | 初売り期間中（`2027-01-05T23:59:59.999+09:00` まで）は対象モデルに `product.newYearSale` および各現行 SKU の `sku.newYearSale`（`giftCardJpy`, `effectivePriceJpy`, `returnRatePct`, `isCashDiscount: false`）が自動付与されます。期間終了後もアーカイブ値を取得したい場合は `"1"` を指定します。 |
 
 #### レスポンスに含まれる拡張データ構造
 
@@ -754,6 +758,22 @@ Apple公式サイトの認定整備済製品ページおよび在庫フィード
 
 ---
 
+### 6.5 `GET /api/v1/new-year-sale` — 【期間限定】Appleの初売り2027 損得比較データ取得
+
+2027年1月2日（土）〜1月5日（火）開催の「Appleの初売り 2027」対象全33モデルについて、現行Apple直販価格・Apple Gift Card 還元額・初売り実質目安額（`effectivePriceJpy = appleStorePriceJpy - giftCardJpy`）・Apple認定整備済品在庫最安・中古最安・最安ルート判定（`bestOption`）、カタログ外対象4品目（`uncatalogedItems`）、および間違えやすい主な対象外13モデル（`notableExclusions`）を一括取得します。
+
+> **期間限定＆アーカイブ挙動**：日本時間（`+09:00`）に基づき `phase` は `'preview'`（開催前）・`'active'`（1/2〜1/5開催中）・`'ended'`（1/6以降）の3段階で自動遷移します。通常エンドポイント（`/api/v1/products*`）への `newYearSale` 自動付与は `'ended'` 到達時に自動解除されますが、本専用エンドポイント `GET /api/v1/new-year-sale` は終了後も `phase: "ended", isArchived: true` のアーカイブ状態として比較データを返却します。
+
+#### クエリパラメータ
+
+| パラメータ名 | 型 | 必須 | デフォルト | 説明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `category` | `string` | 任意 | `"all"` | カテゴリ絞り込み（`iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`, `all`）。 |
+| `sort` | `string` | 任意 | `"return_rate"` | 並び替え順（`return_rate`: 還元率が高い順 / `gift_card`: 還元額が大きい順 / `effective_price`: 実質目安が安い順 / `advantage`: 整備済品・中古より初売りがお得な順）。 |
+| `affiliate` | `string` | 任意 | キーの `link_mode` | リンク出力モードの上書き（`default` \| `raw`）。 |
+
+---
+
 ## 7. エラーレスポンス仕様・エラーコード一覧
 
 すべての `/api/v1/*` エンドポイントは、エラー発生時に適切な HTTP ステータスコード、`Cache-Control: no-store`、および以下の共通 JSON 形式で応答します。
@@ -764,7 +784,7 @@ Apple公式サイトの認定整備済製品ページおよび在庫フィード
 {
   "error": {
     "code": "INVALID_API_KEY",
-    "message": "無効なAPIキーです。開発者コンソール（?view=developers）で発行した有効なキーを指定してください。"
+    "message": "無効なAPIキーです。開発者コンソール（/developers/）で発行した有効なキーを指定してください。"
   }
 }
 ```
@@ -776,7 +796,7 @@ Apple公式サイトの認定整備済製品ページおよび在庫フィード
 | エラーコード (`error.code`) | HTTPステータス | 発生原因 | 対処法 |
 | :--- | :---: | :--- | :--- |
 | `MISSING_API_KEY` | `401 Unauthorized` | リクエストヘッダーに APIキーが含まれていない。 | `Authorization: Bearer apa_live_...` または `X-API-Key: apa_live_...` ヘッダーを付与してください。 |
-| `INVALID_API_KEY` | `401 Unauthorized` | 指定されたAPIキーが存在しない（ハッシュ不一致）。 | キー文字列の余分な空白・改行やタイプミスがないか、`?view=developers` で発行した有効なキーか確認してください。 |
+| `INVALID_API_KEY` | `401 Unauthorized` | 指定されたAPIキーが存在しない（ハッシュ不一致）。 | キー文字列の余分な空白・改行やタイプミスがないか、`/developers/` で発行した有効なキーか確認してください。 |
 | `REVOKED_API_KEY` | `401 Unauthorized` | 指定されたAPIキーは既に失効（Revoke）または再発行により無効化されている。 | 開発者コンソールで新しいAPIキーを発行し、環境変数を差し替えてください。 |
 | `MEMBER_ACCESS_REVOKED` | `403 Forbidden` | APIキー所有者のメンバー登録が無効化・削除されている。 | アカウントの利用権限が停止されています。必要に応じて運営者へお問い合わせください。 |
 | `MISSING_PRODUCT_ID` | `400 Bad Request` | `/api/v1/products/:id` で製品IDパスが空になっている。 | `/api/v1/products/iphone-16` のように対象モデルのID・スラッグ・Identifierを指定してください。 |
@@ -1023,7 +1043,7 @@ OAuth 2.1 動的クライアント登録（RFC 7591）およびメタデータ�
 2. 自動的に開く認可画面で、以下のいずれかの方法で許可します：
    - **方法1（推奨）**：リンク出力モード（`標準出力 / default` または `直リンク / direct`）を選択し、**「Cloudflare Access で認可する」** をクリック（承認済みメンバーのメールアドレスでワンクリック連携）。
    - **方法2**：発行済みの API キー（`apa_live_...`）を入力して認可。
-3. 連携完了後、開発者コンソール（`https://apple.azarin.me/?view=developers`）のキー一覧に `OAuth` バッジ付きで表示され、手動キーと同様に**利用回数確認・リンク出力モード切替・強制失効（Revoke）**をいつでも行えます。
+3. 連携完了後、開発者コンソール（`https://apple.azarin.me/developers/`）のキー一覧に `OAuth` バッジ付きで表示され、手動キーと同様に**利用回数確認・リンク出力モード切替・強制失効（Revoke）**をいつでも行えます。
 
 #### B. Streamable HTTP 直結（API キー直接指定：Antigravity / Cursor / Claude Code 等）
 
@@ -1063,18 +1083,19 @@ OAuth 2.1 動的クライアント登録（RFC 7591）およびメタデータ�
 }
 ```
 
-### 9.4 提供ツール一覧（全6ツール）とパラメータ概要
+### 9.4 提供ツール一覧（全7ツール）とパラメータ概要
 
-すべてのツールは AI のコンテキストウィンドウを圧迫しないよう要点フィールドへ最適化されており、引数不備や対象製品未検出時にはプロトコルエラーではなく自己修正用ヒント付きの `{ isError: true, content: [...] }` を返します。
+すべてのツールは AI のコンテキストウィンドウを圧迫しないよう要点フィールドへ最適化されており、引数不備や対象製品未検出時にはプロトコルエラーではなく自己修正用ヒント付きの `{ isError: true, content: [...] }` を返します。また、Appleの初売り2027開催終了前（`phase !== 'ended'`）は既存の `search_products`・`get_product_detail`・`compare_products`・`search_by_budget` の対象製品レスポンスにも `newYearSale` 還元情報が自動付与されます。
 
 | ツール名 | 概要 | パラメータ |
 | :--- | :--- | :--- |
-| **`search_products`** | 全8カテゴリ（歴代〜現行モデル）をキーワード・カテゴリ・販売状況で検索し、製品ID・名称・発売日・主要SoC・現行直販最安価格・中古最安サマリの一覧を返す。 | • `category` *(任意 string)*: `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `tv-home`, `accessories`, `all`<br>• `query` *(任意 string)*: スペース区切りAND検索語（製品名・SoC・A番号・J/A型番 等）<br>• `discontinued` *(任意 boolean)*: `false`=現行のみ / `true`=終売のみ<br>• `limit` *(任意 int)*: 既定 `20`（最大 `100`）<br>• `offset` *(任意 int)*: 既定 `0` |
+| **`search_products`** | 全8カテゴリ（歴代〜現行モデル）をキーワード・カテゴリ・販売状況で検索し、製品ID・名称・発売日・主要SoC・現行直販最安価格・中古最安サマリの一覧を返す。 | • `category` *(任意 string)*: `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `tv-home`, `accessories`, `all`<br>• `query` *(任意 string)*: スペース区切りAND検索語（製品名・SoC・A番号・J/A型番 等）<br>• `discontinued` *(任意 boolean)*: `false`=現行のみ / `true`=終売のみ<br>• `hatsuuriOnly` *(任意 boolean)*: `true`=Appleの初売り2027対象33機種のみ<br>• `limit` *(任意 int)*: 既定 `20`（最大 `100`）<br>• `offset` *(任意 int)*: 既定 `0` |
 | **`get_product_detail`** | 単一モデルの32項目以上の詳細スペック（`specSheet`）、SKU別直販価格・価格改定履歴、為替分析、4大キャリア実質負担額、中古・認定整備済品サマリを返す。 | • `productId` *(**必須** string)*: 製品ID・製品名・内部識別子（例: `"iphone-16"`, `"watch-s10"`）<br>• `storage` *(任意 string)*: 特定容量・SKUラベル・型番への絞り込み（例: `"128GB"`, `"42mm"`） |
 | **`get_used_prices`** | 指定モデル・容量（または検索キーワード）のリアルタイム中古・未使用品ショップ横断在庫と最安ランキングを返す（10分エッジキャッシュ＋事前収集補完対応）。 | • `productId` *(任意 string)*: 製品IDまたは製品名<br>• `storage` *(任意 string)*: 容量・SKU指定（例: `"128GB"`, `"256GB"`）<br>• `query` *(条件付き必須 string)*: 自由検索語（`productId` 未指定時は必須）<br>• `limit` *(任意 int)*: 既定 `15`（最大 `50`） |
 | **`get_refurbished_stock`** | Apple 認定整備済品の最新在庫リスト・新品定価比の割引額・割引率・中古最安との差額を返す（15分エッジキャッシュ＋静的スナップショットフォールバック対応）。 | • `category` *(任意 string)*: カテゴリ絞り込み（`mac`, `ipad`, `iphone`, `watch`, `airpods`, `tv-home`, `accessories`, `vision`, `all`）<br>• `query` *(任意 string)*: スペース区切りAND検索語（例: `"M3"`, `"MacBook Air"`）<br>• `limit` *(任意 int)*: 既定 `20`（最大 `100`） |
 | **`compare_products`** | 指定した2〜4機種のスペック差分（`differences` / `common`）および価格（Apple直販最安・中古最安・認定整備済品最安・4キャリア2年返却/MNP最安）を横並び比較する。 | • `productIds` *(**必須** string[])*: 2〜4件の製品ID配列（例: `["iphone-15", "iphone-16"]`、`"iphone-16:256GB"` 形式の容量指定も可）<br>• `onlyDifferences` *(任意 boolean)*: 既定 `true`（差異項目を `differences`、共通項目を `common` に整理）<br>• `mnp` *(任意 boolean)*: キャリア価格計算時の MNP 割引適用（既定 `true`） |
 | **`search_by_budget`** | 上限予算（円）と購入条件から、フロントエンド共通の性能スコア（`computePerformanceScore`）順・同点時は価格の安い順で上位候補と最安購入ルート・URLを返す。 | • `maxBudgetJpy` *(**必須** number)*: 税込上限予算（円、例: `100000`）<br>• `category` *(任意 string)*: 既定 `"all"`<br>• `includeUsed` *(任意 boolean)*: 中古・未使用品を含める（既定 `true`）<br>• `onlyNew` *(任意 boolean)*: Apple直販現行新品のみに限定（既定 `false`）<br>• `includeCarrierProgram` *(任意 boolean)*: キャリア2年返却実質額を含める（既定 `false`）<br>• `mnp` *(任意 boolean)*: キャリア返却の MNP 割引適用（既定 `true`）<br>• `limit` *(任意 int)*: 既定 `12`（最大 `30`） |
+| **`get_new_year_sale`** | 【期間限定】「Appleの初売り 2027」（1/2〜1/5）対象全33モデルの直販価格・ギフトカード還元額・初売り実質目安・認定整備済品在庫最安・中古最安・最安ルート判定（`bestOption`）・カタログ外対象4品目・主な対象外13モデルを一括取得する（終了後もアーカイブ応答）。 | • `category` *(任意 string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `sortBy` *(任意 string)*: `"return_rate"`（還元率順・既定）\| `"gift_card"`（還元額順）\| `"effective_price"`（実質目安安い順） |
 
 ---
 
@@ -1082,6 +1103,6 @@ OAuth 2.1 動的クライアント登録（RFC 7591）およびメタデータ�
 
 Apple Price Atlas API および開発者コンソールのご利用にあたっては、以下の規約およびプライバシーポリシーが適用されます。
 
-- **API利用規約**：[https://apple.azarin.me/?view=terms&section=api](https://apple.azarin.me/?view=terms&section=api)
-- **リンク出力仕様規約（アフィリエイトリンク・直リンクモード）**：[https://apple.azarin.me/?view=terms&section=affiliate](https://apple.azarin.me/?view=terms&section=affiliate)
-- **プライバシーポリシー（API・開発者コンソールにおける情報取扱い）**：[https://apple.azarin.me/?view=privacy&section=api](https://apple.azarin.me/?view=privacy&section=api)
+- **API利用規約**：[https://apple.azarin.me/terms/?section=api](https://apple.azarin.me/terms/?section=api)
+- **リンク出力仕様規約（アフィリエイトリンク・直リンクモード）**：[https://apple.azarin.me/terms/?section=affiliate](https://apple.azarin.me/terms/?section=affiliate)
+- **プライバシーポリシー（API・開発者コンソールにおける情報取扱い）**：[https://apple.azarin.me/privacy/?section=api](https://apple.azarin.me/privacy/?section=api)

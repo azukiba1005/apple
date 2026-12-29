@@ -141,7 +141,7 @@ export function buildSlackApplicationPayload({
   source = 'web',
   accessSync = null,
   emailDelivery = null,
-  portalUrl = 'https://apple.azarin.me/?view=developers&tab=applications',
+  portalUrl = 'https://apple.azarin.me/developers/?tab=applications',
   includeComponents = true,
 }) {
   const status = application?.status || 'pending';

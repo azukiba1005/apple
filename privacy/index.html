@@ -5,254 +5,231 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>プライバシーポリシー | Apple Price Atlas</title>
     <meta name="description" content="Apple Price Atlas（スペック・キャリア価格・価格改定比較サイト）のプライバシーポリシー" />
+    <meta property="og:title" content="プライバシーポリシー | Apple Price Atlas" />
+    <meta property="og:description" content="Apple Price Atlas のプライバシーポリシー・データ取扱い方針" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Apple Price Atlas" />
+    <meta property="og:locale" content="ja_JP" />
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      (function () {
-        var params = new URLSearchParams(window.location.search);
-        params.set('view', 'privacy');
-        var base = window.location.pathname.replace(/\/privacy(\/index\.html|\/)?$/, '/');
-        if (!base.endsWith('/')) base += '/';
-        window.location.replace(base + '?' + params.toString());
-      })();
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"',
+                '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Noto Sans JP"', 'sans-serif',
+              ],
+            },
+            colors: {
+              'apple-blue': { DEFAULT: '#0071e3', hover: '#0077ed' },
+              hairline: '#e5e5ea',
+              zinc: {
+                50: '#f5f5f7',
+                100: '#ececef',
+                200: '#e2e3e8',
+                300: '#cfd1d8',
+                400: '#9ca0ab',
+                500: '#727682',
+                600: '#555863',
+                700: '#34363e',
+                800: '#24262c',
+                900: '#1c1d22',
+                950: '#16171a',
+              },
+              emerald: {
+                50: '#eef4f0',
+                100: '#dce9e0',
+                200: '#bfd6c7',
+                300: '#9abca6',
+                400: '#7ea88c',
+                500: '#649274',
+                600: '#4e785d',
+                700: '#3f614b',
+                800: '#2b4234',
+                900: '#213328',
+                950: '#18241d',
+              },
+              rose: {
+                50: '#f6eff0',
+                100: '#eadcdf',
+                200: '#d7bec3',
+                300: '#be9ba2',
+                400: '#ab7f88',
+                500: '#966871',
+                600: '#7d535c',
+                700: '#644249',
+                800: '#473035',
+                900: '#362529',
+                950: '#24191c',
+              },
+              amber: {
+                50: '#f6f2eb',
+                100: '#ebe3d5',
+                200: '#d8c9b0',
+                300: '#bfa987',
+                400: '#ae946d',
+                500: '#997e57',
+                600: '#7f6745',
+                700: '#665237',
+                800: '#473927',
+                900: '#362c1e',
+                950: '#241d14',
+              },
+              sky: {
+                50: '#eff3f6',
+                100: '#dfe7ed',
+                200: '#c3d2dd',
+                300: '#9eb6c7',
+                400: '#829fb4',
+                500: '#69879d',
+                600: '#546e82',
+                700: '#435868',
+                800: '#303f4a',
+                900: '#253038',
+                950: '#192026',
+              },
+            },
+          },
+        },
+      };
     </script>
     <style>
       html {
         -webkit-text-size-adjust: 100%;
         -webkit-tap-highlight-color: transparent;
         scrollbar-gutter: stable;
-      }
-      html, body {
+        font-feature-settings: "palt" 1;
         overflow-x: hidden;
       }
+      body {
+        overflow-x: clip;
+      }
+      html, body {
+        background-color: #f5f5f7;
+        color: #1d1d1f;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans",
+          "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      h1, h2, h3 { letter-spacing: -0.015em; }
+
+      .liquid-glass {
+        background: rgba(255, 255, 255, 0.78);
+        -webkit-backdrop-filter: blur(28px) saturate(190%);
+        backdrop-filter: blur(28px) saturate(190%);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      .liquid-glass-sheet {
+        background: rgba(245, 245, 247, 0.90);
+        -webkit-backdrop-filter: blur(40px) saturate(190%);
+        backdrop-filter: blur(40px) saturate(190%);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 1);
+      }
+      .liquid-glass-card {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      }
+      .liquid-glass.liquid-glass-strong {
+        background: rgba(255, 255, 255, 0.88);
+      }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .liquid-glass { background: rgba(255, 255, 255, 0.96); }
+        .liquid-glass-sheet { background: rgba(245, 245, 247, 0.98); }
+      }
+
+      .apple-card {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      }
+
+      @keyframes glass-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+      .animate-glass-in { animation: glass-in 0.28s cubic-bezier(0.32, 0.72, 0, 1) both; }
+      @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+      .animate-sheet-up { animation: sheet-up 0.32s cubic-bezier(0.32, 0.72, 0, 1) both; }
+      @media (min-width: 640px) { .animate-sheet-up { animation-name: glass-in; } }
+
       .no-scrollbar::-webkit-scrollbar { display: none; }
       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
   </head>
-  <body class="bg-zinc-50 text-zinc-900 antialiased selection:bg-sky-500 selection:text-white dark:bg-zinc-950 dark:text-zinc-100">
-    <div class="min-h-screen flex flex-col text-zinc-900 dark:text-zinc-100">
-      <!-- Header -->
-      <header class="sticky top-0 z-30 border-b border-zinc-200 bg-white/85 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/85">
-        <div class="mx-auto flex max-w-7xl items-center gap-2 sm:gap-3 px-3 py-2.5 sm:px-4 sm:py-3">
-          <a data-nav="home" href="/" class="flex min-w-0 items-center gap-2 group">
-            <div class="shrink-0 rounded-xl bg-zinc-900 p-1.5 text-white transition group-hover:opacity-85 dark:bg-white dark:text-zinc-900">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
-                <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/>
-                <path d="M10 2c1 .5 2 2 2 5"/>
-              </svg>
+
+  <body class="bg-[#f5f5f7] text-[#1d1d1f] antialiased leading-relaxed selection:bg-[#0071e3]/15 selection:text-[#1d1d1f]">
+    <div id="root">
+      <!-- JS無効環境・クローラー向け初期静的フォールバック（ブラウザ実行時は React SPA がマウント） -->
+      <div class="min-h-screen flex flex-col">
+        <header class="px-3 pt-3 pb-2 sm:px-6">
+          <div class="liquid-glass mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full px-4 py-2">
+            <a href="/" class="font-semibold text-sm text-[#1d1d1f]">Apple Price Atlas</a>
+            <nav class="flex items-center gap-4 text-xs font-medium text-[#424245]">
+              <a href="/">比較ツールへ戻る</a>
+              <a href="/developers/">API</a>
+              <a href="/terms/">利用規約</a>
+            </nav>
+          </div>
+        </header>
+
+        <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
+          <article class="apple-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="border-b border-black/[0.06] pb-4">
+              <span class="inline-flex items-center rounded-full bg-[#0071e3]/10 px-3 py-1 text-xs font-semibold text-[#0071e3]">Privacy Policy</span>
+              <h1 class="mt-3 text-2xl font-bold tracking-tight text-[#1d1d1f]">プライバシーポリシー</h1>
+              <p class="mt-1 text-xs text-[#6e6e73]">制定日: 2026年11月2日 ／ 最終改定日: 2026年12月11日</p>
             </div>
-            <div class="min-w-0">
-              <div class="truncate text-sm sm:text-base font-extrabold leading-tight">Apple Price Atlas</div>
-              <div class="truncate text-[10px] sm:text-[11px] text-zinc-500">スペック・キャリア価格・価格改定の完全比較</div>
+
+            <div class="space-y-5 text-sm leading-relaxed text-[#3a3a3c]">
+              <p>
+                「Apple Price Atlas」（以下「当サイト」）は、ユーザーのプライバシーを尊重し、個人情報の保護に関する法令を遵守するとともに、以下のとおりプライバシーポリシーを定め、適切な取り扱いに努めます。
+              </p>
+
+              <section class="space-y-2">
+                <h2 class="text-base font-bold text-[#1d1d1f]">1. 個人情報の取得とローカルストレージの利用</h2>
+                <p>
+                  当サイトの一般閲覧画面ではアカウント登録を不要としており、氏名・住所・電話番号等の個人情報を閲覧ユーザーから取得することはありません。表示設定や製品カタログキャッシュはお使いのブラウザの <code>localStorage</code> 内に保存され、Excel・CSV・Markdown出力もすべてブラウザ内で完結します。
+                </p>
+              </section>
+
+              <section class="space-y-2">
+                <h2 class="text-base font-bold text-[#1d1d1f]">2. アクセス解析・アフィリエイト・外部API連携</h2>
+                <p>
+                  Cookie同意で「分析」を許可いただいた場合に限り Cloudflare Web Analytics および Google Analytics 4 を利用します。また「もしもアフィリエイト」を通じて楽天市場・Yahoo!ショッピング・Amazon.co.jp のアフィリエイトプログラムに参加しており、遷移先での成果計測のために Cookie 等が参照される場合があります。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。
+                </p>
+              </section>
+
+              <section class="space-y-2">
+                <h2 class="text-base font-bold text-[#1d1d1f]">3. 公開REST API・開発者コンソール申請および認証基盤</h2>
+                <p>
+                  API利用申請・開発者コンソール（<code>/developers/</code>）をご利用の場合に限り、ボット防止判定（Cloudflare Turnstile）、ゼロトラスト認証およびD1データベース管理（Cloudflare, Inc.）、運営者専用チャンネルへの審査通知（Slack / Discord）、承認完了メール配信（Resend, Inc.）のため、申請者が入力したメールアドレス・申請情報およびSHA-256ハッシュ化されたAPIキー情報・利用統計を適切に処理します。
+                </p>
+              </section>
             </div>
-          </a>
+          </article>
+        </main>
 
-          <div class="ml-auto flex shrink-0 items-center gap-2">
-            <a data-nav="home" href="/" class="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 active:scale-[0.99] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0">
-                <path d="m15 18-6-6 6-6"/>
-              </svg>
-              <span>比較ツールへ戻る</span>
-            </a>
-            <button id="theme-toggle" type="button" aria-label="テーマ切替" class="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 active:scale-[0.99] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700">
-              <span id="theme-icon" class="inline-flex h-4 w-4 shrink-0 items-center justify-center"></span>
-              <span id="theme-label" class="hidden sm:inline"></span>
-            </button>
+        <footer class="mx-auto w-full max-w-7xl px-4 pb-10 pt-4 text-xs text-[#6e6e73]">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] pt-4">
+            <span>Copyright &copy; Apple Price Atlas (apple.azarin.me)</span>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="/">トップページ</a>
+              <a href="/developers/">API・開発者コンソール</a>
+              <a href="/terms/">利用規約</a>
+              <a href="/privacy/">プライバシーポリシー</a>
+            </div>
           </div>
-        </div>
-
-        <nav class="mx-auto grid max-w-7xl grid-cols-3 sm:flex sm:gap-1 px-2 sm:px-4">
-          <a data-nav="privacy" href="/privacy/" class="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap border-b-2 border-sky-500 px-1 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold text-sky-600 transition dark:text-sky-400">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0">
-              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-            </svg>
-            <span>プライバシーポリシー</span>
-          </a>
-          <a data-nav="terms" href="/terms/" class="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap border-b-2 border-transparent px-1 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold text-zinc-500 transition hover:text-zinc-900 dark:hover:text-zinc-100">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0">
-              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
-              <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
-              <path d="M10 9H8"/>
-              <path d="M16 13H8"/>
-              <path d="M16 17H8"/>
-            </svg>
-            <span>利用規約</span>
-          </a>
-          <a href="https://azarin.me/inquiry?category=personal&type=bug&message=Apple%20Price%20Atlas%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap border-b-2 border-transparent px-1 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold text-zinc-500 transition hover:text-zinc-900 dark:hover:text-zinc-100">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0">
-              <rect width="20" height="16" x="2" y="4" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            <span>お問い合わせ</span>
-          </a>
-        </nav>
-      </header>
-
-      <!-- Main Content -->
-      <main class="mx-auto w-full max-w-7xl flex-1 px-3 py-4 sm:px-4 sm:py-6">
-        <article class="w-full rounded-2xl border border-zinc-200 bg-white p-3.5 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-          <div class="border-b border-zinc-200 pb-4 dark:border-zinc-800">
-            <span class="inline-flex items-center rounded-full bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-600 dark:text-sky-400">Privacy Policy</span>
-            <h1 class="mt-2 text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-50">プライバシーポリシー</h1>
-            <p class="mt-1 text-xs text-zinc-500">制定日: 2026年11月2日 ／ 最終改定日: 2026年12月11日</p>
-          </div>
-
-          <div class="mt-6 space-y-6 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-            <p>
-              「Apple Price Atlas」（以下「当サイト」）は、ユーザーのプライバシーを尊重し、個人情報の保護に関する法令を遵守するとともに、以下のとおりプライバシーポリシー（以下「本ポリシー」）を定め、適切な取り扱いに努めます。
-            </p>
-
-            <section class="space-y-2">
-              <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">1. 個人情報の取得について</h2>
-              <p>
-                当サイトの一般閲覧画面では、アカウント登録や入力フォーム等を設けておらず、氏名・住所・電話番号・メールアドレス等の個人を特定できる情報を閲覧ユーザーから取得・保存することはありません（※外部連携用の公開REST APIおよび開発者コンソールの利用申請時におけるメールアドレス・申請情報の取り扱いについては第4項およびSPA版プライバシーポリシーをご参照ください）。
-              </p>
-            </section>
-
-            <section class="space-y-2">
-              <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">2. ローカルストレージ（LocalStorage）の利用について</h2>
-              <p>
-                当サイトでは、表示設定の保持および製品データの読み込み高速化のため、お使いのブラウザのローカルストレージ（<code>localStorage</code>）に以下の情報を保存します。
-              </p>
-              <ul class="list-disc space-y-1 pl-5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                <li>カラーテーマ設定（ライトモード／ダークモードの選択状態）</li>
-                <li>表示範囲設定（「価格履歴あり」または「歴代すべて」の選択状態）</li>
-                <li>製品カタログおよびスペック・価格履歴・中古相場データのキャッシュデータ</li>
-                <li>
-                  <strong class="text-zinc-800 dark:text-zinc-200">公開REST API・開発者コンソール申請および認証基盤（Cloudflare Zero Trust / Turnstile / Slack / Resend）</strong>:
-                  API利用申請・開発者コンソールをご利用の場合に限り、ボット防止判定（Cloudflare Turnstile）、ゼロトラスト認証およびD1データベース管理（Cloudflare, Inc.）、運営者専用の非公開チャンネルへの審査通知（Slack Technologies, LLC / Salesforce, Inc. および Discord Inc.）、ならびに承認完了通知メール配信（Resend, Inc.）のため、申請者ご自身が入力したメールアドレス・申請情報を処理します。
-                </li>
-              </ul>
-              <p>
-                これらのデータはお使いの端末（ブラウザ）内にのみ保存され、当サイトや第三者のサーバーへ自動送信されることはありません。ブラウザのサイトデータ消去機能からいつでも削除できます。
-              </p>
-            </section>
-
-            <section class="space-y-2">
-              <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">3. データ出力機能（Excel・CSV・Markdown）について</h2>
-              <p>
-                当サイトが提供する Excel（<code>.xlsx</code>）ファイルのダウンロード機能、ならびに比較データのコピー機能は、すべてお使いのブラウザ内（クライアントサイド）のプログラムのみで生成・処理されます。ユーザーが選択した機種や比較条件が外部サーバーへ送信・記録されることはありません。
-              </p>
-            </section>
-
-            <section class="space-y-2">
-              <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">4. 外部通信・ホスティング・ECモールAPI連携について</h2>
-              <p>
-                当サイトの配信、最新スペックデータの取得、および中古相場（最安値・リセールバリュー）の取得にあたり、以下の外部サービス・ネットワーク通信を利用しています。
-              </p>
-              <ul class="list-disc space-y-1.5 pl-5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                <li>
-                  <strong class="text-zinc-800 dark:text-zinc-200">ホスティング基盤（Cloudflare Pages / GitHub Pages）</strong>:
-                  サイトの安全な配信・不正アクセス対策・パフォーマンス計測のため、インフラ提供事業者（Cloudflare, Inc. / GitHub, Inc.）によってIPアドレス、リクエスト日時、ブラウザ種別（User-Agent）、リファラ等の標準的な通信ログや匿名化された統計情報（Cloudflare Web Analytics 等）が処理される場合があります。
-                </li>
-                <li>
-                  <strong class="text-zinc-800 dark:text-zinc-200">アクセス解析（Cloudflare Web Analytics / Google Analytics）</strong>:
-                  サイト改善のため、Cookie 設定で「分析」に同意いただいた場合に限り、Cloudflare Web Analytics（Cookie を使用しない匿名統計）および Google LLC が提供する Google Analytics を利用します。Google Analytics はトラフィックデータ収集のため Cookie を使用しますが、個人を特定する情報は含まれません。同意はサイト下部の「Cookie 設定」からいつでも撤回できます。詳しくは <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer" class="underline">Google のポリシーと規約</a> をご確認ください。
-                </li>
-                <li>
-                  <strong class="text-zinc-800 dark:text-zinc-200">ECモール商品検索API（楽天市場 商品検索API / Yahoo!ショッピング 商品検索API v3）</strong>:
-                  各機種の現在の中古最安値・未使用品最安値および取扱ショップ情報を取得するため、サーバーサイド関数（Cloudflare Pages Functions）または事前集計バッチ処理等を通じて、楽天グループ株式会社が提供する「Rakuten Developers（楽天市場商品検索API）」およびLINEヤフー株式会社が提供する「Yahoo!デベロッパーネットワーク（Yahoo!ショッピングAPI v3）」を利用しています。検索処理には製品名・容量・カテゴリ等の検索条件のみが用いられ、閲覧ユーザーの個人情報が各APIへ送信されることはありません。
-                </li>
-                <li>
-                  <strong class="text-zinc-800 dark:text-zinc-200">オープンデータベース連携（AppleDB API）</strong>:
-                  製品のスペック情報や販売終了日を補完するため、起動時に <code>api.appledb.dev</code> へブラウザからリクエストを行う場合があります。
-                </li>
-                <li>
-                  <strong class="text-zinc-800 dark:text-zinc-200">CDN配信（Tailwind CSS CDN）</strong>:
-                  画面表示用スタイルシートの読み込みのため <code>cdn.tailwindcss.com</code> を利用しています。
-                </li>
-                <li>
-                  <strong class="text-zinc-800 dark:text-zinc-200">公開REST API・開発者コンソール申請および認証基盤（Cloudflare Zero Trust / Turnstile / Slack / Resend）</strong>:
-                  API利用申請・開発者コンソールをご利用の場合に限り、ボット防止判定（Cloudflare Turnstile）、ゼロトラスト認証およびD1データベース管理（Cloudflare, Inc.）、運営者専用の非公開チャンネルへの審査通知（Slack Technologies, LLC / Salesforce, Inc. および Discord Inc.）、ならびに承認完了通知メール配信（Resend, Inc.）のため、申請者ご自身が入力したメールアドレス・申請情報を処理します。
-                </li>
-              </ul>
-            </section>
-
-            <section class="space-y-2">
-              <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">5. アフィリエイトプログラムおよびCookie等の利用について</h2>
-              <p>
-                当サイトは、株式会社もしもが運営する「もしもアフィリエイト」を通じて、楽天市場・Yahoo!ショッピング・Amazon.co.jp のアフィリエイトプログラムに参加しています。
-              </p>
-              <ul class="list-disc space-y-1.5 pl-5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                <li>
-                  ユーザーが当サイト内の商品リンク（楽天市場・Yahoo!ショッピング・Amazon等の各ショップへのリンク）をクリックして外部ECサイトへ遷移した際、成果計測（紹介報酬の割り当て）のために、遷移先のECモール運営事業者またはアフィリエイトサービスプロバイダ（ASP）によってお使いのブラウザに Cookie（クッキー）や識別パラメータが記録・参照される場合があります。
-                </li>
-                <li>
-                  これらの Cookie 等によって収集される情報は、リンク先での商品購入実績の確認および不正防止の目的にのみ使用され、当サイト運営者がユーザーの氏名・住所・メールアドレス・購入履歴等の個人情報を取得・閲覧することは一切ありません。
-                </li>
-                <li>
-                  各ECモールにおける Cookie の取り扱いや無効化（オプトアウト）の手順については、楽天グループ株式会社およびLINEヤフー株式会社等の各プライバシーポリシーをご確認ください。
-                </li>
-                <li>
-                  <strong class="text-zinc-800 dark:text-zinc-200">公開REST API・開発者コンソール申請および認証基盤（Cloudflare Zero Trust / Turnstile / Slack / Resend）</strong>:
-                  API利用申請・開発者コンソールをご利用の場合に限り、ボット防止判定（Cloudflare Turnstile）、ゼロトラスト認証およびD1データベース管理（Cloudflare, Inc.）、運営者専用の非公開チャンネルへの審査通知（Slack Technologies, LLC / Salesforce, Inc. および Discord Inc.）、ならびに承認完了通知メール配信（Resend, Inc.）のため、申請者ご自身が入力したメールアドレス・申請情報を処理します。
-                </li>
-              </ul>
-            </section>
-
-            <section class="space-y-2">
-              <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">6. 外部サイトへのリンクについて</h2>
-              <p>
-                当サイトには、楽天市場・Yahoo!ショッピング内の各出店ショップ、価格改定の出典元メディア、Apple公式サイト、各通信キャリアの公式サイト等への外部リンクが含まれています。リンク先の外部サイトにおける個人情報の取り扱いについては、各サイトのプライバシーポリシーをご確認ください。
-              </p>
-            </section>
-
-            <section class="space-y-2">
-              <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">7. プライバシーポリシーの変更</h2>
-              <p>
-                当サイトは、法令の改正やサービス内容の変更等に応じて、本ポリシーを事前の予告なく改定することがあります。改定後のプライバシーポリシーは、本ページに掲載した時点から効力を生じるものとします。
-              </p>
-            </section>
-          </div>
-        </article>
-      </main>
-
-      <!-- Footer -->
-      <footer class="mx-auto w-full max-w-7xl px-3 pb-10 pt-4 text-[11px] sm:text-xs text-zinc-500 sm:px-4">
-        <div class="flex flex-col gap-2 border-t border-zinc-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
-          <div class="space-y-0.5">
-            <div>※ 価格は日本国内の税込表示。為替・USD価格・キャリア価格・中古相場には概算/モデル値を含みます。購入前に各公式サイト・販売店で最新情報をご確認ください。</div>
-            <div>※ 当サイトはもしもアフィリエイト（楽天市場・Yahoo!ショッピング・Amazon）に参加しており、一部ショップリンクに広告（PR）を含みます。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</div>
-          </div>
-          <div class="flex flex-wrap shrink-0 items-center gap-4 font-medium">
-            <a data-nav="home" href="/" class="hover:text-zinc-900 hover:underline dark:hover:text-zinc-200">トップページ</a>
-            <a data-nav="privacy" href="/privacy/" class="text-sky-600 dark:text-sky-400">プライバシーポリシー</a>
-            <a data-nav="terms" href="/terms/" class="hover:text-zinc-900 hover:underline dark:hover:text-zinc-200">利用規約</a>
-            <a href="https://azarin.me/inquiry?category=personal&type=bug&message=Apple%20Price%20Atlas%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 hover:underline dark:hover:text-zinc-200">お問い合わせ</a>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
-
-    <script>
-      (function () {
-        var base = window.location.pathname.replace(/\/(privacy|terms)(\/index\.html|\/)?$/, '/');
-        if (!base.endsWith('/')) base += '/';
-        document.querySelectorAll('[data-nav="home"]').forEach(function (el) { el.setAttribute('href', base); });
-        document.querySelectorAll('[data-nav="privacy"]').forEach(function (el) { el.setAttribute('href', base + 'privacy/'); });
-        document.querySelectorAll('[data-nav="terms"]').forEach(function (el) { el.setAttribute('href', base + 'terms/'); });
-
-        var sunSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-        var moonSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-        var btn = document.getElementById('theme-toggle');
-        var icon = document.getElementById('theme-icon');
-        var label = document.getElementById('theme-label');
-
-        function renderTheme() {
-          var isDark = document.documentElement.classList.contains('dark');
-          if (icon) icon.innerHTML = isDark ? sunSvg : moonSvg;
-          if (label) label.textContent = isDark ? 'ライト' : 'ダーク';
-        }
-        renderTheme();
-
-        if (btn) {
-          btn.addEventListener('click', function () {
-            var next = !document.documentElement.classList.contains('dark');
-            document.documentElement.classList.toggle('dark', next);
-            try { localStorage.setItem('apple-price-atlas:theme', next ? 'dark' : 'light'); } catch (e) {}
-            renderTheme();
-          });
-        }
-      })();
-    </script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
