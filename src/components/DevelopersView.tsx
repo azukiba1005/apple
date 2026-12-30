@@ -387,6 +387,13 @@ const API_ENDPOINTS_DOC = [
   },
   {
     method: 'GET',
+    path: '/api/v1/campaigns',
+    summary: '歴代セール・新学期学割キャンペーン統合エンドポイント（初売り2027 / 新学期2026 / 初売り2026）',
+    params: '?id=hatsuuri-2027|shingakki-2026|hatsuuri-2026 &category=mac|ipad|iphone... &period=all|latest|early &sort=return_rate|gift_card|effective_price|total_savings',
+    desc: 'id 未指定時は収録全キャンペーンのメタ情報一覧を返却。id 指定時は「初売り2027」（リアルタイム比較付き）、「新学期を始めよう2026（学割キャンペーン）」、「初売り2026」（開催当時の定価・学割価格・ギフトカード還元額・実質額アーカイブ）の対象モデル詳細を取得します。',
+  },
+  {
+    method: 'GET',
     path: '/api/v1/used-price',
     summary: 'リアルタイム中古・未使用品ショップ横断在庫＆最安リスト',
     params: '?id=iphone-16&storage=128GB または ?q=iPhone+15+128GB &affiliate=default|raw',
@@ -403,8 +410,8 @@ const API_ENDPOINTS_DOC = [
     method: 'POST',
     path: '/api/mcp',
     summary: '公式リモート MCP（Model Context Protocol）サーバーエンドポイント（OAuth 2.1 / APIキー両対応）',
-    params: 'Streamable HTTP (JSON-RPC 2.0) / OAuth 2.1 (PKCE S256 + RFC 7591) & Bearer APIキー / 全7ツール対応',
-    desc: 'Gemini App・Claude Web・Antigravity・Cursor・Claude Code 等の AI クライアントから OAuth 2.1（URL入力のみ・Client ID/Secret 空欄）または既存の API キーで直接接続し、全7ツール（get_new_year_sale 含む）を呼び出せます（tools/call のみクォータ消費）。',
+    params: 'Streamable HTTP (JSON-RPC 2.0) / OAuth 2.1 (PKCE S256 + RFC 7591) & Bearer APIキー / 全8ツール対応',
+    desc: 'Gemini App・Claude Web・Antigravity・Cursor・Claude Code 等の AI クライアントから OAuth 2.1（URL入力のみ・Client ID/Secret 空欄）または既存の API キーで直接接続し、全8ツール（get_sale_campaign / get_new_year_sale 含む）を呼び出せます（tools/call のみクォータ消費）。',
   },
 ];
 
@@ -2835,6 +2842,7 @@ for (const offer of data.offers) {
                     { label: 'iPhone一覧', path: '/api/v1/products?category=iphone&limit=3' },
                     { label: 'iPhone 16 詳細', path: '/api/v1/products/iphone-16' },
                     { label: '初売り2027 損得比較', path: '/api/v1/new-year-sale?category=iphone' },
+                    { label: '新学期学割2026 実績', path: '/api/v1/campaigns?id=shingakki-2026' },
                     {
                       label: '中古在庫リスト',
                       path: '/api/v1/used-price?id=iphone-16&storage=128GB',

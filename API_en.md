@@ -14,12 +14,13 @@ Retrieve structured JSON data covering 400+ historical and current Apple product
 3. [API Key Format, Security & Authentication](#3-api-key-format-security--authentication)
 4. [Role Tiers, Permissions & Rate Limits](#4-role-tiers-permissions--rate-limits)
 5. [Link Output Modes (Affiliate URLs vs. Clean Direct URLs)](#5-link-output-modes-affiliate-urls-vs-clean-direct-urls)
-6. [Endpoint Reference (All 5 Endpoints)](#6-endpoint-reference-all-5-endpoints)
+6. [Endpoint Reference (All 6 Endpoints)](#6-endpoint-reference-all-6-endpoints)
    - [6.1 `GET /api/v1/products` — List & Search Product Catalog](#61-get-apiv1products--list--search-product-catalog)
    - [6.2 `GET /api/v1/products/:id` — Full Product Specs, 4-Carrier Pricing & FX Analysis](#62-get-apiv1productsid--full-product-specs-4-carrier-pricing--fx-analysis)
    - [6.3 `GET /api/v1/used-price` — Real-Time Cross-Mall Used & Unused Listings](#63-get-apiv1used-price--real-time-cross-mall-used--unused-listings)
    - [6.4 `GET /api/v1/refurbished` — Live Apple Certified Refurbished Stock & Discounts](#64-get-apiv1refurbished--live-apple-certified-refurbished-stock--discounts)
    - [6.5 `GET /api/v1/new-year-sale` — Limited-Time Apple New Year Sale 2027 Comparison](#65-get-apiv1new-year-sale--limited-time-apple-new-year-sale-2027-comparison)
+   - [6.6 `GET /api/v1/campaigns` — Unified Sale & Back-to-School Campaign Archive & Comparison](#66-get-apiv1campaigns--unified-sale--back-to-school-campaign-archive--comparison)
 7. [Error Response Format & Error Codes](#7-error-response-format--error-codes)
 8. [Code Examples (curl / TypeScript / Python)](#8-code-examples-curl--typescript--python)
 9. [Official Remote MCP Server (`POST /api/mcp`)](#9-official-remote-mcp-server-post-apimcp)
@@ -203,7 +204,7 @@ An explicit `?affiliate=` query parameter always overrides the key's saved `link
 
 ---
 
-## 6. Endpoint Reference (All 5 Endpoints)
+## 6. Endpoint Reference (All 6 Endpoints)
 
 ### 6.1 `GET /api/v1/products` — List & Search Product Catalog
 
@@ -774,6 +775,25 @@ Returns a complete comparison dataset for **Apple Japan's New Year Sale 2027** (
 
 ---
 
+### 6.6 `GET /api/v1/campaigns` — Unified Sale & Back-to-School Campaign Archive & Comparison
+
+Provides unified access across Apple Japan's seasonal promotions (`hatsuuri-2027`: New Year Sale 2027, `shingakki-2026`: Back to School 2026 Education Campaign, and `hatsuuri-2026`: New Year Sale 2026).
+
+- When `id` is omitted (or `?id=list`), returns a summary list (`campaigns: [...]`) of all available campaigns and `availableCampaignIds`.
+- When `id` is provided, returns eligible catalog models, reward amounts, effective prices, uncataloged items, notable exclusions, and campaign notes (`hatsuuri-2027` includes live refurbished/used comparison; `shingakki-2026` and `hatsuuri-2026` return pure historical price/education-discount/gift-card snapshots prior to the summer/autumn 2026 JPY price revisions without mixing current market prices).
+
+#### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `string` | Optional | `"list"` (summary list) | Campaign ID (`hatsuuri-2027`, `shingakki-2026`, `hatsuuri-2026`; aliases such as `hatsuuri_2026`, `gakusei-2026`, and `back-to-school-2026` are automatically normalized). |
+| `category` | `string` | Optional | `"all"` | Filter by category (`iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`, `all`). |
+| `period` | `string` | Optional | `"all"` | Availability window filter for Back to School 2026 (`all` \| `latest` for full-term & March-added generations \| `early` for Jan 29–Mar 3 previous generation). |
+| `sort` | `string` | Optional | `"return_rate"` | Sort order (`return_rate` \| `gift_card` \| `effective_price` \| `total_savings`). |
+| `affiliate` | `string` | Optional | Key's `link_mode` | Override link output mode (`default` \| `raw`). |
+
+---
+
 ## 7. Error Response Format & Error Codes
 
 All `/api/v1/*` error responses return an appropriate HTTP status code, `Cache-Control: no-store`, and a consistent JSON envelope:
@@ -802,6 +822,7 @@ All `/api/v1/*` error responses return an appropriate HTTP status code, `Cache-C
 | `MISSING_PRODUCT_ID` | `400 Bad Request` | Path parameter `:id` on `/api/v1/products/:id` is empty. | Provide a valid product ID, slug, or Identifier (e.g., `/api/v1/products/iphone-16`). |
 | `MISSING_QUERY_PARAMS` | `400 Bad Request` | Both `id` (`productId`) and `q` (`productName`) were omitted on `/api/v1/used-price`. | Supply either `?id=iphone-16&storage=128GB` or `?q=iPhone+16+128GB`. |
 | `PRODUCT_NOT_FOUND` | `404 Not Found` | No product in the catalog matched `:id` on `/api/v1/products/:id`. | Query `GET /api/v1/products` to look up valid `id` or `identifier` values. |
+| `CAMPAIGN_NOT_FOUND` | `404 Not Found` | Unknown campaign `id` passed to `/api/v1/campaigns`. | Query `GET /api/v1/campaigns` without `id` to inspect `meta.availableCampaignIds` (`hatsuuri-2027`, `shingakki-2026`, `hatsuuri-2026`). |
 | `RATE_LIMIT_EXCEEDED` | `429 Too Many Requests` | Exceeded the per-minute request limit (`user`: 60 req/min, `admin`: 300 req/min). | Wait for the number of seconds indicated by the `Retry-After` header and cache responses client-side. |
 | `SERVICE_UNAVAILABLE` | `503 Service Unavailable` | Cloudflare D1 database binding (`DB`) is unconfigured or temporarily unavailable. | Retry shortly (if self-hosting, check your D1 `DB` binding in `wrangler.toml`). |
 
@@ -1082,9 +1103,9 @@ For local `stdio`-only MCP clients, bridge over `npx mcp-remote`:
 }
 ```
 
-### 9.4 Available MCP Tools (All 7 Tools)
+### 9.4 Available MCP Tools (All 8 Tools)
 
-All 7 tools return concise, context-window-friendly JSON payloads and report invalid arguments or missing product IDs using actionable `{ isError: true, content: [...] }` tool results so AI agents can self-correct without protocol errors. Before the New Year Sale ends (`phase !== "ended"`), `search_products`, `get_product_detail`, `compare_products`, and `search_by_budget` also automatically attach `newYearSale` metadata to eligible models.
+All 8 tools return concise, context-window-friendly JSON payloads and report invalid arguments or missing product IDs using actionable `{ isError: true, content: [...] }` tool results so AI agents can self-correct without protocol errors. Before the New Year Sale ends (`phase !== "ended"`), `search_products`, `get_product_detail`, `compare_products`, and `search_by_budget` also automatically attach `newYearSale` metadata to eligible models.
 
 | Tool Name | Description | Parameters |
 | :--- | :--- | :--- |
@@ -1095,6 +1116,7 @@ All 7 tools return concise, context-window-friendly JSON payloads and report inv
 | **`compare_products`** | Compare 2–4 Apple models side-by-side across spec differences (`differences` vs. `common`) and lowest prices (Apple Store direct, used market, Certified Refurbished, and 4-carrier 2-yr return / MNP). | • `productIds` *(**required** string[])*: Array of 2–4 product IDs (e.g., `["iphone-15", "iphone-16"]`; supports `"iphone-16:256GB"` SKU suffix)<br>• `onlyDifferences` *(optional boolean)*: Default `true` (separates differing specs into `differences` and shared specs into `common`)<br>• `mnp` *(optional boolean)*: Apply MNP discount to carrier pricing (default `true`) |
 | **`search_by_budget`** | Find the highest-performing Apple products within a maximum JPY budget, ranked by `computePerformanceScore` (ties broken by lowest price), with best purchase route and URL. | • `maxBudgetJpy` *(**required** number)*: Max tax-included budget in JPY (e.g., `100000`)<br>• `category` *(optional string)*: Default `"all"`<br>• `includeUsed` *(optional boolean)*: Include used/unused listings (default `true`)<br>• `onlyNew` *(optional boolean)*: Restrict to active Apple Store new models only (default `false`)<br>• `includeCarrierProgram` *(optional boolean)*: Include 4-carrier 2-yr return net costs (default `false`)<br>• `mnp` *(optional boolean)*: Apply MNP discount to carrier programs (default `true`)<br>• `limit` *(optional int)*: Default `12` (max `30`) |
 | **`get_new_year_sale`** | Fetch Apple Japan's New Year Sale 2027 (Jan 2–5) comparison across all 33 eligible models (direct price, Apple Gift Card reward, effective price, live Certified Refurbished low, used low, `bestOption` verdict, 4 uncataloged items, and 13 notable exclusions; returns archive after Jan 5). | • `category` *(optional string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `sortBy` *(optional string)*: `"return_rate"` (default) \| `"gift_card"` \| `"effective_price"` |
+| **`get_sale_campaign`** | List all seasonal Apple Japan promotions or fetch full campaign details across `"hatsuuri-2027"` (New Year Sale 2027), `"shingakki-2026"` (Back to School 2026 Education Campaign), and `"hatsuuri-2026"` (New Year Sale 2026) to compare rewards and effective prices across years. | • `campaignId` *(optional string)*: `"list"` (default) \| `"hatsuuri-2027"` \| `"shingakki-2026"` \| `"hatsuuri-2026"` (aliases like `gakusei-2026` supported)<br>• `category` *(optional string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `period` *(optional string)*: `"all"` (default) \| `"latest"` \| `"early"`<br>• `sortBy` *(optional string)*: `"return_rate"` (default) \| `"gift_card"` \| `"effective_price"` \| `"total_savings"` |
 
 ---
 

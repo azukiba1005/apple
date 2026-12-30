@@ -6,7 +6,7 @@
  * - APIキー検証とクォータ消費の分離:
  *     initialize / notifications/* / ping / tools/list -> consumeQuota: false
  *     tools/call を1つ以上含むリクエスト -> consumeQuota: true（レート制限 & request_count 加算）
- * - 全7ツール実装 + APIキーの affiliateMode ('default' | 'raw') に従った全コマースURL一括変換
+ * - 全8ツール実装 + APIキーの affiliateMode ('default' | 'raw') に従った全コマースURL一括変換
  */
 import {
   authenticateV1Request,
@@ -36,6 +36,7 @@ import {
 import {
   queryNewYearSaleComparison,
   queryRefurbishedStock,
+  querySaleCampaign,
   queryUsedPrices,
 } from './v1-data.mjs';
 import {
@@ -356,6 +357,49 @@ export const MCP_TOOLS = Object.freeze([
           default: 'return_rate',
           description:
             '並び替え順（return_rate: 還元率が高い順 [既定] / gift_card: 還元額が大きい順 / effective_price: 実質目安額が安い順）。',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'get_sale_campaign',
+    description:
+      'Appleの主要セール・学割キャンペーン（"hatsuuri-2027": Appleの初売り2027 / "shingakki-2026": 新学期を始めよう2026 学割キャンペーン / "hatsuuri-2026": Appleの初売り2026）の一覧またはキャンペーン別の対象モデル・当時定価/学割価格・Apple Gift Card 還元額・実質価格を取得する。年をまたいだ初売りや新学期学割の還元額・実質価格の比較に最適。',
+    annotations: {
+      title: 'Apple セール・新学期学割キャンペーン実績・比較取得',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        campaignId: {
+          type: 'string',
+          default: 'list',
+          description:
+            '取得するキャンペーンID（"list": 全収録キャンペーン一覧と利用可能IDを返却 [既定] / "hatsuuri-2027": Appleの初売り2027 / "shingakki-2026": 新学期を始めよう2026 学割 / "hatsuuri-2026": Appleの初売り2026。アンダースコア表記や gakusei-2026 / back-to-school-2026 等のエイリアスも可）。',
+        },
+        category: {
+          type: 'string',
+          description:
+            'カテゴリ絞り込み（all, iphone, mac, ipad, watch, airpods, tv-home, accessories）。省略時は全対象モデル。',
+        },
+        sortBy: {
+          type: 'string',
+          enum: ['return_rate', 'gift_card', 'effective_price', 'total_savings'],
+          default: 'return_rate',
+          description:
+            '並び替え順（return_rate: 還元率・実質割引率が高い順 [既定] / gift_card: ギフトカード還元額が大きい順 / effective_price: 実質目安額が安い順 / total_savings: 通常定価からの総お得額が大きい順）。',
+        },
+        period: {
+          type: 'string',
+          enum: ['all', 'latest', 'early'],
+          default: 'all',
+          description:
+            '新学期2026等の期間区分フィルタ（all: 全対象モデル [既定] / latest: 通期および3月発売後追加の最新世代 / early: 期間前半 1/29〜3/3 対象の旧世代）。',
         },
       },
       additionalProperties: false,
@@ -2024,6 +2068,94 @@ async function executeGetNewYearSale(context, args, affiliateMode, moshimoCfg) {
   return toolSuccessResult(payload);
 }
 
+async function executeGetSaleCampaign(context, args, affiliateMode, moshimoCfg) {
+  const catCheck = validateCategoryOption(args?.category);
+  if (!catCheck.ok) return toolErrorResult(catCheck.error);
+
+  const rawCampaignId =
+    args?.campaignId != null && String(args.campaignId).trim() !== ''
+      ? String(args.campaignId).trim()
+      : 'list';
+
+  const rawSort = args?.sortBy != null ? String(args.sortBy).trim().toLowerCase() : 'return_rate';
+  const validSorts = new Set(['return_rate', 'gift_card', 'effective_price', 'total_savings']);
+  if (!validSorts.has(rawSort)) {
+    return toolErrorResult(
+      `無効な sortBy '${rawSort}' です。指定可能な値: return_rate, gift_card, effective_price, total_savings`,
+    );
+  }
+
+  const rawPeriod = args?.period != null ? String(args.period).trim().toLowerCase() : 'all';
+  const validPeriods = new Set(['all', 'latest', 'early', 'full_term', 'march_added']);
+  if (!validPeriods.has(rawPeriod)) {
+    return toolErrorResult(
+      `無効な period '${rawPeriod}' です。指定可能な値: all, latest, early`,
+    );
+  }
+
+  const res = await querySaleCampaign(context, {
+    campaignId: rawCampaignId,
+    category: catCheck.categoryFilter || '',
+    sortBy: rawSort,
+    period: rawPeriod,
+    affiliateMode,
+    moshimoCfg,
+  });
+
+  if (!res.ok) {
+    return toolErrorResult(res.message);
+  }
+
+  if (res.mode === 'list') {
+    return toolSuccessResult({
+      affiliateMode,
+      meta: {
+        tool: 'get_sale_campaign',
+        affiliateMode,
+        mode: 'list',
+        totalCount: res.campaigns.length,
+        availableCampaignIds: res.availableCampaignIds,
+        datasetGeneratedAt: res.datasetGeneratedAt,
+      },
+      campaigns: res.campaigns,
+    });
+  }
+
+  const payload = transformPayloadAffiliateUrls(
+    {
+      affiliateMode,
+      meta: {
+        tool: 'get_sale_campaign',
+        affiliateMode,
+        mode: 'detail',
+        campaignId: res.campaignId,
+        phase: res.phase,
+        isArchived: res.isArchived,
+        isHistoricalArchive: res.isHistoricalArchive,
+        comparisonMode: res.comparisonMode,
+        category: res.categoryFilter || 'all',
+        ...(res.campaign?.type === 'back_to_school' ? { period: res.periodFilter || 'all' } : {}),
+        sortBy: res.sortBy,
+        returnedCount: res.items.length,
+        uncatalogedCount: res.uncatalogedItems.length,
+        notableExclusionCount: res.notableExclusions.length,
+        ...(res.comparisonMode === 'live_market'
+          ? { refurbishedUpdatedAt: res.refurbishedUpdatedAt }
+          : {}),
+        datasetGeneratedAt: res.datasetGeneratedAt,
+      },
+      campaign: res.campaign,
+      items: res.items,
+      uncatalogedItems: res.uncatalogedItems,
+      notableExclusions: res.notableExclusions,
+    },
+    affiliateMode,
+    moshimoCfg,
+  );
+
+  return toolSuccessResult(payload);
+}
+
 /* ============================================================================
  * 4. JSON-RPC 2.0 メソッドディスパッチ ＆ Streamable HTTP リクエストハンドラ
  * ============================================================================ */
@@ -2031,7 +2163,7 @@ async function executeGetNewYearSale(context, args, affiliateMode, moshimoCfg) {
 async function dispatchToolCall(context, params, auth, moshimoCfg) {
   if (!params || typeof params !== 'object' || typeof params.name !== 'string' || !params.name.trim()) {
     return toolErrorResult(
-      "tools/call の params.name にツール名を指定してください。利用可能なツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale",
+      "tools/call の params.name にツール名を指定してください。利用可能なツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale, get_sale_campaign",
     );
   }
 
@@ -2060,9 +2192,11 @@ async function dispatchToolCall(context, params, auth, moshimoCfg) {
         return await executeSearchByBudget(context, args, auth.affiliateMode, moshimoCfg);
       case 'get_new_year_sale':
         return await executeGetNewYearSale(context, args, auth.affiliateMode, moshimoCfg);
+      case 'get_sale_campaign':
+        return await executeGetSaleCampaign(context, args, auth.affiliateMode, moshimoCfg);
       default:
         return toolErrorResult(
-          `未知のツール '${toolName}' です。利用可能な7ツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale`,
+          `未知のツール '${toolName}' です。利用可能な8ツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale, get_sale_campaign`,
         );
     }
   } catch (err) {
@@ -2121,7 +2255,7 @@ async function handleSingleRpcMessage(context, msg, auth, moshimoCfg) {
         },
         serverInfo: { ...MCP_SERVER_INFO },
         instructions:
-          'Apple Price Atlas 公式リモート MCP サーバー（apple.azarin.me）。Apple全8カテゴリの製品検索（search_products）、32項目以上の詳細スペック・4キャリア実質価格・為替分析（get_product_detail）、リアルタイム中古相場（get_used_prices）、認定整備済品在庫（get_refurbished_stock）、2〜4機種の横並び比較（compare_products）、予算上限からの最高スペック逆算検索（search_by_budget）、および期間限定の Appleの初売り2027 損得比較（get_new_year_sale）を利用できます。',
+          'Apple Price Atlas 公式リモート MCP サーバー（apple.azarin.me）。Apple全8カテゴリの製品検索（search_products）、32項目以上の詳細スペック・4キャリア実質価格・為替分析（get_product_detail）、リアルタイム中古相場（get_used_prices）、認定整備済品在庫（get_refurbished_stock）、2〜4機種の横並び比較（compare_products）、予算上限からの最高スペック逆算検索（search_by_budget）、Appleの初売り2027 損得比較（get_new_year_sale）、および歴代セール・新学期学割キャンペーン（初売り2027 / 新学期2026 / 初売り2026）横断比較（get_sale_campaign）を利用できます。',
       },
     };
   }

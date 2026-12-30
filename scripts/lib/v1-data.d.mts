@@ -23,3 +23,8 @@ export declare function queryNewYearSaleComparison(
   context: Record<string, any>,
   options?: Record<string, any>,
 ): Promise<Record<string, any>>;
+
+export declare function querySaleCampaign(
+  context: Record<string, any>,
+  options?: Record<string, any>,
+): Promise<Record<string, any>>;

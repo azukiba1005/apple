@@ -2511,11 +2511,21 @@ const EmptyNote = ({ text }: { text: string }) => <div className={`${card} p-12 
 const useChartColors = () => { const d = useDark(); return { axis: d ? '#9ca0ab' : '#555863', grid: d ? '#262830' : '#e6e7ec', tipBg: d ? '#1c1d22' : '#ffffff', tipBorder: d ? '#2c2e36' : '#e6e7ec', text: d ? '#ececef' : '#1d1d1f' }; };
 
 /* ---------- URLパス・クエリパラメータの双方向同期ユーティリティ ---------- */
-export type Tab = 'compare' | 'hatsuuri_2027' | 'budget' | 'refurbished' | 'timeline' | 'fx';
+export type Tab =
+  | 'compare'
+  | 'hatsuuri_2027'
+  | 'shingakki_2026'
+  | 'hatsuuri_2026'
+  | 'budget'
+  | 'refurbished'
+  | 'timeline'
+  | 'fx';
 
 export const TAB_PATH_MAP: Record<Tab, string> = {
   compare: '/',
   hatsuuri_2027: '/hatsuuri_2027/',
+  shingakki_2026: '/shingakki_2026/',
+  hatsuuri_2026: '/hatsuuri_2026/',
   budget: '/budget/',
   refurbished: '/refurbished/',
   timeline: '/timeline/',
@@ -2871,8 +2881,19 @@ export function resolveLocationRoute(
       .replace(/\/+$/, '')
       .toLowerCase() || '/';
 
-  if (cleanPath === '/hatsuuri_2027' || cleanPath === '/hatsuuri') {
+  if (cleanPath === '/hatsuuri_2027' || cleanPath === '/hatsuuri-2027' || cleanPath === '/hatsuuri') {
     return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+  }
+  if (
+    cleanPath === '/shingakki_2026' ||
+    cleanPath === '/shingakki-2026' ||
+    cleanPath === '/gakusei_2026' ||
+    cleanPath === '/gakusei-2026'
+  ) {
+    return { view: 'app', tab: 'shingakki_2026', canonicalPath: '/shingakki_2026/' };
+  }
+  if (cleanPath === '/hatsuuri_2026' || cleanPath === '/hatsuuri-2026') {
+    return { view: 'app', tab: 'hatsuuri_2026', canonicalPath: '/hatsuuri_2026/' };
   }
   if (cleanPath === '/budget') {
     return { view: 'app', tab: 'budget', canonicalPath: '/budget/' };
@@ -2908,13 +2929,37 @@ export function resolveLocationRoute(
   if (rawView === 'privacy') {
     return { view: 'privacy', tab: 'compare', canonicalPath: '/privacy/' };
   }
-  if (rawView === 'hatsuuri' || rawView === 'hatsuuri_2027') {
+  if (rawView === 'hatsuuri' || rawView === 'hatsuuri_2027' || rawView === 'hatsuuri-2027') {
     return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+  }
+  if (
+    rawView === 'shingakki_2026' ||
+    rawView === 'shingakki-2026' ||
+    rawView === 'gakusei_2026' ||
+    rawView === 'gakusei-2026' ||
+    rawView === 'back-to-school-2026'
+  ) {
+    return { view: 'app', tab: 'shingakki_2026', canonicalPath: '/shingakki_2026/' };
+  }
+  if (rawView === 'hatsuuri_2026' || rawView === 'hatsuuri-2026') {
+    return { view: 'app', tab: 'hatsuuri_2026', canonicalPath: '/hatsuuri_2026/' };
   }
 
   const rawTab = (params.get('tab') ?? '').trim().toLowerCase();
-  if (rawTab === 'hatsuuri' || rawTab === 'hatsuuri_2027') {
+  if (rawTab === 'hatsuuri' || rawTab === 'hatsuuri_2027' || rawTab === 'hatsuuri-2027') {
     return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+  }
+  if (
+    rawTab === 'shingakki_2026' ||
+    rawTab === 'shingakki-2026' ||
+    rawTab === 'gakusei_2026' ||
+    rawTab === 'gakusei-2026' ||
+    rawTab === 'back-to-school-2026'
+  ) {
+    return { view: 'app', tab: 'shingakki_2026', canonicalPath: '/shingakki_2026/' };
+  }
+  if (rawTab === 'hatsuuri_2026' || rawTab === 'hatsuuri-2026') {
+    return { view: 'app', tab: 'hatsuuri_2026', canonicalPath: '/hatsuuri_2026/' };
   }
   if (rawTab === 'budget') {
     return { view: 'app', tab: 'budget', canonicalPath: '/budget/' };
@@ -3411,6 +3456,14 @@ export default function App() {
         document.title =
           'Appleの初売り2027 損得比較・実質価格 vs 整備済品・中古早見表 | Apple Price Atlas';
         break;
+      case 'shingakki_2026':
+        document.title =
+          '新学期を始めよう 2026（Apple学割キャンペーン）学割価格・還元額・実質価格アーカイブ | Apple Price Atlas';
+        break;
+      case 'hatsuuri_2026':
+        document.title =
+          'Appleの初売り 2026 開催当時定価・ギフトカード還元額・実質価格アーカイブ | Apple Price Atlas';
+        break;
       case 'budget':
         document.title = '予算から探す（最高スペック逆算検索） | Apple Price Atlas';
         break;
@@ -3747,7 +3800,19 @@ export default function App() {
     return base;
   }, [showSalePromotion]);
 
-  const activeNavTab: Tab | null = pageView !== 'app' ? null : tab === 'budget' ? 'compare' : tab;
+  const isCampaignTab =
+    tab === 'hatsuuri_2027' || tab === 'shingakki_2026' || tab === 'hatsuuri_2026';
+
+  const activeNavTab: Tab | null =
+    pageView !== 'app'
+      ? null
+      : tab === 'budget'
+        ? 'compare'
+        : isCampaignTab
+          ? showSalePromotion
+            ? 'hatsuuri_2027'
+            : null
+          : tab;
 
   const onTabLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetTab: Tab) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -3822,8 +3887,8 @@ export default function App() {
           </div>
         </header>
 
-        {/* 期間限定（preview / active 時のみ・/hatsuuri_2027/ 以外のアプリ画面で表示）薄型 Liquid Glass 誘導バナー */}
-        {showSalePromotion && pageView === 'app' && tab !== 'hatsuuri_2027' && (
+        {/* 期間限定（preview / active 時のみ・セール特設画面以外のアプリ画面で表示）薄型 Liquid Glass 誘導バナー */}
+        {showSalePromotion && pageView === 'app' && !isCampaignTab && (
           <div className="px-3 pb-1 sm:px-6">
             <div className="mx-auto max-w-7xl">
               <a
@@ -3921,8 +3986,9 @@ export default function App() {
                   onOpenNewYearSale={handleOpenNewYearSaleTab}
                 />
               )}
-              {tab === 'hatsuuri_2027' && (
+              {isCampaignTab && (
                 <NewYearSaleView
+                  activeCampaignTab={tab}
                   products={products}
                   refurbDataset={refurbDataset}
                   salePhase={salePhase}
@@ -3980,20 +4046,16 @@ export default function App() {
               </div>
 
               <nav aria-label="フッターナビゲーション" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#424245]">
-                {showSalePromotion && (
-                  <>
-                    <a
-                      href="/hatsuuri_2027/"
-                      onClick={(e) => onTabLinkClick(e, 'hatsuuri_2027')}
-                      className={`transition hover:text-[#0071e3] hover:underline ${
-                        pageView === 'app' && tab === 'hatsuuri_2027' ? 'font-semibold text-[#0071e3]' : ''
-                      }`}
-                    >
-                      初売り2027 損得比較
-                    </a>
-                    <span className="hidden text-black/15 sm:inline">|</span>
-                  </>
-                )}
+                <a
+                  href="/hatsuuri_2027/"
+                  onClick={(e) => onTabLinkClick(e, 'hatsuuri_2027')}
+                  className={`transition hover:text-[#0071e3] hover:underline ${
+                    pageView === 'app' && isCampaignTab ? 'font-semibold text-[#0071e3]' : ''
+                  }`}
+                >
+                  {showSalePromotion ? '初売り2027・過去セール比較' : 'セール・学割アーカイブ'}
+                </a>
+                <span className="hidden text-black/15 sm:inline">|</span>
                 <a
                   href="/developers/"
                   onClick={(e) => onSpaLinkClick(e, 'developers')}

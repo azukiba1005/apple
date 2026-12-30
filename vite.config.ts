@@ -29,7 +29,14 @@ function usedPriceProxy(envConfig: {
 
   const SPA_INDEX_FALLBACK_PATHS = new Set([
     '/hatsuuri_2027',
+    '/hatsuuri-2027',
     '/hatsuuri',
+    '/hatsuuri_2026',
+    '/hatsuuri-2026',
+    '/shingakki_2026',
+    '/shingakki-2026',
+    '/gakusei_2026',
+    '/gakusei-2026',
     '/budget',
     '/refurbished',
     '/refurb',
@@ -173,6 +180,8 @@ function usedPriceProxy(envConfig: {
           mod = await import('./functions/api/v1/refurbished.js');
         } else if (pathname === '/api/v1/new-year-sale') {
           mod = await import('./functions/api/v1/new-year-sale.js');
+        } else if (pathname === '/api/v1/campaigns') {
+          mod = await import('./functions/api/v1/campaigns.js');
         } else if (pathname === '/api/mcp') {
           mod = await import('./functions/api/mcp.js');
         } else {

@@ -14,12 +14,13 @@
 3. [APIキーの仕様・セキュリティ・認証方法](#3-apiキーの仕様セキュリティ認証方法)
 4. [ロール別の権限・レート制限仕様（3段階）](#4-ロール別の権限レート制限仕様3段階)
 5. [リンク出力モード（アフィリエイトURL vs 正規化済み直リンク）](#5-リンク出力モードアフィリエイトurl-vs-正規化済み直リンク)
-6. [エンドポイント詳細リファレンス（全5エンドポイント）](#6-エンドポイント詳細リファレンス全5エンドポイント)
+6. [エンドポイント詳細リファレンス（全6エンドポイント）](#6-エンドポイント詳細リファレンス全6エンドポイント)
    - [6.1 `GET /api/v1/products` — 全製品カタログ検索・一覧取得](#61-get-apiv1products--全製品カタログ検索一覧取得)
    - [6.2 `GET /api/v1/products/:id` — 単一モデルの完全詳細スペック・4キャリア価格・為替分析取得](#62-get-apiv1productsid--単一モデルの完全詳細スペック4キャリア価格為替分析取得)
    - [6.3 `GET /api/v1/used-price` — リアルタイム中古・未使用品ショップ横断在庫取得](#63-get-apiv1used-price--リアルタイム中古未使用品ショップ横断在庫取得)
    - [6.4 `GET /api/v1/refurbished` — Apple認定整備済品リアルタイム在庫・割引率取得](#64-get-apiv1refurbished--apple認定整備済品リアルタイム在庫割引率取得)
    - [6.5 `GET /api/v1/new-year-sale` — 【期間限定】Appleの初売り2027 損得比較データ取得](#65-get-apiv1new-year-sale--期間限定appleの初売り2027-損得比較データ取得)
+   - [6.6 `GET /api/v1/campaigns` — 歴代セール・新学期学割キャンペーン統合一覧・実績アーカイブ取得](#66-get-apiv1campaigns--歴代セール新学期学割キャンペーン統合一覧実績アーカイブ取得)
 7. [エラーレスポンス仕様・エラーコード一覧](#7-エラーレスポンス仕様エラーコード一覧)
 8. [実装コードサンプル（curl / TypeScript / Python）](#8-実装コードサンプルcurl--typescript--python)
 9. [公式リモート MCP サーバー（`POST /api/mcp`）連携リファレンス](#9-公式リモート-mcp-サーバーpost-apimcp連携リファレンス)
@@ -203,7 +204,7 @@ X-Affiliate-Mode: default
 
 ---
 
-## 6. エンドポイント詳細リファレンス（全5エンドポイント）
+## 6. エンドポイント詳細リファレンス（全6エンドポイント）
 
 ### 6.1 `GET /api/v1/products` — 全製品カタログ検索・一覧取得
 
@@ -774,6 +775,25 @@ Apple公式サイトの認定整備済製品ページおよび在庫フィード
 
 ---
 
+### 6.6 `GET /api/v1/campaigns` — 歴代セール・新学期学割キャンペーン統合一覧・実績アーカイブ取得
+
+Appleの年間主要キャンペーン（`hatsuuri-2027`: Appleの初売り 2027 / `shingakki-2026`: 新学期を始めよう 2026［学割キャンペーン］ / `hatsuuri-2026`: Appleの初売り 2026）を共通スキーマで取得します。
+
+- `id` パラメータを省略（または `?id=list`）すると、収録全キャンペーンのメタ情報サマリー一覧（`campaigns: [...]`）と利用可能な `availableCampaignIds` を返却します。
+- `id` を指定すると、該当キャンペーンの対象モデル一覧・還元額・実質目安額・カタログ外対象・主な対象外モデル・注意事項を返却します（`hatsuuri-2027` はリアルタイム整備済品・中古比較付き、`shingakki-2026` と `hatsuuri-2026` は2026年価格改定前の開催当時定価・学割価格・ギフトカード還元額スナップショットのみを返却し、現在相場とは混ぜません）。
+
+#### クエリパラメータ
+
+| パラメータ名 | 型 | 必須 | デフォルト | 説明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `string` | 任意 | `"list"`（一覧返却） | キャンペーンID（`hatsuuri-2027`, `shingakki-2026`, `hatsuuri-2026`。アンダースコア表記 `hatsuuri_2026` や `gakusei-2026`, `back-to-school-2026` 等のエイリアスも自動解決）。 |
+| `category` | `string` | 任意 | `"all"` | カテゴリ絞り込み（`iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`, `all`）。 |
+| `period` | `string` | 任意 | `"all"` | 新学期学割キャンペーン等の期間区分フィルタ（`all`: 全対象モデル / `latest`: 通期および3月発売後追加の最新世代 / `early`: 期間前半 1/29〜3/3 対象の旧世代）。 |
+| `sort` | `string` | 任意 | `"return_rate"` | 並び替え順（`return_rate`: 還元率・実質割引率が高い順 / `gift_card`: 還元額が大きい順 / `effective_price`: 実質価格が安い順 / `total_savings`: 通常定価からの総お得額が大きい順）。 |
+| `affiliate` | `string` | 任意 | キーの `link_mode` | リンク出力モードの上書き（`default` \| `raw`）。 |
+
+---
+
 ## 7. エラーレスポンス仕様・エラーコード一覧
 
 すべての `/api/v1/*` エンドポイントは、エラー発生時に適切な HTTP ステータスコード、`Cache-Control: no-store`、および以下の共通 JSON 形式で応答します。
@@ -802,6 +822,7 @@ Apple公式サイトの認定整備済製品ページおよび在庫フィード
 | `MISSING_PRODUCT_ID` | `400 Bad Request` | `/api/v1/products/:id` で製品IDパスが空になっている。 | `/api/v1/products/iphone-16` のように対象モデルのID・スラッグ・Identifierを指定してください。 |
 | `MISSING_QUERY_PARAMS` | `400 Bad Request` | `/api/v1/used-price` で `id`（`productId`）と `q`（`productName`）のいずれも指定されていない。 | `?id=iphone-16&storage=128GB` または `?q=iPhone+16+128GB` のいずれかを指定してください。 |
 | `PRODUCT_NOT_FOUND` | `404 Not Found` | `/api/v1/products/:id` で指定された `:id` に一致する製品がカタログに存在しない。 | まず `GET /api/v1/products` で利用可能な製品 `id` や `identifier` を確認してください。 |
+| `CAMPAIGN_NOT_FOUND` | `404 Not Found` | `/api/v1/campaigns?id=...` で存在しないキャンペーンIDが指定された。 | 引数なしで `GET /api/v1/campaigns` を呼び出し、`meta.availableCampaignIds`（`hatsuuri-2027`, `shingakki-2026`, `hatsuuri-2026`）を確認してください。 |
 | `RATE_LIMIT_EXCEEDED` | `429 Too Many Requests` | 1分あたりのリクエスト上限（`user`: 60 req/min, `admin`: 300 req/min）を超過した。 | レスポンスの `Retry-After` ヘッダー秒数だけ待機してからリトライするか、クライアント側でキャッシュを設けてください。 |
 | `SERVICE_UNAVAILABLE` | `503 Service Unavailable` | サーバー環境で Cloudflare D1 バインディング（`DB`）が構成されていない、または一時的なDB障害。 | 時間をおいて再試行してください（セルフホスト時は `wrangler.toml` の D1 バインディング設定を確認してください）。 |
 
@@ -1083,7 +1104,7 @@ OAuth 2.1 動的クライアント登録（RFC 7591）およびメタデータ�
 }
 ```
 
-### 9.4 提供ツール一覧（全7ツール）とパラメータ概要
+### 9.4 提供ツール一覧（全8ツール）とパラメータ概要
 
 すべてのツールは AI のコンテキストウィンドウを圧迫しないよう要点フィールドへ最適化されており、引数不備や対象製品未検出時にはプロトコルエラーではなく自己修正用ヒント付きの `{ isError: true, content: [...] }` を返します。また、Appleの初売り2027開催終了前（`phase !== 'ended'`）は既存の `search_products`・`get_product_detail`・`compare_products`・`search_by_budget` の対象製品レスポンスにも `newYearSale` 還元情報が自動付与されます。
 
@@ -1096,6 +1117,7 @@ OAuth 2.1 動的クライアント登録（RFC 7591）およびメタデータ�
 | **`compare_products`** | 指定した2〜4機種のスペック差分（`differences` / `common`）および価格（Apple直販最安・中古最安・認定整備済品最安・4キャリア2年返却/MNP最安）を横並び比較する。 | • `productIds` *(**必須** string[])*: 2〜4件の製品ID配列（例: `["iphone-15", "iphone-16"]`、`"iphone-16:256GB"` 形式の容量指定も可）<br>• `onlyDifferences` *(任意 boolean)*: 既定 `true`（差異項目を `differences`、共通項目を `common` に整理）<br>• `mnp` *(任意 boolean)*: キャリア価格計算時の MNP 割引適用（既定 `true`） |
 | **`search_by_budget`** | 上限予算（円）と購入条件から、フロントエンド共通の性能スコア（`computePerformanceScore`）順・同点時は価格の安い順で上位候補と最安購入ルート・URLを返す。 | • `maxBudgetJpy` *(**必須** number)*: 税込上限予算（円、例: `100000`）<br>• `category` *(任意 string)*: 既定 `"all"`<br>• `includeUsed` *(任意 boolean)*: 中古・未使用品を含める（既定 `true`）<br>• `onlyNew` *(任意 boolean)*: Apple直販現行新品のみに限定（既定 `false`）<br>• `includeCarrierProgram` *(任意 boolean)*: キャリア2年返却実質額を含める（既定 `false`）<br>• `mnp` *(任意 boolean)*: キャリア返却の MNP 割引適用（既定 `true`）<br>• `limit` *(任意 int)*: 既定 `12`（最大 `30`） |
 | **`get_new_year_sale`** | 【期間限定】「Appleの初売り 2027」（1/2〜1/5）対象全33モデルの直販価格・ギフトカード還元額・初売り実質目安・認定整備済品在庫最安・中古最安・最安ルート判定（`bestOption`）・カタログ外対象4品目・主な対象外13モデルを一括取得する（終了後もアーカイブ応答）。 | • `category` *(任意 string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `sortBy` *(任意 string)*: `"return_rate"`（還元率順・既定）\| `"gift_card"`（還元額順）\| `"effective_price"`（実質目安安い順） |
+| **`get_sale_campaign`** | 歴代セール・新学期学割キャンペーン（`"hatsuuri-2027"`, `"shingakki-2026"`, `"hatsuuri-2026"`）の一覧またはキャンペーン別の対象モデル・当時定価/学割価格・ギフトカード還元額・実質価格を取得する。年度やセール種別をまたいだ還元額・実質価格比較に最適。 | • `campaignId` *(任意 string)*: `"list"`（全キャンペーン一覧・既定）\| `"hatsuuri-2027"` \| `"shingakki-2026"` \| `"hatsuuri-2026"`（`gakusei-2026` 等のエイリアス可）<br>• `category` *(任意 string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `period` *(任意 string)*: `"all"`（既定）\| `"latest"`（通期＋3月追加最新世代）\| `"early"`（前半旧世代）<br>• `sortBy` *(任意 string)*: `"return_rate"`（既定）\| `"gift_card"` \| `"effective_price"` \| `"total_savings"` |
 
 ---
 

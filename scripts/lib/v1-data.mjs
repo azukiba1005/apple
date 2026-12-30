@@ -41,6 +41,15 @@ import {
   resolveNewYearSalePhase,
   UNCATALOGED_NEW_YEAR_SALE_ITEMS,
 } from './new-year-sale.mjs';
+import {
+  buildHistoricalCampaignDetail,
+  buildSaleCampaignSummary,
+  getSaleCampaignById,
+  listSaleCampaignSummaries,
+  normalizeCampaignPeriodFilter,
+  normalizeCampaignSortKey,
+  SALE_CAMPAIGN_IDS,
+} from './sale-campaigns.mjs';
 
 export const USED_PRICE_CACHE_TTL_SECONDS = 600;
 const RAKUTEN_GAP_MS = 600;
@@ -930,5 +939,119 @@ export async function queryNewYearSaleComparison(context, options = {}) {
     items: transformedItems,
     uncatalogedItems: UNCATALOGED_NEW_YEAR_SALE_ITEMS,
     notableExclusions: transformedExclusions,
+  };
+}
+
+/**
+ * /api/v1/campaigns および MCP get_sale_campaign 共通の統合キャンペーン一覧・詳細取得関数
+ * - campaignId 未指定 / 'list' / 'all' 時: 全キャンペーンのメタ情報サマリー一覧を返す
+ * - campaignId === 'hatsuuri-2027' (エイリアス含む): リアルタイム整備済品・中古比較付きデータを返す
+ * - campaignId === 'shingakki-2026' | 'hatsuuri-2026': 開催当時の定価・学割価格・還元額アーカイブのみを返す（現在相場は混ぜない）
+ */
+export async function querySaleCampaign(context, options = {}) {
+  const { env } = context;
+  const moshimoCfg = options.moshimoCfg || injectMoshimoEnv(env);
+  const affiliateMode = options.affiliateMode === 'raw' ? 'raw' : 'default';
+  const rawId = String(options.id ?? options.campaignId ?? '').trim();
+
+  const phaseOpts = {
+    nowMs: options.nowMs ?? context?.nowMs,
+    overridePhase: options.overridePhase ?? null,
+  };
+
+  if (!rawId || rawId.toLowerCase() === 'list' || rawId.toLowerCase() === 'all') {
+    const productsDataset = await loadProductsDataset(context);
+    const campaigns = listSaleCampaignSummaries(phaseOpts);
+    return {
+      ok: true,
+      mode: 'list',
+      schemaVersion: productsDataset.schemaVersion ?? 1,
+      datasetGeneratedAt: productsDataset.meta?.generatedAt || null,
+      availableCampaignIds: [...SALE_CAMPAIGN_IDS],
+      campaigns,
+    };
+  }
+
+  const campaignDef = getSaleCampaignById(rawId);
+  if (!campaignDef) {
+    return {
+      ok: false,
+      status: 404,
+      code: 'CAMPAIGN_NOT_FOUND',
+      message: `指定されたキャンペーン '${rawId}' は見つかりません。利用可能なキャンペーンID: ${SALE_CAMPAIGN_IDS.join(', ')}`,
+      availableCampaignIds: [...SALE_CAMPAIGN_IDS],
+    };
+  }
+
+  const categoryFilter = normalizeCategoryQuery(options.category);
+
+  // hatsuuri-2027（ライブ比較対応キャンペーン）は queryNewYearSaleComparison を共用
+  if (!campaignDef.isHistoricalArchive && campaignDef.id === 'hatsuuri-2027') {
+    const sortBy = normalizeCampaignSortKey(options.sortBy || options.sort, campaignDef.type);
+    const liveRes = await queryNewYearSaleComparison(context, {
+      category: categoryFilter,
+      sortBy: sortBy === 'total_savings' ? 'gift_card' : sortBy,
+      affiliateMode,
+      moshimoCfg,
+      ...phaseOpts,
+    });
+
+    return {
+      ok: true,
+      mode: 'detail',
+      schemaVersion: liveRes.schemaVersion,
+      campaignId: campaignDef.id,
+      phase: liveRes.phase,
+      isArchived: liveRes.phase === 'ended',
+      isHistoricalArchive: false,
+      comparisonMode: campaignDef.comparisonMode,
+      categoryFilter: liveRes.categoryFilter || '',
+      periodFilter: 'all',
+      sortBy: liveRes.sortBy,
+      refurbishedCacheStatus: liveRes.refurbishedCacheStatus,
+      refurbishedUpdatedAt: liveRes.refurbishedUpdatedAt,
+      datasetGeneratedAt: liveRes.datasetGeneratedAt,
+      campaign: buildSaleCampaignSummary(campaignDef, {
+        ...phaseOpts,
+        overridePhase: liveRes.phase,
+      }),
+      items: liveRes.items,
+      uncatalogedItems: liveRes.uncatalogedItems,
+      notableExclusions: liveRes.notableExclusions,
+    };
+  }
+
+  // 2026年の過去実績アーカイブ（現在の中古相場・整備済品在庫・現行価格は一切混ぜない）
+  const productsDataset = await loadProductsDataset(context);
+  const products = Array.isArray(productsDataset.products) ? productsDataset.products : [];
+  const periodFilter = normalizeCampaignPeriodFilter(options.period);
+  const sortBy = normalizeCampaignSortKey(options.sortBy || options.sort, campaignDef.type);
+
+  const archiveDetail = buildHistoricalCampaignDetail(campaignDef, products, {
+    categoryFilter,
+    period: periodFilter,
+    sortBy,
+    ...phaseOpts,
+  });
+
+  return {
+    ok: true,
+    mode: 'detail',
+    schemaVersion: productsDataset.schemaVersion ?? 1,
+    campaignId: campaignDef.id,
+    phase: 'ended',
+    isArchived: true,
+    isHistoricalArchive: true,
+    comparisonMode: campaignDef.comparisonMode,
+    categoryFilter: categoryFilter || '',
+    periodFilter: archiveDetail.periodFilter,
+    sortBy: archiveDetail.sortBy,
+    refurbishedCacheStatus: 'NOT_APPLICABLE',
+    refurbishedUpdatedAt: null,
+    datasetGeneratedAt: productsDataset.meta?.generatedAt || null,
+    campaign: archiveDetail.campaign,
+    items: archiveDetail.items,
+    uncatalogedItems: archiveDetail.uncatalogedItems,
+    notableExclusions: archiveDetail.notableExclusions,
   };
 }

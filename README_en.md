@@ -56,8 +56,9 @@ When comparing and purchasing Apple products (iPhone, iPad, Mac, Apple Watch, Ai
 - Export comparison cards and spec tables directly as **PNG images** (download or copy to clipboard).
 - Generate shareable comparison URLs, post directly to X (formerly Twitter), or export tables to **Excel, Markdown, and CSV**.
 
-### 7. Public REST API (v1) & Developer Console
-- **JSON REST API (`/api/v1/*`)**: Provides 4 endpoints for full catalog search (`/products`), single-model full specs + 4-carrier pricing + FX analysis (`/products/:id`), real-time cross-mall used listings (`/used-price`), and live Apple Certified Refurbished stock (`/refurbished`) with full CORS support (`Access-Control-Allow-Origin: *`).
+### 7. Public REST API (v1), Official Remote MCP & Developer Console
+- **JSON REST API (`/api/v1/*`)**: Provides 6 endpoints for full catalog search (`/products`), single-model full specs + 4-carrier pricing + FX analysis (`/products/:id`), real-time cross-mall used listings (`/used-price`), live Apple Certified Refurbished stock (`/refurbished`), New Year Sale 2027 comparison (`/new-year-sale`), and unified seasonal sale & Back-to-School campaign archives (`/campaigns`: New Year Sale 2027, Back to School 2026, New Year Sale 2026) with full CORS support (`Access-Control-Allow-Origin: *`).
+- **Official Remote MCP Server (`POST /api/mcp`)**: Supports OAuth 2.1 (PKCE `S256` + RFC 7591 Dynamic Client Registration) and Bearer API keys across all 8 MCP tools (`search_products`, `get_product_detail`, `get_used_prices`, `get_refurbished_stock`, `compare_products`, `search_by_budget`, `get_new_year_sale`, `get_sale_campaign`).
 - **SHA-256 Hashed API Keys & 3-Tier Role Quotas**: Plaintext API keys (`apa_live_...`) are shown only once upon creation; only Web Crypto API **SHA-256 digests** are stored in Cloudflare D1. Enforces per-key rate limits across 3 roles: `owner` (unlimited), `admin` (`300 req/min`), and `user` (`60 req/min`).
 - **Dynamic Affiliate vs. Clean Direct URL Switching**: Switch per API key (`link_mode`) or per request (`?affiliate=default|raw`) between operator affiliate links and clean, unwrapped direct URLs (`raw`) ready for custom affiliate link conversion in your own apps.
 - **Zero Trust Developer Console**: Integrates a Cloudflare Turnstile-protected public application form, two-way interactive Slack Block Kit approval workflows (switchable or dual-mode with Discord), automated Resend approval emails, and real-time Cloudflare Zero Trust (Access) policy synchronization.
@@ -94,7 +95,7 @@ flowchart TB
     subgraph Edge["Cloudflare Pages & Workers (Edge Runtime)"]
         Static["Static Assets & Datasets\n(products.json / used-prices.json / refurbished.json)"]
         WebAPI["Frontend Edge APIs\n(/api/used-price, /api/refurbished)"]
-        PublicV1["Public REST API v1\n(/api/v1/products, /products/:id, /used-price, /refurbished)"]
+        PublicV1["Public REST API v1 & Remote MCP\n(/api/v1/products*, /used-price, /refurbished, /new-year-sale, /campaigns, /api/mcp)"]
         PortalAPI["Portal & Application APIs\n(/api/apply, /api/application-status, /api/portal/*)"]
         D1[("Cloudflare D1 (SQLite)\n(allowed_users / api_keys / rate_limits / api_applications)")]
         EdgeCache[("Cloudflare Cache API\n(Edge Cache: 10–15 min)")]
@@ -176,8 +177,11 @@ flowchart TB
 │   └── api/
 │       ├── v1/                  # Public REST API (v1) endpoints
 │       │   ├── products/        # GET /api/v1/products & GET /api/v1/products/:id
+│       │   ├── new-year-sale.js # GET /api/v1/new-year-sale (New Year Sale 2027 live comparison & archive)
+│       │   ├── campaigns.js     # GET /api/v1/campaigns (unified sale & Back to School 2026/2027 archives)
 │       │   ├── used-price.js    # GET /api/v1/used-price (10-min Edge Cache + pre-collected fallback)
 │       │   └── refurbished.js   # GET /api/v1/refurbished (15-min Edge Cache + STATIC_FALLBACK)
+│       ├── mcp.js               # POST /api/mcp (Official Remote MCP Server - all 8 tools)
 │       ├── portal/              # Cloudflare Access-protected Developer Console APIs (keys, users, applications, me, login, sync-access)
 │       ├── slack/               # Slack Interactivity webhook (HMAC-SHA256 verification & waitUntil async review)
 │       ├── discord/             # Discord Interactions webhook (Ed25519 verification & one-click review)
