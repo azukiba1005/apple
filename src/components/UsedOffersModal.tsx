@@ -1,10 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight, ExternalLink, RefreshCw, SlidersHorizontal, X } from 'lucide-react';
 import {
-  ApplePrice,
   getSkuDiscontinuedInfo,
   lastOf,
-  yen,
   type Product,
   type Sku,
 } from '../App';
@@ -15,6 +13,35 @@ import {
   type UsedShopOffer,
 } from '../usedPrice';
 import { toMoshimoUrl, type MoshimoPlatform } from '../utils/moshimo';
+import {
+  formatStoreMoney,
+  translateProductNameText,
+  translateSkuLabelText,
+  useStore,
+} from '../utils/storeContext';
+
+function JpyPrice({
+  value,
+  yenClassName = 'text-[0.65em] font-medium mr-0.5',
+  className = '',
+}: {
+  value: number | null | undefined;
+  yenClassName?: string;
+  className?: string;
+}) {
+  if (value == null || !Number.isFinite(value)) {
+    return <span className={`tabular-nums tracking-tight ${className}`}>—</span>;
+  }
+  const neg = value < 0;
+  const formatted = Math.abs(Math.round(value)).toLocaleString('ja-JP');
+  return (
+    <span className={`inline-flex items-baseline tabular-nums tracking-tight ${className}`}>
+      {neg && <span>−</span>}
+      <span className={yenClassName}>¥</span>
+      <span>{formatted}</span>
+    </span>
+  );
+}
 
 export interface MallSearchLinkSet {
   rakuten: string;
@@ -32,10 +59,16 @@ export function resolveMallSearchLinks(product: Product, sku: Sku, usedInfo?: Us
   };
 }
 
-const MALL_BUTTON_LABELS: Record<MoshimoPlatform, string> = {
+const MALL_BUTTON_LABELS_JA: Record<MoshimoPlatform, string> = {
   rakuten: '楽天市場で探す',
   yahoo: 'Yahoo!ショッピングで探す',
   amazon: 'Amazonで整備済品・新品を探す',
+};
+
+const MALL_BUTTON_LABELS_EN: Record<MoshimoPlatform, string> = {
+  rakuten: 'Search Rakuten',
+  yahoo: 'Search Yahoo! Shopping',
+  amazon: 'Search Amazon.co.jp',
 };
 
 /** 3大モール横断検索ボタン（楽天市場・Yahoo!ショッピング・Amazon / もしもアフィリエイト経由） */
@@ -50,6 +83,8 @@ export function MallSearchButtons({
   labels?: Partial<Record<MoshimoPlatform, string>>;
   size?: 'sm' | 'md';
 }) {
+  const { locale } = useStore();
+  const defaultLabels = locale === 'en' ? MALL_BUTTON_LABELS_EN : MALL_BUTTON_LABELS_JA;
   const pad = size === 'sm' ? 'px-3 py-1.5' : 'px-3.5 py-2';
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -61,7 +96,7 @@ export function MallSearchButtons({
           rel="noopener noreferrer sponsored"
           className={`liquid-glass-card inline-flex items-center gap-1.5 whitespace-nowrap rounded-full ${pad} text-xs font-medium text-[#1d1d1f] transition hover:bg-white/80 active:scale-[0.98]`}
         >
-          <span>{labels?.[pf] ?? MALL_BUTTON_LABELS[pf]}</span>
+          <span>{labels?.[pf] ?? defaultLabels[pf]}</span>
           <ExternalLink className="h-3.5 w-3.5 text-[#6e6e73]" strokeWidth={1.5} />
         </a>
       ))}
@@ -75,13 +110,13 @@ type ShopModalSortOrder = 'price_asc' | 'condition_desc';
 
 const CONDITION_RANK_META: Record<
   UsedConditionRank,
-  { shortLabel: string; qualityOrder: number }
+  { shortLabelJa: string; shortLabelEn: string; qualityOrder: number }
 > = {
-  unused: { shortLabel: '未使用', qualityOrder: 5 },
-  rankA: { shortLabel: 'Aランク', qualityOrder: 4 },
-  rankB: { shortLabel: 'Bランク', qualityOrder: 3 },
-  used: { shortLabel: '中古', qualityOrder: 2 },
-  rankC: { shortLabel: 'Cランク', qualityOrder: 1 },
+  unused: { shortLabelJa: '未使用', shortLabelEn: 'Unused', qualityOrder: 5 },
+  rankA: { shortLabelJa: 'Aランク', shortLabelEn: 'Grade A', qualityOrder: 4 },
+  rankB: { shortLabelJa: 'Bランク', shortLabelEn: 'Grade B', qualityOrder: 3 },
+  used: { shortLabelJa: '中古', shortLabelEn: 'Used', qualityOrder: 2 },
+  rankC: { shortLabelJa: 'Cランク', shortLabelEn: 'Grade C', qualityOrder: 1 },
 };
 
 export interface UsedOffersModalProps {
@@ -104,6 +139,11 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
   onRefreshLive,
   onClose,
 }: UsedOffersModalProps) {
+  const { locale, currency, t } = useStore();
+  const isEn = locale === 'en';
+  const displayProductName = useMemo(() => translateProductNameText(product.name, locale), [product.name, locale]);
+  const displaySkuLabel = useMemo(() => translateSkuLabelText(sku.label, locale), [sku.label, locale]);
+
   const [condFilter, setCondFilter] = useState<ShopModalConditionFilter>('all');
   const [mallFilter, setMallFilter] = useState<ShopModalMallFilter>('all');
   const [sortOrder, setSortOrder] = useState<ShopModalSortOrder>('price_asc');
@@ -270,11 +310,19 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
 
   const discInfo = useMemo(() => getSkuDiscontinuedInfo(product, sku), [product, sku]);
   const refApplePrice = useMemo(() => {
-    return (
-      sku.carriers.apple?.currentPrice ??
-      (sku.priceHistory.length ? lastOf(sku.priceHistory).appleStorePrice : usedInfo.launchPrice)
-    );
-  }, [sku, usedInfo.launchPrice]);
+    if (sku.jpyCurrentPrice != null && sku.jpyCurrentPrice > 0) {
+      return sku.jpyCurrentPrice;
+    }
+    const lastHist = sku.priceHistory.length ? lastOf(sku.priceHistory) : null;
+    if (lastHist?.jpyStorePrice != null && lastHist.jpyStorePrice > 0) {
+      return lastHist.jpyStorePrice;
+    }
+    const rawCurrent = sku.carriers.apple?.currentPrice ?? lastHist?.appleStorePrice ?? null;
+    if (rawCurrent != null && currency === 'USD' && rawCurrent < 5000 && usedInfo.launchPrice && usedInfo.launchPrice >= 5000) {
+      return usedInfo.launchPrice;
+    }
+    return rawCurrent ?? usedInfo.launchPrice;
+  }, [sku, usedInfo.launchPrice, currency]);
 
   const overallLowestPrice = allOffers.length > 0 ? allOffers[0].price : usedInfo.usedPricing.lowestPrice;
   const maxSavingsVsNew =
@@ -312,29 +360,34 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
     (sortOrder !== 'price_asc' ? 1 : 0);
 
   const condFilterOptions: { value: ShopModalConditionFilter; label: string; count: number }[] = [
-    { value: 'all', label: 'すべて', count: allOffers.length },
+    { value: 'all', label: t('すべて', 'All'), count: allOffers.length },
     {
       value: 'unused',
-      label: '未使用品のみ',
+      label: t('未使用品のみ', 'Unused Only'),
       count: allOffers.filter((o) => o.conditionRank === 'unused').length,
     },
     {
       value: 'rankA_plus',
-      label: 'Aランク以上',
+      label: t('Aランク以上', 'Grade A+'),
       count: allOffers.filter((o) => o.conditionRank === 'unused' || o.conditionRank === 'rankA').length,
     },
     {
       value: 'trusted',
-      label: '大手ショップのみ',
+      label: t('大手ショップのみ', 'Verified Major Shops'),
       count: allOffers.filter((o) => o.isTrusted).length,
     },
   ];
 
   const mallFilterOptions: { value: ShopModalMallFilter; label: string }[] = [
-    { value: 'all', label: 'すべて' },
-    { value: 'rakuten', label: '楽天市場' },
-    { value: 'yahoo', label: 'Yahoo!ショッピング' },
+    { value: 'all', label: t('すべて', 'All') },
+    { value: 'rakuten', label: t('楽天市場', 'Rakuten') },
+    { value: 'yahoo', label: t('Yahoo!ショッピング', 'Yahoo! Shopping') },
   ];
+
+  const modalTitle = t(
+    `${displayProductName} (${displaySkuLabel}) の中古・未使用品`,
+    `Used & Unused Listings for ${displayProductName} (${displaySkuLabel})`,
+  );
 
   const backdropFade = isClosing ? 0 : Math.max(0, 1 - dragY / 320);
 
@@ -358,7 +411,7 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
       data-export-ignore="true"
       role="dialog"
       aria-modal="true"
-      aria-label={`${product.name} (${sku.label}) の中古・未使用品`}
+      aria-label={modalTitle}
       onClick={dismissSheet}
       style={{ opacity: backdropFade, transition: isDragging ? 'none' : 'opacity 0.24s ease' }}
       className="fixed inset-0 z-[60] flex items-end justify-center bg-black/25 p-0 backdrop-blur-md sm:items-center sm:p-5"
@@ -388,11 +441,11 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
             {/* 1行目: 機種名 ＋ 閉じるボタン */}
             <div className="flex items-center justify-between gap-3">
               <h2 className="min-w-0 truncate text-base font-bold tracking-tight text-[#1d1d1f] sm:text-lg">
-                {product.name} ({sku.label}) の中古・未使用品
+                {modalTitle}
               </h2>
               <button
                 type="button"
-                aria-label="モーダルを閉じる"
+                aria-label={t('モーダルを閉じる', 'Close modal')}
                 onClick={dismissSheet}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-[#6e6e73] transition hover:bg-black/10 hover:text-[#1d1d1f]"
               >
@@ -403,14 +456,16 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
             {/* 2行目: 最安価格（定価比） ＋ 絞り込み・並び替えボタン ＋ 再取得ボタン */}
             <div className="mt-2 flex items-center justify-between gap-2">
               <div className="min-w-0 truncate text-xs text-[#6e6e73] tabular-nums sm:text-sm">
-                <span className="font-medium">最安 </span>
-                <ApplePrice
+                <span className="font-medium">{t('最安 ', 'Lowest ')}</span>
+                <JpyPrice
                   value={overallLowestPrice}
                   className="text-sm font-bold text-[#1d1d1f] sm:text-base"
                 />
                 {maxSavingsVsNew != null && maxSavingsVsNew > 0 && (
                   <span className="ml-1 text-xs text-[#6e6e73]">
-                    （{discInfo.isDiscontinued ? '終売定価比' : '定価比'} −{yen(maxSavingsVsNew)}）
+                    {isEn
+                      ? ` (−${formatStoreMoney(maxSavingsVsNew, 'JPY')} ${discInfo.isDiscontinued ? 'vs final retail' : 'vs retail'})`
+                      : `（${discInfo.isDiscontinued ? '終売定価比' : '定価比'} −${formatStoreMoney(maxSavingsVsNew, 'JPY')}）`}
                   </span>
                 )}
               </div>
@@ -427,7 +482,10 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                   }`}
                 >
                   <SlidersHorizontal className="h-3 w-3" strokeWidth={1.5} />
-                  <span>絞り込み・並び替え{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+                  <span>
+                    {t('絞り込み・並び替え', 'Filter & Sort')}
+                    {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+                  </span>
                   <ChevronDown
                     className={`h-3.5 w-3.5 transition-transform duration-200 ${filtersOpen ? 'rotate-180' : ''}`}
                     strokeWidth={1.5}
@@ -438,8 +496,8 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                   type="button"
                   onClick={onRefreshLive}
                   disabled={isLoadingLive}
-                  aria-label="最新在庫を再取得"
-                  title="最新在庫を再取得"
+                  aria-label={t('最新在庫を再取得', 'Refresh live listings')}
+                  title={t('最新在庫を再取得', 'Refresh live listings')}
                   className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-white/90 text-[#6e6e73] transition hover:bg-white hover:text-[#1d1d1f] disabled:opacity-50"
                 >
                   <RefreshCw
@@ -460,7 +518,9 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                 <div className="space-y-2.5 border-t border-black/[0.06] pt-3 text-xs">
                   {/* 状態・店舗 */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="mr-1 whitespace-nowrap text-xs font-medium text-[#6e6e73]">状態・店舗</span>
+                    <span className="mr-1 whitespace-nowrap text-xs font-medium text-[#6e6e73]">
+                      {t('状態・店舗', 'Condition & Shop')}
+                    </span>
                     {condFilterOptions.map((opt) => {
                       const active = condFilter === opt.value;
                       return (
@@ -486,7 +546,9 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                   {/* モール ＋ 並び替え */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="mr-1 whitespace-nowrap text-xs font-medium text-[#6e6e73]">モール</span>
+                      <span className="mr-1 whitespace-nowrap text-xs font-medium text-[#6e6e73]">
+                        {t('モール', 'Marketplace')}
+                      </span>
                       {mallFilterOptions.map((opt) => {
                         const active = mallFilter === opt.value;
                         return (
@@ -508,7 +570,7 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
 
                     <div
                       role="group"
-                      aria-label="出品リストの並び替え"
+                      aria-label={t('出品リストの並び替え', 'Sort listings')}
                       className="inline-flex rounded-full bg-black/[0.06] p-0.5 text-xs font-medium"
                     >
                       <button
@@ -520,7 +582,7 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                             : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                         }`}
                       >
-                        価格が安い順
+                        {t('価格が安い順', 'Lowest Price')}
                       </button>
                       <button
                         type="button"
@@ -531,7 +593,7 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                             : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                         }`}
                       >
-                        状態が良い順
+                        {t('状態が良い順', 'Best Condition')}
                       </button>
                     </div>
                   </div>
@@ -552,12 +614,18 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
           {allOffers.length > 0 && !hasRakutenOffers && (
             <div className="liquid-glass-card flex flex-col gap-2 rounded-2xl p-3.5 text-xs text-[#6e6e73] sm:flex-row sm:items-center sm:justify-between">
               <span>
-                楽天市場の出品は現在取得できませんでした。Yahoo!ショッピングの実在庫を最安値として表示しています。
+                {t(
+                  '楽天市場の出品は現在取得できませんでした。Yahoo!ショッピングの実在庫を最安値として表示しています。',
+                  'Live Rakuten listings could not be retrieved right now. Showing live Yahoo! Shopping stock as the lowest price.',
+                )}
               </span>
               <MallSearchButtons
                 links={mallLinks}
                 platforms={['rakuten', 'amazon']}
-                labels={{ rakuten: '楽天市場で見る', amazon: 'Amazonで見る' }}
+                labels={{
+                  rakuten: t('楽天市場で見る', 'Search Rakuten'),
+                  amazon: t('Amazonで見る', 'Search Amazon.co.jp'),
+                }}
                 size="sm"
               />
             </div>
@@ -566,25 +634,31 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
           {allOffers.length === 0 ? (
             <div className="space-y-3.5 py-10 text-center text-sm text-[#6e6e73]">
               <div className="font-semibold text-[#1d1d1f]">
-                参考推定相場: 約{yen(overallLowestPrice)}（実在庫データ未取得）
+                {t(
+                  `参考推定相場: 約${formatStoreMoney(overallLowestPrice, 'JPY')}（実在庫データ未取得）`,
+                  `Estimated JP Market Price: ~${formatStoreMoney(overallLowestPrice, 'JPY')} (live stock not loaded)`,
+                )}
               </div>
               <p className="text-xs text-[#6e6e73]">
-                現在この機種のリアルタイム出品リストは未取得です。各モールの検索ページで実際の在庫・価格をご確認ください。
+                {t(
+                  '現在この機種のリアルタイム出品リストは未取得です。各モールの検索ページで実際の在庫・価格をご確認ください。',
+                  'Real-time listings are not currently loaded for this configuration. Check live stock and JPY pricing directly on each Japanese marketplace below.',
+                )}
               </p>
               <div className="flex justify-center pt-1">
                 <MallSearchButtons
                   links={mallLinks}
                   labels={{
-                    rakuten: '楽天市場で在庫を見る',
-                    yahoo: 'Yahoo!ショッピングで在庫を見る',
-                    amazon: 'Amazonで在庫を見る',
+                    rakuten: t('楽天市場で在庫を見る', 'Search Rakuten'),
+                    yahoo: t('Yahoo!ショッピングで在庫を見る', 'Search Yahoo! Shopping'),
+                    amazon: t('Amazonで在庫を見る', 'Search Amazon.co.jp'),
                   }}
                 />
               </div>
             </div>
           ) : filteredOffers.length === 0 ? (
             <div className="py-10 text-center text-sm text-[#6e6e73]">
-              <p>選択した絞り込み条件に一致する出品がありません。</p>
+              <p>{t('選択した絞り込み条件に一致する出品がありません。', 'No listings match your selected filters.')}</p>
               <button
                 type="button"
                 onClick={() => {
@@ -593,14 +667,21 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                 }}
                 className="mt-2.5 font-semibold text-[#1d1d1f] underline underline-offset-2"
               >
-                フィルタをリセットして全{allOffers.length}件を表示
+                {t(
+                  `フィルタをリセットして全${allOffers.length}件を表示`,
+                  `Reset filters (show all ${allOffers.length} listings)`,
+                )}
               </button>
             </div>
           ) : (
             filteredOffers.map((offer, idx) => {
               const rank = idx + 1;
               const condMeta = CONDITION_RANK_META[offer.conditionRank] ?? CONDITION_RANK_META.used;
-              const mallLabel = offer.platform === 'yahoo' ? 'Yahoo!' : '楽天市場';
+              const condLabel = isEn ? condMeta.shortLabelEn : condMeta.shortLabelJa;
+              const mallLabel =
+                offer.platform === 'yahoo'
+                  ? t('Yahoo!', 'Yahoo! Shopping')
+                  : t('楽天市場', 'Rakuten');
 
               return (
                 <a
@@ -620,7 +701,7 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                             : 'bg-black/[0.06] text-[#6e6e73]'
                         }`}
                       >
-                        {rank}位
+                        {t(`${rank}位`, `#${rank}`)}
                       </span>
                       <span className="truncate text-sm font-semibold text-[#1d1d1f]">
                         {offer.shopName}
@@ -631,7 +712,7 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1">
-                      <ApplePrice
+                      <JpyPrice
                         value={offer.price}
                         className="text-base font-bold text-[#1d1d1f]"
                       />
@@ -642,11 +723,11 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
                   {/* 2行目: 状態ランク ＋ SIMフリー ＋ 1行省略タイトル */}
                   <div className="mt-1.5 flex min-w-0 items-center gap-1.5">
                     <span className="shrink-0 whitespace-nowrap rounded-md bg-black/[0.05] px-2 py-0.5 text-[11px] text-[#6e6e73]">
-                      {condMeta.shortLabel}
+                      {condLabel}
                     </span>
                     {offer.simFree && (
                       <span className="shrink-0 whitespace-nowrap rounded-md bg-black/[0.05] px-2 py-0.5 text-[11px] text-[#6e6e73]">
-                        SIMフリー
+                        {t('SIMフリー', 'SIM-Free')}
                       </span>
                     )}
                     <span
@@ -664,15 +745,23 @@ export const UsedOffersModal = React.memo(function UsedOffersModal({
           {/* スクロール末尾: 3大モール横断検索 ＋ 注意書き */}
           <div className="space-y-3 border-t border-black/[0.06] pt-4 pb-2">
             <div className="space-y-2">
-              <div className="text-xs font-medium text-[#6e6e73]">3大モールで探す</div>
+              <div className="text-xs font-medium text-[#6e6e73]">
+                {t('3大モールで探す', 'Search Japanese Marketplaces')}
+              </div>
               <MallSearchButtons links={mallLinks} size="sm" />
             </div>
             <div className="space-y-1 text-[11px] leading-relaxed text-[#6e6e73]">
               <p>
-                ※厳密タイトル検証によりケース・フィルム・ジャンク品・別容量・別モデル（Pro/Max/mini等）を自動除外しています。在庫・価格は各ショップページでご確認ください。リンクはもしもアフィリエイト経由です（PR）。
+                {t(
+                  '※厳密タイトル検証によりケース・フィルム・ジャンク品・別容量・別モデル（Pro/Max/mini等）を自動除外しています。在庫・価格は各ショップページでご確認ください。リンクはもしもアフィリエイト経由です（PR）。',
+                  '* Strict title verification automatically excludes cases, screen protectors, junk/for-parts items, and mismatched storage or model tiers. All listings are priced in JPY on Japanese marketplaces; verify final stock on each retailer page (affiliate links / PR).',
+                )}
               </p>
               <p className="font-medium tabular-nums">
-                表示中: {filteredOffers.length}件 / 全{allOffers.length}件
+                {t(
+                  `表示中: ${filteredOffers.length}件 / 全${allOffers.length}件`,
+                  `Showing ${filteredOffers.length} of ${allOffers.length} listings (JPY)`,
+                )}
               </p>
             </div>
           </div>

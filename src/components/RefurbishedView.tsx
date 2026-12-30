@@ -25,15 +25,95 @@ import {
 import { estimateUsedMarketData } from '../usedPrice';
 import { toMoshimoUrl } from '../utils/moshimo';
 import {
-  EDU_STORE_CATEGORIES,
   formatSignedStoreMoney,
   formatStoreMoney,
+  translateProductNameText,
+  translateRefurbTitleText,
+  translateSkuLabelText,
+  translateSpecValueText,
   useStore,
+  type StoreLocale,
 } from '../utils/storeContext';
 
 // Apple公式認定整備済品データは日本ストア（JPY）在庫データのため、英語モード時も円表記を固定
 const yen = (n: number | null | undefined) => formatStoreMoney(n, 'JPY');
 const signedYen = (n: number) => formatSignedStoreMoney(n, 'JPY');
+const CJK_RE = /[\u3040-\u30ff\u3400-\u9fff]/;
+
+function translateUsedShopName(
+  raw: string | undefined,
+  locale: StoreLocale,
+  platform?: 'rakuten' | 'yahoo',
+): string {
+  if (!raw) return locale === 'en' ? 'Used Market Low' : '中古最安';
+  if (locale !== 'en') return raw;
+  const trimmed = raw.trim();
+  const exact: Record<string, string> = {
+    'Yahoo!ショッピング 最安相場': 'Yahoo! Shopping Est. Low',
+    '楽天市場 最安相場': 'Rakuten Est. Low',
+    'Yahoo!ショッピング（じゃんぱら・イオシス・ソフマップ等）最安相場': 'Yahoo! Shopping Est. Low',
+    '楽天市場（イオシス・じゃんぱら・ゲオ等）最安相場': 'Rakuten Est. Low',
+    '参考推定相場': 'Est. Used Market',
+    'Yahoo!最安': 'Yahoo! Low',
+    '楽天最安': 'Rakuten Low',
+    '中古スマホとタブレットのイオシス': 'Iosys',
+    'ソフマップ中古専門楽天市場店': 'Sofmap Used (Rakuten)',
+    'ソフマップ中古専門ヤフー店': 'Sofmap Used (Yahoo!)',
+    'じゃんぱら楽天市場店': 'Janpara (Rakuten)',
+    '2nd STREET 楽天市場店': '2nd STREET (Rakuten)',
+    'reMOVE 楽天市場店': 'reMOVE (Rakuten)',
+    'パソコンショップドーム楽天市場店': 'PC Shop Dome (Rakuten)',
+    'ゲオモバイル': 'GEO Mobile',
+    'お宝市番館': 'Otakara Ichibankan',
+    'エムティーエム': 'MTM',
+    '海テク': 'KaiTech',
+    'モバイル販売': 'Mobile Sales JP',
+    'シーティーユーズ': 'CTU',
+  };
+  if (exact[trimmed]) return exact[trimmed];
+
+  let out = trimmed
+    .replace(/中古スマホとタブレットの/g, '')
+    .replace(/イオシス/g, 'Iosys')
+    .replace(/じゃんぱら/g, 'Janpara')
+    .replace(/ソフマップ/g, 'Sofmap')
+    .replace(/リコレ/g, 'ReCollection')
+    .replace(/ゲオモバイル/g, 'GEO Mobile')
+    .replace(/ゲオ/g, 'GEO')
+    .replace(/にこスマ/g, 'Nicosuma')
+    .replace(/ブックオフ/g, 'BOOKOFF')
+    .replace(/ハードオフ/g, 'HARD OFF')
+    .replace(/セカンドストリート/g, '2nd STREET')
+    .replace(/カメラのキタムラ/g, 'Kitamura Camera')
+    .replace(/ビックカメラ/g, 'Bic Camera')
+    .replace(/ヤマダ/g, 'Yamada Denki')
+    .replace(/ノジマ/g, 'Nojima')
+    .replace(/エディオン/g, 'EDION')
+    .replace(/ケーズ/g, "K's Denki")
+    .replace(/エコたん/g, 'Eco-Tan')
+    .replace(/PCコンフル/g, 'PC Conful')
+    .replace(/ムスビー/g, 'Musbi')
+    .replace(/アメモバ/g, 'Amemoba')
+    .replace(/ワールドモバイル/g, 'World Mobile')
+    .replace(/モバックス/g, 'Mobax')
+    .replace(/大黒屋/g, 'Daikokuya')
+    .replace(/コメ兵/g, 'KOMEHYO')
+    .replace(/お宝市番館/g, 'Otakara Ichibankan')
+    .replace(/パソコンショップドーム/g, 'PC Shop Dome')
+    .replace(/中古専門/g, ' Used')
+    .replace(/楽天市場店/g, ' (Rakuten)')
+    .replace(/ヤフー店|Yahoo!店/g, ' (Yahoo!)')
+    .replace(/Yahoo!ショッピング/g, 'Yahoo! Shopping')
+    .replace(/楽天市場/g, 'Rakuten')
+    .replace(/最安相場/g, 'Est. Low')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+  if (CJK_RE.test(out)) {
+    return platform === 'yahoo' ? 'Yahoo! Shopping JP Seller' : 'Rakuten JP Seller';
+  }
+  return out;
+}
 
 export type RefurbStockStatus = 'Live' | 'Reference';
 export type RefurbCategoryFilter =
@@ -183,7 +263,11 @@ function isEligibleClientReferenceSku(p: Product, sku: Sku): boolean {
  * `./refurbished.json` ロード前やオフライン時でも即座に表示できるよう、
  * 現在の `products` カタログの定番モデル（発売6ヶ月以上＆標準構成のみ）から名寄せ済みの整備済相場リストを自動構築する
  */
-export function buildClientFallbackRefurbishedItems(products: Product[]): RefurbishedItem[] {
+export function buildClientFallbackRefurbishedItems(
+  products: Product[],
+  locale: StoreLocale = 'ja',
+): RefurbishedItem[] {
+  const isEn = locale === 'en';
   const targetProducts = products.filter(
     (p) =>
       hasPrice(p) &&
@@ -213,29 +297,34 @@ export function buildClientFallbackRefurbishedItems(products: Product[]): Refurb
       const isYahoo = up.lowestPlatform === 'yahoo';
       const bestOffer = isYahoo ? (up.yahoo ?? up.rakuten) : (up.rakuten ?? up.yahoo);
       const usedIsEstimated = Boolean(usedInfo.isEstimated || up.isEstimated || !bestOffer?.shopName);
-      const usedShopName =
+      const rawShopName =
         bestOffer?.shopName && bestOffer.shopName.trim()
           ? bestOffer.shopName.trim()
           : isYahoo
             ? 'Yahoo!ショッピング 最安相場'
             : '楽天市場 最安相場';
+      const usedShopName = translateUsedShopName(rawShopName, locale, isYahoo ? 'yahoo' : 'rakuten');
       const usedUrl =
         bestOffer?.url ||
         (isYahoo ? usedInfo.yahooSearchUrl : usedInfo.rakutenSearchUrl);
       const priceGapVsUsed =
         usedLowestPrice != null ? refurbishedPrice - usedLowestPrice : null;
       const releaseYear = parseInt(String(p.releaseDate ?? '').slice(0, 4), 10) || 2024;
+      const prodNameOut = translateProductNameText(p.name, locale);
+      const skuLabelOut = translateSkuLabelText(sku.label, locale);
 
       items.push({
         id: `refurb-${p.id}-${sku.id}`,
-        title: `${p.name} ${sku.label} [整備済製品]`,
+        title: isEn
+          ? `${prodNameOut} ${skuLabelOut} [Certified Refurbished]`
+          : `${p.name} ${sku.label} [整備済製品]`,
         category: p.category,
         productId: p.id,
-        productName: p.name,
+        productName: prodNameOut,
         skuId: sku.id,
-        skuLabel: sku.label,
-        storage: sku.storage || sku.label,
-        connectivity: sku.connectivity,
+        skuLabel: skuLabelOut,
+        storage: translateSkuLabelText(sku.storage || sku.label, locale),
+        connectivity: translateSpecValueText(sku.connectivity, locale),
         refurbishedPrice,
         originalNewPrice: dbNewPrice,
         isOriginalDiscontinued: isProductDiscontinued(p, sku),
@@ -254,20 +343,20 @@ export function buildClientFallbackRefurbishedItems(products: Product[]): Refurb
         url: APPLE_REFURB_CATEGORY_URLS[p.category] ?? 'https://www.apple.com/jp/shop/refurbished',
         isLiveStock: false,
         stockStatus: 'Reference',
-        stockLabel: '参考整備済相場（在庫なし）',
+        stockLabel: isEn ? 'Reference Refurbished Price (Out of Stock)' : '参考整備済相場（在庫なし）',
         source: 'catalog_reference',
         specs: {
-          soc: p.specs.soc,
-          cpu: p.specs.cpu,
-          gpu: p.specs.gpu,
-          ram: p.specs.ram,
-          weight: p.specs.weight,
+          soc: p.specs.soc ? translateSpecValueText(p.specs.soc, locale) : undefined,
+          cpu: p.specs.cpu ? translateSpecValueText(p.specs.cpu, locale) : undefined,
+          gpu: p.specs.gpu ? translateSpecValueText(p.specs.gpu, locale) : undefined,
+          ram: p.specs.ram ? translateSpecValueText(p.specs.ram, locale) : undefined,
+          weight: p.specs.weight ? translateSpecValueText(p.specs.weight, locale) : undefined,
           releaseYear,
           releaseDate: p.releaseDate,
-          display: p.specs.display,
-          battery: p.specs.battery,
-          ports: p.specs.ports,
-          os: p.specs.os,
+          display: p.specs.display ? translateSpecValueText(p.specs.display, locale) : undefined,
+          battery: p.specs.battery ? translateSpecValueText(p.specs.battery, locale) : undefined,
+          ports: p.specs.ports ? translateSpecValueText(p.specs.ports, locale) : undefined,
+          os: p.specs.os ? translateSpecValueText(p.specs.os, locale) : undefined,
         },
       });
     }
@@ -292,6 +381,8 @@ export const RefurbishedView = React.memo(function RefurbishedView({
   setTab,
   toast,
 }: RefurbishedViewProps) {
+  const { locale, isEdu, t, catLabel } = useStore();
+  const isEn = locale === 'en';
   const [catFilter, setCatFilter] = useState<RefurbCategoryFilter>('all');
   const [sortKey, setSortKey] = useState<RefurbSortKey>('price-asc');
   const [searchQuery, setSearchQuery] = useState('');
@@ -332,7 +423,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
       dataset?.items && dataset.items.length > 0
         ? dataset.items
         : showReferenceItems
-          ? buildClientFallbackRefurbishedItems(products)
+          ? buildClientFallbackRefurbishedItems(products, locale)
           : [];
 
     return baseItems.map((it) => {
@@ -383,7 +474,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
         },
       };
     });
-  }, [liveDataset, refurbDataset, products, showReferenceItems]);
+  }, [liveDataset, refurbDataset, products, showReferenceItems, locale]);
 
   // 表示対象プール（デフォルトは isLiveStock === true の実在庫のみ、トグルON時のみ参考相場も合算）
   const activePool = useMemo(() => {
@@ -420,7 +511,21 @@ export const RefurbishedView = React.memo(function RefurbishedView({
         return false;
       }
       if (q) {
-        const hay = `${it.title} ${it.productName} ${it.skuLabel} ${it.specs.soc ?? ''} ${it.specs.cpu ?? ''} ${it.specs.gpu ?? ''} ${it.specs.ram ?? ''}`
+        const hay = [
+          it.title,
+          it.productName,
+          it.skuLabel,
+          it.specs.soc,
+          it.specs.cpu,
+          it.specs.gpu,
+          it.specs.ram,
+          isEn ? translateRefurbTitleText(it.title, 'en') : '',
+          isEn ? translateProductNameText(it.productName, 'en') : '',
+          isEn ? translateSkuLabelText(it.skuLabel, 'en') : '',
+          isEn ? catLabel(it.category) : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
           .normalize('NFKC')
           .toLowerCase();
         if (!hay.includes(q)) return false;
@@ -440,7 +545,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
       const gapB = b.priceGapVsUsed ?? Number.POSITIVE_INFINITY;
       return gapA - gapB || a.refurbishedPrice - b.refurbishedPrice;
     });
-  }, [activePool, catFilter, onlyBargainVsUsed, searchQuery, sortKey]);
+  }, [activePool, catFilter, onlyBargainVsUsed, searchQuery, sortKey, isEn, catLabel]);
 
   const stats = useMemo(() => {
     const liveCount = allItems.filter((i) => isItemLiveStock(i)).length;
@@ -453,24 +558,41 @@ export const RefurbishedView = React.memo(function RefurbishedView({
   }, [allItems, activePool]);
 
   const handleAddToCompare = (item: RefurbishedItem) => {
+    const dispItemProd = translateProductNameText(item.productName, locale);
+    const dispItemSku = translateSkuLabelText(item.skuLabel, locale);
     const existsProd = products.find((p) => p.id === item.productId);
     if (!existsProd) {
-      toast(`${item.productName} のマスターデータが見つかりません`);
+      toast(
+        t(
+          `${item.productName} のマスターデータが見つかりません`,
+          `Catalog entry not found for ${dispItemProd}`,
+        ),
+      );
       return;
     }
+    const dispExistsName = translateProductNameText(existsProd.name, locale);
     const targetSid =
       existsProd.skus.find((s) => s.id === item.skuId)?.id ?? existsProd.skus[0]?.id ?? item.skuId;
     const alreadyInSels = sels.some((s) => s.pid === existsProd.id);
     if (alreadyInSels) {
       setSels(sels.map((s) => (s.pid === existsProd.id ? { pid: existsProd.id, sid: targetSid } : s)));
-      toast(`${existsProd.name} (${item.skuLabel}) の比較SKUを更新しました`);
+      toast(
+        t(
+          `${existsProd.name} (${item.skuLabel}) の比較SKUを更新しました`,
+          `Updated comparison SKU to ${dispExistsName} (${dispItemSku})`,
+        ),
+      );
     } else {
       setSels([...sels, { pid: existsProd.id, sid: targetSid }]);
-      toast(`${existsProd.name} (${item.skuLabel}) をメイン比較表に追加しました`);
+      toast(
+        t(
+          `${existsProd.name} (${item.skuLabel}) をメイン比較表に追加しました`,
+          `Added ${dispExistsName} (${dispItemSku}) to Compare`,
+        ),
+      );
     }
   };
 
-  const { isEdu, t, catLabel } = useStore();
   const categoryTabs: { id: RefurbCategoryFilter; label: string }[] = (
     isEdu
       ? (['all', 'Mac', 'iPad', 'Apple Watch', 'アクセサリ'] as RefurbCategoryFilter[])
@@ -486,6 +608,13 @@ export const RefurbishedView = React.memo(function RefurbishedView({
     { id: 'used-gap-asc', label: t('中古相場との差額が小さい順', 'Closest to Used Price') },
   ];
 
+  const liveStatusTextEn =
+    liveStatus === 'loading'
+      ? 'Fetching live stock…'
+      : liveStatus === 'live'
+        ? 'Live feed'
+        : 'Cached snapshot';
+
   return (
     <div className="space-y-5 sm:space-y-6">
       {/* ヘッダー＆コントロールカード */}
@@ -499,7 +628,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
             )}
             desc={t(
               `Apple公式整備済ページの現在庫（window.REFURB_GRID_BOOTSTRAP）・Refurb TrackerのRSSフィードと、当サイトDB（新品定価・詳細スペック・楽天/Yahoo!中古最安値）を自動名寄せして横断比較します。${liveStatus === 'loading' ? '（最新在庫を取得中…）' : liveStatus === 'live' ? '（リアルタイム取得）' : '（定期更新データを表示中）'}`,
-              `Live Japan Apple Certified Refurbished inventory matched against official retail prices and domestic used market prices (displayed in Japanese Yen ¥).`,
+              `Live Apple Japan Certified Refurbished inventory matched against official retail prices and domestic used market lows (all values in Japanese Yen ¥ · ${liveStatusTextEn}).`,
             )}
           />
           <div className="flex flex-wrap items-center gap-2.5 ml-auto">
@@ -514,7 +643,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
               className={secondaryActionBtnCls}
             >
               <Apple className="h-4 w-4 shrink-0" />
-              <span>Apple公式 認定整備済製品ストア</span>
+              <span>{t('Apple公式 認定整備済製品ストア', 'Apple Japan Certified Refurbished Store')}</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0" />
             </a>
           </div>
@@ -523,49 +652,72 @@ export const RefurbishedView = React.memo(function RefurbishedView({
         {/* サマリー統計バー */}
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-2xl bg-[#f5f5f7] px-4 py-3.5">
-            <div className="text-xs font-medium text-zinc-500">現在Apple公式の実在庫数</div>
+            <div className="text-xs font-medium text-zinc-500">
+              {t('現在Apple公式の実在庫数', 'Live Stock at Apple JP')}
+            </div>
             <div className="mt-1 text-base sm:text-lg font-bold tabular-nums text-[#3d6b4e]">
-              {stats.liveCount} <span className="text-xs font-semibold text-zinc-500">構成</span>
+              {stats.liveCount}{' '}
+              <span className="text-xs font-semibold text-zinc-500">
+                {t('構成', stats.liveCount === 1 ? 'config' : 'configs')}
+              </span>
             </div>
             <div className="mt-0.5 text-xs text-zinc-500">
               {showReferenceItems
-                ? `参考整備済相場 (+${stats.refCount}件) も表示中`
-                : `定番モデルの参考相場: 別途 ${stats.refCount}件`}
+                ? t(
+                    `参考整備済相場 (+${stats.refCount}件) も表示中`,
+                    `Including +${stats.refCount} reference prices`,
+                  )
+                : t(
+                    `定番モデルの参考相場: 別途 ${stats.refCount}件`,
+                    `+${stats.refCount} out-of-stock reference configs`,
+                  )}
             </div>
           </div>
 
           <div className="rounded-2xl bg-[#f5f5f7] px-4 py-3.5">
-            <div className="text-xs font-medium text-zinc-500">新品定価からの最大割引額</div>
+            <div className="text-xs font-medium text-zinc-500">
+              {t('新品定価からの最大割引額', 'Max Savings vs Retail')}
+            </div>
             <div className="mt-1 text-base sm:text-lg font-bold tabular-nums text-zinc-900">
-              −{yen(stats.maxDiscount)} <span className="text-xs font-semibold text-zinc-500">(約15% OFF〜)</span>
+              −{yen(stats.maxDiscount)}{' '}
+              <span className="text-xs font-semibold text-zinc-500">
+                {t('(約15% OFF〜)', '(~15%+ OFF)')}
+              </span>
             </div>
             <div className="mt-0.5 text-xs text-zinc-500">
-              Apple純正パーツ交換・徹底クリーニング済
+              {t('Apple純正パーツ交換・徹底クリーニング済', 'Genuine Apple parts & full inspection')}
             </div>
           </div>
 
           <div className="rounded-2xl bg-[#f5f5f7] px-4 py-3.5">
-            <div className="text-xs font-medium text-zinc-500">整備済品が圧倒的にお得な機種</div>
+            <div className="text-xs font-medium text-zinc-500">
+              {t('整備済品が圧倒的にお得な機種', 'Best Value vs Used Market')}
+            </div>
             <div className="mt-1 text-base sm:text-lg font-bold tabular-nums text-[#3d6b4e]">
-              {stats.under15kCount} <span className="text-xs font-semibold">モデル</span>
+              {stats.under15kCount}{' '}
+              <span className="text-xs font-semibold">
+                {t('モデル', stats.under15kCount === 1 ? 'model' : 'models')}
+              </span>
             </div>
             <div className="mt-0.5 text-xs text-zinc-500">
-              中古最安との差額 ＋¥15,000 以内
+              {t('中古最安との差額 ＋¥15,000 以内', 'Within +¥15,000 of lowest used price')}
             </div>
           </div>
 
           <div className="rounded-2xl bg-[#f5f5f7] px-4 py-3.5">
-            <div className="text-xs font-medium text-zinc-500">Apple認定整備済品の特典</div>
+            <div className="text-xs font-medium text-zinc-500">
+              {t('Apple認定整備済品の特典', 'Apple Certified Benefits')}
+            </div>
             <div className="mt-1 text-sm font-bold text-zinc-900">
-              新品バッテリー・外装 ＆ 1年保証
+              {t('新品バッテリー・外装 ＆ 1年保証', 'New Battery, Shell & 1-Yr Warranty')}
             </div>
             <div className="mt-0.5 text-xs text-zinc-500">
-              AppleCare+ 加入可・全付属品同梱
+              {t('AppleCare+ 加入可・全付属品同梱', 'AppleCare+ eligible · All accessories included')}
             </div>
           </div>
         </div>
 
-        {/* 上部フィルタ：カテゴリ絞り込み（すべて / Mac / iPad / iPhone / Apple Watch / AirPods） */}
+        {/* 上部フィルタ：カテゴリ絞り込み */}
         <div className="mt-5 space-y-3.5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
@@ -607,14 +759,14 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="モデル名・チップ(M3/M4/A18)で検索..."
+                  placeholder={t('モデル名・チップ(M3/M4/A18)で検索...', 'Search model or chip (M4 / M5 / A18)...')}
                   className="w-full rounded-2xl bg-[#f5f5f7] py-2 pl-9 pr-8 text-xs sm:text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-zinc-400/50"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    aria-label="検索クリア"
+                    aria-label={t('検索クリア', 'Clear search')}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
                   >
                     <X className="h-4 w-4" />
@@ -632,7 +784,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                <span>中古差額1.5万円以内のみ</span>
+                <span>{t('中古差額1.5万円以内のみ', 'Within +¥15,000 of Used Low')}</span>
               </button>
 
               <button
@@ -650,7 +802,9 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                     showReferenceItems ? 'bg-[#649274]' : 'bg-zinc-400'
                   }`}
                 />
-                <span>在庫なしモデルの参考整備済相場も表示</span>
+                <span>
+                  {t('在庫なしモデルの参考整備済相場も表示', 'Include Out-of-Stock Reference Prices')}
+                </span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums ${
                     showReferenceItems
@@ -658,16 +812,16 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                       : 'bg-zinc-200/70 text-zinc-600'
                   }`}
                 >
-                  {showReferenceItems ? 'ON' : `OFF (+${stats.refCount}件)`}
+                  {showReferenceItems ? 'ON' : t(`OFF (+${stats.refCount}件)`, `OFF (+${stats.refCount} items)`)}
                 </span>
               </button>
             </div>
           </div>
 
-          {/* 並び替え（価格が安い順 / 新品からの割引額が大きい順 / 中古相場との差額が小さい順） */}
+          {/* 並び替え */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-zinc-500 mr-1">並び替え:</span>
+              <span className="text-xs font-semibold text-zinc-500 mr-1">{t('並び替え:', 'Sort:')}</span>
               {sortOptions.map((opt) => {
                 const active = sortKey === opt.id;
                 return (
@@ -687,8 +841,18 @@ export const RefurbishedView = React.memo(function RefurbishedView({
               })}
             </div>
             <div className="text-xs sm:text-sm text-zinc-500 tabular-nums">
-              表示中 ({showReferenceItems ? '実在庫＋参考相場' : 'Apple公式 実在庫のみ'}):{' '}
-              <strong className="font-bold text-zinc-900">{filteredAndSorted.length}</strong> 件
+              {isEn ? (
+                <>
+                  Showing ({showReferenceItems ? 'Live + Reference' : 'Live Stock Only'}):{' '}
+                  <strong className="font-bold text-zinc-900">{filteredAndSorted.length}</strong>{' '}
+                  {filteredAndSorted.length === 1 ? 'item' : 'items'}
+                </>
+              ) : (
+                <>
+                  表示中 ({showReferenceItems ? '実在庫＋参考相場' : 'Apple公式 実在庫のみ'}):{' '}
+                  <strong className="font-bold text-zinc-900">{filteredAndSorted.length}</strong> 件
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -699,13 +863,25 @@ export const RefurbishedView = React.memo(function RefurbishedView({
         <div className={`${card} p-8 sm:p-10 text-center space-y-3.5`}>
           <div className="text-sm sm:text-base font-semibold text-zinc-700">
             {!showReferenceItems
-              ? '現在この条件でApple公式ストアに実在庫がある認定整備済製品はありません。'
-              : '条件に一致するApple認定整備済製品が見つかりませんでした。'}
+              ? t(
+                  '現在この条件でApple公式ストアに実在庫がある認定整備済製品はありません。',
+                  'No live Apple Japan Certified Refurbished items currently match your filters.',
+                )
+              : t(
+                  '条件に一致するApple認定整備済製品が見つかりませんでした。',
+                  'No Apple Certified Refurbished items match your filters.',
+                )}
           </div>
           <p className="text-xs sm:text-sm text-zinc-500">
             {!showReferenceItems
-              ? '「在庫なしモデルの参考整備済相場も表示」をONにすると、定番モデルの参考整備済相場（約15%OFF）と中古最安値を比較できます。'
-              : 'カテゴリや検索キーワードを変更してお試しください。'}
+              ? t(
+                  '「在庫なしモデルの参考整備済相場も表示」をONにすると、定番モデルの参考整備済相場（約15%OFF）と中古最安値を比較できます。',
+                  'Turn on "Include Out-of-Stock Reference Prices" to compare estimated Certified Refurbished pricing (~15% OFF) against lowest used market prices.',
+                )
+              : t(
+                  'カテゴリや検索キーワードを変更してお試しください。',
+                  'Try changing the category filter or search keywords.',
+                )}
           </p>
           {!showReferenceItems && stats.refCount > 0 && (
             <div className="pt-1">
@@ -714,7 +890,12 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                 onClick={() => setShowReferenceItems(true)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0077ed] active:scale-[0.98]"
               >
-                <span>在庫なしモデルの参考整備済相場も表示（+{stats.refCount}件）</span>
+                <span>
+                  {t(
+                    `在庫なしモデルの参考整備済相場も表示（+${stats.refCount}件）`,
+                    `Include Out-of-Stock Reference Prices (+${stats.refCount} items)`,
+                  )}
+                </span>
               </button>
             </div>
           )}
@@ -729,6 +910,40 @@ export const RefurbishedView = React.memo(function RefurbishedView({
             const isUsedMuchCheaper = gap != null && gap >= 30000;
             const isLive = isItemLiveStock(item);
 
+            const dispProductName = translateProductNameText(item.productName, locale);
+            const dispSkuLabel = translateSkuLabelText(item.skuLabel, locale);
+            const dispTitle =
+              isEn && item.source === 'catalog_reference'
+                ? `${dispProductName} ${dispSkuLabel} [Certified Refurbished]`
+                : translateRefurbTitleText(item.title, locale);
+            const rawStockLabel =
+              item.stockLabel || (isLive ? 'Apple公式 在庫あり' : '参考整備済相場（在庫なし）');
+            const dispStockLabel = translateSpecValueText(rawStockLabel, locale);
+            const dispShopName = translateUsedShopName(
+              item.usedShopName,
+              locale,
+              item.usedPlatform,
+            );
+            const dispSoc = item.specs.soc
+              ? translateSpecValueText(item.specs.soc.split(' (')[0], locale)
+              : undefined;
+            const dispCpu = item.specs.cpu
+              ? translateSpecValueText(item.specs.cpu.split(/\s*[/／]/)[0], locale)
+              : undefined;
+            const dispRam = item.specs.ram
+              ? translateSpecValueText(item.specs.ram, locale)
+              : undefined;
+            const dispStorage = item.storage
+              ? translateSkuLabelText(item.storage, locale)
+              : undefined;
+            const dispConn =
+              item.connectivity && item.connectivity !== '-'
+                ? translateSpecValueText(item.connectivity, locale)
+                : undefined;
+            const dispWeight = item.specs.weight
+              ? translateSpecValueText(item.specs.weight.split(' / ')[0], locale)
+              : undefined;
+
             return (
               <div
                 key={item.id}
@@ -740,7 +955,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-2.5 py-1 text-xs font-bold text-zinc-100">
                         <CatIcon cat={item.category} className="h-3.5 w-3.5 shrink-0" />
-                        <span>{item.category}</span>
+                        <span>{catLabel(item.category)}</span>
                       </span>
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -754,18 +969,21 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                             isLive ? 'bg-[#649274]' : 'bg-zinc-400'
                           }`}
                         />
-                        <span>{item.stockLabel || (isLive ? 'Apple公式 在庫あり' : '参考整備済相場（在庫なし）')}</span>
+                        <span>{dispStockLabel}</span>
                       </span>
                       {item.specs.releaseYear && (
                         <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-600">
-                          {item.specs.releaseYear}年発売
+                          {t(`${item.specs.releaseYear}年発売`, `Released ${item.specs.releaseYear}`)}
                         </span>
                       )}
                     </div>
 
                     {/* 割引率ピルバッジ */}
                     <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold tabular-nums text-zinc-800">
-                      新品比 −{yen(item.discountAmount)} ({item.discountPercent.toFixed(1)}% OFF)
+                      {t(
+                        `新品比 −${yen(item.discountAmount)} (${item.discountPercent.toFixed(1)}% OFF)`,
+                        `−${yen(item.discountAmount)} vs New (${item.discountPercent.toFixed(1)}% OFF)`,
+                      )}
                     </span>
                   </div>
 
@@ -773,52 +991,52 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                   <div className="mt-3">
                     <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                       <h3 className="text-base sm:text-lg font-bold leading-snug text-zinc-900">
-                        {item.productName}
+                        {dispProductName}
                       </h3>
                       <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-semibold text-zinc-800">
-                        {item.skuLabel}
+                        {dispSkuLabel}
                       </span>
                     </div>
                     <p className="mt-1 text-xs sm:text-sm text-zinc-500 line-clamp-1">
-                      {item.title}
+                      {dispTitle}
                     </p>
                   </div>
 
                   {/* 既存DB (products.json) から注入された詳細スペック */}
                   <div className="mt-3 flex flex-wrap gap-2 text-xs text-zinc-600">
-                    {item.specs.soc ? (
+                    {dispSoc ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
                         <span className="text-zinc-400">SoC:</span>
-                        <strong className="font-semibold">{item.specs.soc.split(' (')[0]}</strong>
+                        <strong className="font-semibold">{dispSoc}</strong>
                       </span>
-                    ) : item.specs.cpu ? (
+                    ) : dispCpu ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
                         <span className="text-zinc-400">CPU:</span>
-                        <strong className="font-semibold">{item.specs.cpu.split(/\s*[/／]/)[0]}</strong>
+                        <strong className="font-semibold">{dispCpu}</strong>
                       </span>
                     ) : null}
-                    {item.specs.ram && (
+                    {dispRam && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
                         <span className="text-zinc-400">RAM:</span>
-                        <strong className="font-semibold">{item.specs.ram}</strong>
+                        <strong className="font-semibold">{dispRam}</strong>
                       </span>
                     )}
-                    {item.storage && (
+                    {dispStorage && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
-                        <span className="text-zinc-400">構成:</span>
-                        <strong className="font-semibold">{item.storage}</strong>
+                        <span className="text-zinc-400">{t('構成:', 'Config:')}</span>
+                        <strong className="font-semibold">{dispStorage}</strong>
                       </span>
                     )}
-                    {item.connectivity && item.connectivity !== '-' && (
+                    {dispConn && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
-                        <span className="text-zinc-400">通信:</span>
-                        <strong className="font-semibold">{item.connectivity}</strong>
+                        <span className="text-zinc-400">{t('通信:', 'Conn.:')}</span>
+                        <strong className="font-semibold">{dispConn}</strong>
                       </span>
                     )}
-                    {item.specs.weight && (
+                    {dispWeight && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] px-2.5 py-1">
-                        <span className="text-zinc-400">重量:</span>
-                        <strong className="font-semibold">{item.specs.weight.split(' / ')[0]}</strong>
+                        <span className="text-zinc-400">{t('重量:', 'Weight:')}</span>
+                        <strong className="font-semibold">{dispWeight}</strong>
                       </span>
                     )}
                   </div>
@@ -829,7 +1047,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                     <div className="rounded-2xl bg-[#f5f5f7] p-3.5">
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-xs font-bold text-zinc-900">
-                          ① Apple認定整備済品
+                          {t('① Apple認定整備済品', '1. Apple Refurbished')}
                         </span>
                         <span className="rounded-md bg-zinc-900 px-1.5 py-0.5 text-xs font-bold text-zinc-100">
                           {item.discountPercent.toFixed(0)}% OFF
@@ -839,30 +1057,35 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                         {yen(item.refurbishedPrice)}
                       </div>
                       <div className="mt-1 text-xs font-semibold tabular-nums text-[#3d6b4e]">
-                        新品比 −{yen(item.discountAmount)} ({item.discountPercent.toFixed(1)}% OFF)
+                        {t(
+                          `新品比 −${yen(item.discountAmount)} (${item.discountPercent.toFixed(1)}% OFF)`,
+                          `−${yen(item.discountAmount)} vs New (${item.discountPercent.toFixed(1)}% OFF)`,
+                        )}
                       </div>
                     </div>
 
                     {/* ② 参考：Apple新品定価（または終売時最終価格） */}
                     <div className="rounded-2xl bg-[#f5f5f7]/70 p-3.5">
                       <div className="text-xs font-semibold text-zinc-500">
-                        ② 参考：{item.isOriginalDiscontinued ? '終売時最終価格' : 'Apple新品定価'}
+                        {item.isOriginalDiscontinued
+                          ? t('② 参考：終売時最終価格', '2. Final Retail Price')
+                          : t('② 参考：Apple新品定価', '2. Apple New Retail')}
                       </div>
                       <div className="mt-1.5 text-base sm:text-lg font-bold tabular-nums text-zinc-600 line-through decoration-zinc-400">
                         {yen(item.originalNewPrice)}
                       </div>
                       <div className="mt-1 text-xs text-zinc-500">
                         {item.isOriginalDiscontinued
-                          ? 'Apple Store新品は販売終了'
-                          : 'Apple Store現行新品価格'}
+                          ? t('Apple Store新品は販売終了', 'Discontinued at Apple Store')
+                          : t('Apple Store現行新品価格', 'Current Apple JP retail price')}
                       </div>
                     </div>
 
-                    {/* ③ 当サイトの中古最安値（イオシス・じゃんぱら等の楽天/Yahoo!最安） */}
+                    {/* ③ 当サイトの中古最安値 */}
                     <div className="rounded-2xl bg-[#f5f5f7]/70 p-3.5">
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-xs font-semibold text-zinc-500">
-                          ③ 当サイト中古最安値
+                          {t('③ 当サイト中古最安値', '3. Lowest Used Price')}
                         </span>
                         {item.usedUrl && (
                           <a
@@ -871,7 +1094,7 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-0.5 text-xs font-semibold text-zinc-600 underline hover:text-zinc-900"
                           >
-                            <span>詳細</span>
+                            <span>{t('詳細', 'View')}</span>
                             <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
@@ -879,10 +1102,13 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                       <div className="mt-1.5 text-base sm:text-lg font-bold tabular-nums text-zinc-800">
                         {item.usedLowestPrice != null ? yen(item.usedLowestPrice) : '—'}
                       </div>
-                      <div className="mt-1 truncate text-xs text-zinc-500" title={item.usedShopName}>
+                      <div className="mt-1 truncate text-xs text-zinc-500" title={dispShopName}>
                         {gap != null
-                          ? `整備済との差額: ${gap >= 0 ? `+${yen(gap)}` : signedYen(gap)}`
-                          : item.usedShopName}
+                          ? t(
+                              `整備済との差額: ${gap >= 0 ? `+${yen(gap)}` : signedYen(gap)}`,
+                              `Gap vs Refurb: ${gap >= 0 ? `+${yen(gap)}` : signedYen(gap)}`,
+                            )
+                          : dispShopName}
                       </div>
                     </div>
                   </div>
@@ -893,21 +1119,33 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                       {isRefurbBargainVsUsed ? (
                         <div className="rounded-2xl bg-[#eaf2ed]/75 px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-[#3d6b4e]">
                           <span className="mr-1.5 inline-block rounded-md bg-[#487558] px-2 py-0.5 text-xs font-bold text-zinc-100">
-                            おすすめ
+                            {t('おすすめ', 'Best Pick')}
                           </span>
                           {gap > 0
-                            ? `中古最安に＋${yen(gap)}足すだけでApple公式の新品バッテリー・外装・1年保証が付くため整備済品が圧倒的にお得！`
-                            : `中古最安（${yen(item.usedLowestPrice)}）と同等以下の価格で、Apple公式の新品バッテリー・外装・1年保証が付くため整備済品が圧倒的にお得！`}
+                            ? t(
+                                `中古最安に＋${yen(gap)}足すだけでApple公式の新品バッテリー・外装・1年保証が付くため整備済品が圧倒的にお得！`,
+                                `For just +${yen(gap)} over the lowest used listing, Apple Certified Refurbished includes a brand-new battery, outer shell, and 1-year Apple warranty!`,
+                              )
+                            : t(
+                                `中古最安（${yen(item.usedLowestPrice)}）と同等以下の価格で、Apple公式の新品バッテリー・外装・1年保証が付くため整備済品が圧倒的にお得！`,
+                                `Priced at or below the lowest used listing (${yen(item.usedLowestPrice)}) — with a new battery, outer shell, and 1-year Apple warranty included!`,
+                              )}
                         </div>
                       ) : isUsedMuchCheaper ? (
                         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#f5f5f7] px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-zinc-700">
                           <div>
                             <span className="mr-1.5 inline-block rounded-md bg-zinc-700 px-2 py-0.5 text-xs font-bold text-zinc-100">
-                              コスパ比較
+                              {t('コスパ比較', 'Value Note')}
                             </span>
-                            コスパ重視なら中古ショップ（{yen(item.usedLowestPrice)}）の方が大幅に安上がり
+                            {t(
+                              `コスパ重視なら中古ショップ（${yen(item.usedLowestPrice)}）の方が大幅に安上がり`,
+                              `For lowest upfront cost, used market listings (${yen(item.usedLowestPrice)}) are significantly cheaper`,
+                            )}
                             <span className="ml-1 text-xs font-normal text-zinc-500">
-                              （差額 −{yen(gap)} / {item.usedShopName}）
+                              {t(
+                                `（差額 −${yen(gap)} / ${dispShopName}）`,
+                                `(Save ${yen(gap)} · ${dispShopName})`,
+                              )}
                             </span>
                           </div>
                           {item.usedUrl && (
@@ -917,25 +1155,36 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold text-zinc-900 underline hover:opacity-80"
                             >
-                              <span>中古最安を見る</span>
+                              <span>{t('中古最安を見る', 'View Used Deal')}</span>
                               <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                             </a>
                           )}
                         </div>
                       ) : (
                         <div className="rounded-2xl bg-[#f5f5f7] px-3.5 py-2.5 text-xs leading-relaxed text-zinc-600">
-                          中古最安（{yen(item.usedLowestPrice)}）との差額は{' '}
-                          <strong className="font-bold text-zinc-800">
-                            ＋{yen(gap)}
-                          </strong>
-                          。初期費用を抑えるなら中古、新品バッテリー・外装＆Apple公式1年保証を重視するなら認定整備済品がおすすめです。
+                          {isEn ? (
+                            <>
+                              Gap vs lowest used ({yen(item.usedLowestPrice)}) is{' '}
+                              <strong className="font-bold text-zinc-800">+{yen(gap)}</strong>.
+                              Choose used to minimize upfront spend, or Apple Certified Refurbished
+                              for a new battery, outer shell, and 1-year official warranty.
+                            </>
+                          ) : (
+                            <>
+                              中古最安（{yen(item.usedLowestPrice)}）との差額は{' '}
+                              <strong className="font-bold text-zinc-800">
+                                ＋{yen(gap)}
+                              </strong>
+                              。初期費用を抑えるなら中古、新品バッテリー・外装＆Apple公式1年保証を重視するなら認定整備済品がおすすめです。
+                            </>
+                          )}
                         </div>
                       )}
                     </div>
                   )}
                 </div>
 
-                {/* 下部アクションボタン: 「Apple公式整備済ページへ」 ＆ 「この機種をメイン比較表に追加」 */}
+                {/* 下部アクションボタン */}
                 <div className="mt-4 flex flex-wrap items-center gap-2.5 pt-2">
                   <a
                     href={item.url}
@@ -944,7 +1193,11 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                     className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0071e3] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0077ed] active:scale-[0.98]"
                   >
                     <Apple className="h-3.5 w-3.5 shrink-0" />
-                    <span>{isLive ? 'Apple公式整備済ページへ' : 'Apple公式で在庫を確認'}</span>
+                    <span>
+                      {isLive
+                        ? t('Apple公式整備済ページへ', 'View at Apple JP Store')
+                        : t('Apple公式で在庫を確認', 'Check Apple JP Stock')}
+                    </span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                   </a>
 
@@ -959,10 +1212,10 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                   >
                     <span>
                       {inCompare
-                        ? 'メイン比較表に追加済'
+                        ? t('メイン比較表に追加済', 'Added to Compare')
                         : inCompareProduct
-                          ? 'この容量で比較表を更新'
-                          : '＋ この機種をメイン比較表に追加'}
+                          ? t('この容量で比較表を更新', 'Update SKU in Compare')
+                          : t('＋ この機種をメイン比較表に追加', '+ Add to Compare')}
                     </span>
                   </button>
 
@@ -974,10 +1227,10 @@ export const RefurbishedView = React.memo(function RefurbishedView({
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
                       className={`${secondaryActionBtnCls} !py-2.5`}
-                      title="メイン比較表タブを開く"
+                      title={t('メイン比較表タブを開く', 'Open Compare tab')}
                     >
                       <Scale className="h-3.5 w-3.5 shrink-0" />
-                      <span>比較表へ</span>
+                      <span>{t('比較表へ', 'Compare')}</span>
                     </button>
                   )}
                 </div>

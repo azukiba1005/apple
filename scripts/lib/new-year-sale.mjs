@@ -474,7 +474,7 @@ function isSkuDiscontinuedFallback(product, sku) {
   if (typeof specDisc === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(specDisc)) return true;
   const history = Array.isArray(sku?.priceHistory) ? sku.priceHistory : [];
   const last = history.length > 0 ? history[history.length - 1] : null;
-  if (last && /販売終了|終売/.test(String(last.event ?? ''))) return true;
+  if (last && /販売終了|終売|\bdiscontinued\b/i.test(String(last.event ?? ''))) return true;
   return false;
 }
 

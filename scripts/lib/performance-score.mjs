@@ -103,6 +103,9 @@ export function normalizeSpecForCompare(raw) {
     compact === '非公開' ||
     compact === 'データなし' ||
     compact === 'なし' ||
+    compact === 'unknown' ||
+    compact === 'undisclosed' ||
+    compact === 'nodata' ||
     compact === 'n/a' ||
     compact === 'none' ||
     compact === 'null' ||
@@ -146,7 +149,7 @@ export function resolveEffectiveSkuSpec(p, sku, key, fallbacks = []) {
 export function getSkuDiscontinuedInfo(p, s) {
   const ph = s?.priceHistory ?? [];
   const lastPt = ph.length ? ph[ph.length - 1] : undefined;
-  if (lastPt && /販売終了|終売/.test(String(lastPt.event ?? ''))) {
+  if (lastPt && /販売終了|終売|\bdiscontinued\b/i.test(String(lastPt.event ?? ''))) {
     return { isDiscontinued: true, discontinuedDate: lastPt.date };
   }
   if (s?.isDiscontinued === true) {

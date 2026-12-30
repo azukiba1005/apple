@@ -12,6 +12,17 @@ import {
   getSkuDiscontinuedInfo as sharedGetSkuDiscontinuedInfo,
   isProductDiscontinued as sharedIsProductDiscontinued,
 } from '../../scripts/lib/performance-score.mjs';
+import {
+  translateCampaignTextEn,
+  translateGenerationEn,
+  translateMaterialOptionEn,
+  translatePriceEventEn,
+  translatePriceHistoryNoteEn,
+  translateProductNameEn,
+  translateRefurbTitleEn,
+  translateSkuLabelEn,
+  translateSpecValueEn,
+} from './enTranslator';
 
 export type StoreLocale = 'ja' | 'en';
 export type StoreCurrency = 'JPY' | 'USD';
@@ -376,112 +387,66 @@ export function translateSpecRowLabel(key: string, fallbackJa: string, locale: S
 
 export function translatePriceEventText(ev: string, locale: StoreLocale = activeStoreRuntime.locale): string {
   if (locale !== 'en' || !ev) return ev;
-  let s = ev;
-  if (s === '発売時') return 'Launch';
-  if (s === '現在 (販売中)') return 'Current (On Sale)';
-  if (s === 'Apple Store販売終了' || s === '販売終了') return 'Discontinued';
-  if (s === '学生・教職員価格 (現在)') return 'Current Education Pricing';
-  s = s
-    .replace(/円安に伴う価格改定（値上げ）/g, 'FX Price Adjustment (JPY Hike)')
-    .replace(/円高に伴う価格改定（値下げ）/g, 'FX Price Adjustment (JPY Cut)')
-    .replace(/発表に伴う価格改定（値下げ）/g, ' Launch Price Cut')
-    .replace(/発表に伴う価格改定（値上げ）/g, ' Launch Price Hike')
-    .replace(/に伴う価格改定（値下げ）/g, ' Price Cut')
-    .replace(/に伴う価格改定（値上げ）/g, ' Price Adjustment')
-    .replace(/価格改定（値上げ）/g, 'Price Increase')
-    .replace(/価格改定（値下げ）/g, 'Price Reduction')
-    .replace(/容量ラインナップ変更/g, 'Storage Lineup Change')
-    .replace(/販売終了/g, 'Discontinued')
-    .replace(/発売時/g, 'Launch');
-  return s;
+  return translatePriceEventEn(ev);
 }
 
 export function translateSkuLabelText(label: string, locale: StoreLocale = activeStoreRuntime.locale): string {
   if (locale !== 'en' || !label) return label;
-  return label
-    .replace(/アルミニウム/g, 'Aluminum')
-    .replace(/ステンレススチール/g, 'Stainless Steel')
-    .replace(/チタニウム/g, 'Titanium')
-    .replace(/セラミック/g, 'Ceramic')
-    .replace(/18Kゴールド/g, '18K Gold')
-    .replace(/標準ガラス/g, 'Standard glass')
-    .replace(/Nano-textureガラス/g, 'Nano-texture glass')
-    .replace(/傾き・高さ調整スタンド/g, 'Tilt- & height-adjustable')
-    .replace(/傾き・高さ調整/g, 'Tilt- & height-adjustable')
-    .replace(/高さ調整/g, 'Height-adjustable')
-    .replace(/傾き調整スタンド/g, 'Tilt-adjustable')
-    .replace(/傾き調整/g, 'Tilt-adjustable')
-    .replace(/VESAマウントアダプタ/g, 'VESA mount adapter')
-    .replace(/Touch ID非搭載/g, 'No Touch ID')
-    .replace(/Touch ID搭載/g, 'With Touch ID')
-    .replace(/USB-C充電ケース/g, 'USB-C Charging Case')
-    .replace(/ワイヤレス充電ケース/g, 'Wireless Charging Case')
-    .replace(/MagSafe充電ケース/g, 'MagSafe Charging Case')
-    .replace(/スピーカー搭載/g, 'with speaker')
-    .replace(/磁気ワイヤレス充電/g, 'Magnetic wireless charging')
-    .replace(/USB-C充電モデル/g, 'USB-C charging')
-    .replace(/USB-Cアダプタ同梱版/g, 'with USB-C Adapter')
-    .replace(/Wi-Fiモデル/g, 'Wi-Fi')
-    .replace(/標準/g, 'Standard')
-    .replace(/(\d+)個入り/g, '$1-Pack')
-    .replace(/(\d+)ポート/g, '$1-Port')
-    .replace(/・/g, ' · ');
+  return translateSkuLabelEn(label);
 }
 
 export function translateGenerationText(gen: string, locale: StoreLocale = activeStoreRuntime.locale): string {
   if (locale !== 'en' || !gen) return gen;
-  return gen
-    .replace(/第(\d+)世代/g, 'Gen $1')
-    .replace(/(\d{4})年発売/g, '$1');
+  return translateGenerationEn(gen);
 }
 
 export function translateSpecValueText(val: string, locale: StoreLocale = activeStoreRuntime.locale): string {
   if (locale !== 'en' || !val || val === '—') return val;
-  if (val === '共通 (本体仕様参照)') return 'Standard (See device specs)';
-  if (val === '非対応') return 'Not supported';
-  if (val === '対応') return 'Supported';
-  if (val === '非公開') return 'Undisclosed';
+  return translateSpecValueEn(val);
+}
 
-  let out = val
-    .replace(/（発売予定）/g, ' (Upcoming)')
-    .replace(/（発売から1ヶ月未満）/g, ' (< 1 mo since launch)')
-    .replace(/（発売から(\d+)年(\d+)ヶ月）/g, ' ($1 yr $2 mo since launch)')
-    .replace(/（発売から(\d+)年）/g, ' ($1 yr since launch)')
-    .replace(/（発売から(\d+)ヶ月）/g, ' ($1 mo since launch)')
-    .replace(/税込・発売時最小構成/g, 'Tax incl. base config at launch')
-    .replace(/※SoC統合/g, '(Integrated in SoC)')
-    .replace(/内蔵CPU/g, 'Integrated CPU')
-    .replace(/非対応/g, 'Not supported')
-    .replace(/対応/g, 'Supported')
-    .replace(/非公開/g, 'Undisclosed')
-    .replace(/常時表示/g, 'Always-On ')
-    .replace(/広視野角/g, 'Wide-angle ')
-    .replace(/有機EL/g, 'OLED')
-    .replace(/液晶/g, 'LCD')
-    .replace(/(\d+(?:\.\d+)?)インチ/g, '$1-inch')
-    .replace(/(\d+)コアCPU/g, '$1-core CPU')
-    .replace(/(\d+)コアGPU/g, '$1-core GPU')
-    .replace(/Neural Engine (\d+)コア/g, '$1-core Neural Engine')
-    .replace(/(\d+)コア/g, '$1-core')
-    .replace(/ビデオ再生\s*最大(\d+(?:\.\d+)?)時間/g, 'Up to $1 hrs video playback')
-    .replace(/通常使用\s*最大(\d+(?:\.\d+)?)時間/g, 'Up to $1 hrs normal use')
-    .replace(/Wi-Fiで最大(\d+(?:\.\d+)?)時間/g, 'Up to $1 hrs on Wi-Fi')
-    .replace(/最大(\d+(?:\.\d+)?)時間/g, 'Up to $1 hrs')
-    .replace(/アルミニウム/g, 'Aluminum')
-    .replace(/ステンレススチール/g, 'Stainless Steel')
-    .replace(/チタニウム/g, 'Titanium')
-    .replace(/セラミック/g, 'Ceramic')
-    .replace(/標準ガラス/g, 'Standard glass')
-    .replace(/Nano-textureガラス/g, 'Nano-texture glass')
-    .replace(/サファイアクリスタル/g, 'Sapphire crystal')
-    .replace(/広角/g, 'Wide')
-    .replace(/超広角/g, 'Ultra Wide')
-    .replace(/望遠/g, 'Telephoto')
-    .replace(/前面/g, 'Front')
-    .replace(/背面/g, 'Rear')
-    .replace(/デュアル/g, 'Dual');
+export function translateProductNameText(name: string, locale: StoreLocale = activeStoreRuntime.locale): string {
+  if (locale !== 'en' || !name) return name;
+  return translateProductNameEn(name);
+}
 
-  return out;
+export function translateMaterialOptionText(val: string, locale: StoreLocale = activeStoreRuntime.locale): string {
+  if (locale !== 'en' || !val) return val;
+  return translateMaterialOptionEn(val);
+}
+
+export function translateRefurbTitleText(title: string, locale: StoreLocale = activeStoreRuntime.locale): string {
+  if (locale !== 'en' || !title) return title;
+  return translateRefurbTitleEn(title);
+}
+
+export function translateCampaignText(text: string | null | undefined, locale: StoreLocale = activeStoreRuntime.locale): string {
+  if (!text) return text ?? '';
+  if (locale !== 'en') return text;
+  return translateCampaignTextEn(text);
+}
+
+export function translatePriceHistoryNoteText(text: string | null | undefined, locale: StoreLocale = activeStoreRuntime.locale): string {
+  if (!text) return '';
+  if (locale !== 'en') return text;
+  return translatePriceHistoryNoteEn(text);
+}
+
+function translateSpecsRecordEn(specs: Record<string, any> | undefined): Record<string, any> | undefined {
+  if (!specs || typeof specs !== 'object') return specs;
+  const next: Record<string, any> = {};
+  for (const [k, v] of Object.entries(specs)) {
+    if (v == null || k === 'identifier' || k === 'board') {
+      next[k] = v;
+    } else if (Array.isArray(v)) {
+      next[k] = v.map((item) => (typeof item === 'string' ? translateSpecValueEn(item) : item));
+    } else if (typeof v === 'string') {
+      next[k] = translateSpecValueEn(v);
+    } else {
+      next[k] = v;
+    }
+  }
+  return next;
 }
 
 /* =====================================================================================
@@ -588,6 +553,11 @@ export function projectCatalogForStore<T extends Record<string, any>>(
         projectedSkus.push({
           ...s,
           label: translateSkuLabelText(s.label, 'en'),
+          ...(s.frontGlass ? { frontGlass: translateSpecValueEn(s.frontGlass) } : {}),
+          ...(s.weight ? { weight: translateSpecValueEn(s.weight) } : {}),
+          ...(s.specOverrides ? { specOverrides: translateSpecsRecordEn(s.specOverrides) } : {}),
+          ...(discInfo.isDiscontinued ? { isDiscontinued: true } : {}),
+          ...(discInfo.discontinuedDate ? { discontinuedDate: discInfo.discontinuedDate } : {}),
           priceHistory: usdPoints,
           carriers: nextCarriers,
           eduPricing: eduInfo,
@@ -627,7 +597,9 @@ export function projectCatalogForStore<T extends Record<string, any>>(
 
     out.push({
       ...p,
+      name: isEn ? translateProductNameEn(p.name) : p.name,
       generation: isEn ? translateGenerationText(p.generation, 'en') : p.generation,
+      specs: isEn ? translateSpecsRecordEn(p.specs) : p.specs,
       skus: projectedSkus,
     });
   }

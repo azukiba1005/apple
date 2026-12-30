@@ -18,7 +18,7 @@ import {
   Toggle,
   CarrierBadge,
   carrierColor,
-  CARRIER_META,
+  carrierLabelOf,
   CARRIER_ORDER,
   CARRIER_STORE_URLS,
   carrierValue,
@@ -132,9 +132,15 @@ import {
 } from '../../scripts/lib/new-year-sale.mjs';
 import {
   EDU_STORE_CATEGORIES,
+  formatStoreMoney,
+  localizedAppleStoreUrlForCategory,
+  translateMaterialOptionText,
+  translateSkuLabelText,
   translateSpecGroupTitle,
   translateSpecRowLabel,
   useStore,
+  type StoreCurrency,
+  type StoreLocale,
 } from '../utils/storeContext';
 
 /* ---------- 🔄 買い替え追い金（実質差額）＆スペック進化シミュレーター ---------- */
@@ -151,39 +157,120 @@ export interface TradeInEstimate {
   sellModeLabel: string;
 }
 
+export function normalizeCustomTradeInAmount(rawCustom: number, currency: StoreCurrency): number {
+  if (!Number.isFinite(rawCustom) || rawCustom < 0) return 0;
+  if (currency === 'USD' && rawCustom > 10000) {
+    return Math.round(rawCustom / 150 / 10) * 10 || 300;
+  }
+  return Math.round(rawCustom);
+}
+
+function estimateSkuUsedPriceForCurrency(
+  product: Product,
+  sku: Sku,
+  usedData: UsedMarketData | undefined,
+  currency: StoreCurrency,
+): { price: number; isFallback: boolean } {
+  const releaseYear = parseInt(String(product.releaseDate ?? '').slice(0, 4), 10) || 2021;
+  const currentYear = Math.max(2026, new Date().getFullYear());
+  const elapsedYears = Math.max(1, currentYear - releaseYear);
+
+  if (currency === 'USD') {
+    const baseUsd =
+      sku.carriers.apple?.launchPrice ||
+      sku.regularApplePrice ||
+      sku.carriers.apple?.currentPrice ||
+      sku.priceHistory[0]?.usdPrice ||
+      sku.priceHistory[0]?.appleStorePrice ||
+      599;
+
+    const skuPct = sku.usedPricing?.resaleValuePercent;
+    const jpyRatio =
+      sku.jpyLaunchPrice &&
+      sku.jpyLaunchPrice >= 5000 &&
+      sku.usedPricing?.lowestPrice &&
+      sku.usedPricing.lowestPrice > 0
+        ? sku.usedPricing.lowestPrice / sku.jpyLaunchPrice
+        : null;
+    const usedDataPct = usedData?.usedPricing?.resaleValuePercent;
+
+    let ratio = 0;
+    let isFallback = false;
+
+    if (typeof skuPct === 'number' && skuPct >= 10 && skuPct <= 95) {
+      ratio = skuPct / 100;
+      isFallback = Boolean(sku.usedPricing?.isEstimated);
+    } else if (jpyRatio != null && jpyRatio >= 0.1 && jpyRatio <= 0.95) {
+      ratio = jpyRatio;
+      isFallback = Boolean(sku.usedPricing?.isEstimated);
+    } else if (
+      typeof usedDataPct === 'number' &&
+      usedDataPct >= 10 &&
+      usedDataPct <= 95 &&
+      !usedData?.isEstimated
+    ) {
+      ratio = usedDataPct / 100;
+      isFallback = false;
+    } else {
+      isFallback = true;
+      const catFactor =
+        product.category === 'iPhone'
+          ? 0.84
+          : product.category === 'iPad'
+            ? 0.78
+            : product.category === 'Mac'
+              ? 0.75
+              : 0.68;
+      ratio = Math.min(0.88, Math.max(0.18, catFactor * Math.pow(0.84, elapsedYears)));
+    }
+
+    const estMarketUsd = Math.max(40, Math.round((baseUsd * ratio) / 10) * 10);
+    return { price: estMarketUsd, isFallback };
+  }
+
+  const fromUsedData = usedData?.usedPricing?.lowestPrice;
+  const fromSku = sku.usedPricing?.lowestPrice;
+  if (typeof fromUsedData === 'number' && fromUsedData > 0) {
+    return { price: fromUsedData, isFallback: false };
+  }
+  if (typeof fromSku === 'number' && fromSku > 0) {
+    return { price: fromSku, isFallback: false };
+  }
+  const launchPrice =
+    sku.carriers.apple?.launchPrice ??
+    (sku.priceHistory.length ? sku.priceHistory[0].appleStorePrice : 98800);
+  const fallbackJpy = Math.max(
+    5000,
+    Math.round((launchPrice * Math.pow(0.82, elapsedYears)) / 100) * 100,
+  );
+  return { price: fallbackJpy, isFallback: true };
+}
+
 function computeTradeInEstimate(
   myProduct: Product,
   mySku: Sku,
   usedData: UsedMarketData | undefined,
   sellMode: SellMode,
   customYen: number,
+  locale: StoreLocale = 'ja',
+  currency: StoreCurrency = 'JPY',
 ): TradeInEstimate {
-  const fromUsedData = usedData?.usedPricing?.lowestPrice;
-  const fromSku = mySku.usedPricing?.lowestPrice;
-  let baseUsedPrice = 0;
-  let isFallbackDepreciation = false;
+  const isEn = locale === 'en';
+  const isUsd = currency === 'USD';
+  const { price: baseUsedPrice, isFallback: isFallbackDepreciation } =
+    estimateSkuUsedPriceForCurrency(myProduct, mySku, usedData, currency);
 
-  if (typeof fromUsedData === 'number' && fromUsedData > 0) {
-    baseUsedPrice = fromUsedData;
-  } else if (typeof fromSku === 'number' && fromSku > 0) {
-    baseUsedPrice = fromSku;
-  } else {
-    // フォールバック: 発売時価格と経過年数から減価償却計算（1年ごとに約18%減価）
-    isFallbackDepreciation = true;
-    const launchPrice =
-      mySku.carriers.apple?.launchPrice ??
-      (mySku.priceHistory.length ? mySku.priceHistory[0].appleStorePrice : 98800);
-    const releaseYear = parseInt(String(myProduct.releaseDate ?? '').slice(0, 4), 10) || 2021;
-    const elapsedYears = Math.max(1, 2026 - releaseYear);
-    baseUsedPrice = Math.max(
-      5000,
-      Math.round((launchPrice * Math.pow(0.82, elapsedYears)) / 100) * 100,
-    );
-  }
+  const fleaYen = isUsd
+    ? Math.max(20, Math.round((baseUsedPrice * 0.82) / 5) * 5)
+    : Math.round((baseUsedPrice * 0.82) / 100) * 100;
+  const shopYen = isUsd
+    ? Math.max(15, Math.round((baseUsedPrice * 0.68) / 5) * 5)
+    : Math.round((baseUsedPrice * 0.68) / 100) * 100;
+  const tradeinYen = isUsd
+    ? Math.max(10, Math.round((baseUsedPrice * 0.60) / 5) * 5)
+    : Math.round((baseUsedPrice * 0.60) / 100) * 100;
 
-  const fleaYen = Math.round((baseUsedPrice * 0.82) / 100) * 100;
-  const shopYen = Math.round((baseUsedPrice * 0.68) / 100) * 100;
-  const tradeinYen = Math.round((baseUsedPrice * 0.60) / 100) * 100;
+  const normalizedCustom = normalizeCustomTradeInAmount(customYen, currency);
 
   const activeYen =
     sellMode === 'flea'
@@ -192,16 +279,24 @@ function computeTradeInEstimate(
         ? shopYen
         : sellMode === 'tradein'
           ? tradeinYen
-          : Math.max(0, Math.round(customYen));
+          : normalizedCustom;
 
   const sellModeLabel =
     sellMode === 'flea'
-      ? 'フリマ出品（×0.82 手取り目安）'
+      ? isEn
+        ? 'Peer-to-Peer Sale (×0.82 est. net)'
+        : 'フリマ出品（×0.82 手取り目安）'
       : sellMode === 'shop'
-        ? '中古ショップ買取（×0.68 目安）'
+        ? isEn
+          ? 'Buyback Shop (×0.68 est.)'
+          : '中古ショップ買取（×0.68 目安）'
         : sellMode === 'tradein'
-          ? 'Apple Trade In（×0.60 目安）'
-          : '手入力査定額';
+          ? isEn
+            ? 'Apple Trade In (×0.60 est.)'
+            : 'Apple Trade In（×0.60 目安）'
+          : isEn
+            ? 'Custom Trade-In Value'
+            : '手入力査定額';
 
   return {
     myProduct,
@@ -224,16 +319,26 @@ export interface UpgradeDiffBadgeItem {
 }
 
 /**
- * 「今の機種から何が進化する？」アップグレード差分ハイライト抽出
+ * 「今の機種から何が進化する？」アップグレード差分ハイライト抽出（日英両対応）
  */
-function computeUpgradeDiffBadges(
+export function buildUpgradeHighlights(
   fromP: Product,
   fromSku: Sku,
   toP: Product,
   toSku: Sku,
+  locale: StoreLocale = 'ja',
 ): UpgradeDiffBadgeItem[] {
+  const isEn = locale === 'en';
   if (fromP.id === toP.id && fromSku.id === toSku.id) {
-    return [{ key: 'same', label: '現在お使いの機種・容量と同一です', tone: 'zinc' }];
+    return [
+      {
+        key: 'same',
+        label: isEn
+          ? 'Same device & capacity as your current model'
+          : '現在お使いの機種・容量と同一です',
+        tone: 'zinc',
+      },
+    ];
   }
 
   const badges: UpgradeDiffBadgeItem[] = [];
@@ -262,13 +367,17 @@ function computeUpgradeDiffBadges(
       if (diff > 0) {
         badges.push({
           key: 'soc',
-          label: `${fromSocShort} → ${toSocShort}（${diff}世代進化）`,
+          label: isEn
+            ? `${fromSocShort} → ${toSocShort} (+${diff} gen leap)`
+            : `${fromSocShort} → ${toSocShort}（${diff}世代進化）`,
           tone: 'sky',
         });
       } else if (diff === 0 && /Pro/i.test(toSocShort) && !/Pro/i.test(fromSocShort)) {
         badges.push({
           key: 'soc',
-          label: `${fromSocShort} → ${toSocShort}（Proチップ化）`,
+          label: isEn
+            ? `${fromSocShort} → ${toSocShort} (Pro chip upgrade)`
+            : `${fromSocShort} → ${toSocShort}（Proチップ化）`,
           tone: 'sky',
         });
       }
@@ -277,13 +386,18 @@ function computeUpgradeDiffBadges(
       if (diff > 0) {
         badges.push({
           key: 'soc',
-          label: `${fromSocShort} → ${toSocShort}（${diff}世代進化）`,
+          label: isEn
+            ? `${fromSocShort} → ${toSocShort} (+${diff} gen leap)`
+            : `${fromSocShort} → ${toSocShort}（${diff}世代進化）`,
           tone: 'sky',
         });
       } else if (diff === 0) {
         badges.push({
           key: 'soc',
-          label: `${fromSocShort} → ${toSocShort}`,
+          label:
+            isEn && /Pro/i.test(toSocShort) && !/Pro|Max|Ultra/i.test(fromSocShort)
+              ? `${fromSocShort} → ${toSocShort} (Pro chip upgrade)`
+              : `${fromSocShort} → ${toSocShort}`,
           tone: 'sky',
         });
       }
@@ -292,14 +406,18 @@ function computeUpgradeDiffBadges(
       if (diff > 0) {
         badges.push({
           key: 'soc',
-          label: `${fromSocShort} → ${toSocShort}（${diff}世代進化）`,
+          label: isEn
+            ? `${fromSocShort} → ${toSocShort} (+${diff} gen leap)`
+            : `${fromSocShort} → ${toSocShort}（${diff}世代進化）`,
           tone: 'sky',
         });
       }
     } else if (fromIsDiscrete && !toIsDiscrete) {
       badges.push({
         key: 'soc',
-        label: `${fromSocShort} → ${toSocShort}（Apple Silicon化）`,
+        label: isEn
+          ? `${fromSocShort} → ${toSocShort} (Apple Silicon transition)`
+          : `${fromSocShort} → ${toSocShort}（Apple Silicon化）`,
         tone: 'sky',
       });
     } else if (fromIsDiscrete && toIsDiscrete) {
@@ -311,7 +429,9 @@ function computeUpgradeDiffBadges(
     } else {
       badges.push({
         key: 'soc',
-        label: `チップ: ${fromSocShort} → ${toSocShort}`,
+        label: isEn
+          ? `Chip: ${fromSocShort} → ${toSocShort}`
+          : `チップ: ${fromSocShort} → ${toSocShort}`,
         tone: 'sky',
       });
     }
@@ -325,7 +445,9 @@ function computeUpgradeDiffBadges(
     const isDouble = toScore.ramGb >= fromScore.ramGb * 2;
     badges.push({
       key: 'ram',
-      label: `RAM ${fromScore.ramGb}GB → ${toScore.ramGb}GB（+${diffRam}GB${isDouble ? '・倍増' : '増量'}）`,
+      label: isEn
+        ? `RAM ${fromScore.ramGb}GB → ${toScore.ramGb}GB (+${diffRam}GB${isDouble ? ', doubled' : ''})`
+        : `RAM ${fromScore.ramGb}GB → ${toScore.ramGb}GB（+${diffRam}GB${isDouble ? '・倍増' : '増量'}）`,
       tone: 'violet',
     });
   }
@@ -336,32 +458,47 @@ function computeUpgradeDiffBadges(
   if (/Lightning/i.test(fromPorts) && /USB-C|Type-C|Thunderbolt/i.test(toPorts)) {
     badges.push({
       key: 'ports',
-      label: 'Lightning → USB-C 対応',
+      label: isEn ? 'Lightning → USB-C' : 'Lightning → USB-C 対応',
       tone: 'emerald',
     });
   } else if (/Thunderbolt\s*3/i.test(fromPorts) && /Thunderbolt\s*[45]/i.test(toPorts)) {
     badges.push({
       key: 'ports',
-      label: `端子進化: ${toPorts}`,
+      label: isEn ? `Port upgrade: ${toPorts}` : `端子進化: ${toPorts}`,
       tone: 'emerald',
     });
   }
 
   // 4. 画面リフレッシュレート (60Hz → 120Hz ProMotion) / ディスプレイ進化
-  const fromDisp = String(fromP.specs.display ?? '').normalize('NFKC');
-  const toDisp = String(toP.specs.display ?? '').normalize('NFKC');
+  const fromDisp = [
+    resolveEffectiveSkuSpec(fromP, fromSku, 'displaySize', ['display']),
+    resolveEffectiveSkuSpec(fromP, fromSku, 'refreshRate'),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .normalize('NFKC');
+  const toDisp = [
+    resolveEffectiveSkuSpec(toP, toSku, 'displaySize', ['display']),
+    resolveEffectiveSkuSpec(toP, toSku, 'refreshRate'),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .normalize('NFKC');
   const from120 = /120Hz|ProMotion/i.test(fromDisp);
   const to120 = /120Hz|ProMotion/i.test(toDisp);
   if (!from120 && to120) {
     badges.push({
       key: 'display',
-      label: '60Hz → 120Hz ProMotion対応',
+      label: isEn ? '60Hz → 120Hz ProMotion' : '60Hz → 120Hz ProMotion対応',
       tone: 'amber',
     });
-  } else if (/液晶|Liquid Retina HD/i.test(fromDisp) && /OLED|Super Retina XDR|タンデムOLED/i.test(toDisp)) {
+  } else if (
+    /液晶|LCD|Liquid Retina HD/i.test(fromDisp) &&
+    /OLED|Super Retina XDR|タンデムOLED|Tandem/i.test(toDisp)
+  ) {
     badges.push({
       key: 'display',
-      label: '液晶 → 有機EL (XDR) ディスプレイ',
+      label: isEn ? 'LCD → OLED (XDR) display' : '液晶 → 有機EL (XDR) ディスプレイ',
       tone: 'amber',
     });
   }
@@ -378,13 +515,17 @@ function computeUpgradeDiffBadges(
     if (diffG < 0) {
       badges.push({
         key: 'weight',
-        label: `${Math.round(fromG)}g → ${Math.round(toG)}g（${diffG}g 軽量化）`,
+        label: isEn
+          ? `${Math.round(fromG)}g → ${Math.round(toG)}g (${Math.abs(diffG)}g lighter)`
+          : `${Math.round(fromG)}g → ${Math.round(toG)}g（${diffG}g 軽量化）`,
         tone: 'emerald',
       });
     } else if (diffG > 0) {
       badges.push({
         key: 'weight',
-        label: `${Math.round(fromG)}g → ${Math.round(toG)}g（+${diffG}g）`,
+        label: isEn
+          ? `${Math.round(fromG)}g → ${Math.round(toG)}g (+${diffG}g)`
+          : `${Math.round(fromG)}g → ${Math.round(toG)}g（+${diffG}g）`,
         tone: 'zinc',
       });
     }
@@ -392,27 +533,40 @@ function computeUpgradeDiffBadges(
 
   // 6. カメラ / バッテリー / 容量の進化（バッジが3個以下の場合に補完）
   if (badges.length < 4) {
-    const fromCam = String(fromP.specs.camera ?? '').normalize('NFKC');
-    const toCam = String(toP.specs.camera ?? '').normalize('NFKC');
+    const fromCam = String(resolveEffectiveSkuSpec(fromP, fromSku, 'rearCamera', ['camera']) ?? '').normalize('NFKC');
+    const toCam = String(resolveEffectiveSkuSpec(toP, toSku, 'rearCamera', ['camera']) ?? '').normalize('NFKC');
     if (!/48MP/i.test(fromCam) && /48MP/i.test(toCam)) {
       badges.push({
         key: 'camera',
-        label: '12MP → 48MP高解像度カメラ対応',
+        label: isEn ? '12MP → 48MP high-res camera' : '12MP → 48MP高解像度カメラ対応',
         tone: 'violet',
       });
     }
   }
   if (badges.length < 4) {
-    const parseHours = (b: string | string[] | undefined): number | null => {
-      const m = String(b ?? '').normalize('NFKC').match(/最大\s*(\d+)\s*時間/);
-      return m ? parseInt(m[1], 10) : null;
+    const parseHours = (p: Product, sku: Sku): number | null => {
+      const combined = [
+        resolveEffectiveSkuSpec(p, sku, 'batteryLife'),
+        resolveEffectiveSkuSpec(p, sku, 'battery'),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .normalize('NFKC');
+      const m = combined.match(
+        /最大\s*(\d+(?:\.\d+)?)\s*時間|up to\s*(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\b/i,
+      );
+      const raw = m ? (m[1] ?? m[2]) : null;
+      return raw ? parseFloat(raw) : null;
     };
-    const fH = parseHours(fromP.specs.battery);
-    const tH = parseHours(toP.specs.battery);
+    const fH = parseHours(fromP, fromSku);
+    const tH = parseHours(toP, toSku);
     if (fH != null && tH != null && tH > fH) {
+      const deltaH = round1(tH - fH);
       badges.push({
         key: 'battery',
-        label: `駆動時間 最大${fH}h → 最大${tH}h（+${tH - fH}時間延長）`,
+        label: isEn
+          ? `Battery: up to ${fH}h → ${tH}h (+${deltaH}h)`
+          : `駆動時間 最大${fH}h → 最大${tH}h（+${deltaH}時間延長）`,
         tone: 'emerald',
       });
     }
@@ -423,7 +577,9 @@ function computeUpgradeDiffBadges(
     if (fStor > 0 && tStor > fStor) {
       badges.push({
         key: 'storage',
-        label: `容量アップ: ${fromSku.label} → ${toSku.label}`,
+        label: isEn
+          ? `Storage: ${fromSku.label} → ${toSku.label}`
+          : `容量アップ: ${fromSku.label} → ${toSku.label}`,
         tone: 'sky',
       });
     }
@@ -432,15 +588,22 @@ function computeUpgradeDiffBadges(
   return badges.slice(0, 4);
 }
 
+const computeUpgradeDiffBadges = buildUpgradeHighlights;
+
 const TRADEIN_PRESETS = [
-  { id: 'iphone-13', skuHint: '128GB', label: 'iPhone 13 (128GB)' },
-  { id: 'iphone-12', skuHint: '128GB', label: 'iPhone 12 (128GB)' },
-  { id: 'iphone-14', skuHint: '128GB', label: 'iPhone 14 (128GB)' },
-  { id: 'iphone-se-3rd-generation', skuHint: '128GB', label: 'iPhone SE 第3世代' },
-  { id: 'iphone-15', skuHint: '128GB', label: 'iPhone 15 (128GB)' },
+  { id: 'iphone-13', skuHint: '128GB', labelJa: 'iPhone 13 (128GB)', labelEn: 'iPhone 13 (128GB)' },
+  { id: 'iphone-12', skuHint: '128GB', labelJa: 'iPhone 12 (128GB)', labelEn: 'iPhone 12 (128GB)' },
+  { id: 'iphone-14', skuHint: '128GB', labelJa: 'iPhone 14 (128GB)', labelEn: 'iPhone 14 (128GB)' },
+  { id: 'iphone-se-3rd-generation', skuHint: '128GB', labelJa: 'iPhone SE 第3世代', labelEn: 'iPhone SE (3rd gen)' },
+  { id: 'iphone-15', skuHint: '128GB', labelJa: 'iPhone 15 (128GB)', labelEn: 'iPhone 15 (128GB)' },
+  { id: 'macbook-air-13-inch-m2', skuHint: '256GB', labelJa: 'MacBook Air (M2)', labelEn: 'MacBook Air (M2)' },
+  { id: 'mba-13-m2', skuHint: '256GB', labelJa: 'MacBook Air (M2)', labelEn: 'MacBook Air (M2)' },
+  { id: 'ipad-10th-generation', skuHint: '64GB', labelJa: 'iPad (第10世代)', labelEn: 'iPad (10th gen)' },
+  { id: 'ipad-10', skuHint: '64GB', labelJa: 'iPad (第10世代)', labelEn: 'iPad (10th gen)' },
+  { id: 'ipad-air-11-inch-m2', skuHint: '128GB', labelJa: 'iPad Air (M2)', labelEn: 'iPad Air (M2)' },
 ] as const;
 
-function TradeInSimulatorBar({
+function TradeInSimulatorCard({
   allProducts,
   mySel,
   setMySel,
@@ -459,6 +622,9 @@ function TradeInSimulatorBar({
   setSellCustom: (n: number) => void;
   tradeInEst: TradeInEstimate | null;
 }) {
+  const { locale, currency, t, catLabel } = useStore();
+  const isEn = locale === 'en';
+  const isUsd = currency === 'USD';
   const [expanded, setExpanded] = useState(true);
   const sortedAll = useMemo(() => [...allProducts].sort(compareProducts), [allProducts]);
   const cats = useMemo(
@@ -471,12 +637,32 @@ function TradeInSimulatorBar({
     [myProduct],
   );
 
+  const visiblePresets = useMemo(() => {
+    const out: { id: string; skuHint: string; label: string; productId: string }[] = [];
+    const seen = new Set<string>();
+    for (const pr of TRADEIN_PRESETS) {
+      const matchedP = findProductByQueryToken(sortedAll, pr.id);
+      if (!matchedP || seen.has(matchedP.id)) continue;
+      seen.add(matchedP.id);
+      out.push({
+        id: pr.id,
+        skuHint: pr.skuHint,
+        label: isEn ? pr.labelEn : pr.labelJa,
+        productId: matchedP.id,
+      });
+      if (out.length >= 5) break;
+    }
+    return out;
+  }, [sortedAll, isEn]);
+
   const applyPreset = (id: string, skuHint: string) => {
     const p = findProductByQueryToken(sortedAll, id);
     if (!p) return;
     const sku = findSkuByQueryToken(p, skuHint);
     setMySel({ pid: p.id, sid: sku.id });
   };
+
+  const displayCustomVal = normalizeCustomTradeInAmount(sellCustom, currency);
 
   return (
     <div className={`${card} px-5 py-3.5 sm:px-6 sm:py-4`}>
@@ -486,25 +672,27 @@ function TradeInSimulatorBar({
             <Scale className="h-3.5 w-3.5" strokeWidth={1.5} />
           </span>
           <h3 className="text-xs sm:text-sm font-bold text-zinc-900">
-            下取り・買い替え追い金シミュレーター
+            {t('下取り・買い替え追い金シミュレーター', 'Trade-In & Upgrade Net Cost Simulator')}
           </h3>
           {tradeInEst ? (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1 text-xs font-semibold tabular-nums text-zinc-800">
               <span className="h-1.5 w-1.5 rounded-full bg-[#649274]" />
-              {tradeInEst.myProduct.name} ({tradeInEst.mySku.label}) 売却推計:{' '}
+              {tradeInEst.myProduct.name} ({tradeInEst.mySku.label}){' '}
+              {t('売却推計:', 'Est. Payout:')}{' '}
               <strong className="font-bold text-zinc-900">−{yen(tradeInEst.activeYen)}</strong>
             </span>
           ) : (
             <span className="hidden text-xs text-zinc-500 sm:inline">
-              現在の機種を選ぶと実質追い金・進化点を算出
+              {t(
+                '現在の機種を選ぶと実質追い金・進化点を算出',
+                'Select your current device to calculate net upgrade cost & spec leaps',
+              )}
             </span>
           )}
-          {!expanded && (
+          {!expanded && visiblePresets.length > 0 && (
             <div className="hidden items-center gap-1.5 lg:inline-flex">
-              {TRADEIN_PRESETS.slice(0, 4).map((pr) => {
-                const matchedP = findProductByQueryToken(sortedAll, pr.id);
-                if (!matchedP) return null;
-                const isSelected = mySel?.pid === matchedP.id;
+              {visiblePresets.slice(0, 4).map((pr) => {
+                const isSelected = mySel?.pid === pr.productId;
                 return (
                   <button
                     key={pr.id}
@@ -532,7 +720,7 @@ function TradeInSimulatorBar({
               className={secondaryActionBtnCls}
             >
               <X className="h-3.5 w-3.5" />
-              <span>クリア</span>
+              <span>{t('クリア', 'Clear')}</span>
             </button>
           )}
           <button
@@ -540,7 +728,13 @@ function TradeInSimulatorBar({
             onClick={() => setExpanded(!expanded)}
             className={secondaryActionBtnCls}
           >
-            <span>{expanded ? '閉じる ▴' : mySel ? '条件を変更 ▾' : '機種・条件を選択 ▾'}</span>
+            <span>
+              {expanded
+                ? t('閉じる ▴', 'Collapse ▴')
+                : mySel
+                  ? t('条件を変更 ▾', 'Edit Trade-In ▾')
+                  : t('機種・条件を選択 ▾', 'Select Device ▾')}
+            </span>
           </button>
         </div>
       </div>
@@ -548,128 +742,147 @@ function TradeInSimulatorBar({
       {expanded && (
         <div className="mt-3.5 rounded-3xl bg-[#f5f5f7] p-4">
           {/* クイック選択プリセットボタン */}
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-zinc-500">定番の乗り換え元:</span>
-            {TRADEIN_PRESETS.map((pr) => {
-              const matchedP = findProductByQueryToken(sortedAll, pr.id);
-              if (!matchedP) return null;
-              const isSelected = mySel?.pid === matchedP.id;
-              return (
-                <button
-                  key={pr.id}
-                  type="button"
-                  onClick={() => applyPreset(pr.id, pr.skuHint)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                    isSelected
-                      ? 'bg-[#1d1d1f] text-white'
-                      : 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)] hover:bg-[#fafafa]'
-                  }`}
-                >
-                  {pr.label}
-                </button>
-              );
-            })}
-          </div>
+          {visiblePresets.length > 0 && (
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-zinc-500">
+                {t('定番の乗り換え元:', 'Popular Devices:')}
+              </span>
+              {visiblePresets.map((pr) => {
+                const isSelected = mySel?.pid === pr.productId;
+                return (
+                  <button
+                    key={pr.id}
+                    type="button"
+                    onClick={() => applyPreset(pr.id, pr.skuHint)}
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                      isSelected
+                        ? 'bg-[#1d1d1f] text-white'
+                        : 'bg-white text-[#1d1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)] hover:bg-[#fafafa]'
+                    }`}
+                  >
+                    {pr.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* 機種・容量・売却ルート選択コントロール */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center">
-            <div className="sm:col-span-5">
+            <div className="sm:col-span-7">
               <label className="mb-1 block text-xs font-medium text-zinc-500">
-                1. 現在使っている機種
+                {t('1. 現在使っている機種・容量', '1. Your Current Device')}
               </label>
-              <select
-                className={`${selectCls} w-full`}
-                value={mySel?.pid ?? ''}
-                aria-label="現在使っている機種を選択"
-                onChange={(e) => {
-                  const pid = e.target.value;
-                  if (!pid) {
-                    setMySel(null);
-                    return;
-                  }
-                  const np = sortedAll.find((x) => x.id === pid);
-                  if (np) {
-                    const nextSkus = [...(pricedSkus(np).length ? pricedSkus(np) : np.skus)].sort(compareSkus);
-                    const defaultSku = findSkuByQueryToken(np, '128GB') ?? nextSkus[0];
-                    setMySel({ pid: np.id, sid: defaultSku.id });
-                  }
-                }}
-              >
-                <option value="">― 機種を選択してください（未選択） ―</option>
-                {cats.map((c) => (
-                  <optgroup key={c} label={c}>
-                    {sortedAll
-                      .filter((x) => x.category === c)
-                      .map((x) => (
-                        <option key={x.id} value={x.id}>
-                          {x.name} ({x.releaseDate.slice(0, 4)})
-                        </option>
-                      ))}
-                  </optgroup>
-                ))}
-              </select>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-7">
+                <select
+                  className={`${selectCls} w-full sm:col-span-5`}
+                  value={mySel?.pid ?? ''}
+                  aria-label={t('現在使っている機種を選択', 'Select your current device')}
+                  onChange={(e) => {
+                    const pid = e.target.value;
+                    if (!pid) {
+                      setMySel(null);
+                      return;
+                    }
+                    const np = sortedAll.find((x) => x.id === pid);
+                    if (np) {
+                      const nextSkus = [...(pricedSkus(np).length ? pricedSkus(np) : np.skus)].sort(compareSkus);
+                      const defaultSku = findSkuByQueryToken(np, '128GB') ?? nextSkus[0];
+                      setMySel({ pid: np.id, sid: defaultSku.id });
+                    }
+                  }}
+                >
+                  <option value="">
+                    {t('― 機種を選択してください（未選択） ―', '— Select your current device —')}
+                  </option>
+                  {cats.map((c) => (
+                    <optgroup key={c} label={catLabel(c)}>
+                      {sortedAll
+                        .filter((x) => x.category === c)
+                        .map((x) => (
+                          <option key={x.id} value={x.id}>
+                            {x.name} ({x.releaseDate.slice(0, 4)})
+                          </option>
+                        ))}
+                    </optgroup>
+                  ))}
+                </select>
+
+                <select
+                  className={`${selectCls} w-full sm:col-span-2`}
+                  disabled={!myProduct}
+                  value={mySel?.sid ?? ''}
+                  aria-label={t('現在使っている機種の容量を選択', 'Select current device capacity')}
+                  onChange={(e) => {
+                    if (myProduct) setMySel({ pid: myProduct.id, sid: e.target.value });
+                  }}
+                >
+                  {!myProduct ? (
+                    <option value="">—</option>
+                  ) : (
+                    mySkus.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.label}
+                      </option>
+                    ))
+                  )}
+                </select>
+              </div>
             </div>
 
-            <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-medium text-zinc-500">
-                2. 容量 (SKU)
-              </label>
-              <select
-                className={`${selectCls} w-full`}
-                disabled={!myProduct}
-                value={mySel?.sid ?? ''}
-                aria-label="現在使っている機種の容量を選択"
-                onChange={(e) => {
-                  if (myProduct) setMySel({ pid: myProduct.id, sid: e.target.value });
-                }}
-              >
-                {!myProduct ? (
-                  <option value="">―</option>
-                ) : (
-                  mySkus.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.label}
-                    </option>
-                  ))
-                )}
-              </select>
-            </div>
-
             <div className="sm:col-span-5">
               <label className="mb-1 block text-xs font-medium text-zinc-500">
-                3. 売却ルート（状態・方法）
+                {t('2. 売却ルート（状態・方法）', '2. Selling Route')}
               </label>
               <div className="flex flex-wrap items-center gap-2">
                 <select
                   className={`${selectCls} min-w-0 flex-1`}
                   disabled={!myProduct}
                   value={sellMode}
-                  aria-label="売却ルートを選択"
-                  onChange={(e) => setSellMode(e.target.value as SellMode)}
+                  aria-label={t('売却ルートを選択', 'Select selling route')}
+                  onChange={(e) => {
+                    const nextMode = e.target.value as SellMode;
+                    setSellMode(nextMode);
+                    if (nextMode === 'custom' && isUsd && sellCustom > 10000) {
+                      setSellCustom(normalizeCustomTradeInAmount(sellCustom, 'USD'));
+                    }
+                  }}
                 >
                   <option value="flea">
-                    フリマ出品（メルカリ等・手取り目安: 中古最安×0.82）
+                    {t(
+                      'フリマ出品（メルカリ等・手取り目安: 中古最安×0.82）',
+                      'Peer-to-Peer Sale (×0.82 est. net)',
+                    )}
                   </option>
                   <option value="shop">
-                    中古ショップ買取（イオシス・じゃんぱら等 A/Bランク: ×0.68）
+                    {t(
+                      '中古ショップ買取（イオシス・じゃんぱら等 A/Bランク: ×0.68）',
+                      'Buyback Shop (×0.68 est.)',
+                    )}
                   </option>
                   <option value="tradein">
-                    Apple Trade In（公式下取り目安: ×0.60）
+                    {t(
+                      'Apple Trade In（公式下取り目安: ×0.60）',
+                      'Apple Trade In (×0.60 est.)',
+                    )}
                   </option>
-                  <option value="custom">手入力で査定額を指定</option>
+                  <option value="custom">
+                    {t('手入力で査定額を指定', 'Custom Trade-In Value')}
+                  </option>
                 </select>
                 {sellMode === 'custom' && (
                   <div className="inline-flex items-center gap-1">
-                    <span className="text-xs font-bold text-zinc-600">¥</span>
+                    <span className="text-xs font-bold text-zinc-600">{isUsd ? '$' : '¥'}</span>
                     <input
                       type="number"
                       min={0}
-                      max={500000}
-                      step={1000}
-                      value={sellCustom}
+                      max={isUsd ? 5000 : 500000}
+                      step={isUsd ? 10 : 1000}
+                      placeholder={isUsd ? '300' : '42000'}
+                      value={displayCustomVal}
                       onChange={(e) => setSellCustom(Math.max(0, Number(e.target.value) || 0))}
                       className={`${selectCls} w-28 tabular-nums`}
-                      aria-label="手入力査定額"
+                      aria-label={t('手入力査定額', 'Custom trade-in value')}
                     />
                   </div>
                 )}
@@ -682,28 +895,52 @@ function TradeInSimulatorBar({
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2 text-xs">
               <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
                 <span className="text-zinc-600">
-                  {tradeInEst.myProduct.name} ({tradeInEst.mySku.label}) 中古販売相場:{' '}
+                  {tradeInEst.myProduct.name} ({tradeInEst.mySku.label}){' '}
+                  {t('中古販売相場:', 'Est. Resale Market:')}{' '}
                   <strong className="font-semibold tabular-nums text-zinc-900">
                     {yen(tradeInEst.baseUsedPrice)}
                   </strong>
                   {tradeInEst.isFallbackDepreciation && (
-                    <span className="ml-1 text-xs text-zinc-400">(年式推計)</span>
+                    <span className="ml-1 text-xs text-zinc-400">
+                      {t('(年式推計)', '(age est.)')}
+                    </span>
                   )}
                 </span>
                 <Segmented<SellMode>
                   size="sm"
                   value={sellMode === 'custom' ? 'flea' : sellMode}
                   onChange={setSellMode}
-                  ariaLabel="売却ルート"
+                  ariaLabel={t('売却ルート', 'Selling route')}
                   options={[
-                    { value: 'flea', label: <span className="tabular-nums">フリマ {yen(tradeInEst.fleaYen)}</span> },
-                    { value: 'shop', label: <span className="tabular-nums">ショップ {yen(tradeInEst.shopYen)}</span> },
-                    { value: 'tradein', label: <span className="tabular-nums">Apple下取り {yen(tradeInEst.tradeinYen)}</span> },
+                    {
+                      value: 'flea',
+                      label: (
+                        <span className="tabular-nums">
+                          {t('フリマ', 'Peer-to-Peer')} {yen(tradeInEst.fleaYen)}
+                        </span>
+                      ),
+                    },
+                    {
+                      value: 'shop',
+                      label: (
+                        <span className="tabular-nums">
+                          {t('ショップ', 'Buyback')} {yen(tradeInEst.shopYen)}
+                        </span>
+                      ),
+                    },
+                    {
+                      value: 'tradein',
+                      label: (
+                        <span className="tabular-nums">
+                          {t('Apple下取り', 'Apple Trade In')} {yen(tradeInEst.tradeinYen)}
+                        </span>
+                      ),
+                    },
                   ]}
                 />
               </div>
               <div className="text-xs font-bold tabular-nums text-zinc-900">
-                適用中の下取り差引: −{yen(tradeInEst.activeYen)}
+                {t('3. 適用中の下取り差引:', '3. Estimated Payout:')} −{yen(tradeInEst.activeYen)}
               </div>
             </div>
           )}
@@ -712,6 +949,8 @@ function TradeInSimulatorBar({
     </div>
   );
 }
+
+const TradeInSimulatorBar = TradeInSimulatorCard;
 
 /**
  * 各機種の「買い替え実質追い金」＋「スペック進化ポイント」表示（フラット・モノトーン）
@@ -735,10 +974,12 @@ function TradeInCardOverlay({
   compact?: boolean;
   inTable?: boolean;
 }) {
+  const { locale, t } = useStore();
+  const isEn = locale === 'en';
   const sellYen = tradeInEst.activeYen;
   const netNew = appleNewPrice != null ? appleNewPrice - sellYen : null;
   const netUsed = lowestUsedPrice - sellYen;
-  const netReturn = bestReturnCost != null ? bestReturnCost - sellYen : null;
+  const netReturn = !isEn && bestReturnCost != null ? bestReturnCost - sellYen : null;
   const diffBadges = useMemo(
     () =>
       computeUpgradeDiffBadges(
@@ -746,8 +987,9 @@ function TradeInCardOverlay({
         tradeInEst.mySku,
         targetProduct,
         targetSku,
+        locale,
       ),
-    [tradeInEst.myProduct, tradeInEst.mySku, targetProduct, targetSku],
+    [tradeInEst.myProduct, tradeInEst.mySku, targetProduct, targetSku, locale],
   );
 
   return (
@@ -760,7 +1002,9 @@ function TradeInCardOverlay({
     >
       <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-zinc-500">
         <span>
-          {tradeInEst.myProduct.name} (−{yen(sellYen)}) 下取り時の実質追い金
+          {isEn
+            ? `Net Upgrade Cost w/ ${tradeInEst.myProduct.name} (−${yen(sellYen)})`
+            : `${tradeInEst.myProduct.name} (−${yen(sellYen)}) 下取り時の実質追い金`}
         </span>
       </div>
 
@@ -768,15 +1012,17 @@ function TradeInCardOverlay({
         {netNew != null && appleNewPrice != null && (
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <span className="text-xs text-zinc-500">
-              新品（{yen(appleNewPrice)}）へ:
+              {t(`新品（${yen(appleNewPrice)}）へ:`, `To New (${yen(appleNewPrice)}):`)}
             </span>
             {netNew <= 0 ? (
               <span className="font-bold text-[#3d6b4e]">
-                追い金 0円（+{yen(Math.abs(netNew))} プラス）
+                {isEn
+                  ? `${yen(0)} net (+${yen(Math.abs(netNew))} credit)`
+                  : `追い金 0円（+${yen(Math.abs(netNew))} プラス）`}
               </span>
             ) : (
               <span className="font-bold text-zinc-900">
-                実質追い金 {yen(netNew)}
+                {t(`実質追い金 ${yen(netNew)}`, `Net Upgrade ${yen(netNew)}`)}
               </span>
             )}
           </div>
@@ -784,15 +1030,17 @@ function TradeInCardOverlay({
 
         <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
           <span className="text-xs text-zinc-500">
-            中古最安（{yen(lowestUsedPrice)}）へ:
+            {t(`中古最安（${yen(lowestUsedPrice)}）へ:`, `To Est. Used (${yen(lowestUsedPrice)}):`)}
           </span>
           {netUsed <= 0 ? (
             <span className="font-bold text-[#3d6b4e]">
-              追い金 0円（+{yen(Math.abs(netUsed))} プラス）
+              {isEn
+                ? `${yen(0)} net (+${yen(Math.abs(netUsed))} credit)`
+                : `追い金 0円（+${yen(Math.abs(netUsed))} プラス）`}
             </span>
           ) : (
             <span className="font-bold text-zinc-900">
-              実質追い金 {yen(netUsed)}
+              {t(`実質追い金 ${yen(netUsed)}`, `Net Upgrade ${yen(netUsed)}`)}
             </span>
           )}
         </div>
@@ -800,15 +1048,17 @@ function TradeInCardOverlay({
         {netReturn != null && bestReturnCost != null && (
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs">
             <span className="text-zinc-500">
-              2年返却（実質{yen(bestReturnCost)}）:
+              {t(`2年返却（実質${yen(bestReturnCost)}）:`, `2-Yr Return (${yen(bestReturnCost)}):`)}
             </span>
             {netReturn <= 0 ? (
               <span className="font-semibold text-[#3d6b4e]">
-                追い金 0円（+{yen(Math.abs(netReturn))}）
+                {isEn
+                  ? `${yen(0)} net (+${yen(Math.abs(netReturn))})`
+                  : `追い金 0円（+${yen(Math.abs(netReturn))}）`}
               </span>
             ) : (
               <span className="font-semibold text-zinc-700">
-                実質追い金 {yen(netReturn)}
+                {t(`実質追い金 ${yen(netReturn)}`, `Net Upgrade ${yen(netReturn)}`)}
               </span>
             )}
           </div>
@@ -832,14 +1082,16 @@ function TradeInCardOverlay({
 }
 
 /* ---------- キャリア価格セルの補足行（トグル連動・「2年返却」に表記統一） ---------- */
-function carrierSubParts(cp: CarrierPrice, mode: Mode, mnp: boolean): string[] {
+function carrierSubParts(cp: CarrierPrice, mode: Mode, mnp: boolean, isEn = false): string[] {
   const parts: string[] = [];
   if (mode === 'bulk') {
     if (!mnp && cp.mnpPrice != null) parts.push(`MNP ${yen(cp.mnpPrice)}`);
-    else if (mnp && cp.mnpPrice != null && cp.currentPrice !== cp.mnpPrice) parts.push(`通常 ${yen(cp.currentPrice)}`);
-    if (cp.returnProgram) parts.push(`2年返却 ${yen(cp.returnProgram.effectiveCost)}`);
+    else if (mnp && cp.mnpPrice != null && cp.currentPrice !== cp.mnpPrice)
+      parts.push(`${isEn ? 'Reg.' : '通常'} ${yen(cp.currentPrice)}`);
+    if (cp.returnProgram)
+      parts.push(`${isEn ? '2-Yr Return' : '2年返却'} ${yen(cp.returnProgram.effectiveCost)}`);
   } else {
-    parts.push(`一括 ${yen(cp.currentPrice)}`);
+    parts.push(`${isEn ? 'Outright' : '一括'} ${yen(cp.currentPrice)}`);
     if (cp.mnpPrice != null) parts.push(`MNP ${yen(cp.mnpPrice)}`);
   }
   return parts;
@@ -847,15 +1099,16 @@ function carrierSubParts(cp: CarrierPrice, mode: Mode, mnp: boolean): string[] {
 
 /* ---------- 中古最安値の1行表示（ショップ名・バッジ等は出さず、詳細はモーダルへ集約） ---------- */
 function UsedOneLine({ u, loading, onOpen }: { u: UsedMarketData; loading?: boolean; onOpen: () => void }) {
+  const { t } = useStore();
   const up = u.usedPricing;
   const isEstimated = Boolean(u.isEstimated || u.source === 'mock' || up.isEstimated);
   const linkCls = 'inline-flex items-center gap-0.5 text-sm font-medium text-[#0071e3] hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0071e3]';
   if (isEstimated) {
     return (
       <div data-export-ignore="true" className="flex flex-wrap items-center gap-x-3 text-sm text-zinc-500">
-        <span className="text-xs text-zinc-500">在庫を探す:</span>
+        <span className="text-xs text-zinc-500">{t('在庫を探す:', 'Find stock:')}</span>
         <a href={toMoshimoUrl(u.rakutenSearchUrl, 'rakuten')} target="_blank" rel="noopener noreferrer sponsored" className={linkCls}>
-          楽天市場 <ExternalLink className="h-3.5 w-3.5" />
+          {t('楽天市場', 'Rakuten')} <ExternalLink className="h-3.5 w-3.5" />
         </a>
         <a href={toMoshimoUrl(u.yahooSearchUrl, 'yahoo')} target="_blank" rel="noopener noreferrer sponsored" className={linkCls}>
           Yahoo! <ExternalLink className="h-3.5 w-3.5" />
@@ -866,7 +1119,7 @@ function UsedOneLine({ u, loading, onOpen }: { u: UsedMarketData; loading?: bool
           </a>
         )}
         <button type="button" onClick={onOpen} className={linkCls}>
-          {loading ? '取得中…' : 'ショップ一覧'} <ExternalLink className="h-3.5 w-3.5" />
+          {loading ? t('取得中…', 'Loading…') : t('ショップ一覧', 'View Listings')} <ExternalLink className="h-3.5 w-3.5" />
         </button>
       </div>
     );
@@ -874,10 +1127,11 @@ function UsedOneLine({ u, loading, onOpen }: { u: UsedMarketData; loading?: bool
   return (
     <div className="flex flex-wrap items-center gap-x-3 text-sm text-zinc-600">
       <span className="tabular-nums">
-        中古最安 <strong className="font-semibold text-zinc-900">{yen(up.lowestPrice)}</strong>
+        {t('中古最安', 'Lowest Used')}{' '}
+        <strong className="font-semibold text-zinc-900">{formatStoreMoney(up.lowestPrice, 'JPY')}</strong>
       </span>
       <button type="button" data-export-ignore="true" onClick={onOpen} className={linkCls}>
-        ショップ一覧 <ExternalLink className="h-3.5 w-3.5" />
+        {t('ショップ一覧', 'View Listings')} <ExternalLink className="h-3.5 w-3.5" />
       </button>
     </div>
   );
@@ -1034,6 +1288,8 @@ function SkuVariantSelector({
   onSelectSku: (sid: string) => void;
   compact?: boolean;
 }) {
+  const { locale, t } = useStore();
+  const isEn = locale === 'en';
   const matOpts = getWatchCaseMaterialOptions(p);
   const packOpts = getPackOptions(p);
   const glassOpts = getDisplayGlassOptions(p);
@@ -1048,13 +1304,21 @@ function SkuVariantSelector({
   if (p.category === 'Apple Watch' && matOpts.length >= 1) {
     const sizeOpts = getWatchSizeOptions(p, sku.caseMaterial);
     const curMm = sku.label.match(/(\d+mm)/i)?.[1] ?? '';
-    const crystalShort = sku.frontGlass?.includes('サファイア') ? 'サファイアクリスタル' : 'Ion-Xガラス';
+    const isSapphire = /サファイア|sapphire/i.test(sku.frontGlass ?? '');
+    const crystalShort = isSapphire
+      ? translateMaterialOptionText('サファイアクリスタル', locale)
+      : translateMaterialOptionText('Ion-Xガラス', locale);
     return (
       <div data-export-ignore="true" className="space-y-1.5">
         {matOpts.length >= 2 ? (
-          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} のケース素材`}>
+          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t(`${p.name} のケース素材`, `${p.name} case material`)}>
             {matOpts.map((mat) => {
               const active = sku.caseMaterial === mat;
+              const matLabel = compact
+                ? shortWatchMaterialLabel(mat, true, isEn)
+                : isEn
+                  ? translateMaterialOptionText(mat, locale)
+                  : shortWatchMaterialLabel(mat, false, false);
               return (
                 <button
                   key={mat}
@@ -1067,19 +1331,21 @@ function SkuVariantSelector({
                   }}
                   className={pillCls(active)}
                 >
-                  {shortWatchMaterialLabel(mat, compact)}
+                  {matLabel}
                 </button>
               );
             })}
           </div>
         ) : (
           <div className="inline-flex items-center rounded-full bg-[#f5f5f7] px-2.5 py-0.5 text-[11px] font-medium text-[#424245]">
-            {sku.caseMaterial}ケース標準
+            {isEn
+              ? `Standard ${translateMaterialOptionText(sku.caseMaterial ?? '', locale)} case`
+              : `${sku.caseMaterial}ケース標準`}
           </div>
         )}
         <div className="flex flex-wrap items-center gap-1.5">
           {sizeOpts.length >= 2 && (
-            <div className="inline-flex rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={`${p.name} のサイズ`}>
+            <div className="inline-flex rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={t(`${p.name} のサイズ`, `${p.name} case size`)}>
               {sizeOpts.map((sz) => {
                 const active = curMm === sz;
                 return (
@@ -1103,7 +1369,7 @@ function SkuVariantSelector({
             </div>
           )}
           {connOpts.length >= 2 ? (
-            <div className="inline-flex rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={`${p.name} の通信方式`}>
+            <div className="inline-flex rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={t(`${p.name} の通信方式`, `${p.name} connectivity`)}>
               {connOpts.map((conn) => {
                 const active = sku.connectivity === conn;
                 return (
@@ -1133,7 +1399,7 @@ function SkuVariantSelector({
         </div>
         <div className="text-[11px] text-[#6e6e73]">
           {crystalShort}
-          {sku.weight ? ` ・ ケース重量 ${sku.weight}` : ''}
+          {sku.weight ? (isEn ? ` · Case weight ${sku.weight}` : ` ・ ケース重量 ${sku.weight}`) : ''}
         </div>
       </div>
     );
@@ -1142,7 +1408,7 @@ function SkuVariantSelector({
   // 2. AirTag 等: パック数セレクター（1個入り / 4個入り）
   if (packOpts.length >= 2) {
     return (
-      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} の入り数`}>
+      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={t(`${p.name} の入り数`, `${p.name} pack quantity`)}>
         {packOpts.map((k) => (
           <button
             key={k.id}
@@ -1152,7 +1418,7 @@ function SkuVariantSelector({
             onClick={() => onSelectSku(k.id)}
             className={pillCls(k.id === sku.id)}
           >
-            {k.label}
+            {translateSkuLabelText(k.label, locale)}
           </button>
         ))}
       </div>
@@ -1165,6 +1431,12 @@ function SkuVariantSelector({
     const standNames = getDisplayStandNames(p, sku.glassType);
     if (standNames.length >= 2) {
       const shortStand = (st: string) => {
+        if (isEn) {
+          if (/高さ|height/i.test(st)) return compact ? 'Tilt & Height' : translateMaterialOptionText(st, locale);
+          if (/VESA/i.test(st)) return compact ? 'VESA' : translateMaterialOptionText(st, locale);
+          if (/傾き|tilt/i.test(st)) return compact ? 'Tilt' : translateMaterialOptionText(st, locale);
+          return translateMaterialOptionText(st, locale);
+        }
         if (/高さ/.test(st)) return compact ? '高さ調整' : '傾き・高さ調整';
         if (/VESA/i.test(st)) return 'VESA';
         if (/傾き/.test(st)) return compact ? '傾き調整' : '傾き調整スタンド';
@@ -1173,9 +1445,10 @@ function SkuVariantSelector({
       const effWeight = resolveEffectiveSkuSpec(p, sku, 'weight');
       return (
         <div data-export-ignore="true" className="space-y-1.5">
-          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} のガラス仕様`}>
+          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t(`${p.name} のガラス仕様`, `${p.name} glass option`)}>
             {glassNames.map((g) => {
               const active = sku.glassType === g;
+              const translatedGlass = translateMaterialOptionText(g, locale);
               return (
                 <button
                   key={g}
@@ -1188,12 +1461,12 @@ function SkuVariantSelector({
                   }}
                   className={pillCls(active)}
                 >
-                  {compact && g === 'Nano-textureガラス' ? 'Nano-texture' : g}
+                  {compact && /Nano-texture/i.test(g) ? 'Nano-texture' : translatedGlass}
                 </button>
               );
             })}
           </div>
-          <div className="inline-flex flex-wrap rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={`${p.name} のスタンド仕様`}>
+          <div className="inline-flex flex-wrap rounded-full bg-[#f5f5f7] p-0.5" role="radiogroup" aria-label={t(`${p.name} のスタンド仕様`, `${p.name} stand / mount option`)}>
             {standNames.map((st) => {
               const active = sku.standType === st;
               return (
@@ -1217,26 +1490,31 @@ function SkuVariantSelector({
           </div>
           {effWeight && (
             <div className="text-[11px] text-[#6e6e73]">
-              本体重量 {String(effWeight)}
+              {t(`本体重量 ${String(effWeight)}`, `Weight ${String(effWeight)}`)}
             </div>
           )}
         </div>
       );
     }
     return (
-      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} のガラス仕様`}>
-        {glassOpts.map((k) => (
-          <button
-            key={k.id}
-            type="button"
-            role="radio"
-            aria-checked={k.id === sku.id}
-            onClick={() => onSelectSku(k.id)}
-            className={pillCls(k.id === sku.id)}
-          >
-            {compact && k.label === 'Nano-textureガラス' ? 'Nano-texture' : k.label}
-          </button>
-        ))}
+      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={t(`${p.name} のガラス仕様`, `${p.name} glass option`)}>
+        {glassOpts.map((k) => {
+          const gLabel = k.glassType
+            ? translateMaterialOptionText(k.glassType, locale)
+            : translateSkuLabelText(k.label, locale);
+          return (
+            <button
+              key={k.id}
+              type="button"
+              role="radio"
+              aria-checked={k.id === sku.id}
+              onClick={() => onSelectSku(k.id)}
+              className={pillCls(k.id === sku.id)}
+            >
+              {compact && /Nano-texture/i.test(gLabel) ? 'Nano-texture' : gLabel}
+            </button>
+          );
+        })}
       </div>
     );
   }
@@ -1245,11 +1523,11 @@ function SkuVariantSelector({
   if (p.category === 'TV & Home' && connOpts.length >= 2) {
     const skusSorted = [...p.skus].sort(compareSkus);
     return (
-      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={`${p.name} の通信・容量モデル`}>
+      <div data-export-ignore="true" className="inline-flex flex-wrap gap-1" role="radiogroup" aria-label={t(`${p.name} の通信・容量モデル`, `${p.name} connectivity & storage`)}>
         {skusSorted.map((k) => {
           const shortLabel = compact
             ? (k.connectivity === 'Wi-Fi + Ethernet' ? `Ethernet (${k.storage})` : `Wi-Fi (${k.storage})`)
-            : k.label;
+            : translateSkuLabelText(k.label, locale);
           return (
             <button
               key={k.id}
@@ -1271,7 +1549,7 @@ function SkuVariantSelector({
   if (p.skus.length <= 1) {
     return (
       <span className="inline-flex items-center rounded-full bg-[#f5f5f7] px-3 py-1 text-xs font-medium text-[#6e6e73]">
-        {sku.label}
+        {translateSkuLabelText(sku.label, locale)}
       </span>
     );
   }
@@ -1282,20 +1560,23 @@ function SkuVariantSelector({
       data-export-ignore="true"
       className={`${selectCls} shrink-0 !rounded-full !px-3 !py-1.5 !text-xs`}
       value={sku.id}
-      aria-label={`${p.name} の容量・通信方式`}
+      aria-label={t(`${p.name} の容量・通信方式`, `${p.name} storage & connectivity`)}
       onChange={(e) => onSelectSku(e.target.value)}
     >
       {[...p.skus].sort(compareSkus).map((k) => (
         <option key={k.id} value={k.id}>
-          {k.label}
+          {translateSkuLabelText(k.label, locale)}
         </option>
       ))}
     </select>
   );
 }
 
-function formatCurrentYearMonthLabel(): string {
+function formatCurrentYearMonthLabel(locale: StoreLocale = 'ja'): string {
   const now = new Date();
+  if (locale === 'en') {
+    return now.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
   return `${now.getFullYear()}年${now.getMonth() + 1}月時点`;
 }
 
@@ -1351,7 +1632,7 @@ export const CompareView = React.memo(function CompareView({
   onOpenNewYearSale?: () => void;
 }) {
   const dark = useDark();
-  const { locale, isEdu, setIsEdu, t, catLabel } = useStore();
+  const { locale, currency, isEdu, setIsEdu, t, catLabel } = useStore();
   const isEn = locale === 'en';
   const activeCarrierOrder = useMemo<CarrierId[]>(
     () => (isEn ? ['apple'] : CARRIER_ORDER),
@@ -1442,6 +1723,7 @@ export const CompareView = React.memo(function CompareView({
           .filter((r) => !r.allEmpty)
           .map((r) => ({
             ...r,
+            values: r.values.map((v) => translateMaterialOptionText(v, locale)),
             row: { ...r.row, label: translateSpecRowLabel(r.row.key, r.row.label, locale) },
           })),
       })),
@@ -1533,38 +1815,56 @@ export const CompareView = React.memo(function CompareView({
     if (!myProduct || !mySku) return null;
     const k = `${myProduct.id}__${mySku.id}`;
     const uData = usedMap[k] ?? estimateUsedMarketData(myProduct, mySku);
-    return computeTradeInEstimate(myProduct, mySku, uData, sellMode, sellCustom);
-  }, [myProduct, mySku, usedMap, sellMode, sellCustom]);
+    return computeTradeInEstimate(myProduct, mySku, uData, sellMode, sellCustom, locale, currency);
+  }, [myProduct, mySku, usedMap, sellMode, sellCustom, locale, currency]);
 
-  const getCardTradeInProps = (c: (typeof cols)[number]) => {
+  const getCardTradeInProps = (c: (typeof cols)[number], usedInfo?: UsedMarketData) => {
     const rawApplePrice =
       c.sku.carriers.apple?.currentPrice ??
       (c.sku.priceHistory.length ? lastOf(c.sku.priceHistory).appleStorePrice : null);
     const appleNewPrice = !isProductDiscontinued(c.p, c.sku) ? rawApplePrice : null;
-    const bestReturnCost =
-      (['docomo', 'au', 'softbank', 'rakuten'] as CarrierId[])
-        .map((cid) => {
-          const cp = c.sku.carriers[cid];
-          if (!cp?.returnProgram) return null;
-          return carrierValue(cp, 'return', mnp) ?? cp.returnProgram.effectiveCost;
-        })
-        .filter((v): v is number => v != null)
-        .sort((a, b) => a - b)[0] ?? null;
-    return { appleNewPrice, bestReturnCost };
+    const bestReturnCost = isEn
+      ? null
+      : (['docomo', 'au', 'softbank', 'rakuten'] as CarrierId[])
+          .map((cid) => {
+            const cp = c.sku.carriers[cid];
+            if (!cp?.returnProgram) return null;
+            return carrierValue(cp, 'return', mnp) ?? cp.returnProgram.effectiveCost;
+          })
+          .filter((v): v is number => v != null)
+          .sort((a, b) => a - b)[0] ?? null;
+    const u = usedInfo ?? getUsedData(c);
+    const targetUsedPrice =
+      currency === 'USD'
+        ? estimateSkuUsedPriceForCurrency(c.p, c.sku, u, 'USD').price
+        : u.usedPricing.lowestPrice;
+    return { appleNewPrice, bestReturnCost, targetUsedPrice };
   };
 
   const doCopy = async (kind: 'md' | 'csv') => {
     if (!cols.length) return;
     const rows = buildCompareTable(all, cols.map((c) => c.sel), mode, mnp, usedMap);
     const ok = await copyText(kind === 'md' ? toMarkdown(rows) : toCSV(rows));
-    toast(ok ? `${kind === 'md' ? 'Markdown' : 'CSV'} をコピーしました` : 'コピーに失敗しました');
+    toast(
+      ok
+        ? t(
+            `${kind === 'md' ? 'Markdown' : 'CSV'} をコピーしました`,
+            `Copied ${kind === 'md' ? 'Markdown' : 'CSV'} to clipboard`,
+          )
+        : t('コピーに失敗しました', 'Failed to copy'),
+    );
   };
 
   const doExportExcel = () => {
     if (!cols.length) return;
     const today = new Date().toISOString().slice(0, 10);
     downloadXlsx(`apple-compare-${today}.xlsx`, buildCompareExcelSheets(all, cols.map((c) => c.sel), mode, mnp));
-    toast(`選択中の${cols.length}機種をExcelでダウンロードしました`);
+    toast(
+      t(
+        `選択中の${cols.length}機種をExcelでダウンロードしました`,
+        `Downloaded Excel comparison (${cols.length} models)`,
+      ),
+    );
   };
 
   const doCopyShareUrl = async () => {
@@ -1574,9 +1874,9 @@ export const CompareView = React.memo(function CompareView({
       setUrlCopied(true);
       window.clearTimeout(urlCopyTimer.current);
       urlCopyTimer.current = window.setTimeout(() => setUrlCopied(false), 2000);
-      toast('比較URLをクリップボードにコピーしました');
+      toast(t('比較URLをクリップボードにコピーしました', 'Copied share URL to clipboard'));
     } else {
-      toast('URLのコピーに失敗しました');
+      toast(t('URLのコピーに失敗しました', 'Failed to copy share URL'));
     }
   };
 
@@ -1598,7 +1898,7 @@ export const CompareView = React.memo(function CompareView({
     const rootEl = captureRootRef.current;
     if (!rootEl) {
       setActiveExportScope(null);
-      throw new Error('キャプチャ対象要素が見つかりません');
+      throw new Error(t('キャプチャ対象要素が見つかりません', 'Capture target element not found'));
     }
     const bgColor = dark ? '#16171a' : '#f5f5f7';
     const prevWidth = rootEl.style.width;
@@ -1657,7 +1957,7 @@ export const CompareView = React.memo(function CompareView({
         return { dataUrl };
       } else {
         const blob = await toBlob(rootEl, exportOptions);
-        if (!blob) throw new Error('PNG Blob の生成に失敗しました');
+        if (!blob) throw new Error(t('PNG Blob の生成に失敗しました', 'Failed to generate PNG blob'));
         return { blob };
       }
     } finally {
@@ -1675,7 +1975,7 @@ export const CompareView = React.memo(function CompareView({
     setExportingKind('download');
     try {
       const { dataUrl } = await renderComparisonToImage(scope, 'png');
-      if (!dataUrl) throw new Error('画像データの生成に失敗しました');
+      if (!dataUrl) throw new Error(t('画像データの生成に失敗しました', 'Failed to generate image data'));
       const filename = buildCompareImageFilename(cols, scope);
       const a = document.createElement('a');
       a.href = dataUrl;
@@ -1683,9 +1983,9 @@ export const CompareView = React.memo(function CompareView({
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      toast(`PNG画像を保存しました (${filename})`);
+      toast(t(`PNG画像を保存しました (${filename})`, `Saved PNG image (${filename})`));
     } catch {
-      toast('画像の保存に失敗しました');
+      toast(t('画像の保存に失敗しました', 'Failed to save PNG image'));
     } finally {
       setExportingKind(null);
     }
@@ -1698,32 +1998,54 @@ export const CompareView = React.memo(function CompareView({
       !navigator.clipboard?.write ||
       typeof ClipboardItem === 'undefined'
     ) {
-      toast('お使いのブラウザは画像のクリップボードコピーに対応していません。「画像を保存」をご利用ください');
+      toast(
+        t(
+          'お使いのブラウザは画像のクリップボードコピーに対応していません。「画像を保存」をご利用ください',
+          'Clipboard image copy is not supported in this browser. Please use "Save PNG" instead.',
+        ),
+      );
       return;
     }
     setExportingKind('copy');
     try {
       const { blob } = await renderComparisonToImage(imageScope, 'blob');
-      if (!blob) throw new Error('Blobの生成に失敗しました');
+      if (!blob) throw new Error('Failed to generate PNG blob');
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
       setImageCopied(true);
       window.clearTimeout(imageCopyTimer.current);
       imageCopyTimer.current = window.setTimeout(() => setImageCopied(false), 2000);
-      toast('比較画像をクリップボードにコピーしました（Xやスライドへそのままペースト可能）');
+      toast(
+        t(
+          '比較画像をクリップボードにコピーしました（Xやスライドへそのままペースト可能）',
+          'Copied comparison image to clipboard (ready to paste into X or slides)',
+        ),
+      );
     } catch {
-      toast('画像のコピーに失敗しました。「画像を保存」をお試しください');
+      toast(
+        t(
+          '画像のコピーに失敗しました。「画像を保存」をお試しください',
+          'Failed to copy image. Please try "Save PNG" instead.',
+        ),
+      );
     } finally {
       setExportingKind(null);
     }
   };
 
   const shareTweetText = useMemo(() => {
+    if (isEn) {
+      const names = cols.length ? cols.map((c) => c.p.name).join(' vs ') : 'Apple Devices';
+      if (showFlags.tradein && tradeInEst) {
+        return `Upgrading from ${tradeInEst.myProduct.name} (${tradeInEst.mySku.label}) to ${names} — Net Upgrade Cost & Specs | Apple Price Atlas`;
+      }
+      return `${names} — Specs & U.S. Price Comparison | Apple Price Atlas`;
+    }
     const names = cols.length ? cols.map((c) => c.p.name).join(' / ') : 'Apple製品';
     if (showFlags.tradein && tradeInEst) {
       return `${tradeInEst.myProduct.name} (${tradeInEst.mySku.label}) から ${names} への買い替え追い金・スペック比較 | Apple Price Atlas`;
     }
     return `${names} の価格・スペック比較 | Apple Price Atlas`;
-  }, [cols, showFlags.tradein, tradeInEst]);
+  }, [cols, showFlags.tradein, tradeInEst, isEn]);
 
   const xPostIntentUrl = useMemo(() => {
     const base =
@@ -1777,6 +2099,7 @@ export const CompareView = React.memo(function CompareView({
           .filter((r) => !r.allEmpty)
           .map((r) => ({
             ...r,
+            values: r.values.map((v) => translateMaterialOptionText(v, locale)),
             row: { ...r.row, label: translateSpecRowLabel(r.row.key, r.row.label, locale) },
           }));
         return {
@@ -1907,7 +2230,7 @@ export const CompareView = React.memo(function CompareView({
     const isMin = v != null && ch.ids.includes(id);
     const discInfo = getSkuDiscontinuedInfo(c.p, c.sku);
     const isDisc = Boolean(cp?.isDiscontinued ?? discInfo.isDiscontinued);
-    const subParts: string[] = cp && v != null ? carrierSubParts(cp, mode, mnp) : [];
+    const subParts: string[] = cp && v != null ? carrierSubParts(cp, mode, mnp, isEn) : [];
     if (v == null) {
       const unavail = getCarrierUnavailableInfo(c.p, c.sku, id, mode, mnp);
       return (
@@ -1928,7 +2251,7 @@ export const CompareView = React.memo(function CompareView({
                   onClick={() => setSkuFor(c.sel.pid, unavail.cellularSku!.id)}
                   className="text-xs font-medium text-[#0071e3] hover:underline"
                 >
-                  Cellular版へ切替
+                  {t('Cellular版へ切替', 'Switch to Cellular')}
                 </button>
               )}
             </div>
@@ -1947,7 +2270,10 @@ export const CompareView = React.memo(function CompareView({
           />
           {mode === 'return' && cp?.returnProgram && (
             <span className="whitespace-nowrap text-xs tabular-nums text-[#6e6e73]">
-              月々約{yen(Math.round(v / (cp.returnProgram.months || 24)))}
+              {t(
+                `月々約${yen(Math.round(v / (cp.returnProgram.months || 24)))}`,
+                `~${yen(Math.round(v / (cp.returnProgram.months || 24)))}/mo`,
+              )}
             </span>
           )}
           {isMin && !isEn ? (
@@ -1976,7 +2302,7 @@ export const CompareView = React.memo(function CompareView({
         {c.sku.packCount && c.sku.packCount > 1 && (
           <div className="text-xs font-medium tabular-nums text-[#0071e3]">
             {isEn
-              ? `${yen(Math.round(v / c.sku.packCount))} each (${c.sku.packCount}-Pack)`
+              ? `${yen(Math.round(v / c.sku.packCount))} per unit (${c.sku.packCount}-pack)`
               : `1個あたり ${yen(Math.round(v / c.sku.packCount))}（${c.sku.packCount}個入り実質単価）`}
           </div>
         )}
@@ -1998,7 +2324,7 @@ export const CompareView = React.memo(function CompareView({
           : isEdu
             ? 'Apple Store（学生・教職員）'
             : 'Apple Store'
-        : CARRIER_META[id].label;
+        : carrierLabelOf(id, locale);
     return (
       <span className="inline-flex items-center gap-1.5">
         <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: isEdu && id === 'apple' ? '#6D28D9' : carrierColor(id, dark) }} />
@@ -2195,7 +2521,7 @@ export const CompareView = React.memo(function CompareView({
               className={`${glassCls} inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-[#1d1d1f] transition active:scale-95`}
             >
               <Sparkles className="h-4 w-4" />
-              Tools & Filters
+              Conditions &amp; Tools
               <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${toolsOpen ? 'rotate-180' : ''}`} />
             </button>
           </div>
@@ -2212,34 +2538,30 @@ export const CompareView = React.memo(function CompareView({
             {/* 表示カスタマイズ */}
             <div className="mt-4 flex flex-col gap-3 border-t border-[#e5e5ea] pt-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                {!isEn && (
-                  <Toggle
-                    checked={showFlags.tradein}
-                    onChange={() => toggleShowFlag('tradein')}
-                    size="sm"
-                    label="下取り・追い金計算"
-                  />
-                )}
+                <Toggle
+                  checked={showFlags.tradein}
+                  onChange={() => toggleShowFlag('tradein')}
+                  size="sm"
+                  label={t('下取り・追い金計算', 'Trade-In & Upgrade Cost')}
+                />
                 <Toggle
                   checked={diffOnly}
                   onChange={setDiffOnly}
                   size="sm"
-                  label={t('差分のみ表示', 'Differences Only')}
+                  label={t('差分のみ表示', 'Show Differences Only')}
                 />
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                {!isEn && (
-                  <Segmented<'simple' | 'full'>
-                    size="sm"
-                    value={isFullDetailView ? 'full' : 'simple'}
-                    onChange={(v) => (v === 'full' ? applyFullDetailView() : applySimpleView())}
-                    ariaLabel="表示の詳しさ"
-                    options={[
-                      { value: 'simple', label: 'シンプル' },
-                      { value: 'full', label: 'フル詳細' },
-                    ]}
-                  />
-                )}
+                <Segmented<'simple' | 'full'>
+                  size="sm"
+                  value={isFullDetailView ? 'full' : 'simple'}
+                  onChange={(v) => (v === 'full' ? applyFullDetailView() : applySimpleView())}
+                  ariaLabel={t('表示の詳しさ', 'View detail level')}
+                  options={[
+                    { value: 'simple', label: t('シンプル', 'Simple') },
+                    { value: 'full', label: t('フル詳細', 'Full Specs') },
+                  ]}
+                />
                 {onOpenBudgetTab && (
                   <button type="button" onClick={onOpenBudgetTab} className={primaryBtnCls}>
                     <Coins className="h-4 w-4" />
@@ -2336,7 +2658,7 @@ export const CompareView = React.memo(function CompareView({
                 <span>{urlCopied ? t('コピー済', 'Copied') : t('比較URLをコピー', 'Copy Share URL')}</span>
               </button>
               <a href={xPostIntentUrl} target="_blank" rel="noopener noreferrer" className={btnCls}>
-                <span>𝕏 ポスト</span>
+                <span>{t('𝕏 ポスト', '𝕏 Post')}</span>
               </a>
               <button className={excelBtnCls} disabled={!cols.length} onClick={doExportExcel}><FileSpreadsheet className="h-4 w-4 shrink-0" />Excel</button>
               <button className={btnCls} disabled={!cols.length} onClick={() => doCopy('md')}><Copy className="h-4 w-4 shrink-0" />Markdown</button>
@@ -2360,7 +2682,9 @@ export const CompareView = React.memo(function CompareView({
       )}
 
       {!cols.length ? (
-        <div className={`${card} p-8 sm:p-10 text-center text-sm text-[#6e6e73]`}>比較する機種を追加してください。</div>
+        <div className={`${card} p-8 sm:p-10 text-center text-sm text-[#6e6e73]`}>
+          {t('比較する機種を追加してください。', 'Add models above to start comparing.')}
+        </div>
       ) : (
         <div
           ref={captureRootRef}
@@ -2375,22 +2699,42 @@ export const CompareView = React.memo(function CompareView({
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e5ea] pb-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-base font-semibold tracking-tight text-[#1d1d1f]">
-                  <span>Apple製品 スペック＆価格比較（{formatCurrentYearMonthLabel()}）</span>
+                  <span>
+                    {t(
+                      `Apple製品 スペック＆価格比較（${formatCurrentYearMonthLabel(locale)}）`,
+                      `Apple Specs & Price Comparison (${formatCurrentYearMonthLabel(locale)})`,
+                    )}
+                  </span>
                 </div>
                 <div className="mt-1 text-xs font-medium text-[#6e6e73]">
                   {cols.map((c) => `${c.p.name} (${c.sku.label})`).join('  vs  ')}
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-white px-3 py-1 text-[#1d1d1f]">
-                  {mode === 'bulk' ? '一括価格モード' : '2年返却（実質負担）モード'}
-                </span>
-                <span className="rounded-full bg-white px-3 py-1 text-[#1d1d1f]">
-                  {mnp ? 'MNP/新規割引 適用' : '割引なし（通常価格）'}
-                </span>
+                {isEn ? (
+                  <span className="rounded-full bg-white px-3 py-1 text-[#1d1d1f]">
+                    {isEdu ? 'U.S. Education Store (USD)' : 'U.S. Apple Store Retail (USD)'}
+                  </span>
+                ) : (
+                  <>
+                    <span className="rounded-full bg-white px-3 py-1 text-[#1d1d1f]">
+                      {mode === 'bulk' ? '一括価格モード' : '2年返却（実質負担）モード'}
+                    </span>
+                    <span className="rounded-full bg-white px-3 py-1 text-[#1d1d1f]">
+                      {mnp ? 'MNP/新規割引 適用' : '割引なし（通常価格）'}
+                    </span>
+                  </>
+                )}
+                {showFlags.tradein && tradeInEst && (
+                  <span className="rounded-full bg-white px-3 py-1 text-[#1d1d1f]">
+                    {isEn
+                      ? `Trade-In: ${tradeInEst.myProduct.name} (−${yen(tradeInEst.activeYen)})`
+                      : `下取り: ${tradeInEst.myProduct.name} (−${yen(tradeInEst.activeYen)})`}
+                  </span>
+                )}
                 {diffOnly && activeExportScope !== 'cards' && (
                   <span className="rounded-full bg-white px-3 py-1 text-[#1d1d1f]">
-                    差分スペックのみ抜粋
+                    {t('差分スペックのみ抜粋', 'Differing Specs Only')}
                   </span>
                 )}
               </div>
@@ -2413,7 +2757,7 @@ export const CompareView = React.memo(function CompareView({
                 const ch = cheapest(c);
                 const apple = carrierValue(c.sku.carriers.apple, mode, mnp);
                 const usedInfo = getUsedData(c);
-                const { appleNewPrice, bestReturnCost } = getCardTradeInProps(c);
+                const { appleNewPrice, bestReturnCost, targetUsedPrice } = getCardTradeInProps(c, usedInfo);
                 const discInfo = getSkuDiscontinuedInfo(c.p, c.sku);
                 const isDisc = discInfo.isDiscontinued;
                 return (
@@ -2444,9 +2788,13 @@ export const CompareView = React.memo(function CompareView({
                           {isDisc && (
                             <span
                               className="mt-0.5 pl-6 text-xs text-[#6e6e73]"
-                              title={discInfo.discontinuedDate ? `終売: ${discInfo.discontinuedDate}` : 'Apple Store / キャリア販売終了'}
+                              title={
+                                discInfo.discontinuedDate
+                                  ? t(`終売: ${discInfo.discontinuedDate}`, `Discontinued: ${discInfo.discontinuedDate}`)
+                                  : t('Apple Store / キャリア販売終了', 'Discontinued at Apple Store')
+                              }
                             >
-                              販売終了・最終価格
+                              {t('販売終了・最終価格', 'Discontinued · Final Price')}
                             </span>
                           )}
                         </div>
@@ -2471,10 +2819,19 @@ export const CompareView = React.memo(function CompareView({
                           return (
                             <div className="mt-4 text-sm text-[#6e6e73]">
                               {cellSku
-                                ? 'このモードでは対象外（Cellularモデルのみ取扱）'
+                                ? t(
+                                    'このモードでは対象外（Cellularモデルのみ取扱）',
+                                    'Unavailable in this mode (Cellular model only)',
+                                  )
                                 : bulkPrice != null
-                                  ? `対象外（一括購入のみ ${yen(bulkPrice)}）`
-                                  : 'このモードで購入可能な窓口がありません'}
+                                  ? t(
+                                      `対象外（一括購入のみ ${yen(bulkPrice)}）`,
+                                      `N/A (Outright purchase only: ${yen(bulkPrice)})`,
+                                    )
+                                  : t(
+                                      'このモードで購入可能な窓口がありません',
+                                      'No retail pricing available for this configuration',
+                                    )}
                               {!isExporting && cellSku && (
                                 <button
                                   type="button"
@@ -2482,7 +2839,7 @@ export const CompareView = React.memo(function CompareView({
                                   onClick={() => setSkuFor(c.sel.pid, cellSku.id)}
                                   className="ml-2 font-medium text-[#0071e3] hover:underline"
                                 >
-                                  {cellSku.connectivity} に切替
+                                  {t(`${cellSku.connectivity} に切替`, `Switch to ${cellSku.connectivity}`)}
                                 </button>
                               )}
                             </div>
@@ -2496,7 +2853,9 @@ export const CompareView = React.memo(function CompareView({
                           />
                           {c.sku.packCount && c.sku.packCount > 1 && (
                             <div className="mt-1 text-sm font-medium tabular-nums text-[#0071e3]">
-                              1個あたり {yen(Math.round(ch.min / c.sku.packCount))}（{c.sku.packCount}個入り）
+                              {isEn
+                                ? `${yen(Math.round(ch.min / c.sku.packCount))} per unit (${c.sku.packCount}-pack)`
+                                : `1個あたり ${yen(Math.round(ch.min / c.sku.packCount))}（${c.sku.packCount}個入り）`}
                             </div>
                           )}
                           {apple != null && !ch.ids.includes('apple') && !isEn && (
@@ -2559,14 +2918,14 @@ export const CompareView = React.memo(function CompareView({
                         </div>
                       )}
 
-                      {!isEn && showFlags.tradein && tradeInEst && (
+                      {showFlags.tradein && tradeInEst && (
                         <div className="mt-4">
                           <TradeInCardOverlay
                             tradeInEst={tradeInEst}
                             targetProduct={c.p}
                             targetSku={c.sku}
                             appleNewPrice={appleNewPrice}
-                            lowestUsedPrice={usedInfo.usedPricing.lowestPrice}
+                            lowestUsedPrice={targetUsedPrice}
                             bestReturnCost={bestReturnCost}
                           />
                         </div>
@@ -2583,7 +2942,7 @@ export const CompareView = React.memo(function CompareView({
                               : 'U.S. Apple Store Retail'}
                         </span>
                         <a
-                          href={appleStoreUrlForCategory(c.p.category)}
+                          href={localizedAppleStoreUrlForCategory(c.p.category, { locale, isEdu })}
                           target="_blank"
                           rel="noopener noreferrer"
                           data-export-ignore="true"
@@ -2629,7 +2988,11 @@ export const CompareView = React.memo(function CompareView({
                             : 'bg-white text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.06)]'
                         }`}
                       >
-                        {slot >= 0 && <span className="text-[10px] opacity-70">{slot === 0 ? '左' : '右'}</span>}
+                        {slot >= 0 && (
+                          <span className="text-[10px] opacity-70">
+                            {slot === 0 ? t('左', 'Left') : t('右', 'Right')}
+                          </span>
+                        )}
                         {c.p.name}
                       </button>
                     );
@@ -2642,14 +3005,16 @@ export const CompareView = React.memo(function CompareView({
                   if (!c) {
                     return (
                       <div key={slot} className={`${card} flex flex-col items-center justify-center gap-2 p-3 text-center`}>
-                        <span className="text-xs text-[#6e6e73]">比較する機種を追加</span>
+                        <span className="text-xs text-[#6e6e73]">
+                          {t('比較する機種を追加', 'Add model to compare')}
+                        </span>
                         <select
                           className={`${selectCls} w-full !rounded-full !py-1.5 !text-sm`}
                           value=""
                           onChange={(e) => e.target.value && changeMobileSlotProduct(slot, e.target.value)}
-                          aria-label="機種を追加"
+                          aria-label={t('機種を追加', 'Add model')}
                         >
-                          <option value="">＋ 機種を選択</option>
+                          <option value="">{t('＋ 機種を選択', '+ Select Model')}</option>
                           {allProductCats.map((cat) => {
                             const opts = sortedAllProducts.filter(
                               (x) =>
@@ -2659,7 +3024,7 @@ export const CompareView = React.memo(function CompareView({
                             );
                             if (!opts.length) return null;
                             return (
-                              <optgroup key={cat} label={cat}>
+                              <optgroup key={cat} label={catLabel(cat)}>
                                 {opts.map((x) => (
                                   <option key={x.id} value={x.id}>{x.name}</option>
                                 ))}
@@ -2690,11 +3055,15 @@ export const CompareView = React.memo(function CompareView({
                         <select
                           className="w-full appearance-none truncate rounded-full bg-[#f5f5f7] py-1.5 pl-3 pr-7 text-center text-sm font-semibold tracking-tight text-[#1d1d1f] outline-none focus:ring-2 focus:ring-[#0071e3]/30"
                           value={c.p.id}
-                          aria-label={`${slot === 0 ? '左' : '右'}列の機種を変更`}
+                          aria-label={
+                            isEn
+                              ? `Change model (${slot === 0 ? 'Left' : 'Right'})`
+                              : `${slot === 0 ? '左' : '右'}列の機種を変更`
+                          }
                           onChange={(e) => changeMobileSlotProduct(slot, e.target.value)}
                         >
                           {cols.length > 1 && (
-                            <optgroup label="比較リスト">
+                            <optgroup label={t('比較リスト', 'Comparison List')}>
                               {cols.map((cc) => <option key={cc.p.id} value={cc.p.id}>{cc.p.name}</option>)}
                             </optgroup>
                           )}
@@ -2707,7 +3076,7 @@ export const CompareView = React.memo(function CompareView({
                             );
                             if (!opts.length) return null;
                             return (
-                              <optgroup key={cat} label={cat}>
+                              <optgroup key={cat} label={catLabel(cat)}>
                                 {opts.map((x) => (
                                   <option key={x.id} value={x.id}>{x.name}</option>
                                 ))}
@@ -2750,10 +3119,10 @@ export const CompareView = React.memo(function CompareView({
                               size="sm"
                               fullWidth
                               value={c.sku.connectivity}
-                              ariaLabel={`${c.p.name} の通信方式`}
+                              ariaLabel={t(`${c.p.name} の通信方式`, `${c.p.name} connectivity`)}
                               onChange={(conn) => {
-                                const t = findSiblingSkuByConnectivity(c.p, c.sku, conn as ConnectivityType);
-                                if (t) setSkuFor(c.sel.pid, t.id);
+                                const next = findSiblingSkuByConnectivity(c.p, c.sku, conn as ConnectivityType);
+                                if (next) setSkuFor(c.sel.pid, next.id);
                               }}
                               options={connOpts.map((conn) => ({ value: conn, label: conn }))}
                             />
@@ -2763,13 +3132,13 @@ export const CompareView = React.memo(function CompareView({
                             <select
                               className={`${selectCls} w-full !rounded-full !py-1.5 !text-xs`}
                               value={c.sku.id}
-                              aria-label={`${c.p.name} の容量`}
+                              aria-label={t(`${c.p.name} の容量`, `${c.p.name} storage`)}
                               onChange={(e) => setSkuFor(c.sel.pid, e.target.value)}
                             >
                               {skusForConn.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
                             </select>
                           ) : (
-                            <div className="flex flex-wrap justify-center gap-1.5" role="radiogroup" aria-label={`${c.p.name} の容量`}>
+                            <div className="flex flex-wrap justify-center gap-1.5" role="radiogroup" aria-label={t(`${c.p.name} の容量`, `${c.p.name} storage`)}>
                               {skusForConn.map((k) => {
                                 const active = k.id === c.sku.id;
                                 const short = connOpts.length >= 2 ? (k.storage || k.label) : k.label;
@@ -2801,11 +3170,19 @@ export const CompareView = React.memo(function CompareView({
                         </div>
                         {price != null && c.sku.packCount && c.sku.packCount > 1 && (
                           <div className="mt-0.5 text-[11px] font-medium tabular-nums text-[#0071e3]">
-                            1個あたり {yen(Math.round(price / c.sku.packCount))}
+                            {isEn
+                              ? `${yen(Math.round(price / c.sku.packCount))} per unit (${c.sku.packCount}-pack)`
+                              : `1個あたり ${yen(Math.round(price / c.sku.packCount))}`}
                           </div>
                         )}
                         <div className="mt-0.5 text-[11px] text-[#6e6e73]">
-                          {discInfo.isDiscontinued ? '販売終了・最終価格' : `${mode === 'bulk' ? '一括' : '実質'}最安`}
+                          {discInfo.isDiscontinued
+                            ? t('販売終了・最終価格', 'Discontinued · Final Price')
+                            : isEn
+                              ? isEdu
+                                ? 'U.S. Edu Price'
+                                : 'U.S. Store Price'
+                              : `${mode === 'bulk' ? '一括' : '実質'}最安`}
                         </div>
                         {showSaleUI && !discInfo.isDiscontinued && (() => {
                           const saleInfo = buildSkuNewYearSaleInfo(c.p, c.sku, salePhase, discInfo.isDiscontinued);
@@ -2850,7 +3227,7 @@ export const CompareView = React.memo(function CompareView({
                       <div key={c.sel.pid} className="min-w-0 text-center leading-tight">
                         <div className="truncate text-xs font-semibold tracking-tight text-[#1d1d1f]">{c.p.name}</div>
                         <div className="truncate text-[11px] tabular-nums text-[#6e6e73]">
-                          {c.sku.label} ・ <ApplePrice value={mainPriceOf(c)} className="text-xs font-semibold text-[#1d1d1f]" />
+                          {c.sku.label} {isEn ? '·' : '・'} <ApplePrice value={mainPriceOf(c)} className="text-xs font-semibold text-[#1d1d1f]" />
                         </div>
                       </div>
                     ))}
@@ -2881,15 +3258,19 @@ export const CompareView = React.memo(function CompareView({
             {/* ===== スマホ本体: 項目名を上段・2機種の値を下段2列（横スクロールゼロ） ===== */}
             {!isExporting && (
               <div data-export-ignore="true" className="space-y-3 md:hidden">
-                {!isEn && showFlags.tradein && tradeInEst && (
+                {showFlags.tradein && tradeInEst && (
                   <MobileSection
-                    title="実質追い金・進化点"
-                    subtitle={`${tradeInEst.myProduct.name} ${tradeInEst.mySku.label} 下取り −${yen(tradeInEst.activeYen)}`}
+                    title={t('実質追い金・進化点', 'Net Upgrade Cost & Spec Leaps')}
+                    subtitle={
+                      isEn
+                        ? `${tradeInEst.myProduct.name} (${tradeInEst.mySku.label}) Trade-In: −${yen(tradeInEst.activeYen)}`
+                        : `${tradeInEst.myProduct.name} ${tradeInEst.mySku.label} 下取り −${yen(tradeInEst.activeYen)}`
+                    }
                   >
                     <div className="grid grid-cols-2 gap-3 p-3">
                       {mCols.map((c) => {
                         const u = getUsedData(c);
-                        const { appleNewPrice, bestReturnCost } = getCardTradeInProps(c);
+                        const { appleNewPrice, bestReturnCost, targetUsedPrice } = getCardTradeInProps(c, u);
                         return (
                           <div key={c.sel.pid} className="min-w-0">
                             <TradeInCardOverlay
@@ -2897,7 +3278,7 @@ export const CompareView = React.memo(function CompareView({
                               targetProduct={c.p}
                               targetSku={c.sku}
                               appleNewPrice={appleNewPrice}
-                              lowestUsedPrice={u.usedPricing.lowestPrice}
+                              lowestUsedPrice={targetUsedPrice}
                               bestReturnCost={bestReturnCost}
                               compact
                               inTable
@@ -2916,9 +3297,9 @@ export const CompareView = React.memo(function CompareView({
                 </MobileSection>
 
                 {!isEn && (
-                  <MobileSection title="中古最安">
+                  <MobileSection title={t('中古最安', 'Lowest Used')}>
                     <MobileRow
-                      label="楽天市場・Yahoo!ショッピング横断"
+                      label={t('楽天市場・Yahoo!ショッピング横断', 'Rakuten & Yahoo! Shopping')}
                       cells={mCols.map((c) => (
                         <UsedOneLine
                           key={c.sel.pid}
@@ -2938,9 +3319,17 @@ export const CompareView = React.memo(function CompareView({
                 >
                   {mobileSpecSections.length === 0 ? (
                     <div className="p-5 text-center text-sm text-[#6e6e73]">
-                      {mCols.length < 2 ? '1機種のみ選択中のため、違いのあるスペック項目はありません' : '2機種間で異なるスペック項目はありません'}{' '}
+                      {mCols.length < 2
+                        ? t(
+                            '1機種のみ選択中のため、違いのあるスペック項目はありません',
+                            'Only 1 model selected — no spec differences to display.',
+                          )
+                        : t(
+                            '2機種間で異なるスペック項目はありません',
+                            'No differing specs between these 2 models.',
+                          )}{' '}
                       <button type="button" onClick={() => setDiffOnly(false)} className="font-medium text-[#0071e3] hover:underline">
-                        すべて表示
+                        {t('すべて表示', 'Show All')}
                       </button>
                     </div>
                   ) : (
@@ -3012,19 +3401,20 @@ export const CompareView = React.memo(function CompareView({
                           </div>
                           <div className="mb-2.5 mt-1 flex flex-wrap items-center gap-1.5 text-xs font-normal text-[#6e6e73]">
                             <span>
-                              {c.p.generation} ・ {c.p.releaseDate} {t('発売', '')}
+                              {c.p.generation} {isEn ? '·' : '・'} {c.p.releaseDate}
+                              {isEn ? '' : ' 発売'}
                             </span>
                             <span className="inline-flex items-center rounded-full bg-[#f5f5f7] px-2 py-0.5 text-[11px] font-medium text-[#424245]">
                               {discInfo.isDiscontinued
                                 ? isEn
-                                  ? `Discontinued${discInfo.discontinuedDate ? ` (${discInfo.discontinuedDate})` : ''}`
+                                  ? `Discontinued · Final Price${discInfo.discontinuedDate ? ` (${discInfo.discontinuedDate})` : ''}`
                                   : `終売・最終価格${discInfo.discontinuedDate ? ` (${discInfo.discontinuedDate})` : ''}`
                                 : t('現行販売中', 'Current Lineup')}
                             </span>
                           </div>
                           {isExporting ? (
                             <div className="inline-flex items-center rounded-full bg-[#f5f5f7] px-3 py-1 text-xs font-semibold text-[#1d1d1f]">
-                              容量・仕様: {c.sku.label}
+                              {t(`容量・仕様: ${c.sku.label}`, `Config: ${c.sku.label}`)}
                             </div>
                           ) : hasCustomTableVariant ? (
                             <SkuVariantSelector
@@ -3037,7 +3427,7 @@ export const CompareView = React.memo(function CompareView({
                               <select
                                 className={`${selectCls} w-full !py-1.5 !text-sm`}
                                 value={c.sku.id}
-                                aria-label={`${c.p.name} の容量・仕様`}
+                                aria-label={t(`${c.p.name} の容量・仕様`, `${c.p.name} configuration`)}
                                 onChange={(e) => setSkuFor(c.sel.pid, e.target.value)}
                               >
                                 {[...c.p.skus].sort(compareSkus).map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
@@ -3047,10 +3437,10 @@ export const CompareView = React.memo(function CompareView({
                                   size="sm"
                                   fullWidth
                                   value={c.sku.connectivity}
-                                  ariaLabel={`${c.p.name} の通信方式切り替え`}
+                                  ariaLabel={t(`${c.p.name} の通信方式切り替え`, `Switch ${c.p.name} connectivity`)}
                                   onChange={(conn) => {
-                                    const t = findSiblingSkuByConnectivity(c.p, c.sku, conn as ConnectivityType);
-                                    if (t) setSkuFor(c.sel.pid, t.id);
+                                    const next = findSiblingSkuByConnectivity(c.p, c.sku, conn as ConnectivityType);
+                                    if (next) setSkuFor(c.sel.pid, next.id);
                                   }}
                                   options={connOpts.map((conn) => ({ value: conn, label: conn }))}
                                 />
@@ -3069,7 +3459,9 @@ export const CompareView = React.memo(function CompareView({
                         <td colSpan={cols.length + 1} className="px-5 py-2.5 text-xs font-semibold text-[#424245]">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span>
-                              買い替え追い金（実質差額）＆スペック進化 — {tradeInEst.myProduct.name} ({tradeInEst.mySku.label}) 下取り差引: −{yen(tradeInEst.activeYen)}
+                              {isEn
+                                ? `Trade-In & Upgrade Net Cost — ${tradeInEst.myProduct.name} (${tradeInEst.mySku.label}) Est. Payout: −${yen(tradeInEst.activeYen)}`
+                                : `買い替え追い金（実質差額）＆スペック進化 — ${tradeInEst.myProduct.name} (${tradeInEst.mySku.label}) 下取り差引: −${yen(tradeInEst.activeYen)}`}
                             </span>
                             <span className="text-xs font-medium text-[#6e6e73]">{tradeInEst.sellModeLabel}</span>
                           </div>
@@ -3077,12 +3469,16 @@ export const CompareView = React.memo(function CompareView({
                       </tr>
                       <tr>
                         <td className="px-5 py-4 align-top">
-                          <div className="text-xs font-semibold text-[#424245]">実質追い金・進化点</div>
-                          <div className="mt-1 text-xs text-[#86868b]">{tradeInEst.myProduct.name} から乗換</div>
+                          <div className="text-xs font-semibold text-[#424245]">
+                            {t('実質追い金・進化点', 'Net Upgrade & Spec Leaps')}
+                          </div>
+                          <div className="mt-1 text-xs text-[#86868b]">
+                            {t(`${tradeInEst.myProduct.name} から乗換`, `From ${tradeInEst.myProduct.name}`)}
+                          </div>
                         </td>
                         {cols.map((c) => {
                           const u = getUsedData(c);
-                          const { appleNewPrice, bestReturnCost } = getCardTradeInProps(c);
+                          const { appleNewPrice, bestReturnCost, targetUsedPrice } = getCardTradeInProps(c, u);
                           return (
                             <td key={c.sel.pid} className="px-5 py-3.5 align-top">
                               <TradeInCardOverlay
@@ -3090,7 +3486,7 @@ export const CompareView = React.memo(function CompareView({
                                 targetProduct={c.p}
                                 targetSku={c.sku}
                                 appleNewPrice={appleNewPrice}
-                                lowestUsedPrice={u.usedPricing.lowestPrice}
+                                lowestUsedPrice={targetUsedPrice}
                                 bestReturnCost={bestReturnCost}
                                 compact
                                 inTable
@@ -3166,9 +3562,19 @@ export const CompareView = React.memo(function CompareView({
                   {specSections.length === 0 ? (
                     <tr>
                       <td colSpan={cols.length + 1} className="p-6 text-center text-sm text-[#6e6e73]">
-                        <span>{cols.length < 2 ? '1機種のみ選択中のため、違いのあるスペック項目はありません' : '選択中のモデル間で異なるスペック項目はありません'}</span>{' '}
+                        <span>
+                          {cols.length < 2
+                            ? t(
+                                '1機種のみ選択中のため、違いのあるスペック項目はありません',
+                                'Only 1 model selected — no spec differences to display.',
+                              )
+                            : t(
+                                '選択中のモデル間で異なるスペック項目はありません',
+                                'No differing specs across selected models.',
+                              )}
+                        </span>{' '}
                         <button type="button" onClick={() => setDiffOnly(false)} className="font-medium text-[#0071e3] hover:underline">
-                          （すべて表示に戻す）
+                          {t('（すべて表示に戻す）', '(Show All Specs)')}
                         </button>
                       </td>
                     </tr>
@@ -3213,7 +3619,10 @@ export const CompareView = React.memo(function CompareView({
           {isExporting ? (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e5ea] pt-3.5 text-xs">
               <span className="text-xs text-[#6e6e73]">
-                ※価格は税込の目安（キャリア返却プログラム・MNP割引・中古最安値を含む）。条件・時期により実際の金額は異なります。
+                {t(
+                  '※価格は税込の目安（キャリア返却プログラム・MNP割引・中古最安値を含む）。条件・時期により実際の金額は異なります。',
+                  '* U.S. Apple Store USD pricing shown before tax (Education Store savings require eligibility verification). Trade-in figures are estimates.',
+                )}
               </span>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold tracking-tight text-[#1d1d1f]">
                 <Apple className="h-3.5 w-3.5 shrink-0" />
@@ -3223,7 +3632,11 @@ export const CompareView = React.memo(function CompareView({
           ) : (
             <p data-export-ignore="true" className="flex items-start gap-1.5 px-1 text-xs text-[#6e6e73]">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              キャリア価格・返却時の実質負担額は目安のモデル値です。プログラム条件(回数・手数料・端末状態)により実際の金額は異なります。
+              {isEn
+                ? isEdu
+                  ? 'U.S. Apple Education Store prices are shown in USD before tax and require student/educator eligibility verification (Apple Watch limit: 1 per year). Trade-in and resale values are market estimates.'
+                  : 'U.S. Apple Store prices are shown in USD before tax. Trade-in payouts and resale values are market estimates and vary by device condition.'
+                : 'キャリア価格・返却時の実質負担額は目安のモデル値です。プログラム条件(回数・手数料・端末状態)により実際の金額は異なります。'}
             </p>
           )}
         </div>

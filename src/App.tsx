@@ -69,6 +69,7 @@ import {
   buildStorePriceAxis,
   normalizeBudgetForCurrency,
   translateCategoryLabel,
+  translatePriceHistoryNoteText,
   translateSpecGroupTitle,
   translateSpecRowLabel,
   translateSpecValueText,
@@ -467,13 +468,15 @@ const BUILTIN_DATASET: Dataset = {
 
 const TAX = 1.1;
 const CARRIER_ORDER: CarrierId[] = ['apple', 'docomo', 'au', 'softbank', 'rakuten'];
-const CARRIER_META: Record<CarrierId, { label: string; light: string; dark: string }> = {
-  apple: { label: 'Apple Store', light: '#27272a', dark: '#d4d4d8' },
-  docomo: { label: 'docomo', light: '#99525e', dark: '#b87682' },
-  au: { label: 'au', light: '#a66b46', dark: '#c28c69' },
-  softbank: { label: 'SoftBank', light: '#5c738a', dark: '#8fa4b8' },
-  rakuten: { label: '楽天モバイル', light: '#8f567a', dark: '#b37da0' },
+const CARRIER_META: Record<CarrierId, { label: string; labelEn: string; light: string; dark: string }> = {
+  apple: { label: 'Apple Store', labelEn: 'Apple Store', light: '#27272a', dark: '#d4d4d8' },
+  docomo: { label: 'docomo', labelEn: 'docomo', light: '#99525e', dark: '#b87682' },
+  au: { label: 'au', labelEn: 'au', light: '#a66b46', dark: '#c28c69' },
+  softbank: { label: 'SoftBank', labelEn: 'SoftBank', light: '#5c738a', dark: '#8fa4b8' },
+  rakuten: { label: '楽天モバイル', labelEn: 'Rakuten Mobile', light: '#8f567a', dark: '#b37da0' },
 };
+const carrierLabelOf = (id: CarrierId, locale: StoreLocale = getActiveStoreRuntime().locale) =>
+  locale === 'en' ? CARRIER_META[id].labelEn : CARRIER_META[id].label;
 
 const ThemeCtx = createContext(false);
 const useDark = () => useContext(ThemeCtx);
@@ -558,10 +561,11 @@ function buildDeviceTimeline(p: Product, sku: Sku) {
   const h = sku.priceHistory;
   const last = lastOf(h);
   const isEndEv = (ev: string, note?: string, idx?: number) =>
-    /販売終了|終売/.test(ev) || ((idx ?? 0) > 0 && ev === '容量ラインナップ変更' && /終了|廃止|移行/.test(note ?? ''));
+    /販売終了|終売|\bdiscontinued\b/i.test(ev) ||
+    ((idx ?? 0) > 0 && (ev === '容量ラインナップ変更' || ev === 'Storage Lineup Change') && /終了|廃止|移行|discontinued/i.test(note ?? ''));
   const lastIsEnd = isEndEv(last.event, last.note, h.length - 1);
   const specDisc = typeof p.specs.discontinued === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.specs.discontinued) ? p.specs.discontinued : undefined;
-  const siblingDisc = p.skus.flatMap((k) => k.priceHistory).find((x) => /販売終了|終売/.test(x.event))?.date;
+  const siblingDisc = p.skus.flatMap((k) => k.priceHistory).find((x) => /販売終了|終売|\bdiscontinued\b/i.test(x.event))?.date;
   const endDate = lastIsEnd ? last.date : (specDisc && specDisc >= last.date ? specDisc : siblingDisc && siblingDisc >= last.date ? siblingDisc : undefined);
   const isDiscontinued = !!endDate;
 
@@ -1218,33 +1222,48 @@ function getCarrierUnavailableInfo(
   mode: Mode,
   mnp: boolean,
 ): CarrierUnavailableInfo {
+  const isEn = getActiveStoreRuntime().locale === 'en';
   const cp = sku.carriers[carrierId];
 
   // 1. Apple Store 直販
   if (carrierId === 'apple') {
     if (cp && mode === 'return') {
-      return { badge: `対象外（一括購入のみ：${yen(cp.currentPrice)}）` };
+      return {
+        badge: isEn
+          ? `N/A (Outright purchase only: ${yen(cp.currentPrice)})`
+          : `対象外（一括購入のみ：${yen(cp.currentPrice)}）`,
+      };
     }
     return {
       badge: p.specs.launchPriceUsd
-        ? `日本未発売 (米国 ${String(p.specs.launchPriceUsd)})`
-        : '価格データなし',
+        ? isEn
+          ? `Not released in Japan (US ${String(p.specs.launchPriceUsd)})`
+          : `日本未発売 (米国 ${String(p.specs.launchPriceUsd)})`
+        : isEn
+          ? 'No pricing data'
+          : '価格データなし',
     };
   }
 
   // 2. iPad × 楽天モバイル（端末取扱なし・SIMのみ対応）
   if (p.category === 'iPad' && carrierId === 'rakuten') {
-    return { badge: '取扱なし（SIMのみ対応）' };
+    return { badge: isEn ? 'Not sold (SIM plan only)' : '取扱なし（SIMのみ対応）' };
   }
 
   // 3. AirPods × 2年返却モード（MNP割引・返却プログラム対象外、一括購入のみ）
   if (p.category === 'AirPods' && mode === 'return' && cp) {
-    return { badge: `対象外（一括購入のみ：${yen(cp.currentPrice)}）` };
+    return {
+      badge: isEn
+        ? `N/A (Outright purchase only: ${yen(cp.currentPrice)})`
+        : `対象外（一括購入のみ：${yen(cp.currentPrice)}）`,
+    };
   }
 
   // 4. キャリア販売はあるが2年返却プログラム非対応（旧世代iPad・旧世代iPhoneなど）
   if (cp && mode === 'return' && !cp.returnProgram) {
-    return { badge: `一括販売のみ（${yen(cp.currentPrice)}）` };
+    return {
+      badge: isEn ? `Outright only (${yen(cp.currentPrice)})` : `一括販売のみ（${yen(cp.currentPrice)}）`,
+    };
   }
 
   // 5. iPad (Wi-Fiモデル) / Apple Watch (GPSモデル) が選ばれている場合 → Cellular版のみ取扱 ＋ Cellular版参考価格
@@ -1255,33 +1274,42 @@ function getCarrierUnavailableInfo(
       const cellVal = carrierValue(cellCp, mode, mnp);
       if (cellVal != null) {
         return {
-          badge: 'ー（Cellularモデルのみ取扱）',
+          badge: isEn ? '— (Cellular model only)' : 'ー（Cellularモデルのみ取扱）',
           refPrice: cellVal,
-          refLabel: mode === 'return' ? '※Cellular版の2年返却実質' : '※Cellular版の価格',
+          refLabel: isEn
+            ? mode === 'return'
+              ? '*Cellular 2-yr return net'
+              : '*Cellular model price'
+            : mode === 'return'
+              ? '※Cellular版の2年返却実質'
+              : '※Cellular版の価格',
           cellularSku: cellSku,
         };
       }
       return {
-        badge: 'ー（Cellularモデルのみ取扱）',
+        badge: isEn ? '— (Cellular model only)' : 'ー（Cellularモデルのみ取扱）',
         refPrice: cellCp.currentPrice,
-        refLabel: '※Cellular版（一括のみ）',
+        refLabel: isEn ? '*Cellular (Outright only)' : '※Cellular版（一括のみ）',
         cellularSku: cellSku,
       };
     }
-    return { badge: 'ー（Cellularモデルのみ取扱）', cellularSku: cellSku };
+    return {
+      badge: isEn ? '— (Cellular model only)' : 'ー（Cellularモデルのみ取扱）',
+      cellularSku: cellSku,
+    };
   }
 
   // 6. Mac / Vision / TV & Home / アクセサリ シリーズ
   if (['Mac', 'Vision', 'TV & Home', 'アクセサリ'].includes(p.category)) {
-    return { badge: '取扱なし（直販・量販店のみ）' };
+    return { badge: isEn ? 'Not sold by carriers (Apple / retail only)' : '取扱なし（直販・量販店のみ）' };
   }
 
   // 7. Apple Watch セラミック / 18Kゴールド Edition
   if (p.category === 'Apple Watch' && (sku.caseMaterial === 'セラミック' || sku.caseMaterial === '18Kゴールド')) {
-    return { badge: '取扱なし（Apple直販Edition限定）' };
+    return { badge: isEn ? 'Not sold (Apple Store Edition exclusive)' : '取扱なし（Apple直販Edition限定）' };
   }
 
-  return { badge: '取扱なし' };
+  return { badge: isEn ? 'Not available' : '取扱なし' };
 }
 
 interface Sel { pid: string; sid: string }
@@ -1427,13 +1455,19 @@ const SPEC_ROWS: SpecRowDef[] = SPEC_GROUPS.flatMap((g) => g.rows).filter((r) =>
 /** 発売日 + 経過年数・月数（例: 2024-09-20（発売から2年1ヶ月）） */
 function releaseElapsedText(releaseDate: string | undefined, now: Date = new Date()): string | undefined {
   if (!releaseDate) return undefined;
+  const isEn = getActiveStoreRuntime().locale === 'en';
   const d = new Date(`${releaseDate}T00:00:00`);
   if (Number.isNaN(d.getTime())) return releaseDate;
   let months = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
   if (now.getDate() < d.getDate()) months -= 1;
-  if (months < 0) return `${releaseDate}（発売予定）`;
+  if (months < 0) return isEn ? `${releaseDate} (Upcoming)` : `${releaseDate}（発売予定）`;
   const y = Math.floor(months / 12);
   const m = months % 12;
+  if (isEn) {
+    if (y === 0 && m === 0) return `${releaseDate} (< 1 mo ago)`;
+    const parts = [y > 0 ? `${y} yr` : '', m > 0 ? `${m} mo` : ''].filter(Boolean).join(' ');
+    return `${releaseDate} (${parts} ago)`;
+  }
   const span = y > 0 ? `${y}年${m > 0 ? `${m}ヶ月` : ''}` : `${m}ヶ月`;
   return `${releaseDate}（発売から${m === 0 && y === 0 ? '1ヶ月未満' : span}）`;
 }
@@ -1529,18 +1563,26 @@ export function resolveEffectiveSkuSpec(
  * Apple Silicon 側の「CPU（プロセッサ・型番）」行に表示する統合CPU構成文字列を生成する。
  */
 function formatIntegratedSoCCpuText(p: { specs: Specs; skus?: Sku[] }, sku?: Sku): string | undefined {
+  const isEn = getActiveStoreRuntime().locale === 'en';
   const effSoc = resolveEffectiveSkuSpec(p, sku, 'soc');
   if (!effSoc) return undefined;
   const effCores = resolveEffectiveSkuSpec(p, sku, 'cpuCores');
   const coresRaw = typeof effCores === 'string' ? effCores.trim() : '';
   if (coresRaw && coresRaw !== '—') {
+    if (isEn) {
+      const withCpuEn = coresRaw
+        .replace(/(\d+-core)(?!\s*CPU)/gi, '$1 CPU')
+        .replace(/^(Single-core|Dual-core)(?!\s*CPU)/i, '$1 CPU');
+      return `${withCpuEn} (Integrated in SoC)`;
+    }
     const withCpuWord = coresRaw
       .replace(/(\d+コア)(?!CPU)/g, '$1CPU')
       .replace(/^(シングルコア|デュアルコア)(?!CPU)/, '$1CPU');
     return `${withCpuWord} ※SoC統合`;
   }
   const chipShort = String(effSoc).split(' (')[0].trim();
-  return chipShort ? `${chipShort} 内蔵CPU ※SoC統合` : undefined;
+  if (!chipShort) return undefined;
+  return isEn ? `${chipShort} Integrated CPU (in SoC)` : `${chipShort} 内蔵CPU ※SoC統合`;
 }
 
 function resolveColDynamicSpecRaw(
@@ -1614,10 +1656,17 @@ function evaluateSpecRows(
 
 function formatFxComparisonText(pt?: PricePoint): string {
   if (!pt) return '—';
+  const isEn = getActiveStoreRuntime().locale === 'en';
   const mkt = marketRate(pt);
   const apl = impliedRate(pt);
   const diff = rateDiffVal(pt);
   if (mkt == null && apl == null) return '—';
+  if (isEn) {
+    const mktStr = mkt != null ? `Market ¥${mkt.toFixed(1)}/$` : 'Market —';
+    const aplStr = apl != null ? `Apple implied ¥${apl.toFixed(1)}/$` : 'Apple implied —';
+    const diffStr = diff != null ? ` (${signedRate(diff)}/$)` : '';
+    return `${mktStr} vs ${aplStr}${diffStr}`;
+  }
   const mktStr = mkt != null ? `当時の市場レート 1ドル ${mkt.toFixed(1)}円` : '市場レート —';
   const aplStr = apl != null ? `Apple適用レート 1ドル ${apl.toFixed(1)}円` : 'Apple適用レート —';
   const diffStr = diff != null ? ` (${signedRate(diff)}/ドル)` : '';
@@ -1635,52 +1684,86 @@ function evaluateCurrentFxFairness(pt?: PricePoint, latestUsdJpy = DEFAULT_LATES
   latestUsdJpy: number;
   summaryText: string;
 } {
+  const isEn = getActiveStoreRuntime().locale === 'en';
+  const jpyFmt = (n: number) => formatStoreMoney(n, 'JPY');
+  const jpySignedFmt = (n: number) => formatSignedStoreMoney(n, 'JPY');
   if (!pt) {
-    return { status: 'none', label: '判定データなし', shortLabel: '—', latestUsdJpy, summaryText: '—' };
+    return {
+      status: 'none',
+      label: isEn ? 'No FX data' : '判定データなし',
+      shortLabel: '—',
+      latestUsdJpy,
+      summaryText: '—',
+    };
   }
   const fairJpy = fairJpyVal(pt, latestUsdJpy);
   const appleRate = impliedRate(pt);
-  if (fairJpy == null || fairJpy <= 0) {
-    return { status: 'none', label: 'USD価格なし', shortLabel: '—', latestUsdJpy, summaryText: '—' };
+  const actualJpy = rawJpyPriceOf(pt);
+  if (fairJpy == null || fairJpy <= 0 || !actualJpy) {
+    return {
+      status: 'none',
+      label: isEn ? 'No USD baseline' : 'USD価格なし',
+      shortLabel: '—',
+      latestUsdJpy,
+      summaryText: '—',
+    };
   }
-  const jpyDiff = pt.appleStorePrice - fairJpy;
-  const pctDiff = ((pt.appleStorePrice - fairJpy) / fairJpy) * 100;
+  const jpyDiff = actualJpy - fairJpy;
+  const pctDiff = ((actualJpy - fairJpy) / fairJpy) * 100;
   if (pctDiff <= -1.0) {
     return {
       status: 'bargain',
-      label: `今の為替から見て割安 (${signedYen(jpyDiff)} / ${signedPct(pctDiff)})`,
-      shortLabel: `今の為替比: 割安 (${signedPct(pctDiff)})`,
+      label: isEn
+        ? `JP store bargain vs current FX (${jpySignedFmt(jpyDiff)} / ${signedPct(pctDiff)})`
+        : `今の為替から見て割安 (${jpySignedFmt(jpyDiff)} / ${signedPct(pctDiff)})`,
+      shortLabel: isEn
+        ? `JP FX: Bargain (${signedPct(pctDiff)})`
+        : `今の為替比: 割安 (${signedPct(pctDiff)})`,
       fairJpy,
       jpyDiff,
       pctDiff,
       appleRate,
       latestUsdJpy,
-      summaryText: `割安 (${signedYen(jpyDiff)} / 理論価格 ${yen(fairJpy)})`,
+      summaryText: isEn
+        ? `Bargain (${jpySignedFmt(jpyDiff)} / Fair ${jpyFmt(fairJpy)})`
+        : `割安 (${jpySignedFmt(jpyDiff)} / 理論価格 ${jpyFmt(fairJpy)})`,
     };
   }
   if (pctDiff >= 1.0) {
     return {
       status: 'expensive',
-      label: `今の為替から見て割高 (${signedYen(jpyDiff)} / ${signedPct(pctDiff)})`,
-      shortLabel: `今の為替比: 割高 (${signedPct(pctDiff)})`,
+      label: isEn
+        ? `JP store pricey vs current FX (${jpySignedFmt(jpyDiff)} / ${signedPct(pctDiff)})`
+        : `今の為替から見て割高 (${jpySignedFmt(jpyDiff)} / ${signedPct(pctDiff)})`,
+      shortLabel: isEn
+        ? `JP FX: Pricey (${signedPct(pctDiff)})`
+        : `今の為替比: 割高 (${signedPct(pctDiff)})`,
       fairJpy,
       jpyDiff,
       pctDiff,
       appleRate,
       latestUsdJpy,
-      summaryText: `割高 (${signedYen(jpyDiff)} / 理論価格 ${yen(fairJpy)})`,
+      summaryText: isEn
+        ? `Pricey (${jpySignedFmt(jpyDiff)} / Fair ${jpyFmt(fairJpy)})`
+        : `割高 (${jpySignedFmt(jpyDiff)} / 理論価格 ${jpyFmt(fairJpy)})`,
     };
   }
   return {
     status: 'fair',
-    label: `今の為替から見て適正水準 (${signedYen(jpyDiff)} / ${signedPct(pctDiff)})`,
-    shortLabel: `今の為替比: 適正 (${signedPct(pctDiff)})`,
+    label: isEn
+      ? `JP store at parity vs current FX (${jpySignedFmt(jpyDiff)} / ${signedPct(pctDiff)})`
+      : `今の為替から見て適正水準 (${jpySignedFmt(jpyDiff)} / ${signedPct(pctDiff)})`,
+    shortLabel: isEn
+      ? `JP FX: Fair (${signedPct(pctDiff)})`
+      : `今の為替比: 適正 (${signedPct(pctDiff)})`,
     fairJpy,
     jpyDiff,
     pctDiff,
     appleRate,
     latestUsdJpy,
-    summaryText: `適正水準 (${signedYen(jpyDiff)} / 理論価格 ${yen(fairJpy)})`,
+    summaryText: isEn
+      ? `Fair parity (${jpySignedFmt(jpyDiff)} / Fair ${jpyFmt(fairJpy)})`
+      : `適正水準 (${jpySignedFmt(jpyDiff)} / 理論価格 ${jpyFmt(fairJpy)})`,
   };
 }
 
@@ -1692,31 +1775,46 @@ function buildCompareTable(
   mnp: boolean,
   usedMap?: Record<string, UsedMarketData>,
 ): string[][] {
+  const { locale, isEdu } = getActiveStoreRuntime();
+  const isEn = locale === 'en';
   const cols = sel.map((s) => {
     const p = products.find((x) => x.id === s.pid)!; return { p, sku: p.skus.find((k) => k.id === s.sid) ?? p.skus[0] };
   });
   const getUsed = (p: Product, sku: Sku) => usedMap?.[`${p.id}__${sku.id}`] ?? estimateUsedMarketData(p, sku);
-  const rows: string[][] = [['項目', ...cols.map((c) => `${c.p.name} ${c.sku.label}`)]];
-  rows.push(['発売日', ...cols.map((c) => c.p.releaseDate)]);
-  rows.push(['通信方式', ...cols.map((c) => c.sku.connectivity)]);
-  rows.push(['発売時: 当時の市場レート vs Apple適用レート', ...cols.map((c) => formatFxComparisonText(c.sku.priceHistory[0]))]);
-  rows.push(['現在/最終: 当時の市場レート vs Apple適用レート', ...cols.map((c) => formatFxComparisonText(c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined))]);
-  rows.push(['現在為替レートでの理論価格 (税込10%)', ...cols.map((c) => {
-    const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
-    const fair = curPt ? fairJpyVal(curPt) : undefined;
-    return fair != null ? yen(fair) : '—';
-  })]);
-  rows.push(['今の為替レートから見た割安・割高判定', ...cols.map((c) => {
-    const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
-    return evaluateCurrentFxFairness(curPt).summaryText;
-  })]);
+  const rows: string[][] = [[isEn ? 'Specification' : '項目', ...cols.map((c) => `${c.p.name} ${c.sku.label}`)]];
+  rows.push([isEn ? 'Release Date' : '発売日', ...cols.map((c) => c.p.releaseDate)]);
+  rows.push([isEn ? 'Connectivity' : '通信方式', ...cols.map((c) => c.sku.connectivity)]);
+  if (!isEn) {
+    rows.push(['発売時: 当時の市場レート vs Apple適用レート', ...cols.map((c) => formatFxComparisonText(c.sku.priceHistory[0]))]);
+    rows.push(['現在/最終: 当時の市場レート vs Apple適用レート', ...cols.map((c) => formatFxComparisonText(c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined))]);
+    rows.push(['現在為替レートでの理論価格 (税込10%)', ...cols.map((c) => {
+      const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
+      const fair = curPt ? fairJpyVal(curPt) : undefined;
+      return fair != null ? formatStoreMoney(fair, 'JPY') : '—';
+    })]);
+    rows.push(['今の為替レートから見た割安・割高判定', ...cols.map((c) => {
+      const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
+      return evaluateCurrentFxFairness(curPt).summaryText;
+    })]);
+  }
   evaluateSpecRows(cols, SPEC_ROWS)
     .filter((ev) => !ev.allEmpty)
-    .forEach((ev) => rows.push([ev.row.label, ...ev.values]));
-  const modeLabel = mode === 'bulk' ? `一括${mnp ? '(MNP/新規割引後)' : ''}` : `2年返却 実質${mnp ? '(MNP/新規割引後)' : ''}`;
-  CARRIER_ORDER.forEach((id) =>
+    .forEach((ev) => rows.push([translateSpecRowLabel(ev.row.key, ev.row.label, locale), ...ev.values]));
+  if (isEn) {
     rows.push([
-      `${CARRIER_META[id].label} ${modeLabel}`,
+      isEdu ? 'Apple Education Store (USD)' : 'Apple Store U.S. (USD)',
+      ...cols.map((c) => {
+        const v = carrierValue(c.sku.carriers.apple, 'bulk', false);
+        return v != null ? yen(v) : getCarrierUnavailableInfo(c.p, c.sku, 'apple', 'bulk', false).badge;
+      }),
+    ]);
+    return rows;
+  }
+  const modeLabel = mode === 'bulk' ? `一括${mnp ? '(MNP/新規割引後)' : ''}` : `2年返却 実質${mnp ? '(MNP/新規割引後)' : ''}`;
+  const orderToExport: CarrierId[] = isEdu ? ['apple'] : CARRIER_ORDER;
+  orderToExport.forEach((id) =>
+    rows.push([
+      `${carrierLabelOf(id, locale)} ${isEdu && id === 'apple' ? '学割価格' : modeLabel}`,
       ...cols.map((c) => {
         const v = carrierValue(c.sku.carriers[id], mode, mnp);
         if (v != null) return yen(v);
@@ -1725,12 +1823,14 @@ function buildCompareTable(
       }),
     ]),
   );
-  rows.push(['最安キャリア', ...cols.map((c) => {
-    const vals = CARRIER_ORDER.map((id) => ({ id, v: carrierValue(c.sku.carriers[id], mode, mnp) })).filter((x): x is { id: CarrierId; v: number } => x.v != null);
-    if (!vals.length) return '—';
-    const min = Math.min(...vals.map((x) => x.v));
-    return vals.filter((x) => x.v === min).map((x) => CARRIER_META[x.id].label).join(' / ');
-  })]);
+  if (!isEdu) {
+    rows.push(['最安キャリア', ...cols.map((c) => {
+      const vals = CARRIER_ORDER.map((id) => ({ id, v: carrierValue(c.sku.carriers[id], mode, mnp) })).filter((x): x is { id: CarrierId; v: number } => x.v != null);
+      if (!vals.length) return '—';
+      const min = Math.min(...vals.map((x) => x.v));
+      return vals.filter((x) => x.v === min).map((x) => carrierLabelOf(x.id, locale)).join(' / ');
+    })]);
+  }
   rows.push(['現在の中古最安値 (横断)', ...cols.map((c) => {
     const u = getUsed(c.p, c.sku);
     const up = u.usedPricing;
@@ -2053,6 +2153,8 @@ function downloadXlsx(name: string, sheets: XlsSheet[]) {
 
 /** 選択機種の比較データから Excel ワークブック (比較表 / キャリア価格詳細 / 価格改定履歴) を組み立てる */
 function buildCompareExcelSheets(products: Product[], sel: Sel[], mode: Mode, mnp: boolean): XlsSheet[] {
+  const { locale, isEdu } = getActiveStoreRuntime();
+  const isEn = locale === 'en';
   const cols = sel
     .filter((s) => products.some((x) => x.id === s.pid))
     .map((s) => {
@@ -2060,30 +2162,45 @@ function buildCompareExcelSheets(products: Product[], sel: Sel[], mode: Mode, mn
       return { p, sku: p.skus.find((k) => k.id === s.sid) ?? p.skus[0] };
     });
 
+  const activeCarriers: CarrierId[] = isEn || isEdu ? ['apple'] : CARRIER_ORDER;
+
   const cheapestFor = (sku: Sku) => {
-    const vals = CARRIER_ORDER.map((id) => ({ id, v: carrierValue(sku.carriers[id], mode, mnp) }))
+    const vals = activeCarriers.map((id) => ({ id, v: carrierValue(sku.carriers[id], mode, mnp) }))
       .filter((x): x is { id: CarrierId; v: number } => x.v != null);
     if (!vals.length) return { min: null as number | null, ids: [] as CarrierId[] };
     const min = Math.min(...vals.map((x) => x.v));
     return { min, ids: vals.filter((x) => x.v === min).map((x) => x.id) };
   };
 
-  const modeLabel = `${mode === 'bulk' ? '一括価格' : '2年返却 実質負担額'}${mnp ? ' (MNP/新規割引後)' : ''}`;
+  const modeLabel = isEn
+    ? isEdu
+      ? 'U.S. Education Pricing (USD)'
+      : 'U.S. Retail Price (USD)'
+    : `${isEdu ? '学割価格' : mode === 'bulk' ? '一括価格' : '2年返却 実質負担額'}${!isEdu && mnp ? ' (MNP/新規割引後)' : ''}`;
   const secRow = (title: string): XlsCell[] => [{ v: title, k: 'section' }, ...cols.map((): XlsCell => ({ v: '', k: 'section' }))];
 
   const compareRows: XlsCell[][] = [
-    ['項目', ...cols.map((c) => `${c.p.name} (${c.sku.label})`)],
-    ['カテゴリ', ...cols.map((c) => c.p.category)],
-    ['世代', ...cols.map((c) => c.p.generation || '—')],
-    ['発売日', ...cols.map((c) => c.p.releaseDate || '—')],
-    ['容量', ...cols.map((c) => c.sku.storage || '—')],
-    ['通信方式', ...cols.map((c) => (c.sku.connectivity === '-' ? '共通 (本体仕様参照)' : c.sku.connectivity))],
-    secRow(`価格 — ${modeLabel}`),
+    [isEn ? 'Item' : '項目', ...cols.map((c) => `${c.p.name} (${c.sku.label})`)],
+    [isEn ? 'Category' : 'カテゴリ', ...cols.map((c) => translateCategoryLabel(c.p.category, locale))],
+    [isEn ? 'Generation' : '世代', ...cols.map((c) => c.p.generation || '—')],
+    [isEn ? 'Release Date' : '発売日', ...cols.map((c) => c.p.releaseDate || '—')],
+    [isEn ? 'Storage' : '容量', ...cols.map((c) => c.sku.storage || '—')],
+    [
+      isEn ? 'Connectivity' : '通信方式',
+      ...cols.map((c) =>
+        c.sku.connectivity === '-'
+          ? isEn
+            ? 'Standard (See device specs)'
+            : '共通 (本体仕様参照)'
+          : c.sku.connectivity,
+      ),
+    ],
+    secRow(`${isEn ? 'Pricing' : '価格'} — ${modeLabel}`),
   ];
 
-  CARRIER_ORDER.forEach((id) => {
+  activeCarriers.forEach((id) => {
     compareRows.push([
-      CARRIER_META[id].label,
+      carrierLabelOf(id, locale),
       ...cols.map((c): XlsCell => {
         const cp = c.sku.carriers[id];
         const v = carrierValue(cp, mode, mnp);
@@ -2097,75 +2214,65 @@ function buildCompareExcelSheets(products: Product[], sel: Sel[], mode: Mode, mn
     ]);
   });
 
-  compareRows.push(['最安キャリア', ...cols.map((c) => {
-    const ch = cheapestFor(c.sku);
-    return ch.ids.length ? ch.ids.map((id) => CARRIER_META[id].label).join(' / ') : '—';
-  })]);
-  compareRows.push(['最安価格', ...cols.map((c): XlsCell => {
-    const ch = cheapestFor(c.sku);
-    return ch.min != null ? { v: ch.min, k: 'yenBest' } : '—';
-  })]);
+  if (!isEn && !isEdu) {
+    compareRows.push(['最安キャリア', ...cols.map((c) => {
+      const ch = cheapestFor(c.sku);
+      return ch.ids.length ? ch.ids.map((id) => carrierLabelOf(id, locale)).join(' / ') : '—';
+    })]);
+    compareRows.push(['最安価格', ...cols.map((c): XlsCell => {
+      const ch = cheapestFor(c.sku);
+      return ch.min != null ? { v: ch.min, k: 'yenBest' } : '—';
+    })]);
+  }
 
-  const usedForCols = cols.map((c) => estimateUsedMarketData(c.p, c.sku));
-  compareRows.push(secRow('中古相場・資産価値 (楽天市場 ＆ Yahoo!ショッピング 横断比較)'));
-  compareRows.push(['現在の中古最安値 (横断)', ...usedForCols.map((u): XlsCell => ({ v: u.usedPricing.lowestPrice, k: 'yenBest' }))]);
-  compareRows.push(['データ種別 / 最安モール', ...usedForCols.map((u): XlsCell => (u.isEstimated || u.source === 'mock' || u.usedPricing.isEstimated ? '参考推定相場（実在庫データ未取得）' : u.usedPricing.lowestPlatform === 'yahoo' ? 'Yahoo!ショッピング' : '楽天市場'))]);
-  compareRows.push(['リセールバリュー (残価率)', ...usedForCols.map((u): XlsCell => (u.usedPricing.resaleValuePercent != null ? `リセール率 ${u.usedPricing.resaleValuePercent}%` : '—'))]);
-  compareRows.push(['楽天市場 中古最安値', ...usedForCols.map((u): XlsCell => (!u.isEstimated && u.usedPricing.rakuten ? { v: u.usedPricing.rakuten.price, k: 'yen' } : '—'))]);
-  compareRows.push(['楽天市場 ショップ名', ...usedForCols.map((u): XlsCell => (!u.isEstimated && u.usedPricing.rakuten?.shopName ? u.usedPricing.rakuten.shopName : '—'))]);
-  compareRows.push(['Yahoo!ショッピング 中古最安値', ...usedForCols.map((u): XlsCell => (!u.isEstimated && u.usedPricing.yahoo ? { v: u.usedPricing.yahoo.price, k: 'yen' } : '—'))]);
-  compareRows.push(['Yahoo!ショッピング ショップ名', ...usedForCols.map((u): XlsCell => (!u.isEstimated && u.usedPricing.yahoo?.shopName ? u.usedPricing.yahoo.shopName : '—'))]);
-  compareRows.push(['未使用品最安値', ...usedForCols.map((u): XlsCell => (u.unused ? { v: u.unused.price, k: 'yen' } : '—'))]);
+  if (!isEn) {
+    const usedForCols = cols.map((c) => estimateUsedMarketData(c.p, c.sku));
+    compareRows.push(secRow('中古相場・資産価値 (楽天市場 ＆ Yahoo!ショッピング 横断比較)'));
+    compareRows.push(['現在の中古最安値 (横断)', ...usedForCols.map((u): XlsCell => ({ v: u.usedPricing.lowestPrice, k: 'yenBest' }))]);
+    compareRows.push(['データ種別 / 最安モール', ...usedForCols.map((u): XlsCell => (u.isEstimated || u.source === 'mock' || u.usedPricing.isEstimated ? '参考推定相場（実在庫データ未取得）' : u.usedPricing.lowestPlatform === 'yahoo' ? 'Yahoo!ショッピング' : '楽天市場'))]);
+    compareRows.push(['リセールバリュー (残価率)', ...usedForCols.map((u): XlsCell => (u.usedPricing.resaleValuePercent != null ? `リセール率 ${u.usedPricing.resaleValuePercent}%` : '—'))]);
+    compareRows.push(['楽天市場 中古最安値', ...usedForCols.map((u): XlsCell => (!u.isEstimated && u.usedPricing.rakuten ? { v: u.usedPricing.rakuten.price, k: 'yen' } : '—'))]);
+    compareRows.push(['楽天市場 ショップ名', ...usedForCols.map((u): XlsCell => (!u.isEstimated && u.usedPricing.rakuten?.shopName ? u.usedPricing.rakuten.shopName : '—'))]);
+    compareRows.push(['Yahoo!ショッピング 中古最安値', ...usedForCols.map((u): XlsCell => (!u.isEstimated && u.usedPricing.yahoo ? { v: u.usedPricing.yahoo.price, k: 'yen' } : '—'))]);
+    compareRows.push(['Yahoo!ショッピング ショップ名', ...usedForCols.map((u): XlsCell => (!u.isEstimated && u.usedPricing.yahoo?.shopName ? u.usedPricing.yahoo.shopName : '—'))]);
+    compareRows.push(['未使用品最安値', ...usedForCols.map((u): XlsCell => (u.unused ? { v: u.unused.price, k: 'yen' } : '—'))]);
 
-  compareRows.push(secRow('為替レート比較（当時の市場レート vs Apple適用レート・現在レート理論価格）'));
-  compareRows.push(['発売時: 市場レート vs Apple適用レート', ...cols.map((c): XlsCell => formatFxComparisonText(c.sku.priceHistory[0]))]);
-  compareRows.push(['現在/最終: 市場レート vs Apple適用レート', ...cols.map((c): XlsCell => formatFxComparisonText(c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined))]);
-  compareRows.push(['現在レート理論価格 (税込10%)', ...cols.map((c): XlsCell => {
-    const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
-    const fair = curPt ? fairJpyVal(curPt) : undefined;
-    return fair != null ? { v: fair, k: 'yen' } : '—';
-  })]);
-  compareRows.push(['今の為替から見た割安・割高判定', ...cols.map((c): XlsCell => {
-    const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
-    return evaluateCurrentFxFairness(curPt).summaryText;
-  })]);
+    compareRows.push(secRow('為替レート比較（当時の市場レート vs Apple適用レート・現在レート理論価格）'));
+    compareRows.push(['発売時: 市場レート vs Apple適用レート', ...cols.map((c): XlsCell => formatFxComparisonText(c.sku.priceHistory[0]))]);
+    compareRows.push(['現在/最終: 市場レート vs Apple適用レート', ...cols.map((c): XlsCell => formatFxComparisonText(c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined))]);
+    compareRows.push(['現在レート理論価格 (税込10%)', ...cols.map((c): XlsCell => {
+      const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
+      const fair = curPt ? fairJpyVal(curPt) : undefined;
+      return fair != null ? { v: fair, k: 'yen' } : '—';
+    })]);
+    compareRows.push(['今の為替から見た割安・割高判定', ...cols.map((c): XlsCell => {
+      const curPt = c.sku.priceHistory.length ? lastOf(c.sku.priceHistory) : undefined;
+      return evaluateCurrentFxFairness(curPt).summaryText;
+    })]);
+  }
 
-  compareRows.push(secRow('スペック'));
+  compareRows.push(secRow(isEn ? 'Specifications' : 'スペック'));
   evaluateSpecRows(cols, SPEC_ROWS)
     .filter((ev) => !ev.allEmpty)
     .forEach((ev) => {
-      compareRows.push([ev.row.label, ...ev.values]);
+      compareRows.push([translateSpecRowLabel(ev.row.key, ev.row.label, locale), ...ev.values]);
     });
-
-  const carrierRows: XlsCell[][] = [[
-    '機種', 'カテゴリ', 'SKU', 'キャリア', '発売時一括(円)', '現在一括(円)', 'MNP/新規割引後(円)',
-    '返却プログラム', '利用期間(月)', '2年返却実質(円)', 'MNP併用実質(円)', '免除残価(円)',
-  ]];
-  cols.forEach((c) => {
-    CARRIER_ORDER.forEach((id) => {
-      const cp = c.sku.carriers[id];
-      if (!cp) return;
-      const retMnp = carrierValue(cp, 'return', true);
-      carrierRows.push([
-        c.p.name,
-        c.p.category,
-        c.sku.label,
-        CARRIER_META[id].label,
-        { v: cp.launchPrice, k: 'yen' },
-        { v: cp.currentPrice, k: 'yen' },
-        cp.mnpPrice != null ? { v: cp.mnpPrice, k: 'yen' } : '—',
-        cp.returnProgram?.name ?? '—',
-        cp.returnProgram ? { v: cp.returnProgram.months, k: 'int' } : '—',
-        cp.returnProgram ? { v: cp.returnProgram.effectiveCost, k: 'yen' } : '—',
-        retMnp != null && cp.mnpPrice != null ? { v: retMnp, k: 'yen' } : '—',
-        cp.returnProgram?.residualValue != null ? { v: cp.returnProgram.residualValue, k: 'yen' } : '—',
-      ]);
-    });
-  });
 
   const historyRows: XlsCell[][] = [[
-    '機種', 'カテゴリ', 'SKU', '日付', 'イベント', '日本価格(税込)', '前回比差額(円)', '変動率',
-    '米国価格(USD)', '市場為替(円/$)', '実質Appleレート(円/$)', '精度', '出典', '備考',
+    isEn ? 'Model' : '機種',
+    isEn ? 'Category' : 'カテゴリ',
+    'SKU',
+    isEn ? 'Date' : '日付',
+    isEn ? 'Event' : 'イベント',
+    isEn ? 'Store Price (USD)' : '日本価格(税込)',
+    isEn ? 'Delta' : '前回比差額(円)',
+    isEn ? 'Change %' : '変動率',
+    isEn ? 'US Price (USD)' : '米国価格(USD)',
+    isEn ? 'Market FX (JPY/$)' : '市場為替(円/$)',
+    isEn ? 'Apple Rate (JPY/$)' : '実質Appleレート(円/$)',
+    isEn ? 'Confidence' : '精度',
+    isEn ? 'Source' : '出典',
+    isEn ? 'Note' : '備考',
   ]];
   cols.forEach((c) => {
     c.sku.priceHistory.forEach((pt, i) => {
@@ -2174,7 +2281,7 @@ function buildCompareExcelSheets(products: Product[], sel: Sel[], mode: Mode, mn
       const ar = impliedRate(pt);
       historyRows.push([
         c.p.name,
-        c.p.category,
+        translateCategoryLabel(c.p.category, locale),
         c.sku.label,
         pt.date,
         pt.event,
@@ -2184,9 +2291,48 @@ function buildCompareExcelSheets(products: Product[], sel: Sel[], mode: Mode, mn
         pt.usdPrice != null ? { v: pt.usdPrice, k: 'int' } : '—',
         pt.exchangeRate != null ? { v: pt.exchangeRate, k: 'dec' } : '—',
         ar != null ? { v: ar, k: 'dec' } : '—',
-        pt.approx ? (pt.confidence === 'low' ? '要検証' : '概算') : pt.confidence === 'high' ? '出典確認済' : '',
-        pt.source ?? '',
-        pt.note ?? '',
+        pt.approx
+          ? pt.confidence === 'low'
+            ? isEn ? 'Needs Verification' : '要検証'
+            : isEn ? 'Estimate' : '概算'
+          : pt.confidence === 'high'
+            ? isEn ? 'Verified' : '出典確認済'
+            : '',
+        pt.source ? (isEn ? translatePriceHistoryNoteText(pt.source, 'en') : pt.source) : '',
+        pt.note ? (isEn ? translatePriceHistoryNoteText(pt.note, 'en') : pt.note) : '',
+      ]);
+    });
+  });
+
+  if (isEn) {
+    return [
+      { name: 'Specs & Pricing', rows: compareRows, freezeRows: 1, freezeCols: 1 },
+      { name: 'Price History', rows: historyRows, freezeRows: 1 },
+    ];
+  }
+
+  const carrierRows: XlsCell[][] = [[
+    '機種', 'カテゴリ', 'SKU', 'キャリア', '発売時一括(円)', '現在一括(円)', 'MNP/新規割引後(円)',
+    '返却プログラム', '利用期間(月)', '2年返却実質(円)', 'MNP併用実質(円)', '免除残価(円)',
+  ]];
+  cols.forEach((c) => {
+    activeCarriers.forEach((id) => {
+      const cp = c.sku.carriers[id];
+      if (!cp) return;
+      const retMnp = carrierValue(cp, 'return', true);
+      carrierRows.push([
+        c.p.name,
+        c.p.category,
+        c.sku.label,
+        carrierLabelOf(id, locale),
+        { v: cp.launchPrice, k: 'yen' },
+        { v: cp.currentPrice, k: 'yen' },
+        cp.mnpPrice != null ? { v: cp.mnpPrice, k: 'yen' } : '—',
+        cp.returnProgram?.name ?? '—',
+        cp.returnProgram ? { v: cp.returnProgram.months, k: 'int' } : '—',
+        cp.returnProgram ? { v: cp.returnProgram.effectiveCost, k: 'yen' } : '—',
+        retMnp != null && cp.mnpPrice != null ? { v: retMnp, k: 'yen' } : '—',
+        cp.returnProgram?.residualValue != null ? { v: cp.returnProgram.residualValue, k: 'yen' } : '—',
       ]);
     });
   });
@@ -2216,9 +2362,10 @@ const excelBtnCls = btnCls;
 const secondaryActionBtnCls = 'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#f5f5f7] px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#1d1d1f] transition hover:bg-[#e8e8ed]';
 
 function CarrierBadge({ id, small }: { id: CarrierId; small?: boolean }) {
+  const { locale } = useStore();
   return (
     <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 font-medium text-zinc-700 ${small ? 'px-2.5 py-1 text-xs' : 'px-3 py-1 text-xs sm:text-sm'}`}>
-      {CARRIER_META[id].label}
+      {carrierLabelOf(id, locale)}
     </span>
   );
 }
@@ -2234,47 +2381,67 @@ function DeltaBadge({ diff, base }: { diff: number; base: number }) {
 
 /** リセールバリュー（残価率）バッジ: （現在の中古最安値 ÷ 発売時Apple直販価格）× 100 */
 function ResaleBadge({ rate, launchPrice }: { rate: number | null; launchPrice?: number | null }) {
+  const { t } = useStore();
+  const launchJpy = launchPrice != null ? formatStoreMoney(launchPrice, 'JPY') : null;
   if (rate == null || !Number.isFinite(rate)) {
     return (
       <span className="inline-flex items-center whitespace-nowrap rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-500">
-        リセール率 —
+        {t('リセール率 —', 'Resale —')}
       </span>
     );
   }
   return (
     <span
-      title={launchPrice ? `（現在の中古最安値 ÷ 発売時Apple直販価格 ${yen(launchPrice)}）× 100` : '（現在の中古最安値 ÷ 発売時Apple直販価格）× 100'}
+      title={
+        launchJpy
+          ? t(
+              `（現在の中古最安値 ÷ 発売時Apple直販価格 ${launchJpy}）× 100`,
+              `(Current lowest used price ÷ Launch Apple Store price ${launchJpy}) × 100`,
+            )
+          : t(
+              '（現在の中古最安値 ÷ 発売時Apple直販価格）× 100',
+              '(Current lowest used price ÷ Launch Apple Store price) × 100',
+            )
+      }
       className="inline-flex items-center whitespace-nowrap rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-semibold tabular-nums text-zinc-700"
     >
-      リセール率 {rate}%
+      {t(`リセール率 ${rate}%`, `Resale ${rate}%`)}
     </span>
   );
 }
 
 /** 大手中古ショップ認定バッジ（イオシス・じゃんぱら・ゲオ・ソフマップ等） */
 function TrustedShopBadge({ isTrusted, compact }: { isTrusted?: boolean; compact?: boolean }) {
+  const { t } = useStore();
   if (isTrusted !== false) {
     return (
       <span
-        title="大手ショップ認定（イオシス・じゃんぱら・ゲオ・ソフマップ・にこスマ等）"
+        title={t(
+          '大手ショップ認定（イオシス・じゃんぱら・ゲオ・ソフマップ・にこスマ等）',
+          'Verified major used retailer (Iosys, Janpara, GEO, Sofmap, Nicosuma, etc.)',
+        )}
         className="inline-flex items-center whitespace-nowrap rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600"
       >
-        {compact ? '大手認定' : '大手ショップ認定'}
+        {compact ? t('大手認定', 'Verified') : t('大手ショップ認定', 'Verified Major Shop')}
       </span>
     );
   }
   return (
     <span
-      title="大手ショップ在庫0件のため、タイトル検証を通過した一般ショップの最安値を表示しています"
+      title={t(
+        '大手ショップ在庫0件のため、タイトル検証を通過した一般ショップの最安値を表示しています',
+        'No major retailer stock found; showing lowest verified general marketplace shop',
+      )}
       className="inline-flex items-center whitespace-nowrap rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-500"
     >
-      ※一般ショップ
+      {t('※一般ショップ', '*General Shop')}
     </span>
   );
 }
 
 /** カード内用の1行スリム為替表示: 為替評価: 割安 -4.8% （市場 ¥150.1 / Apple ¥145.4） */
 function CompactCardFxLine({ pt, latestUsdJpy = DEFAULT_LATEST_USD_JPY }: { pt?: PricePoint; latestUsdJpy?: number }) {
+  const { t } = useStore();
   if (!pt) return null;
   const res = evaluateCurrentFxFairness(pt, latestUsdJpy);
   const mkt = marketRate(pt);
@@ -2283,17 +2450,17 @@ function CompactCardFxLine({ pt, latestUsdJpy = DEFAULT_LATEST_USD_JPY }: { pt?:
 
   const verdictWord =
     res.status === 'bargain'
-      ? '割安'
+      ? t('割安', 'Bargain')
       : res.status === 'expensive'
-        ? '割高'
+        ? t('割高', 'Pricey')
         : res.status === 'fair'
-          ? '適正'
+          ? t('適正', 'Fair')
           : null;
 
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm tabular-nums text-zinc-500">
       <span className="inline-flex items-center gap-1.5">
-        <span>為替評価:</span>
+        <span>{t('為替評価:', 'JP FX Check:')}</span>
         {verdictWord && res.pctDiff != null ? (
           <strong className="font-semibold text-zinc-700">
             {verdictWord} {signedPct(res.pctDiff)}
@@ -2304,7 +2471,10 @@ function CompactCardFxLine({ pt, latestUsdJpy = DEFAULT_LATEST_USD_JPY }: { pt?:
       </span>
       {(mkt != null || apl != null) && (
         <span className="text-xs text-zinc-500">
-          （市場 {mkt != null ? `¥${mkt.toFixed(1)}` : '—'} / Apple {apl != null ? `¥${apl.toFixed(1)}` : '—'}）
+          {t(
+            `（市場 ${mkt != null ? `¥${mkt.toFixed(1)}` : '—'} / Apple ${apl != null ? `¥${apl.toFixed(1)}` : '—'}）`,
+            `(Market ${mkt != null ? `¥${mkt.toFixed(1)}` : '—'} / Apple ${apl != null ? `¥${apl.toFixed(1)}` : '—'})`,
+          )}
         </span>
       )}
     </div>
@@ -2313,33 +2483,51 @@ function CompactCardFxLine({ pt, latestUsdJpy = DEFAULT_LATEST_USD_JPY }: { pt?:
 
 /** 当時の市場レート（例：1ドル 110.4円） vs Apple適用レート（例：1ドル 112.4円）を並べて表示するチップ */
 function FxRatePairChip({ pt, compact }: { pt?: PricePoint; compact?: boolean }) {
+  const { locale, t } = useStore();
+  const isEn = locale === 'en';
   if (!pt) return <span className="text-xs text-zinc-400">—</span>;
   const mkt = marketRate(pt);
   const apl = impliedRate(pt);
   const diff = rateDiffVal(pt);
   const taxPct = Math.round((pt.taxRate ?? taxRateAt(pt.date)) * 100);
-  if (mkt == null && apl == null) return <span className="text-xs text-zinc-400">為替データなし</span>;
+  if (mkt == null && apl == null) return <span className="text-xs text-zinc-400">{t('為替データなし', 'No FX data')}</span>;
 
   return (
     <span className="inline-flex flex-wrap items-center gap-2 tabular-nums text-xs sm:text-sm">
       <span className="inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-zinc-100 px-3 py-1 font-medium text-zinc-700">
-        <span className="text-zinc-500">{compact ? '市場' : '当時の市場レート'}:</span>
+        <span className="text-zinc-500">
+          {compact ? t('市場', 'Market') : t('当時の市場レート', 'Market FX then')}:
+        </span>
         <strong className="font-semibold text-zinc-800">
-          {mkt != null ? `1ドル ${mkt.toFixed(1)}円` : '—'}
+          {mkt != null ? (isEn ? `¥${mkt.toFixed(1)}/$` : `1ドル ${mkt.toFixed(1)}円`) : '—'}
         </strong>
         <span className="mx-0.5 text-zinc-400">/</span>
-        <span className="text-zinc-500">{compact ? 'Apple' : 'Apple適用レート'}:</span>
+        <span className="text-zinc-500">
+          {compact ? 'Apple' : t('Apple適用レート', 'Implied Apple rate')}:
+        </span>
         <strong className="font-semibold text-zinc-800">
-          {apl != null ? `1ドル ${apl.toFixed(1)}円` : '—'}
+          {apl != null ? (isEn ? `¥${apl.toFixed(1)}/$` : `1ドル ${apl.toFixed(1)}円`) : '—'}
         </strong>
-        {!compact && <span className="text-xs text-zinc-400">(税抜・税{taxPct}%)</span>}
+        {!compact && (
+          <span className="text-xs text-zinc-400">
+            {t(`(税抜・税${taxPct}%)`, `(ex-tax · ${taxPct}% JP tax)`)}
+          </span>
+        )}
       </span>
       {diff != null && (
         <span
-          title={`当時の実勢為替 (${mkt?.toFixed(1)}円) と比べて1ドルあたり ${signedRate(diff)} (${diff > 0 ? '上乗せ' : diff < 0 ? '割引' : '同水準'})`}
+          title={t(
+            `当時の実勢為替 (${mkt?.toFixed(1)}円) と比べて1ドルあたり ${signedRate(diff)} (${diff > 0 ? '上乗せ' : diff < 0 ? '割引' : '同水準'})`,
+            `${signedRate(diff)}/$ vs market rate (¥${mkt?.toFixed(1)}) (${diff > 0 ? 'premium' : diff < 0 ? 'discount' : 'parity'})`,
+          )}
           className="inline-flex items-center rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-600"
         >
-          {signedRate(diff)}/ドル {diff > 0.5 ? '(上乗せ)' : diff < -0.5 ? '(割引)' : '(実勢並み)'}
+          {isEn ? `${signedRate(diff)}/$` : `${signedRate(diff)}/ドル`}{' '}
+          {diff > 0.5
+            ? t('(上乗せ)', '(Premium)')
+            : diff < -0.5
+              ? t('(割引)', '(Discount)')
+              : t('(実勢並み)', '(At parity)')}
         </span>
       )}
     </span>
@@ -2358,25 +2546,37 @@ function CurrentFxFairnessBadge({
   compact?: boolean;
   showFairPrice?: boolean;
 }) {
+  const { t } = useStore();
   const res = evaluateCurrentFxFairness(pt, latestUsdJpy);
   if (res.status === 'none' || !pt || res.fairJpy == null || res.jpyDiff == null || res.pctDiff == null) {
     return null;
   }
-  const verdictWord = res.status === 'bargain' ? '割安' : res.status === 'expensive' ? '割高' : '適正水準';
+  const verdictWord =
+    res.status === 'bargain'
+      ? t('割安', 'Bargain')
+      : res.status === 'expensive'
+        ? t('割高', 'Pricey')
+        : t('適正水準', 'Fair Parity');
+  const fairJpyStr = formatStoreMoney(res.fairJpy, 'JPY');
+  const diffJpyStr = formatSignedStoreMoney(res.jpyDiff, 'JPY');
 
   return (
     <span className="inline-flex flex-wrap items-center gap-2 tabular-nums">
       <span
-        title={`現在の為替レート (1ドル ${latestUsdJpy.toFixed(1)}円・税込10%) で US $${pt.usdPrice} を換算した理論価格 ${yen(res.fairJpy)} との比較`}
+        title={t(
+          `現在の為替レート (1ドル ${latestUsdJpy.toFixed(1)}円・税込10%) で US $${pt.usdPrice} を換算した理論価格 ${fairJpyStr} との比較`,
+          `Compared against theoretical JP price ${fairJpyStr} (US $${pt.usdPrice} × ¥${latestUsdJpy.toFixed(1)}/$ + 10% tax)`,
+        )}
         className="inline-flex items-center whitespace-nowrap rounded-full bg-zinc-100 px-3 py-1 text-xs sm:text-sm font-semibold text-zinc-700"
       >
         {compact
-          ? `為替評価: ${verdictWord} (${signedPct(res.pctDiff)})`
-          : `今の為替比: ${verdictWord} (${signedYen(res.jpyDiff)} / ${signedPct(res.pctDiff)})`}
+          ? `${t('為替評価', 'JP FX')}: ${verdictWord} (${signedPct(res.pctDiff)})`
+          : `${t('今の為替比', 'vs Current FX')}: ${verdictWord} (${diffJpyStr} / ${signedPct(res.pctDiff)})`}
       </span>
       {showFairPrice && (
         <span className="text-xs sm:text-sm text-zinc-500">
-          理論価格: <strong className="font-semibold text-zinc-700">{yen(res.fairJpy)}</strong>
+          {t('理論価格:', 'Fair JP Price:')}{' '}
+          <strong className="font-semibold text-zinc-700">{fairJpyStr}</strong>
         </span>
       )}
     </span>
@@ -3280,6 +3480,7 @@ export {
   TAX,
   CARRIER_ORDER,
   CARRIER_META,
+  carrierLabelOf,
   ThemeCtx,
   useDark,
   carrierColor,
@@ -3628,10 +3829,27 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // html lang 属性と document.title の自動設定（日本語/英語・通常/学割モード対応）
+  // html lang 属性と document.title / meta description の自動設定（日本語/英語・通常/学割モード対応）
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.documentElement.lang = locale === 'en' ? 'en' : 'ja';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        locale === 'en'
+          ? isEdu
+            ? 'Apple Price Atlas (Education Store Mode) | Compare U.S. Apple Education pricing (USD) and 61 hardware specs across eligible Mac, iPad, newly added Apple Watch, and accessories.'
+            : 'Apple Price Atlas | Comprehensive comparison database & Public REST API / Remote MCP for Apple specs, U.S. Apple Store USD pricing, price revision timelines, and exchange rate analysis.'
+          : isEdu
+            ? 'Apple Price Atlas（学生・教職員向け学割モード）| 現行Mac・iPad・新規追加のApple Watch・対象アクセサリの学割価格と61項目詳細スペック・中古・整備済品を一括比較。'
+            : 'Apple Price Atlas | 歴代Apple製品のスペック・キャリア価格・中古相場・整備済品の完全比較データベース。',
+      );
+    }
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) {
+      ogLocale.setAttribute('content', locale === 'en' ? 'en_US' : 'ja_JP');
+    }
     const eduTag = isEdu
       ? locale === 'en'
         ? ' [Apple Education Pricing]'
@@ -4229,7 +4447,10 @@ export default function App() {
                     e.preventDefault();
                     setLocale(locale === 'ja' ? 'en' : 'ja');
                   }}
-                  title={t('Switch to English & U.S. Dollar ($ USD) Store', '日本語・日本円（¥ JPY）表示に切り替える')}
+                  title={t(
+                    '英語・米ドル（$ USD）表示に切り替える (Switch to EN)',
+                    'Switch to Japanese & JPY (¥) Store',
+                  )}
                   className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-black/[0.04] px-2.5 sm:px-3 py-1.5 text-xs font-semibold tracking-tight text-[#1d1d1f] transition hover:bg-black/[0.08]"
                 >
                   <Globe className="h-3.5 w-3.5 shrink-0 text-[#6e6e73]" />
