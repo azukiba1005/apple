@@ -14,6 +14,10 @@ import {
   isNewYearSaleProduct,
   resolveNewYearSalePhase,
 } from '../../../../scripts/lib/new-year-sale.mjs';
+import {
+  buildProductEduPricingSummary,
+  isEduEligibleProduct,
+} from '../../../../scripts/lib/edu-pricing.mjs';
 
 export function onRequestOptions() {
   return v1OptionsResponse();
@@ -31,6 +35,14 @@ export async function onRequestGet(context) {
   const qRaw = String(url.searchParams.get('q') ?? '').trim().normalize('NFKC').toLowerCase();
   const discontinuedParam = url.searchParams.get('discontinued');
   const hatsuuriParam = String(url.searchParams.get('hatsuuri') ?? '').trim().toLowerCase();
+  const eduParam = String(
+    url.searchParams.get('edu') ?? url.searchParams.get('eduOnly') ?? '',
+  )
+    .trim()
+    .toLowerCase();
+  const storeParam = String(url.searchParams.get('store') ?? '').trim().toLowerCase();
+  const eduFilterTrue = eduParam === 'true' || eduParam === '1' || storeParam === 'edu';
+  const eduFilterFalse = eduParam === 'false' || eduParam === '0';
   const includeExpiredSaleParam = String(url.searchParams.get('includeExpiredSale') ?? '')
     .trim()
     .toLowerCase();
@@ -48,6 +60,12 @@ export async function onRequestGet(context) {
     filtered = filtered.filter((p) => isNewYearSaleProduct(p.id));
   } else if (hatsuuriParam === 'false' || hatsuuriParam === '0') {
     filtered = filtered.filter((p) => !isNewYearSaleProduct(p.id));
+  }
+
+  if (eduFilterTrue) {
+    filtered = filtered.filter((p) => !p.isDiscontinued && isEduEligibleProduct(p.id));
+  } else if (eduFilterFalse) {
+    filtered = filtered.filter((p) => p.isDiscontinued || !isEduEligibleProduct(p.id));
   }
 
   if (categoryFilter) {
@@ -113,23 +131,28 @@ export async function onRequestGet(context) {
       : total;
 
   const sliced = filtered.slice(offset, offset + limit).map((p) => {
-    if (!shouldAttachNewYearSale) return p;
-    const saleInfo = buildProductNewYearSaleInfo(p, salePhase);
-    if (!saleInfo) return p;
+    const eduSummary = !p.isDiscontinued ? buildProductEduPricingSummary(p) : null;
+    const saleInfo = shouldAttachNewYearSale ? buildProductNewYearSaleInfo(p, salePhase) : null;
+    if (!saleInfo && !eduSummary) return p;
     return {
       ...p,
-      newYearSale: {
-        campaignId: saleInfo.campaignId,
-        phase: saleInfo.phase,
-        saleStartAt: saleInfo.saleStartAt,
-        saleEndAt: saleInfo.saleEndAt,
-        giftCardJpy: saleInfo.giftCardJpy,
-        minEffectivePriceJpy: saleInfo.minEffectivePriceJpy,
-        maxReturnRatePct: saleInfo.maxReturnRatePct,
-        isCashDiscount: false,
-        specialAirTag: saleInfo.specialAirTag,
-        note: saleInfo.note,
-      },
+      ...(eduSummary ? { eduPricing: eduSummary } : {}),
+      ...(saleInfo
+        ? {
+            newYearSale: {
+              campaignId: saleInfo.campaignId,
+              phase: saleInfo.phase,
+              saleStartAt: saleInfo.saleStartAt,
+              saleEndAt: saleInfo.saleEndAt,
+              giftCardJpy: saleInfo.giftCardJpy,
+              minEffectivePriceJpy: saleInfo.minEffectivePriceJpy,
+              maxReturnRatePct: saleInfo.maxReturnRatePct,
+              isCashDiscount: false,
+              specialAirTag: saleInfo.specialAirTag,
+              note: saleInfo.note,
+            },
+          }
+        : {}),
     };
   });
   const transformedProducts = transformPayloadAffiliateUrls(
@@ -152,6 +175,7 @@ export async function onRequestGet(context) {
         category: categoryFilter || 'all',
         query: qRaw || null,
         ...(hatsuuriParam === 'true' || hatsuuriParam === '1' ? { hatsuuriOnly: true } : {}),
+        ...(eduFilterTrue ? { eduOnly: true } : {}),
         ...(shouldAttachNewYearSale ? { newYearSalePhase: salePhase } : {}),
         datasetGeneratedAt: dataset.meta?.generatedAt || null,
         latestUsdJpy: dataset.meta?.latestUsdJpy || null,

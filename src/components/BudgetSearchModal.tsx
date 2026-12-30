@@ -36,18 +36,28 @@ import {
   type UsedMarketData,
 } from '../usedPrice';
 import { toMoshimoUrl } from '../utils/moshimo';
+import { EDU_STORE_CATEGORIES, useStore } from '../utils/storeContext';
 
 /* =====================================================================================
  * 7.5 タブ4: 💰 予算から逆算！最高スペック検索 (BudgetView)
  * ===================================================================================== */
 
-const QUICK_BUDGETS = [
+const QUICK_BUDGETS_JPY = [
   { value: 30000, label: '3万円以内' },
   { value: 50000, label: '5万円以内' },
   { value: 80000, label: '8万円以内' },
   { value: 100000, label: '10万円以内' },
   { value: 150000, label: '15万円以内' },
   { value: 200000, label: '20万円以内' },
+] as const;
+
+const QUICK_BUDGETS_USD = [
+  { value: 300, label: 'Under $300' },
+  { value: 500, label: 'Under $500' },
+  { value: 800, label: 'Under $800' },
+  { value: 1000, label: 'Under $1,000' },
+  { value: 1500, label: 'Under $1,500' },
+  { value: 2500, label: 'Under $2,500' },
 ] as const;
 
 const BUDGET_CAT_OPTIONS: { value: BudgetCategoryFilter; label: string }[] = [
@@ -102,11 +112,42 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
   mnp: boolean;
   toast: (m: string) => void;
 }) {
+  const { locale, currency, isEdu, t, catLabel } = useStore();
+  const isEn = locale === 'en';
   const [includeUsed, setIncludeUsed] = useState(true);
   const [onlyNew, setOnlyNew] = useState(false);
   const [includeProgram, setIncludeProgram] = useState(false);
   const [urlCopied, setUrlCopied] = useState(false);
   const urlCopyTimer = useRef<number>();
+
+  const quickBudgets = currency === 'USD' ? QUICK_BUDGETS_USD : QUICK_BUDGETS_JPY;
+  const visibleCatOptions = useMemo(() => {
+    const base = isEdu
+      ? BUDGET_CAT_OPTIONS.filter(
+          (o) => o.value === 'all' || (EDU_STORE_CATEGORIES as readonly string[]).includes(o.value),
+        )
+      : BUDGET_CAT_OPTIONS;
+    return base.map((o) => ({
+      value: o.value,
+      label:
+        o.value === 'all'
+          ? t('すべて', 'All')
+          : o.value === 'Apple Watch'
+            ? 'Watch'
+            : catLabel(o.value),
+    }));
+  }, [isEdu, t, catLabel]);
+
+  const effectiveIncludeUsed = !isEn && includeUsed && !onlyNew;
+  const effectiveOnlyNew = isEn || onlyNew;
+  const effectiveIncludeProgram = !isEn && includeProgram && !onlyNew;
+  const appleStoreRouteLabel = isEn
+    ? isEdu
+      ? 'U.S. Edu Store (New)'
+      : 'U.S. Apple Store (New)'
+    : isEdu
+      ? 'Apple 学割ストア新品'
+      : 'Apple Store新品';
 
   // カテゴリでフィルタされた製品群
   const targetProducts = useMemo(() => {
@@ -190,12 +231,12 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
         options.push({
           price: item.appleNewPrice,
           route: 'new',
-          label: 'Apple Store新品',
+          label: appleStoreRouteLabel,
           shop: 'Apple Store',
           url: appleStoreUrlForCategory(item.p.category),
         });
       }
-      if (item.unusedOffer && item.unusedOffer.price <= maxPrice) {
+      if (!isEn && item.unusedOffer && item.unusedOffer.price <= maxPrice) {
         options.push({
           price: item.unusedOffer.price,
           route: 'unused',
@@ -204,7 +245,7 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
           url: item.unusedOffer.itemUrl,
         });
       }
-      if (item.lowestUsedPrice <= maxPrice && item.bestUsedOffer) {
+      if (!isEn && item.lowestUsedPrice <= maxPrice && item.bestUsedOffer) {
         const isEst = Boolean(item.usedInfo.isEstimated || item.usedInfo.source === 'mock' || item.usedInfo.usedPricing.isEstimated);
         options.push({
           price: item.lowestUsedPrice,
@@ -317,12 +358,12 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
         url: string;
       }[] = [];
 
-      if (onlyNew) {
+      if (effectiveOnlyNew) {
         if (item.appleNewPrice != null && item.appleNewPrice <= maxPrice) {
           routes.push({
             price: item.appleNewPrice,
             route: 'new',
-            label: 'Apple Store新品',
+            label: appleStoreRouteLabel,
             shop: 'Apple Store',
             url: appleStoreUrlForCategory(item.p.category),
           });
@@ -332,12 +373,12 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
           routes.push({
             price: item.appleNewPrice,
             route: 'new',
-            label: 'Apple Store新品',
+            label: appleStoreRouteLabel,
             shop: 'Apple Store',
             url: appleStoreUrlForCategory(item.p.category),
           });
         }
-        if (includeUsed) {
+        if (effectiveIncludeUsed) {
           if (item.lowestUsedPrice <= maxPrice && item.bestUsedOffer) {
             const isEst = Boolean(item.usedInfo.isEstimated || item.usedInfo.source === 'mock' || item.usedInfo.usedPricing.isEstimated);
             routes.push({
@@ -359,7 +400,7 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
           }
         }
         if (
-          includeProgram &&
+          effectiveIncludeProgram &&
           item.bestCarrierReturn &&
           item.bestCarrierReturn.effectiveCost <= maxPrice
         ) {
@@ -454,8 +495,15 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <SectionTitle
             icon={<Sparkles className="h-5 w-5" strokeWidth={1.5} />}
-            title="予算から逆算！最高スペック検索"
-            desc="指定した予算上限の中で、SoC世代・RAM・ProMotion・サポート残年数から「最もスペックが高いApple製品」を自動ランキング抽出します。"
+            title={
+              isEdu
+                ? t('予算から逆算！最高スペック検索（学割価格）', 'Best Apple Devices by Budget (Edu Pricing)')
+                : t('予算から逆算！最高スペック検索', 'Best Apple Devices by Budget')
+            }
+            desc={t(
+              '指定した予算上限の中で、SoC世代・RAM・ProMotion・サポート残年数から「最もスペックが高いApple製品」を自動ランキング抽出します。',
+              'Automatically ranks the highest-performing Apple configurations within your budget based on chip generation, RAM, display, and remaining OS support.',
+            )}
           />
           <div className="flex flex-wrap items-center gap-2.5 ml-auto">
             <button
@@ -470,12 +518,12 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
               {urlCopied ? (
                 <>
                   <Check className="h-4 w-4 shrink-0 text-[#487558]" />
-                  <span>コピー済</span>
+                  <span>{t('コピー済', 'Copied')}</span>
                 </>
               ) : (
                 <>
                   <Link2 className="h-4 w-4 shrink-0" />
-                  <span>この予算検索URLをコピー</span>
+                  <span>{t('この予算検索URLをコピー', 'Copy Budget URL')}</span>
                 </>
               )}
             </button>
@@ -486,7 +534,7 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
               className={btnCls}
             >
               <Scale className="h-4 w-4 shrink-0" />
-              <span>上位3機種をまとめて横並び比較する</span>
+              <span>{t('上位3機種をまとめて横並び比較する', 'Compare Top 3 Side by Side')}</span>
             </button>
           </div>
         </div>
@@ -495,14 +543,16 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
         <div className="mt-4 rounded-2xl bg-[#f5f5f7] p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div className="flex items-baseline gap-2.5">
-              <span className="text-xs sm:text-sm font-medium text-zinc-500">予算上限:</span>
+              <span className="text-xs sm:text-sm font-medium text-zinc-500">{t('予算上限:', 'Max Budget:')}</span>
               <span className="text-2xl sm:text-3xl font-bold tabular-nums text-zinc-900">
                 {yen(maxPrice)}
               </span>
-              <span className="text-xs sm:text-sm text-zinc-500">以内（税込）</span>
+              <span className="text-xs sm:text-sm text-zinc-500">
+                {isEn ? '(USD · Tax excl.)' : '以内（税込）'}
+              </span>
             </div>
             <div className="flex flex-wrap gap-2">
-              {QUICK_BUDGETS.map((b) => (
+              {quickBudgets.map((b) => (
                 <button
                   key={b.value}
                   type="button"
@@ -522,60 +572,73 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
           <div className="mt-4">
             <input
               type="range"
-              min={10000}
-              max={300000}
-              step={5000}
+              min={currency === 'USD' ? 100 : 10000}
+              max={currency === 'USD' ? 5000 : 300000}
+              step={currency === 'USD' ? 50 : 5000}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              aria-label="予算上限スライダー"
+              aria-label={t('予算上限スライダー', 'Max budget slider')}
               className="h-2 w-full cursor-pointer appearance-none rounded-full bg-zinc-200 accent-zinc-900"
             />
-            <div className="mt-1.5 flex justify-between text-xs tabular-nums text-zinc-500">
-              <span>¥10,000</span>
-              <span>¥50,000</span>
-              <span>¥100,000</span>
-              <span>¥150,000</span>
-              <span>¥200,000</span>
-              <span>¥250,000</span>
-              <span>¥300,000</span>
-            </div>
+            {currency === 'USD' ? (
+              <div className="mt-1.5 flex justify-between text-xs tabular-nums text-zinc-500">
+                <span>$100</span>
+                <span>$1,000</span>
+                <span>$2,000</span>
+                <span>$3,000</span>
+                <span>$4,000</span>
+                <span>$5,000</span>
+              </div>
+            ) : (
+              <div className="mt-1.5 flex justify-between text-xs tabular-nums text-zinc-500">
+                <span>¥10,000</span>
+                <span>¥50,000</span>
+                <span>¥100,000</span>
+                <span>¥150,000</span>
+                <span>¥200,000</span>
+                <span>¥250,000</span>
+                <span>¥300,000</span>
+              </div>
+            )}
           </div>
 
           <div className="mt-4 flex flex-col gap-3.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-zinc-500">カテゴリ:</span>
+              <span className="text-xs font-semibold text-zinc-500">{t('カテゴリ:', 'Category:')}</span>
               <Segmented<BudgetCategoryFilter>
                 value={catFilter}
                 onChange={setCatFilter}
-                options={BUDGET_CAT_OPTIONS}
+                options={visibleCatOptions}
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
-              <Toggle
-                size="sm"
-                checked={includeUsed && !onlyNew}
-                disabled={onlyNew}
-                onChange={setIncludeUsed}
-                label="中古・未使用品を含む"
-              />
-              <Toggle
-                size="sm"
-                checked={onlyNew}
-                onChange={(checked) => {
-                  setOnlyNew(checked);
-                  if (checked) setIncludeProgram(false);
-                }}
-                label="Apple直販（新品）のみ"
-              />
-              <Toggle
-                size="sm"
-                checked={includeProgram && !onlyNew}
-                disabled={onlyNew}
-                onChange={setIncludeProgram}
-                label="キャリア2年返却（実質負担額）を含める"
-              />
-            </div>
+            {!isEn && (
+              <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+                <Toggle
+                  size="sm"
+                  checked={includeUsed && !onlyNew}
+                  disabled={onlyNew}
+                  onChange={setIncludeUsed}
+                  label="中古・未使用品を含む"
+                />
+                <Toggle
+                  size="sm"
+                  checked={onlyNew}
+                  onChange={(checked) => {
+                    setOnlyNew(checked);
+                    if (checked) setIncludeProgram(false);
+                  }}
+                  label={isEdu ? 'Apple学割（新品）のみ' : 'Apple直販（新品）のみ'}
+                />
+                <Toggle
+                  size="sm"
+                  checked={includeProgram && !onlyNew}
+                  disabled={onlyNew}
+                  onChange={setIncludeProgram}
+                  label="キャリア2年返却（実質負担額）を含める"
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -841,10 +904,15 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-zinc-900">
-              予算 {yen(maxPrice)} 以内のスペック性能ランキング（上位{filteredRanking.length}機種）
+              {isEn
+                ? `Top ${filteredRanking.length} Highest-Spec Models Under ${yen(maxPrice)}`
+                : `予算 ${yen(maxPrice)} 以内のスペック性能ランキング（上位${filteredRanking.length}機種）`}
             </h3>
             <p className="mt-0.5 text-xs sm:text-sm text-zinc-500">
-              同一機種で複数の容量が予算内に収まる場合、より大容量のSKUを自動選択してランキングしています。
+              {t(
+                '同一機種で複数の容量が予算内に収まる場合、より大容量のSKUを自動選択してランキングしています。',
+                'When multiple storage tiers of the same model fit within your budget, the highest-capacity configuration is selected automatically.',
+              )}
             </p>
           </div>
           {filteredRanking.length > 0 && (
@@ -854,14 +922,16 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
               className={btnCls}
             >
               <Scale className="h-4 w-4 shrink-0" />
-              <span>上位3機種をまとめて横並び比較する</span>
+              <span>{t('上位3機種をまとめて横並び比較する', 'Compare Top 3 Side by Side')}</span>
             </button>
           )}
         </div>
 
         {!filteredRanking.length ? (
           <div className="rounded-2xl bg-[#f5f5f7] p-8 text-center text-sm text-zinc-500">
-            指定した予算（{yen(maxPrice)}）・フィルター条件に一致する製品がありません。予算上限を上げるか、「中古・未使用品を含む」をONにしてください。
+            {isEn
+              ? `No eligible configurations found under ${yen(maxPrice)}. Try increasing your max budget.`
+              : `指定した予算（${yen(maxPrice)}）・フィルター条件に一致する製品がありません。予算上限を上げるか、「中古・未使用品を含む」をONにしてください。`}
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -884,7 +954,7 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
                         </span>
                       </div>
                       <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold tabular-nums text-zinc-600">
-                        スコア {item.score.total}
+                        {t(`スコア ${item.score.total}`, `Score ${item.score.total}`)}
                       </span>
                     </div>
 
@@ -894,7 +964,11 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
                       </span>
                       <span>{item.score.socLabel}</span>
                       {item.score.ramGb > 0 && <span>・RAM {item.score.ramGb}GB</span>}
-                      <span>・{item.score.releaseYear}年（残{item.score.remainingSupportYears}年）</span>
+                      <span>
+                        {isEn
+                          ? `· ${item.score.releaseYear} (~${item.score.remainingSupportYears}y support)`
+                          : `・${item.score.releaseYear}年（残${item.score.remainingSupportYears}年）`}
+                      </span>
                     </div>
 
                     <div className="mt-3.5 rounded-2xl bg-white p-3.5">
@@ -908,17 +982,25 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs text-zinc-400">予算との差額</span>
+                          <span className="text-xs text-zinc-400">{t('予算との差額', 'Under Budget')}</span>
                           <div className="text-xs font-semibold tabular-nums text-[#3d6b4e]">
-                            残り {yen(maxPrice - item.qualifyingPrice)}
+                            {isEn ? `${yen(maxPrice - item.qualifyingPrice)} left` : `残り ${yen(maxPrice - item.qualifyingPrice)}`}
                           </div>
                         </div>
                       </div>
-                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums text-zinc-500">
-                        <span>中古最安: {yen(item.lowestUsedPrice)}</span>
-                        {item.unusedPrice != null && <span>未使用: {yen(item.unusedPrice)}</span>}
-                        {item.appleNewPrice != null && <span>Apple新品: {yen(item.appleNewPrice)}</span>}
-                      </div>
+                      {!isEn ? (
+                        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums text-zinc-500">
+                          <span>中古最安: {yen(item.lowestUsedPrice)}</span>
+                          {item.unusedPrice != null && <span>未使用: {yen(item.unusedPrice)}</span>}
+                          {item.appleNewPrice != null && (
+                            <span>{isEdu ? 'Apple学割' : 'Apple新品'}: {yen(item.appleNewPrice)}</span>
+                          )}
+                        </div>
+                      ) : isEdu && item.sku.regularApplePrice != null && item.sku.eduSavingsAmount != null ? (
+                        <div className="mt-2 text-xs font-medium tabular-nums text-[#6D28D9]">
+                          Save {yen(item.sku.eduSavingsAmount)} off {yen(item.sku.regularApplePrice)} regular
+                        </div>
+                      ) : null}
                     </div>
                   </div>
 
@@ -934,15 +1016,19 @@ export const BudgetSearchModal = React.memo(function BudgetSearchModal({
                           : ''
                       }`}
                     >
-                      <span>{inCompare ? '比較リストに追加済' : '＋ 比較リストに追加'}</span>
+                      <span>
+                        {inCompare
+                          ? t('比較リストに追加済', 'In Compare List')
+                          : t('＋ 比較リストに追加', '+ Add to Compare')}
+                      </span>
                     </button>
                     <a
-                      href={toMoshimoUrl(item.qualifyingUrl)}
+                      href={isEn ? item.qualifyingUrl : toMoshimoUrl(item.qualifyingUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={secondaryActionBtnCls}
                     >
-                      <span>購入先</span>
+                      <span>{t('購入先', 'Store')}</span>
                       <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                     </a>
                   </div>

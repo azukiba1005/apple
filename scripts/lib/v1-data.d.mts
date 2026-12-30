@@ -28,3 +28,8 @@ export declare function querySaleCampaign(
   context: Record<string, any>,
   options?: Record<string, any>,
 ): Promise<Record<string, any>>;
+
+export declare function queryEduPricing(
+  context: Record<string, any>,
+  options?: Record<string, any>,
+): Promise<Record<string, any>>;

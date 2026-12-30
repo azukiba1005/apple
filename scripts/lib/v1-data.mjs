@@ -48,8 +48,18 @@ import {
   listSaleCampaignSummaries,
   normalizeCampaignPeriodFilter,
   normalizeCampaignSortKey,
+  resolveActiveEventCampaign,
   SALE_CAMPAIGN_IDS,
 } from './sale-campaigns.mjs';
+import {
+  buildProductEduPricingSummary,
+  EDU_ELIGIBILITY_NOTE_EN,
+  EDU_ELIGIBILITY_NOTE_JA,
+  EDU_PRICING_ITEMS,
+  EDU_STORE_CATEGORIES,
+  eduAppleStoreUrlForCategory,
+  resolveSkuEduPricing,
+} from './edu-pricing.mjs';
 
 export const USED_PRICE_CACHE_TTL_SECONDS = 600;
 const RAKUTEN_GAP_MS = 600;
@@ -962,12 +972,14 @@ export async function querySaleCampaign(context, options = {}) {
   if (!rawId || rawId.toLowerCase() === 'list' || rawId.toLowerCase() === 'all') {
     const productsDataset = await loadProductsDataset(context);
     const campaigns = listSaleCampaignSummaries(phaseOpts);
+    const activeEvent = resolveActiveEventCampaign(phaseOpts);
     return {
       ok: true,
       mode: 'list',
       schemaVersion: productsDataset.schemaVersion ?? 1,
       datasetGeneratedAt: productsDataset.meta?.generatedAt || null,
       availableCampaignIds: [...SALE_CAMPAIGN_IDS],
+      activeEvent,
       campaigns,
     };
   }
@@ -1053,5 +1065,267 @@ export async function querySaleCampaign(context, options = {}) {
     items: archiveDetail.items,
     uncatalogedItems: archiveDetail.uncatalogedItems,
     notableExclusions: archiveDetail.notableExclusions,
+  };
+}
+
+function evaluateEduVsMarketBestOption({
+  eduPriceJpy,
+  refurbishedPriceJpy,
+  refurbishedInStock,
+  usedPriceJpy,
+  usedIsEstimated,
+}) {
+  const candidates = [{ route: 'edu', priceJpy: eduPriceJpy }];
+  if (refurbishedInStock && typeof refurbishedPriceJpy === 'number' && refurbishedPriceJpy > 0) {
+    candidates.push({ route: 'refurbished', priceJpy: refurbishedPriceJpy });
+  }
+  if (!usedIsEstimated && typeof usedPriceJpy === 'number' && usedPriceJpy > 0) {
+    candidates.push({ route: 'used', priceJpy: usedPriceJpy });
+  }
+  candidates.sort((a, b) => a.priceJpy - b.priceJpy);
+  const best = candidates[0];
+  const alternatives = candidates.filter((c) => c.route !== 'edu');
+  const bestAlt = alternatives[0] || null;
+  return {
+    recommendedRoute: best.route,
+    cheapestPriceJpy: best.priceJpy,
+    isEduCheapestNewOrOfficial:
+      !refurbishedInStock ||
+      refurbishedPriceJpy == null ||
+      eduPriceJpy <= refurbishedPriceJpy,
+    advantageVsBestAlternativeJpy: bestAlt ? bestAlt.priceJpy - eduPriceJpy : null,
+  };
+}
+
+/**
+ * /api/v1/edu-pricing および MCP get_edu_pricing 共通の「学生・教職員向けストア（学割）日米価格＆比較」データ構築関数
+ */
+export async function queryEduPricing(context, options = {}) {
+  const { env } = context;
+  const moshimoCfg = options.moshimoCfg || injectMoshimoEnv(env);
+  const affiliateMode = options.affiliateMode === 'raw' ? 'raw' : 'default';
+  const categoryFilter = normalizeCategoryQuery(options.category);
+
+  const rawCurrency = String(options.currency ?? '').trim().toUpperCase();
+  const rawLang = String(options.lang ?? options.locale ?? '').trim().toLowerCase();
+  const isUsd = rawCurrency === 'USD' || (!rawCurrency && rawLang === 'en');
+  const currency = isUsd ? 'USD' : 'JPY';
+  const locale = rawLang === 'en' || isUsd ? 'en' : 'ja';
+
+  const recentlyAddedOnly =
+    options.recentlyAddedOnly === true ||
+    String(options.recentlyAddedOnly ?? options.recentlyAdded ?? '').toLowerCase() === 'true' ||
+    String(options.recentlyAddedOnly ?? options.recentlyAdded ?? '') === '1';
+
+  const rawSort = String(options.sortBy || options.sort || 'discount_rate')
+    .trim()
+    .toLowerCase();
+  const sortBy =
+    rawSort === 'savings' || rawSort === 'discount_amount'
+      ? 'savings'
+      : rawSort === 'edu_price' || rawSort === 'edu-price' || rawSort === 'price'
+        ? 'edu_price'
+        : 'discount_rate';
+
+  const [productsDataset, usedDataset, refurbResult] = await Promise.all([
+    loadProductsDataset(context),
+    isUsd ? Promise.resolve(null) : loadUsedPricesDataset(context),
+    isUsd
+      ? Promise.resolve({ cacheStatus: 'NOT_APPLICABLE', updatedAt: null, items: [] })
+      : queryRefurbishedStock(context, { affiliateMode: 'raw', moshimoCfg }),
+  ]);
+
+  const products = Array.isArray(productsDataset.products) ? productsDataset.products : [];
+  const productMap = new Map(products.map((p) => [p.id, p]));
+  const usedItemsMap = usedDataset?.items ?? {};
+  const liveRefurbItems = (Array.isArray(refurbResult?.items) ? refurbResult.items : []).filter(
+    (it) => it && it.isLiveStock !== false && it.stockStatus !== 'Reference',
+  );
+
+  const items = [];
+  for (const entry of EDU_PRICING_ITEMS) {
+    if (recentlyAddedOnly && !entry.recentlyAddedToEdu) continue;
+    const product = productMap.get(entry.productId);
+    if (!product || Boolean(product.isDiscontinued)) continue;
+    if (
+      categoryFilter &&
+      String(product.category ?? '').toLowerCase() !== categoryFilter.toLowerCase()
+    ) {
+      continue;
+    }
+
+    const evaluatedSkus = (Array.isArray(product.skus) ? product.skus : [])
+      .filter((s) => !isProductDiscontinued(product, s))
+      .map((s) => {
+        const edu = resolveSkuEduPricing(product, s);
+        if (!edu) return null;
+        const activeEduPrice = isUsd ? edu.eduUsd : edu.eduJpy;
+        const activeRegularPrice = isUsd ? edu.regularUsd : edu.regularJpy;
+        const activeSavings = isUsd ? edu.savingsUsd : edu.savingsJpy;
+        const activeDiscountPct = isUsd ? edu.discountPctUsd : edu.discountPctJpy;
+        if (activeEduPrice == null || activeRegularPrice == null) return null;
+        return { sku: s, edu, activeEduPrice, activeRegularPrice, activeSavings, activeDiscountPct };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.activeEduPrice - b.activeEduPrice);
+
+    if (evaluatedSkus.length === 0) continue;
+
+    const base = evaluatedSkus[0];
+    const summary = buildProductEduPricingSummary(product);
+
+    let refurbishedLowest = null;
+    let usedLowest = null;
+    let bestOption = null;
+
+    if (!isUsd) {
+      const matchingRefurbs = liveRefurbItems
+        .filter((it) => it.productId === product.id)
+        .sort((a, b) => a.refurbishedPrice - b.refurbishedPrice);
+      const exactSkuRefurbs = matchingRefurbs.filter(
+        (it) => !it.skuId || it.skuId === base.sku.id,
+      );
+      const bestRefurb = exactSkuRefurbs[0] ?? matchingRefurbs[0] ?? null;
+
+      refurbishedLowest = bestRefurb
+        ? {
+            inStock: true,
+            priceJpy: bestRefurb.refurbishedPrice,
+            skuId: bestRefurb.skuId || null,
+            skuLabel: bestRefurb.skuLabel || null,
+            discountPercent: bestRefurb.discountPercent ?? null,
+            inStockCount: matchingRefurbs.length,
+            url: bestRefurb.url,
+          }
+        : {
+            inStock: false,
+            priceJpy: null,
+            skuId: null,
+            skuLabel: null,
+            discountPercent: null,
+            inStockCount: 0,
+            url:
+              APPLE_REFURB_CATEGORY_URLS[product.category] ||
+              'https://www.apple.com/jp/shop/refurbished',
+          };
+
+      const usedSnap = resolveCatalogSkuUsedSnapshot(product, base.sku, usedItemsMap);
+      usedLowest = usedSnap
+        ? {
+            priceJpy: usedSnap.priceJpy,
+            platform: usedSnap.platform,
+            shopName: usedSnap.shopName,
+            isEstimated: usedSnap.isEstimated,
+            unusedPriceJpy: usedSnap.unusedPriceJpy,
+            url: usedSnap.url,
+          }
+        : null;
+
+      bestOption = evaluateEduVsMarketBestOption({
+        eduPriceJpy: base.edu.eduJpy,
+        refurbishedPriceJpy: bestRefurb?.refurbishedPrice ?? null,
+        refurbishedInStock: Boolean(bestRefurb),
+        usedPriceJpy: usedSnap?.priceJpy ?? null,
+        usedIsEstimated: Boolean(usedSnap?.isEstimated),
+      });
+    }
+
+    items.push({
+      productId: product.id,
+      name: product.name,
+      category: product.category,
+      releaseDate: product.releaseDate || null,
+      soc: product.specs?.soc || product.specs?.cpu || null,
+      currency,
+      representativeSku: {
+        id: base.sku.id,
+        label: base.sku.label,
+        storage: base.sku.storage || null,
+      },
+      regularPrice: base.activeRegularPrice,
+      eduPrice: base.activeEduPrice,
+      savings: base.activeSavings,
+      discountPct: base.activeDiscountPct,
+      maxSavings: isUsd ? summary?.maxSavingsUsd ?? base.activeSavings : summary?.maxSavingsJpy ?? base.activeSavings,
+      maxDiscountPct: isUsd
+        ? summary?.maxDiscountPctUsd ?? base.activeDiscountPct
+        : summary?.maxDiscountPctJpy ?? base.activeDiscountPct,
+      regularPriceJpy: base.edu.regularJpy,
+      eduPriceJpy: base.edu.eduJpy,
+      savingsJpy: base.edu.savingsJpy,
+      discountPctJpy: base.edu.discountPctJpy,
+      regularPriceUsd: base.edu.regularUsd,
+      eduPriceUsd: base.edu.eduUsd,
+      savingsUsd: base.edu.savingsUsd,
+      discountPctUsd: base.edu.discountPctUsd,
+      annualLimit: entry.annualLimit,
+      recentlyAddedToEdu: entry.recentlyAddedToEdu,
+      note: locale === 'en' ? entry.noteEn : entry.noteJa,
+      eduStoreUrl: eduAppleStoreUrlForCategory(product.category, locale),
+      eduStoreUrlJp: eduAppleStoreUrlForCategory(product.category, 'ja'),
+      eduStoreUrlUs: eduAppleStoreUrlForCategory(product.category, 'en'),
+      ...(!isUsd
+        ? {
+            refurbishedLowest,
+            usedLowest,
+            bestOption,
+          }
+        : {}),
+      skus: evaluatedSkus.map(({ sku: s, edu, activeRegularPrice, activeEduPrice, activeSavings, activeDiscountPct }) => ({
+        id: s.id,
+        label: s.label,
+        storage: s.storage || null,
+        connectivity: s.connectivity && s.connectivity !== '-' ? s.connectivity : null,
+        ...(s.caseMaterial ? { caseMaterial: s.caseMaterial } : {}),
+        regularPrice: activeRegularPrice,
+        eduPrice: activeEduPrice,
+        savings: activeSavings,
+        discountPct: activeDiscountPct,
+        regularPriceJpy: edu.regularJpy,
+        eduPriceJpy: edu.eduJpy,
+        savingsJpy: edu.savingsJpy,
+        discountPctJpy: edu.discountPctJpy,
+        regularPriceUsd: edu.regularUsd,
+        eduPriceUsd: edu.eduUsd,
+        savingsUsd: edu.savingsUsd,
+        discountPctUsd: edu.discountPctUsd,
+      })),
+    });
+  }
+
+  items.sort((a, b) => {
+    if (sortBy === 'savings') {
+      return (
+        (b.maxSavings ?? b.savings) - (a.maxSavings ?? a.savings) ||
+        b.discountPct - a.discountPct ||
+        a.eduPrice - b.eduPrice
+      );
+    }
+    if (sortBy === 'edu_price') {
+      return a.eduPrice - b.eduPrice || b.discountPct - a.discountPct;
+    }
+    return (
+      b.discountPct - a.discountPct ||
+      (b.maxSavings ?? b.savings) - (a.maxSavings ?? a.savings) ||
+      a.eduPrice - b.eduPrice
+    );
+  });
+
+  const transformedItems = transformPayloadAffiliateUrls(items, affiliateMode, moshimoCfg);
+
+  return {
+    schemaVersion: productsDataset.schemaVersion ?? 1,
+    currency,
+    locale,
+    eligibilityNote: locale === 'en' ? EDU_ELIGIBILITY_NOTE_EN : EDU_ELIGIBILITY_NOTE_JA,
+    eligibleCategories: [...EDU_STORE_CATEGORIES],
+    categoryFilter: categoryFilter || '',
+    sortBy,
+    recentlyAddedOnly,
+    refurbishedCacheStatus: refurbResult?.cacheStatus || 'NOT_APPLICABLE',
+    refurbishedUpdatedAt: refurbResult?.updatedAt || null,
+    datasetGeneratedAt: productsDataset.meta?.generatedAt || null,
+    latestUsdJpy: productsDataset.meta?.latestUsdJpy || null,
+    items: transformedItems,
   };
 }

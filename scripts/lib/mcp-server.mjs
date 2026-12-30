@@ -6,7 +6,7 @@
  * - APIキー検証とクォータ消費の分離:
  *     initialize / notifications/* / ping / tools/list -> consumeQuota: false
  *     tools/call を1つ以上含むリクエスト -> consumeQuota: true（レート制限 & request_count 加算）
- * - 全8ツール実装 + APIキーの affiliateMode ('default' | 'raw') に従った全コマースURL一括変換
+ * - 全9ツール実装 + APIキーの affiliateMode ('default' | 'raw') に従った全コマースURL一括変換
  */
 import {
   authenticateV1Request,
@@ -34,6 +34,7 @@ import {
   normalizeSpecForCompare,
 } from './performance-score.mjs';
 import {
+  queryEduPricing,
   queryNewYearSaleComparison,
   queryRefurbishedStock,
   querySaleCampaign,
@@ -45,6 +46,12 @@ import {
   isNewYearSaleProduct,
   resolveNewYearSalePhase,
 } from './new-year-sale.mjs';
+import {
+  buildProductEduPricingSummary,
+  eduAppleStoreUrlForCategory,
+  isEduEligibleProduct,
+  resolveSkuEduPricing,
+} from './edu-pricing.mjs';
 import { buildMallFallbackLinks, resolveSkuSearchStorage } from '../fetch-live-prices.mjs';
 
 /* ============================================================================
@@ -114,6 +121,11 @@ export const MCP_TOOLS = Object.freeze([
           type: 'boolean',
           description:
             'true で「Appleの初売り2027」（2027/1/2〜1/5）ギフトカード還元対象モデル（全33機種）のみに絞り込む。省略時は全モデル対象。',
+        },
+        eduOnly: {
+          type: 'boolean',
+          description:
+            'true で Apple 学生・教職員向けストア（通年学割）対象の現行モデル（Mac 17機種 / iPad 6機種 / 新規追加 Apple Watch 3機種 / 対象アクセサリ 5機種の全31機種）のみに絞り込む。省略時は全モデル対象。',
         },
         limit: {
           type: 'integer',
@@ -308,6 +320,12 @@ export const MCP_TOOLS = Object.freeze([
           description:
             'Apple Store 直販の現行新品のみに限定するか（既定 false。true の場合、中古およびキャリア返却は除外）。',
         },
+        includeEdu: {
+          type: 'boolean',
+          default: false,
+          description:
+            'Apple 学生・教職員向けストア（通年学割）の新品学割価格を購入ルート候補に含めるか（既定 false。学生・教職員・進学決定者・PTA役員等の対象者向けに検索する場合は true を指定）。',
+        },
         includeCarrierProgram: {
           type: 'boolean',
           default: false,
@@ -400,6 +418,49 @@ export const MCP_TOOLS = Object.freeze([
           default: 'all',
           description:
             '新学期2026等の期間区分フィルタ（all: 全対象モデル [既定] / latest: 通期および3月発売後追加の最新世代 / early: 期間前半 1/29〜3/3 対象の旧世代）。',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'get_edu_pricing',
+    description:
+      'Apple 学生・教職員向けストア（通年学割: /jp-edu/ および /en-edu/）対象の現行全31モデル（Mac 17機種・iPad 6機種・新規追加された Apple Watch 3機種［年1台制限］・対象アクセサリ 5機種）について、日本（JPY・税込）または米国（USD・税抜）の通常定価・学割価格・割引額・割引率、および日本円指定時は認定整備済品在庫最安・中古最安との損得比較（bestOption）を一括取得する。',
+    annotations: {
+      title: 'Apple 学生・教職員向けストア（通年学割）日米価格・比較取得',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        category: {
+          type: 'string',
+          description:
+            'カテゴリ絞り込み（all, mac, ipad, watch, accessories）。省略時は全学割対象カテゴリ。',
+        },
+        currency: {
+          type: 'string',
+          enum: ['JPY', 'USD'],
+          default: 'JPY',
+          description:
+            '基準通貨・ストア（"JPY": 日本の学生・教職員向けストア税込円価格＋整備済品/中古比較 [既定] / "USD": 米国のApple Education Store税抜ドル価格）。',
+        },
+        sortBy: {
+          type: 'string',
+          enum: ['discount_rate', 'savings', 'edu_price'],
+          default: 'discount_rate',
+          description:
+            '並び替え順（discount_rate: 割引率が高い順 [既定] / savings: 割引額が大きい順 / edu_price: 学割価格が安い順）。',
+        },
+        recentlyAddedOnly: {
+          type: 'boolean',
+          default: false,
+          description:
+            'true で最近新たに学割対象へ追加されたモデル（Apple Watch SE 3 / Series 12 / Ultra 4 等）のみを抽出する（既定 false）。',
         },
       },
       additionalProperties: false,
@@ -762,6 +823,9 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
   const hatsuuriCheck = parseOptionalBoolean(args?.hatsuuriOnly, false, 'hatsuuriOnly');
   if (!hatsuuriCheck.ok) return toolErrorResult(hatsuuriCheck.error);
 
+  const eduCheck = parseOptionalBoolean(args?.eduOnly, false, 'eduOnly');
+  if (!eduCheck.ok) return toolErrorResult(eduCheck.error);
+
   const limitCheck = parseBoundedInt(args?.limit, {
     defaultVal: 20,
     min: 1,
@@ -787,6 +851,10 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
 
   if (hatsuuriCheck.value === true) {
     filtered = filtered.filter((p) => isNewYearSaleProduct(p.id));
+  }
+
+  if (eduCheck.value === true) {
+    filtered = filtered.filter((p) => !p.isDiscontinued && isEduEligibleProduct(p.id));
   }
 
   if (catCheck.categoryFilter) {
@@ -878,6 +946,7 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
     }
 
     const saleInfo = attachSale ? buildProductNewYearSaleInfo(p, salePhase) : null;
+    const eduSummary = !p.isDiscontinued ? buildProductEduPricingSummary(p) : null;
 
     return {
       id: p.id,
@@ -894,6 +963,19 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
       launchLowestPriceJpy,
       usedLowestPriceJpy,
       ...(usedLowestPriceJpy != null ? { usedLowestIsEstimated } : {}),
+      ...(eduSummary
+        ? {
+            eduPricing: {
+              minEduJpy: eduSummary.minEduJpy,
+              maxSavingsJpy: eduSummary.maxSavingsJpy,
+              maxDiscountPctJpy: eduSummary.maxDiscountPctJpy,
+              minEduUsd: eduSummary.minEduUsd,
+              maxSavingsUsd: eduSummary.maxSavingsUsd,
+              annualLimit: eduSummary.annualLimit,
+              recentlyAddedToEdu: eduSummary.recentlyAddedToEdu,
+            },
+          }
+        : {}),
       ...(saleInfo
         ? {
             newYearSale: {
@@ -929,6 +1011,7 @@ async function executeSearchProducts(context, args, affiliateMode, moshimoCfg) {
         category: catCheck.categoryFilter || 'all',
         query: qRaw || null,
         ...(hatsuuriCheck.value ? { hatsuuriOnly: true } : {}),
+        ...(eduCheck.value ? { eduOnly: true } : {}),
         ...(attachSale ? { newYearSalePhase: salePhase } : {}),
         datasetGeneratedAt: dataset.meta?.generatedAt || null,
         latestUsdJpy: dataset.meta?.latestUsdJpy || null,
@@ -985,6 +1068,9 @@ async function executeGetProductDetail(context, args, affiliateMode, moshimoCfg)
   const salePhase = resolveNewYearSalePhase({ nowMs: context?.nowMs });
   const attachSale = salePhase !== 'ended';
   const productSaleInfo = attachSale ? buildProductNewYearSaleInfo(product, salePhase) : null;
+  const productEduSummary = !product.isDiscontinued
+    ? buildProductEduPricingSummary(product)
+    : null;
 
   const enrichedSkus = targetSkus.map((sku) => {
     const precollectedUsed =
@@ -1034,6 +1120,7 @@ async function executeGetProductDetail(context, args, affiliateMode, moshimoCfg)
       attachSale && isCurrentlySoldNew
         ? buildSkuNewYearSaleInfo(product, sku, salePhase, false)
         : null;
+    const skuEduInfo = isCurrentlySoldNew ? resolveSkuEduPricing(product, sku) : null;
 
     return {
       id: sku.id,
@@ -1051,6 +1138,7 @@ async function executeGetProductDetail(context, args, affiliateMode, moshimoCfg)
         : {}),
       isDiscontinued: discInfo.isDiscontinued,
       ...(discInfo.discontinuedDate ? { discontinuedDate: discInfo.discontinuedDate } : {}),
+      ...(skuEduInfo ? { eduPricing: skuEduInfo } : {}),
       ...(skuSaleInfo
         ? {
             newYearSale: {
@@ -1166,6 +1254,7 @@ async function executeGetProductDetail(context, args, affiliateMode, moshimoCfg)
         releaseDate: product.releaseDate || null,
         isDiscontinued: Boolean(product.isDiscontinued),
         ...(product.discontinuedDate ? { discontinuedDate: product.discontinuedDate } : {}),
+        ...(productEduSummary ? { eduPricing: productEduSummary } : {}),
         ...(productSaleInfo
           ? {
               newYearSale: {
@@ -1468,8 +1557,9 @@ async function executeCompareProducts(context, args, affiliateMode, moshimoCfg) 
         ? (product.skus || []).filter(isSkuPriced)
         : product.skus || [];
 
-    // 1. Apple 直販最安
+    // 1. Apple 直販最安 ＆ 学割最安
     let bestAppleDirect = null;
+    let bestAppleEdu = null;
     let lastKnownAppleDirect = null;
     for (const sku of skusToScan) {
       const price = getSkuLatestApplePrice(sku);
@@ -1485,6 +1575,25 @@ async function executeCompareProducts(context, args, affiliateMode, moshimoCfg) 
             skuLabel: sku.label,
             url: appleStoreUrlForCategory(product.category),
           };
+        }
+        const eduInfo = resolveSkuEduPricing(product, sku);
+        if (eduInfo && eduInfo.eduJpy != null) {
+          if (!bestAppleEdu || eduInfo.eduJpy < bestAppleEdu.eduPriceJpy) {
+            bestAppleEdu = {
+              eduPriceJpy: eduInfo.eduJpy,
+              regularPriceJpy: eduInfo.regularJpy,
+              savingsJpy: eduInfo.savingsJpy,
+              discountPctJpy: eduInfo.discountPctJpy,
+              eduPriceUsd: eduInfo.eduUsd,
+              regularPriceUsd: eduInfo.regularUsd,
+              savingsUsd: eduInfo.savingsUsd,
+              annualLimit: eduInfo.annualLimit,
+              recentlyAddedToEdu: eduInfo.recentlyAddedToEdu,
+              skuId: sku.id,
+              skuLabel: sku.label,
+              url: eduInfo.eduStoreUrlJp,
+            };
+          }
         }
       }
     }
@@ -1615,6 +1724,7 @@ async function executeCompareProducts(context, args, affiliateMode, moshimoCfg) 
       performanceScore: computePerformanceScore(product, repSku),
       pricing: {
         appleDirectLowest: bestAppleDirect,
+        ...(bestAppleEdu ? { appleEducationLowest: bestAppleEdu } : {}),
         ...(bestAppleDirect && productSaleInfo
           ? {
               appleNewYearSaleEffectiveLowest: {
@@ -1737,6 +1847,9 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
   const onlyNewCheck = parseOptionalBoolean(args?.onlyNew, false, 'onlyNew');
   if (!onlyNewCheck.ok) return toolErrorResult(onlyNewCheck.error);
 
+  const includeEduCheck = parseOptionalBoolean(args?.includeEdu, false, 'includeEdu');
+  if (!includeEduCheck.ok) return toolErrorResult(includeEduCheck.error);
+
   const includeProgCheck = parseOptionalBoolean(
     args?.includeCarrierProgram,
     false,
@@ -1757,6 +1870,7 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
 
   const includeUsed = includeUsedCheck.value;
   const onlyNew = onlyNewCheck.value;
+  const includeEdu = includeEduCheck.value;
   const includeCarrierProgram = includeProgCheck.value;
   const mnp = mnpCheck.value;
   const limit = limitCheck.value;
@@ -1793,6 +1907,7 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
         attachSale && isCurrentlySoldNew
           ? buildSkuNewYearSaleInfo(p, sku, salePhase, false)
           : null;
+      const skuEduInfo = isCurrentlySoldNew ? resolveSkuEduPricing(p, sku) : null;
 
       if (appleNewPrice != null && appleNewPrice > maxBudgetJpy) {
         if (
@@ -1847,6 +1962,18 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
             url: appleStoreUrlForCategory(p.category),
           });
         }
+        if (includeEdu && skuEduInfo?.eduJpy != null && skuEduInfo.eduJpy <= maxBudgetJpy) {
+          routes.push({
+            route: 'edu',
+            label: 'Apple 学生・教職員ストア新品（通年学割）',
+            shopName: 'Apple Store (Education)',
+            priceJpy: skuEduInfo.eduJpy,
+            regularPriceJpy: skuEduInfo.regularJpy,
+            savingsJpy: skuEduInfo.savingsJpy,
+            isEstimated: false,
+            url: eduAppleStoreUrlForCategory(p.category, 'ja'),
+          });
+        }
         if (skuSaleInfo && skuSaleInfo.effectivePriceJpy <= maxBudgetJpy) {
           routes.push({
             route: 'new_year_sale',
@@ -1869,6 +1996,18 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
             priceJpy: appleNewPrice,
             isEstimated: false,
             url: appleStoreUrlForCategory(p.category),
+          });
+        }
+        if (includeEdu && skuEduInfo?.eduJpy != null && skuEduInfo.eduJpy <= maxBudgetJpy) {
+          routes.push({
+            route: 'edu',
+            label: 'Apple 学生・教職員ストア新品（通年学割）',
+            shopName: 'Apple Store (Education)',
+            priceJpy: skuEduInfo.eduJpy,
+            regularPriceJpy: skuEduInfo.regularJpy,
+            savingsJpy: skuEduInfo.savingsJpy,
+            isEstimated: false,
+            url: eduAppleStoreUrlForCategory(p.category, 'ja'),
           });
         }
         if (skuSaleInfo && skuSaleInfo.effectivePriceJpy <= maxBudgetJpy) {
@@ -1964,6 +2103,7 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
         qualifyingRoutes: routes,
         referencePrices: {
           appleNewPriceJpy: appleNewPrice,
+          ...(skuEduInfo?.eduJpy != null ? { appleEduPriceJpy: skuEduInfo.eduJpy } : {}),
           ...(skuSaleInfo ? { newYearSaleEffectivePriceJpy: skuSaleInfo.effectivePriceJpy } : {}),
           usedLowestPriceJpy: usedSnap?.lowestPrice ?? null,
           usedIsEstimated: usedSnap?.isEstimated ?? null,
@@ -2005,6 +2145,7 @@ async function executeSearchByBudget(context, args, affiliateMode, moshimoCfg) {
         category: catCheck.categoryFilter || 'all',
         includeUsed: includeUsed && !onlyNew,
         onlyNew,
+        includeEdu,
         includeCarrierProgram: includeCarrierProgram && !onlyNew,
         mnp,
         totalQualifyingModels: allCandidates.length,
@@ -2115,8 +2256,10 @@ async function executeGetSaleCampaign(context, args, affiliateMode, moshimoCfg) 
         mode: 'list',
         totalCount: res.campaigns.length,
         availableCampaignIds: res.availableCampaignIds,
+        hasActiveEvent: Boolean(res.activeEvent),
         datasetGeneratedAt: res.datasetGeneratedAt,
       },
+      activeEvent: res.activeEvent ?? null,
       campaigns: res.campaigns,
     });
   }
@@ -2156,6 +2299,69 @@ async function executeGetSaleCampaign(context, args, affiliateMode, moshimoCfg) 
   return toolSuccessResult(payload);
 }
 
+async function executeGetEduPricing(context, args, affiliateMode, moshimoCfg) {
+  const catCheck = validateCategoryOption(args?.category);
+  if (!catCheck.ok) return toolErrorResult(catCheck.error);
+
+  const rawCurrency =
+    args?.currency != null && String(args.currency).trim() !== ''
+      ? String(args.currency).trim().toUpperCase()
+      : 'JPY';
+  if (rawCurrency !== 'JPY' && rawCurrency !== 'USD') {
+    return toolErrorResult(
+      `無効な currency '${rawCurrency}' です。指定可能な値: JPY, USD`,
+    );
+  }
+
+  const rawSort = args?.sortBy != null ? String(args.sortBy).trim().toLowerCase() : 'discount_rate';
+  const validSorts = new Set(['discount_rate', 'savings', 'edu_price']);
+  if (!validSorts.has(rawSort)) {
+    return toolErrorResult(
+      `無効な sortBy '${rawSort}' です。指定可能な値: discount_rate, savings, edu_price`,
+    );
+  }
+
+  const recentCheck = parseOptionalBoolean(args?.recentlyAddedOnly, false, 'recentlyAddedOnly');
+  if (!recentCheck.ok) return toolErrorResult(recentCheck.error);
+
+  const res = await queryEduPricing(context, {
+    category: catCheck.categoryFilter || '',
+    currency: rawCurrency,
+    sortBy: rawSort,
+    recentlyAddedOnly: recentCheck.value,
+    affiliateMode,
+    moshimoCfg,
+  });
+
+  const payload = transformPayloadAffiliateUrls(
+    {
+      affiliateMode,
+      meta: {
+        tool: 'get_edu_pricing',
+        affiliateMode,
+        currency: res.currency,
+        locale: res.locale,
+        category: res.categoryFilter || 'all',
+        sortBy: res.sortBy,
+        ...(res.recentlyAddedOnly ? { recentlyAddedOnly: true } : {}),
+        returnedCount: res.items.length,
+        eligibleCategories: res.eligibleCategories,
+        ...(res.currency === 'JPY'
+          ? { refurbishedUpdatedAt: res.refurbishedUpdatedAt }
+          : {}),
+        latestUsdJpy: res.latestUsdJpy,
+        datasetGeneratedAt: res.datasetGeneratedAt,
+      },
+      eligibilityNote: res.eligibilityNote,
+      items: res.items,
+    },
+    affiliateMode,
+    moshimoCfg,
+  );
+
+  return toolSuccessResult(payload);
+}
+
 /* ============================================================================
  * 4. JSON-RPC 2.0 メソッドディスパッチ ＆ Streamable HTTP リクエストハンドラ
  * ============================================================================ */
@@ -2163,7 +2369,7 @@ async function executeGetSaleCampaign(context, args, affiliateMode, moshimoCfg) 
 async function dispatchToolCall(context, params, auth, moshimoCfg) {
   if (!params || typeof params !== 'object' || typeof params.name !== 'string' || !params.name.trim()) {
     return toolErrorResult(
-      "tools/call の params.name にツール名を指定してください。利用可能なツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale, get_sale_campaign",
+      "tools/call の params.name にツール名を指定してください。利用可能なツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale, get_sale_campaign, get_edu_pricing",
     );
   }
 
@@ -2194,9 +2400,11 @@ async function dispatchToolCall(context, params, auth, moshimoCfg) {
         return await executeGetNewYearSale(context, args, auth.affiliateMode, moshimoCfg);
       case 'get_sale_campaign':
         return await executeGetSaleCampaign(context, args, auth.affiliateMode, moshimoCfg);
+      case 'get_edu_pricing':
+        return await executeGetEduPricing(context, args, auth.affiliateMode, moshimoCfg);
       default:
         return toolErrorResult(
-          `未知のツール '${toolName}' です。利用可能な8ツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale, get_sale_campaign`,
+          `未知のツール '${toolName}' です。利用可能な9ツール: search_products, get_product_detail, get_used_prices, get_refurbished_stock, compare_products, search_by_budget, get_new_year_sale, get_sale_campaign, get_edu_pricing`,
         );
     }
   } catch (err) {
@@ -2255,7 +2463,7 @@ async function handleSingleRpcMessage(context, msg, auth, moshimoCfg) {
         },
         serverInfo: { ...MCP_SERVER_INFO },
         instructions:
-          'Apple Price Atlas 公式リモート MCP サーバー（apple.azarin.me）。Apple全8カテゴリの製品検索（search_products）、32項目以上の詳細スペック・4キャリア実質価格・為替分析（get_product_detail）、リアルタイム中古相場（get_used_prices）、認定整備済品在庫（get_refurbished_stock）、2〜4機種の横並び比較（compare_products）、予算上限からの最高スペック逆算検索（search_by_budget）、Appleの初売り2027 損得比較（get_new_year_sale）、および歴代セール・新学期学割キャンペーン（初売り2027 / 新学期2026 / 初売り2026）横断比較（get_sale_campaign）を利用できます。',
+          'Apple Price Atlas 公式リモート MCP サーバー（apple.azarin.me）。Apple全8カテゴリの製品検索（search_products）、32項目以上の詳細スペック・4キャリア実質価格・為替分析（get_product_detail）、リアルタイム中古相場（get_used_prices）、認定整備済品在庫（get_refurbished_stock）、2〜4機種の横並び比較（compare_products）、予算上限からの最高スペック逆算検索（search_by_budget）、Appleの初売り2027 損得比較（get_new_year_sale）、歴代セール・新学期学割キャンペーン横断比較（get_sale_campaign）、および学生・教職員向けストア通年学割の日米価格・比較（get_edu_pricing）の全9ツールを利用できます。',
       },
     };
   }

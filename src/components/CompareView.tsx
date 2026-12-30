@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Apple, Check, ChevronDown, ChevronUp, Coins, Copy, Download, ExternalLink, FileSpreadsheet,
-  Gift, Headphones, Info, Laptop, Link2, Minus, Scale, Search, ShoppingBag, Smartphone, Sparkles,
+  Gift, GraduationCap, Headphones, Info, Laptop, Link2, Minus, Scale, Search, ShoppingBag, Smartphone, Sparkles,
   Tablet, TrendingDown, TrendingUp, Trophy, Watch, X,
 } from 'lucide-react';
 import { toBlob, toPng } from 'html-to-image';
@@ -130,6 +130,12 @@ import {
   NEW_YEAR_SALE_ITEMS,
   type NewYearSalePhase,
 } from '../../scripts/lib/new-year-sale.mjs';
+import {
+  EDU_STORE_CATEGORIES,
+  translateSpecGroupTitle,
+  translateSpecRowLabel,
+  useStore,
+} from '../utils/storeContext';
 
 /* ---------- 🔄 買い替え追い金（実質差額）＆スペック進化シミュレーター ---------- */
 export interface TradeInEstimate {
@@ -965,22 +971,38 @@ function matchesSubCategory(p: Product, sub: SubCategoryId): boolean {
 }
 
 const CATEGORY_PRESET_IDS: Record<string, string[]> = {
-  iPhone: ['iphone-17', 'iphone-air', 'iphone-17-pro'],
+  iPhone: ['iphone-17', 'iphone-air', 'iphone-18-pro'],
   iPad: ['ipad-a16', 'ipad-air-11-inch-m4', 'ipad-pro-11-inch-m5'],
-  Mac: ['macbook-air-13-inch-m4-2025', 'macbook-pro-14-inch-m5-2025', 'mac-mini-2024'],
+  Mac: ['macbook-neo', 'macbook-air-13-inch-m5', 'macbook-pro-14-inch-m6'],
   'Apple Watch': ['apple-watch-se-3', 'apple-watch-series-12', 'apple-watch-ultra-4'],
   Vision: ['apple-vision-pro', 'apple-vision-pro-m5'],
-  AirPods: ['airpods-4', 'airpods-4-with-active-noise-cancellation', 'airpods-pro-3'],
+  AirPods: ['airpods-5', 'airpods-pro-3', 'airpods-max-2'],
   'TV & Home': ['homepod-mini-2', 'homepod-2nd-generation', 'apple-tv-4k-4th-generation'],
   'TV & Home:homepod': ['homepod-mini', 'homepod-mini-2', 'homepod-2nd-generation'],
   'TV & Home:apple-tv': ['apple-tv-4k-2nd-generation', 'apple-tv-4k-3rd-generation', 'apple-tv-4k-4th-generation'],
-  'アクセサリ': ['airtag-2nd-generation', 'apple-pencil-pro', 'studio-display-2026'],
+  'アクセサリ': ['apple-pencil-usb-c', 'apple-pencil-pro', 'studio-display-2026'],
   'アクセサリ:airtag': ['airtag-1st-generation', 'airtag-2nd-generation'],
-  'アクセサリ:apple-pencil': ['apple-pencil-1st-generation', 'apple-pencil-2nd-generation', 'apple-pencil-usb-c', 'apple-pencil-pro'],
-  'アクセサリ:display': ['studio-display', 'studio-display-2026', 'studio-display-xdr', 'pro-display-xdr'],
+  'アクセサリ:apple-pencil': ['apple-pencil-1st-generation', 'apple-pencil-usb-c', 'apple-pencil-pro'],
+  'アクセサリ:display': ['studio-display-2026', 'studio-display-xdr'],
 };
 
-function shortWatchMaterialLabel(mat: string, compact = false): string {
+function shortWatchMaterialLabel(mat: string, compact = false, isEn = false): string {
+  if (isEn) {
+    switch (mat) {
+      case 'アルミニウム':
+        return compact ? 'Alum.' : 'Aluminum';
+      case 'ステンレススチール':
+        return compact ? 'Steel' : 'Stainless Steel';
+      case 'チタニウム':
+        return 'Titanium';
+      case 'セラミック':
+        return 'Ceramic';
+      case '18Kゴールド':
+        return compact ? '18K' : '18K Gold';
+      default:
+        return mat;
+    }
+  }
   if (!compact) {
     if (mat === 'ステンレススチール') return 'ステンレス';
     return mat;
@@ -1329,7 +1351,29 @@ export const CompareView = React.memo(function CompareView({
   onOpenNewYearSale?: () => void;
 }) {
   const dark = useDark();
-  const showSaleUI = salePhase != null && salePhase !== 'ended';
+  const { locale, isEdu, setIsEdu, t, catLabel } = useStore();
+  const isEn = locale === 'en';
+  const activeCarrierOrder = useMemo<CarrierId[]>(
+    () => (isEn ? ['apple'] : CARRIER_ORDER),
+    [isEn],
+  );
+  const visibleCategoryTabs = useMemo(() => {
+    const base = isEdu
+      ? STORE_CATEGORY_TABS.filter(
+          (tabItem) => !tabItem.value || (EDU_STORE_CATEGORIES as readonly string[]).includes(tabItem.value),
+        )
+      : STORE_CATEGORY_TABS;
+    return base.map((item) => ({
+      value: item.value,
+      label: !item.value
+        ? t('すべて', 'All')
+        : item.value === 'Apple Watch'
+          ? 'Watch'
+          : catLabel(item.value),
+    }));
+  }, [isEdu, t, catLabel]);
+
+  const showSaleUI = !isEdu && !isEn && salePhase != null && salePhase !== 'ended';
   const [hatsuuriOnly, setHatsuuriOnly] = useState(false);
   const hatsuuriFilterActive = showSaleUI && hatsuuriOnly;
   const cols = sels.filter((s) => all.some((x) => x.id === s.pid)).map((s) => { const p = all.find((x) => x.id === s.pid)!; return { sel: s, p, sku: p.skus.find((k) => k.id === s.sid) ?? p.skus[0] }; });
@@ -1378,15 +1422,30 @@ export const CompareView = React.memo(function CompareView({
     triggerLiveOffersFetch(p, sku, true);
   };
 
+  // 学割モードへ切り替わった際、学割対象外のカテゴリやAirTagサブカテゴリが選択中ならリセット
+  useEffect(() => {
+    if (isEdu && catF && !(EDU_STORE_CATEGORIES as readonly string[]).includes(catF)) {
+      setCatF('');
+      setSubCatF('all');
+    } else if (isEdu && subCatF === 'airtag') {
+      setSubCatF('all');
+    }
+  }, [isEdu, catF, subCatF]);
+
   // 全カテゴリ・全項目を最初から展開表示。全機種で値が無い行は自動非表示、差分ONの時は差分行のみ残し、空のカテゴリ見出しも非表示
   const allSpecSections = useMemo(
     () =>
       SPEC_GROUPS.map((g) => ({
         id: g.id,
-        title: g.title,
-        rows: evaluateSpecRows(cols, g.rows).filter((r) => !r.allEmpty),
+        title: translateSpecGroupTitle(g.id, g.title, locale),
+        rows: evaluateSpecRows(cols, g.rows)
+          .filter((r) => !r.allEmpty)
+          .map((r) => ({
+            ...r,
+            row: { ...r.row, label: translateSpecRowLabel(r.row.key, r.row.label, locale) },
+          })),
       })),
-    [cols],
+    [cols, locale],
   );
   const specSections = useMemo(
     () =>
@@ -1445,10 +1504,11 @@ export const CompareView = React.memo(function CompareView({
     [available, hatsuuriFilterActive, catF, subCatF, q],
   );
 
-  // 選択中の各機種・容量（＋下取り対象機種）に対して楽天市場API（未設定時は推定フォールバック）から中古・未使用品最安値を取得
+  // 選択中の各機種・容量（＋下取り対象機種）に対して楽天市場API（未設定時は推定フォールバック）から中古・未使用品最安値を取得（英語USDモード時は日本中古通信をスキップ）
   const myKey = myProduct && mySku ? `${myProduct.id}__${mySku.id}` : '';
   const colsKey = `${cols.map((c) => `${c.p.id}__${c.sku.id}`).join('|')}||${myKey}`;
   useEffect(() => {
+    if (isEn) return;
     let cancelled = false;
     const targets: { p: Product; sku: Sku }[] = cols.map((c) => ({ p: c.p, sku: c.sku }));
     if (myProduct && mySku) {
@@ -1690,7 +1750,7 @@ export const CompareView = React.memo(function CompareView({
   }, [all, sels, mode, mnp, mySel, sellMode, sellCustom, showFlags, diffOnly, specExpanded, shareTweetText]);
 
   const cheapest = (c: (typeof cols)[number]) => {
-    const vals = CARRIER_ORDER.map((id) => ({ id, v: carrierValue(c.sku.carriers[id], mode, mnp) })).filter((x): x is { id: CarrierId; v: number } => x.v != null);
+    const vals = activeCarrierOrder.map((id) => ({ id, v: carrierValue(c.sku.carriers[id], mode, mnp) })).filter((x): x is { id: CarrierId; v: number } => x.v != null);
     if (!vals.length) return { min: null as number | null, ids: [] as CarrierId[] };
     const min = Math.min(...vals.map((x) => x.v));
     return { min, ids: vals.filter((x) => x.v === min).map((x) => x.id) };
@@ -1713,11 +1773,20 @@ export const CompareView = React.memo(function CompareView({
   const mobileSpecSections = useMemo(
     () =>
       SPEC_GROUPS.map((g) => {
-        const rows = evaluateSpecRows(mCols, g.rows).filter((r) => !r.allEmpty);
-        return { id: g.id, title: g.title, rows: diffOnly ? rows.filter((r) => r.hasDiff) : rows };
+        const rows = evaluateSpecRows(mCols, g.rows)
+          .filter((r) => !r.allEmpty)
+          .map((r) => ({
+            ...r,
+            row: { ...r.row, label: translateSpecRowLabel(r.row.key, r.row.label, locale) },
+          }));
+        return {
+          id: g.id,
+          title: translateSpecGroupTitle(g.id, g.title, locale),
+          rows: diffOnly ? rows.filter((r) => r.hasDiff) : rows,
+        };
       }).filter((sec) => sec.rows.length > 0),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mCols.map((c) => `${c.p.id}__${c.sku.id}`).join('|'), diffOnly],
+    [mCols.map((c) => `${c.p.id}__${c.sku.id}`).join('|'), diffOnly, locale],
   );
   const mobileDiffCount = useMemo(
     () =>
@@ -1881,20 +1950,37 @@ export const CompareView = React.memo(function CompareView({
               月々約{yen(Math.round(v / (cp.returnProgram.months || 24)))}
             </span>
           )}
-          {isMin ? (
+          {isMin && !isEn ? (
             <span className="inline-flex items-center whitespace-nowrap rounded-full bg-[#e8f8ec] px-2 py-0.5 text-[11px] font-semibold text-[#1f7a3a]">
               {isDisc ? '終売最安' : '最安'}
             </span>
-          ) : ch.min != null ? (
+          ) : !isEn && ch.min != null ? (
             <span className="whitespace-nowrap text-xs tabular-nums text-[#86868b]">({signedYen(v - ch.min)})</span>
           ) : null}
         </div>
-        {c.sku.packCount && c.sku.packCount > 1 && (
-          <div className="text-xs font-medium tabular-nums text-[#0071e3]">
-            1個あたり {yen(Math.round(v / c.sku.packCount))}（{c.sku.packCount}個入り実質単価）
+        {id === 'apple' && isEdu && c.sku.regularApplePrice != null && c.sku.eduSavingsAmount != null && c.sku.eduSavingsAmount > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 text-xs tabular-nums">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#6D28D9]/10 px-2 py-0.5 text-[11px] font-semibold text-[#6D28D9]">
+              <GraduationCap className="h-3 w-3 shrink-0" />
+              {isEn
+                ? `Save ${yen(c.sku.eduSavingsAmount)} off ${yen(c.sku.regularApplePrice)}`
+                : `通常 ${yen(c.sku.regularApplePrice)} から −${yen(c.sku.eduSavingsAmount)} 学割`}
+            </span>
+            {c.sku.eduPricing?.recentlyAddedToEdu && (
+              <span className="rounded-full bg-[#0071e3]/10 px-2 py-0.5 text-[10.5px] font-semibold text-[#0071e3]">
+                {t('新規対応・年1台まで', 'New Edu · Limit 1/yr')}
+              </span>
+            )}
           </div>
         )}
-        {subParts.length > 0 && (
+        {c.sku.packCount && c.sku.packCount > 1 && (
+          <div className="text-xs font-medium tabular-nums text-[#0071e3]">
+            {isEn
+              ? `${yen(Math.round(v / c.sku.packCount))} each (${c.sku.packCount}-Pack)`
+              : `1個あたり ${yen(Math.round(v / c.sku.packCount))}（${c.sku.packCount}個入り実質単価）`}
+          </div>
+        )}
+        {!isEn && subParts.length > 0 && (
           <div className="break-words text-xs tabular-nums text-[#6e6e73]">{subParts.join(' ｜ ')}</div>
         )}
       </div>
@@ -1902,14 +1988,32 @@ export const CompareView = React.memo(function CompareView({
   };
 
   /** キャリア名ラベル（色ドット付き） */
-  const carrierLabel = (id: CarrierId) => (
-    <span className="inline-flex items-center gap-1.5">
-      <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: carrierColor(id, dark) }} />
-      {CARRIER_META[id].label}
-    </span>
-  );
+  const carrierLabel = (id: CarrierId) => {
+    const labelText =
+      id === 'apple'
+        ? isEn
+          ? isEdu
+            ? 'Apple Education Store (U.S.)'
+            : 'Apple Store (U.S.)'
+          : isEdu
+            ? 'Apple Store（学生・教職員）'
+            : 'Apple Store'
+        : CARRIER_META[id].label;
+    return (
+      <span className="inline-flex items-center gap-1.5">
+        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: isEdu && id === 'apple' ? '#6D28D9' : carrierColor(id, dark) }} />
+        {labelText}
+      </span>
+    );
+  };
 
-  const modeLabel = `${mode === 'bulk' ? '一括' : '2年返却 実質負担額'}${mnp ? '（MNP/新規割引後）' : ''}`;
+  const modeLabel = isEn
+    ? isEdu
+      ? 'U.S. Education Pricing (USD · Tax excl.)'
+      : 'U.S. Retail Price (USD · Tax excl.)'
+    : isEdu
+      ? '学生・教職員価格 vs キャリア価格'
+      : `${mode === 'bulk' ? '一括' : '2年返却 実質負担額'}${mnp ? '（MNP/新規割引後）' : ''}`;
   const toggleChipCls = (active: boolean) =>
     `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
       active
@@ -1924,9 +2028,9 @@ export const CompareView = React.memo(function CompareView({
         <div
           className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 py-0.5"
           role="tablist"
-          aria-label="Apple製品カテゴリ切り替え"
+          aria-label={t('Apple製品カテゴリ切り替え', 'Apple product categories')}
         >
-          {STORE_CATEGORY_TABS.map((tabItem) => {
+          {visibleCategoryTabs.map((tabItem) => {
             const active = catF === tabItem.value;
             return (
               <button
@@ -1972,31 +2076,44 @@ export const CompareView = React.memo(function CompareView({
 
         {SUBCATEGORY_CHIPS[catF] && (
           <div className="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-[#e5e5ea] pt-2.5">
-            <span className="shrink-0 pl-1 text-[11px] font-medium text-[#86868b]">サブカテゴリ:</span>
-            {SUBCATEGORY_CHIPS[catF].map((chip) => {
-              const active = subCatF === chip.id;
-              return (
-                <button
-                  key={chip.id}
-                  type="button"
-                  onClick={() => applyCategoryNavigation(catF, chip.id)}
-                  className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition ${
-                    active
-                      ? 'bg-[#0071e3] text-white'
-                      : 'bg-[#f5f5f7] text-[#424245] hover:bg-[#e8e8ed]'
-                  }`}
-                >
-                  {chip.label}
-                </button>
-              );
-            })}
+            <span className="shrink-0 pl-1 text-[11px] font-medium text-[#86868b]">
+              {t('サブカテゴリ:', 'Subcategory:')}
+            </span>
+            {SUBCATEGORY_CHIPS[catF]
+              .filter((chip) => !(isEdu && chip.id === 'airtag'))
+              .map((chip) => {
+                const active = subCatF === chip.id;
+                const chipLabel = isEn
+                  ? chip.id === 'all'
+                    ? 'All'
+                    : chip.id === 'homepod'
+                      ? 'HomePod & Smart Home'
+                      : chip.id === 'display'
+                        ? 'Apple Displays'
+                        : chip.label
+                  : chip.label;
+                return (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => applyCategoryNavigation(catF, chip.id)}
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition ${
+                      active
+                        ? 'bg-[#0071e3] text-white'
+                        : 'bg-[#f5f5f7] text-[#424245] hover:bg-[#e8e8ed]'
+                    }`}
+                  >
+                    {chipLabel}
+                  </button>
+                );
+              })}
           </div>
         )}
 
         {(catF || hatsuuriFilterActive) && categoryQuickModels.length > 0 && (
           <div className="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-[#e5e5ea] pt-2.5">
             <span className="shrink-0 pl-1 text-[11px] font-medium text-[#86868b]">
-              {hatsuuriFilterActive ? '初売り対象:' : 'ラインナップ:'}
+              {hatsuuriFilterActive ? '初売り対象:' : t('ラインナップ:', 'Lineup:')}
             </span>
             {categoryQuickModels.map((m) => {
               const selected = sels.some((s) => s.pid === m.id);
@@ -2023,38 +2140,66 @@ export const CompareView = React.memo(function CompareView({
       {/* ===== 条件バー（スマホは「条件・ツール ▾」に補助ツールを格納） ===== */}
       <div className={`${card} p-4 sm:p-6`}>
         <SectionTitle
-          icon={<Scale className="h-5 w-5" />}
-          title="モデル比較"
-          desc="容量・通信方式を選んで横並び比較。最安キャリアを自動ハイライトします。"
+          icon={isEdu ? <GraduationCap className="h-5 w-5 text-[#6D28D9]" /> : <Scale className="h-5 w-5" />}
+          title={
+            isEdu
+              ? t('学生・教職員価格（学割）モデル比較', 'Apple Education Pricing Comparison')
+              : t('モデル比較', 'Model Comparison')
+          }
+          desc={
+            isEn
+              ? isEdu
+                ? 'Side-by-side U.S. Apple Education Store pricing (USD) & specs across Mac, iPad, newly eligible Apple Watch, and accessories.'
+                : 'Choose storage & connectivity to compare U.S. Apple Store USD pricing and full hardware specifications side by side.'
+              : isEdu
+                ? 'Mac・iPad・新規追加の Apple Watch・対象アクセサリを学生・教職員価格（学割）と国内相場・スペックで横並び比較します。'
+                : '容量・通信方式を選んで横並び比較。最安キャリアを自動ハイライトします。'
+          }
         />
-        <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:gap-4">
-          <div className="w-full md:w-auto">
-            <Segmented<Mode>
-              value={mode}
-              onChange={setMode}
-              fullWidth
-              ariaLabel="価格表示モード"
-              options={[
-                { value: 'bulk', label: '一括' },
-                { value: 'return', label: '2年返却（実質）' },
-              ]}
-            />
+        {!isEn ? (
+          <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:gap-4">
+            <div className="w-full md:w-auto">
+              <Segmented<Mode>
+                value={mode}
+                onChange={setMode}
+                fullWidth
+                ariaLabel="価格表示モード"
+                options={[
+                  { value: 'bulk', label: '一括' },
+                  { value: 'return', label: '2年返却（実質）' },
+                ]}
+              />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <Toggle checked={mnp} onChange={setMnp} size="sm" label="MNP/新規割引" />
+              <button
+                type="button"
+                onClick={() => setToolsOpen((v) => !v)}
+                aria-expanded={toolsOpen}
+                aria-controls="compare-tools-panel"
+                className={`${glassCls} inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-[#1d1d1f] transition active:scale-95 md:hidden`}
+              >
+                <Sparkles className="h-4 w-4" />
+                条件・ツール
+                <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${toolsOpen ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
           </div>
-          <div className="flex items-center justify-between gap-3">
-            <Toggle checked={mnp} onChange={setMnp} size="sm" label="MNP/新規割引" />
+        ) : (
+          <div className="flex items-center justify-end md:hidden">
             <button
               type="button"
               onClick={() => setToolsOpen((v) => !v)}
               aria-expanded={toolsOpen}
               aria-controls="compare-tools-panel"
-              className={`${glassCls} inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-[#1d1d1f] transition active:scale-95 md:hidden`}
+              className={`${glassCls} inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-[#1d1d1f] transition active:scale-95`}
             >
               <Sparkles className="h-4 w-4" />
-              条件・ツール
+              Tools & Filters
               <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${toolsOpen ? 'rotate-180' : ''}`} />
             </button>
           </div>
-        </div>
+        )}
 
         {/* 補助ツール（スマホは折りたたみ・PCは常時表示） */}
         <div
@@ -2067,29 +2212,38 @@ export const CompareView = React.memo(function CompareView({
             {/* 表示カスタマイズ */}
             <div className="mt-4 flex flex-col gap-3 border-t border-[#e5e5ea] pt-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                {!isEn && (
+                  <Toggle
+                    checked={showFlags.tradein}
+                    onChange={() => toggleShowFlag('tradein')}
+                    size="sm"
+                    label="下取り・追い金計算"
+                  />
+                )}
                 <Toggle
-                  checked={showFlags.tradein}
-                  onChange={() => toggleShowFlag('tradein')}
+                  checked={diffOnly}
+                  onChange={setDiffOnly}
                   size="sm"
-                  label="下取り・追い金計算"
+                  label={t('差分のみ表示', 'Differences Only')}
                 />
-                <Toggle checked={diffOnly} onChange={setDiffOnly} size="sm" label="差分のみ表示" />
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Segmented<'simple' | 'full'>
-                  size="sm"
-                  value={isFullDetailView ? 'full' : 'simple'}
-                  onChange={(v) => (v === 'full' ? applyFullDetailView() : applySimpleView())}
-                  ariaLabel="表示の詳しさ"
-                  options={[
-                    { value: 'simple', label: 'シンプル' },
-                    { value: 'full', label: 'フル詳細' },
-                  ]}
-                />
+                {!isEn && (
+                  <Segmented<'simple' | 'full'>
+                    size="sm"
+                    value={isFullDetailView ? 'full' : 'simple'}
+                    onChange={(v) => (v === 'full' ? applyFullDetailView() : applySimpleView())}
+                    ariaLabel="表示の詳しさ"
+                    options={[
+                      { value: 'simple', label: 'シンプル' },
+                      { value: 'full', label: 'フル詳細' },
+                    ]}
+                  />
+                )}
                 {onOpenBudgetTab && (
                   <button type="button" onClick={onOpenBudgetTab} className={primaryBtnCls}>
                     <Coins className="h-4 w-4" />
-                    予算から逆算
+                    {t('予算から逆算', 'Find by Budget')}
                   </button>
                 )}
               </div>
@@ -2105,7 +2259,7 @@ export const CompareView = React.memo(function CompareView({
                   <CatIcon cat={c.p.category} className="h-3.5 w-3.5 shrink-0" />
                   {c.p.name}
                   <button
-                    aria-label={`${c.p.name} を比較から外す`}
+                    aria-label={t(`${c.p.name} を比較から外す`, `Remove ${c.p.name}`)}
                     onClick={() => setSels(sels.filter((s) => s.pid !== c.sel.pid))}
                     className="rounded-full p-1 transition hover:bg-black/[0.06]"
                   >
@@ -2115,13 +2269,13 @@ export const CompareView = React.memo(function CompareView({
               ))}
               {available.length > 0 && (
                 <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:inline-flex sm:flex-wrap sm:items-center">
-                  <select className={`${selectCls} w-full sm:w-auto`} value={catF} onChange={(e) => setCatF(e.target.value)} aria-label="カテゴリ絞り込み">
-                    <option value="">全カテゴリ</option>
-                    {allCats.map((c) => <option key={c} value={c}>{c}</option>)}
+                  <select className={`${selectCls} w-full sm:w-auto`} value={catF} onChange={(e) => setCatF(e.target.value)} aria-label={t('カテゴリ絞り込み', 'Filter by category')}>
+                    <option value="">{t('全カテゴリ', 'All Categories')}</option>
+                    {allCats.map((c) => <option key={c} value={c}>{catLabel(c)}</option>)}
                   </select>
                   <span className="relative w-full sm:w-auto">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#86868b]" />
-                    <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="機種名・識別子で検索" className={`${selectCls} w-full pl-9 sm:w-48`} />
+                    <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('機種名・識別子で検索', 'Search model or ID')} className={`${selectCls} w-full pl-9 sm:w-48`} />
                   </span>
                   <select
                     className={`${selectCls} col-span-2 w-full sm:col-span-1 sm:w-auto sm:max-w-[16rem]`}
@@ -2132,9 +2286,9 @@ export const CompareView = React.memo(function CompareView({
                       setAdding('');
                     }}
                   >
-                    <option value="">＋ 機種を追加… ({matched.length}件)</option>
+                    <option value="">{t(`＋ 機種を追加… (${matched.length}件)`, `+ Add Model… (${matched.length})`)}</option>
                     {sortCategories(Array.from(new Set(matched.map((x) => x.category)))).map((cat) => (
-                      <optgroup key={cat} label={cat}>
+                      <optgroup key={cat} label={catLabel(cat)}>
                         {matched.filter((x) => x.category === cat).sort(compareProducts).map((x) => (
                           <option key={x.id} value={x.id}>{x.name} ({x.releaseDate.slice(0, 4)})</option>
                         ))}
@@ -2151,38 +2305,35 @@ export const CompareView = React.memo(function CompareView({
                 <select
                   value={imageScope}
                   onChange={(e) => setImageScope(e.target.value as ImageExportScope)}
-                  aria-label="画像キャプチャ範囲を選択"
+                  aria-label={t('画像キャプチャ範囲を選択', 'Select image export scope')}
                   className="rounded-full border-0 bg-transparent py-1.5 pl-3 pr-1.5 text-xs font-medium text-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30"
-                  title="画像出力する範囲を選択"
                 >
-                  <option value="all">範囲: カード＋テーブル全体</option>
-                  <option value="cards">範囲: サマリーカードのみ</option>
-                  <option value="table">範囲: 比較テーブルのみ</option>
+                  <option value="all">{t('範囲: カード＋テーブル全体', 'Scope: Cards + Table')}</option>
+                  <option value="cards">{t('範囲: サマリーカードのみ', 'Scope: Cards Only')}</option>
+                  <option value="table">{t('範囲: 比較テーブルのみ', 'Scope: Table Only')}</option>
                 </select>
                 <button
                   type="button"
                   disabled={!cols.length || exportingKind !== null}
                   onClick={() => doDownloadImage()}
                   className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)] transition hover:bg-[#fafafa] disabled:opacity-40"
-                  title={`選択範囲（${IMAGE_EXPORT_SCOPE_LABELS[imageScope]}）を高解像度PNG画像として保存`}
                 >
                   <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span>{exportingKind === 'download' ? '生成中…' : '画像を保存'}</span>
+                  <span>{exportingKind === 'download' ? t('生成中…', 'Saving…') : t('画像を保存', 'Save PNG')}</span>
                 </button>
                 <button
                   type="button"
                   disabled={!cols.length || exportingKind !== null}
                   onClick={doCopyImage}
                   className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)] transition hover:bg-[#fafafa] disabled:opacity-40"
-                  title={`選択範囲（${IMAGE_EXPORT_SCOPE_LABELS[imageScope]}）のPNG画像をクリップボードへ直接コピー`}
                 >
                   {imageCopied ? <Check className="h-3.5 w-3.5 text-[#34c759]" strokeWidth={1.5} /> : <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />}
-                  <span>{imageCopied ? 'コピー済' : exportingKind === 'copy' ? 'コピー中…' : '画像をコピー'}</span>
+                  <span>{imageCopied ? t('コピー済', 'Copied') : exportingKind === 'copy' ? t('コピー中…', 'Copying…') : t('画像をコピー', 'Copy PNG')}</span>
                 </button>
               </div>
               <button type="button" onClick={doCopyShareUrl} disabled={!cols.length} className={btnCls}>
                 {urlCopied ? <Check className="h-4 w-4 shrink-0 text-[#34c759]" /> : <Link2 className="h-4 w-4 shrink-0" />}
-                <span>{urlCopied ? 'コピー済' : '比較URLをコピー'}</span>
+                <span>{urlCopied ? t('コピー済', 'Copied') : t('比較URLをコピー', 'Copy Share URL')}</span>
               </button>
               <a href={xPostIntentUrl} target="_blank" rel="noopener noreferrer" className={btnCls}>
                 <span>𝕏 ポスト</span>
@@ -2348,9 +2499,41 @@ export const CompareView = React.memo(function CompareView({
                               1個あたり {yen(Math.round(ch.min / c.sku.packCount))}（{c.sku.packCount}個入り）
                             </div>
                           )}
-                          {apple != null && !ch.ids.includes('apple') && (
+                          {apple != null && !ch.ids.includes('apple') && !isEn && (
                             <div className="mt-1 text-sm tabular-nums text-[#1f7a3a]">
                               Apple Store比 {signedYen(ch.min - apple)}
+                            </div>
+                          )}
+                          {isEdu && c.sku.regularApplePrice != null && c.sku.eduSavingsAmount != null && c.sku.eduSavingsAmount > 0 && (
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#6D28D9]/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-[#6D28D9]">
+                                <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                                {isEn
+                                  ? `Edu Savings: −${yen(c.sku.eduSavingsAmount)} (Reg. ${yen(c.sku.regularApplePrice)})`
+                                  : `学割 −${yen(c.sku.eduSavingsAmount)}（通常 ${yen(c.sku.regularApplePrice)}）`}
+                              </span>
+                              {c.sku.eduPricing?.recentlyAddedToEdu && (
+                                <span className="rounded-full bg-[#0071e3]/10 px-2.5 py-1 text-[11px] font-semibold text-[#0071e3]">
+                                  {t('学割新規対応・年1台まで', 'New Edu Eligible · Limit 1/yr')}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          {!isEdu && !isDisc && c.sku.eduPricing && (
+                            <div className="mt-2">
+                              <button
+                                type="button"
+                                data-export-ignore="true"
+                                onClick={() => setIsEdu(true)}
+                                className="inline-flex items-center gap-1 rounded-full border border-[#6D28D9]/20 bg-[#6D28D9]/[0.06] px-2.5 py-1 text-xs font-medium tabular-nums text-[#6D28D9] transition hover:bg-[#6D28D9]/[0.12]"
+                              >
+                                <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                                <span>
+                                  {isEn
+                                    ? `Edu Store: ${yen(c.sku.eduPricing.eduUsd)} (Save ${yen(c.sku.eduPricing.savingsUsd)})`
+                                    : `学割なら ${yen(c.sku.eduPricing.eduJpy)}（−${yen(c.sku.eduPricing.savingsJpy)}）`}
+                                </span>
+                              </button>
                             </div>
                           )}
                           {showSaleUI && !isDisc && (() => {
@@ -2376,7 +2559,7 @@ export const CompareView = React.memo(function CompareView({
                         </div>
                       )}
 
-                      {showFlags.tradein && tradeInEst && (
+                      {!isEn && showFlags.tradein && tradeInEst && (
                         <div className="mt-4">
                           <TradeInCardOverlay
                             tradeInEst={tradeInEst}
@@ -2390,13 +2573,35 @@ export const CompareView = React.memo(function CompareView({
                       )}
                     </div>
 
-                    <div className="mt-5 border-t border-[#e5e5ea] pt-3">
-                      <UsedOneLine
-                        u={usedInfo}
-                        loading={loadingModalKey === `${c.p.id}__${c.sku.id}`}
-                        onOpen={() => openShopComparisonModal(c.p, c.sku)}
-                      />
-                    </div>
+                    {isEn ? (
+                      <div className="mt-5 flex items-center justify-between border-t border-[#e5e5ea] pt-3 text-xs text-[#6e6e73]">
+                        <span>
+                          {isDisc
+                            ? 'Discontinued'
+                            : isEdu
+                              ? 'U.S. Apple Education Store'
+                              : 'U.S. Apple Store Retail'}
+                        </span>
+                        <a
+                          href={appleStoreUrlForCategory(c.p.category)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-export-ignore="true"
+                          className="inline-flex items-center gap-1 font-semibold text-[#0071e3] hover:underline"
+                        >
+                          <span>{isEdu ? 'Apple Edu Store' : 'Apple Store'}</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    ) : (
+                      <div className="mt-5 border-t border-[#e5e5ea] pt-3">
+                        <UsedOneLine
+                          u={usedInfo}
+                          loading={loadingModalKey === `${c.p.id}__${c.sku.id}`}
+                          onOpen={() => openShopComparisonModal(c.p, c.sku)}
+                        />
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -2656,7 +2861,11 @@ export const CompareView = React.memo(function CompareView({
                     style={{ gridTemplateColumns: `10rem repeat(${cols.length}, minmax(0, 1fr))` }}
                   >
                     <div className="flex items-center px-5 py-2.5 text-[11px] font-medium text-[#6e6e73]">
-                      {mode === 'bulk' ? '一括' : '実質'}最安
+                      {isEn
+                        ? isEdu
+                          ? 'U.S. Edu Price'
+                          : 'U.S. Store Price'
+                        : `${mode === 'bulk' ? '一括' : '実質'}最安`}
                     </div>
                     {cols.map((c) => (
                       <div key={c.sel.pid} className="flex min-w-0 items-baseline gap-2 px-5 py-2.5">
@@ -2672,7 +2881,7 @@ export const CompareView = React.memo(function CompareView({
             {/* ===== スマホ本体: 項目名を上段・2機種の値を下段2列（横スクロールゼロ） ===== */}
             {!isExporting && (
               <div data-export-ignore="true" className="space-y-3 md:hidden">
-                {showFlags.tradein && tradeInEst && (
+                {!isEn && showFlags.tradein && tradeInEst && (
                   <MobileSection
                     title="実質追い金・進化点"
                     subtitle={`${tradeInEst.myProduct.name} ${tradeInEst.mySku.label} 下取り −${yen(tradeInEst.activeYen)}`}
@@ -2700,30 +2909,32 @@ export const CompareView = React.memo(function CompareView({
                   </MobileSection>
                 )}
 
-                <MobileSection title="キャリア別価格" subtitle={modeLabel}>
-                  {CARRIER_ORDER.map((id) => (
+                <MobileSection title={t('キャリア別価格', 'Apple Store Pricing')} subtitle={modeLabel}>
+                  {activeCarrierOrder.map((id) => (
                     <MobileRow key={id} label={carrierLabel(id)} cells={mCols.map((c) => renderCarrierCell(c, id))} />
                   ))}
                 </MobileSection>
 
-                <MobileSection title="中古最安">
-                  <MobileRow
-                    label="楽天市場・Yahoo!ショッピング横断"
-                    cells={mCols.map((c) => (
-                      <UsedOneLine
-                        key={c.sel.pid}
-                        u={getUsedData(c)}
-                        loading={loadingModalKey === `${c.p.id}__${c.sku.id}`}
-                        onOpen={() => openShopComparisonModal(c.p, c.sku)}
-                      />
-                    ))}
-                  />
-                </MobileSection>
+                {!isEn && (
+                  <MobileSection title="中古最安">
+                    <MobileRow
+                      label="楽天市場・Yahoo!ショッピング横断"
+                      cells={mCols.map((c) => (
+                        <UsedOneLine
+                          key={c.sel.pid}
+                          u={getUsedData(c)}
+                          loading={loadingModalKey === `${c.p.id}__${c.sku.id}`}
+                          onOpen={() => openShopComparisonModal(c.p, c.sku)}
+                        />
+                      ))}
+                    />
+                  </MobileSection>
+                )}
 
                 <MobileSection
-                  title="スペック比較"
-                  subtitle={`違いがある項目 ${mobileDiffCount}件`}
-                  right={<Toggle checked={diffOnly} onChange={setDiffOnly} size="sm" label="差分のみ" />}
+                  title={t('スペック比較', 'Spec Comparison')}
+                  subtitle={t(`違いがある項目 ${mobileDiffCount}件`, `${mobileDiffCount} differing specs`)}
+                  right={<Toggle checked={diffOnly} onChange={setDiffOnly} size="sm" label={t('差分のみ', 'Diff Only')} />}
                 >
                   {mobileSpecSections.length === 0 ? (
                     <div className="p-5 text-center text-sm text-[#6e6e73]">
@@ -2781,7 +2992,9 @@ export const CompareView = React.memo(function CompareView({
                 </colgroup>
                 <thead>
                   <tr className="border-b border-[#e5e5ea]">
-                    <th className="px-5 py-4 text-left align-bottom text-xs font-medium text-[#6e6e73]">項目</th>
+                    <th className="px-5 py-4 text-left align-bottom text-xs font-medium text-[#6e6e73]">
+                      {t('項目', 'Spec / Pricing')}
+                    </th>
                     {cols.map((c) => {
                       const discInfo = getSkuDiscontinuedInfo(c.p, c.sku);
                       const connOpts = getProductConnectivityOptions(c.p, c.sku);
@@ -2798,11 +3011,15 @@ export const CompareView = React.memo(function CompareView({
                             <span className="truncate">{c.p.name}</span>
                           </div>
                           <div className="mb-2.5 mt-1 flex flex-wrap items-center gap-1.5 text-xs font-normal text-[#6e6e73]">
-                            <span>{c.p.generation} ・ {c.p.releaseDate} 発売</span>
+                            <span>
+                              {c.p.generation} ・ {c.p.releaseDate} {t('発売', '')}
+                            </span>
                             <span className="inline-flex items-center rounded-full bg-[#f5f5f7] px-2 py-0.5 text-[11px] font-medium text-[#424245]">
                               {discInfo.isDiscontinued
-                                ? `終売・最終価格${discInfo.discontinuedDate ? ` (${discInfo.discontinuedDate})` : ''}`
-                                : '現行販売中'}
+                                ? isEn
+                                  ? `Discontinued${discInfo.discontinuedDate ? ` (${discInfo.discontinuedDate})` : ''}`
+                                  : `終売・最終価格${discInfo.discontinuedDate ? ` (${discInfo.discontinuedDate})` : ''}`
+                                : t('現行販売中', 'Current Lineup')}
                             </span>
                           </div>
                           {isExporting ? (
@@ -2886,15 +3103,15 @@ export const CompareView = React.memo(function CompareView({
                   )}
                   <tr className="bg-[#f5f5f7]">
                     <td colSpan={cols.length + 1} className="px-5 pb-2.5 pt-5 text-sm font-semibold tracking-tight text-[#1d1d1f]">
-                      価格 <span className="ml-1 text-xs font-normal text-[#6e6e73]">{modeLabel}</span>
+                      {t('価格', 'Pricing')} <span className="ml-1 text-xs font-normal text-[#6e6e73]">{modeLabel}</span>
                     </td>
                   </tr>
-                  {CARRIER_ORDER.map((id) => (
+                  {activeCarrierOrder.map((id) => (
                     <tr key={id}>
                       <td className="px-5 py-4 align-middle text-sm font-medium text-[#424245]">{carrierLabel(id)}</td>
                       {cols.map((c) => {
                         const v = carrierValue(c.sku.carriers[id], mode, mnp);
-                        const isMin = v != null && cheapest(c).ids.includes(id);
+                        const isMin = !isEn && v != null && cheapest(c).ids.includes(id);
                         return (
                           <td
                             key={c.sel.pid}
@@ -2906,30 +3123,41 @@ export const CompareView = React.memo(function CompareView({
                       })}
                     </tr>
                   ))}
-                  <tr>
-                    <td className="px-5 py-4 align-middle text-sm font-medium text-[#424245]">中古最安</td>
-                    {cols.map((c) => (
-                      <td key={c.sel.pid} className="px-5 py-4 align-middle">
-                        <UsedOneLine
-                          u={getUsedData(c)}
-                          loading={loadingModalKey === `${c.p.id}__${c.sku.id}`}
-                          onOpen={() => openShopComparisonModal(c.p, c.sku)}
-                        />
-                      </td>
-                    ))}
-                  </tr>
+                  {!isEn && (
+                    <tr>
+                      <td className="px-5 py-4 align-middle text-sm font-medium text-[#424245]">中古最安</td>
+                      {cols.map((c) => (
+                        <td key={c.sel.pid} className="px-5 py-4 align-middle">
+                          <UsedOneLine
+                            u={getUsedData(c)}
+                            loading={loadingModalKey === `${c.p.id}__${c.sku.id}`}
+                            onOpen={() => openShopComparisonModal(c.p, c.sku)}
+                          />
+                        </td>
+                      ))}
+                    </tr>
+                  )}
                   <tr>
                     <td colSpan={cols.length + 1} className="px-5 py-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                          <span className="text-lg font-semibold tracking-tight text-[#1d1d1f]">スペック比較</span>
+                          <span className="text-lg font-semibold tracking-tight text-[#1d1d1f]">
+                            {t('スペック比較', 'Spec Comparison')}
+                          </span>
                           <span className="text-sm text-[#6e6e73]">
-                            {specSections.reduce((n, sec) => n + sec.rows.length, 0)}項目 ／ 違いがある項目 {totalDiffSpecCount}件
+                            {isEn
+                              ? `${specSections.reduce((n, sec) => n + sec.rows.length, 0)} specs / ${totalDiffSpecCount} differences`
+                              : `${specSections.reduce((n, sec) => n + sec.rows.length, 0)}項目 ／ 違いがある項目 ${totalDiffSpecCount}件`}
                           </span>
                         </div>
                         {!isExporting && (
                           <div data-export-ignore="true">
-                            <Toggle checked={diffOnly} onChange={setDiffOnly} size="sm" label="差分のみ表示（同じ項目を隠す）" />
+                            <Toggle
+                              checked={diffOnly}
+                              onChange={setDiffOnly}
+                              size="sm"
+                              label={t('差分のみ表示（同じ項目を隠す）', 'Differences Only (Hide identical rows)')}
+                            />
                           </div>
                         )}
                       </div>

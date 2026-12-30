@@ -46,19 +46,23 @@ import {
   type Sku,
   type XlsCell,
 } from '../App';
+import { useStore } from '../utils/storeContext';
 
 /* =====================================================================================
  * 6. タブ2: 価格改定タイムライン＆推移グラフ
  * ===================================================================================== */
 
 export const TimelineView = React.memo(function TimelineView({ products, toast }: { products: Product[]; toast: (m: string) => void }) {
+  const { t } = useStore();
   const priced = products.filter(hasPrice);
-  return priced.length ? <TimelineInner products={priced} toast={toast} /> : <EmptyNote text="価格データのある機種がありません" />;
+  return priced.length ? <TimelineInner products={priced} toast={toast} /> : <EmptyNote text={t('価格データのある機種がありません', 'No models with price history available')} />;
 });
 
 function TimelineInner({ products, toast }: { products: Product[]; toast: (m: string) => void }) {
   const c = useChartColors();
   const dark = useDark();
+  const { locale, currency, isEdu, t } = useStore();
+  const isEn = locale === 'en';
   const [sel, setSel] = useState<Sel>({ pid: products[0].id, sid: pricedSkus(products[0])[0].id });
   const p = products.find((x) => x.id === sel.pid) ?? products[0];
   const sku = pricedSkus(p).find((s) => s.id === sel.sid) ?? pricedSkus(p)[0];
@@ -146,23 +150,43 @@ function TimelineInner({ products, toast }: { products: Product[]; toast: (m: st
   return (
     <div className="space-y-5 sm:space-y-6">
       <div className={`${card} p-5 sm:p-6`}>
-        <SectionTitle icon={<LineIcon className="h-5 w-5" />} title="価格改定タイムライン＆推移グラフ" desc="Apple Store 直販価格 (税込) の変動を、改定ごとの差額・変動率つきで可視化します。" />
+        <SectionTitle
+          icon={<LineIcon className="h-5 w-5" />}
+          title={t('価格改定タイムライン＆推移グラフ', `Price Revision Timeline & Chart (${currency})`)}
+          desc={
+            isEn
+              ? `Visualizes official U.S. Apple Store USD pricing history${isEdu ? ' (with current Education Store pricing)' : ''} from launch to present.`
+              : 'Apple Store 直販価格 (税込) の変動を、改定ごとの差額・変動率つきで可視化します。'
+          }
+        />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <ProductSkuPicker products={products} sel={{ pid: p.id, sid: sku.id }} onChange={setSel} />
           <button className={`${excelBtnCls} w-full sm:w-auto`} onClick={exportModelTimeline}><FileSpreadsheet className="h-4 w-4" />Excel (.xlsx)</button>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {[
-            { label: tl.isDiscontinued ? '発売時 → 販売終了時' : '発売時 → 現在', node: <DeltaBadge diff={total} base={h[0].appleStorePrice} />, sub: `${yen(h[0].appleStorePrice)} → ${yen(lastOf(h).appleStorePrice)}` },
-            { label: '最大の値上げ', node: maxHike ? <DeltaBadge diff={maxHike.diff} base={maxHike.prev} /> : <span className="text-sm text-zinc-400">値上げなし</span>, sub: maxHike ? maxHike.pt.date : '' },
-            { label: '最大の値下げ', node: maxCut ? <DeltaBadge diff={maxCut.diff} base={maxCut.prev} /> : <span className="text-sm text-zinc-400">値下げなし</span>, sub: maxCut ? maxCut.pt.date : '' },
+            {
+              label: tl.isDiscontinued ? t('発売時 → 販売終了時', 'Launch → Discontinued') : t('発売時 → 現在', 'Launch → Current'),
+              node: <DeltaBadge diff={total} base={h[0].appleStorePrice} />,
+              sub: `${yen(h[0].appleStorePrice)} → ${yen(lastOf(h).appleStorePrice)}`,
+            },
+            {
+              label: t('最大の値上げ', 'Largest Price Hike'),
+              node: maxHike ? <DeltaBadge diff={maxHike.diff} base={maxHike.prev} /> : <span className="text-sm text-zinc-400">{t('値上げなし', 'No hikes')}</span>,
+              sub: maxHike ? maxHike.pt.date : '',
+            },
+            {
+              label: t('最大の値下げ', 'Largest Price Cut'),
+              node: maxCut ? <DeltaBadge diff={maxCut.diff} base={maxCut.prev} /> : <span className="text-sm text-zinc-400">{t('値下げなし', 'No cuts')}</span>,
+              sub: maxCut ? maxCut.pt.date : '',
+            },
           ].map((x) => (
             <div key={x.label} className="rounded-2xl bg-[#f5f5f7] p-4">
               <div className="mb-1.5 text-xs font-semibold text-zinc-500">{x.label}</div>{x.node}<div className="mt-1.5 text-xs tabular-nums text-zinc-500">{x.sub}</div>
             </div>
           ))}
         </div>
-        {h.length > 0 && (
+        {!isEn && h.length > 0 && (
           <div className="mt-3.5 rounded-2xl bg-[#f5f5f7] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="text-xs sm:text-sm font-bold text-zinc-800">
@@ -186,18 +210,18 @@ function TimelineInner({ products, toast }: { products: Product[]; toast: (m: st
         )}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-[#f5f5f7] px-4 py-2.5 text-xs text-zinc-600">
           <div className="flex flex-wrap items-center gap-2 tabular-nums">
-            <span className="font-semibold text-zinc-500">表示期間:</span>
-            <span className="font-bold text-zinc-800">{tl.startDate} (発売)</span>
+            <span className="font-semibold text-zinc-500">{t('表示期間:', 'Span:')}</span>
+            <span className="font-bold text-zinc-800">{tl.startDate} ({t('発売', 'Launch')})</span>
             <span>〜</span>
             <span className={`font-bold ${tl.isDiscontinued ? 'text-zinc-600' : 'text-[#3d6b4e]'}`}>
-              {tl.endDate} ({tl.isDiscontinued ? '販売終了' : '現在販売中'})
+              {tl.endDate} ({tl.isDiscontinued ? t('販売終了', 'Discontinued') : t('現在販売中', 'On Sale')})
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-3.5 text-xs text-zinc-500">
-            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#68829e]" />発売</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#a66c75]" />値上げ</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#649274]" />値下げ</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-zinc-500" />{tl.isDiscontinued ? '販売終了' : '現在'}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#68829e]" />{t('発売', 'Launch')}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#a66c75]" />{t('値上げ', 'Hike')}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#649274]" />{t('値下げ', 'Cut')}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-zinc-500" />{tl.isDiscontinued ? t('販売終了', 'Discontinued') : t('現在', 'Now')}</span>
           </div>
         </div>
         <div className="mt-4 h-64 sm:h-76">

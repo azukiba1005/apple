@@ -38,21 +38,26 @@ import {
   type Sel,
   type XlsCell,
 } from '../App';
+import { formatStoreAxis, formatStoreMoney, useStore } from '../utils/storeContext';
+
+const jpyFixed = (n: number | null | undefined) => formatStoreMoney(n, 'JPY');
+const jpyAxisFixed = (v: number) => formatStoreAxis(v, 'JPY');
+const rawJpyPt = (pt: PricePoint) => pt.jpyStorePrice ?? pt.appleStorePrice;
 
 /* =====================================================================================
  * 7. タブ3: 発売時価格 vs 為替レート分析
  * ===================================================================================== */
 
-function verdict(prev: PricePoint, cur: PricePoint): { text: string; tone: 'up' | 'down' | 'flat' } {
-  if (prev.usdPrice == null || cur.usdPrice == null) return { text: 'USD価格データなし', tone: 'flat' };
-  const du = cur.usdPrice - prev.usdPrice, dj = cur.appleStorePrice - prev.appleStorePrice;
-  if (du === 0 && dj > 0) return { text: 'USD据え置き／円建てのみ値上げ（為替の転嫁）', tone: 'up' };
-  if (du > 0 && dj > 0) return { text: 'ドル建て価格自体が値上げ', tone: 'up' };
-  if (du === 0 && dj < 0) return { text: 'USD据え置き／円建てのみ値下げ', tone: 'down' };
-  if (du < 0 && dj < 0) return { text: 'ドル建て・円建てとも値下げ（型落ち等）', tone: 'down' };
-  if (du < 0 && dj >= 0) return { text: 'ドルは値下げだが円建ては据え置き以上（円安を吸収）', tone: 'up' };
-  if (du > 0 && dj <= 0) return { text: 'ドルは値上げだが円建ては据え置き以下（円高/調整）', tone: 'down' };
-  return { text: '変動なし', tone: 'flat' };
+function verdict(prev: PricePoint, cur: PricePoint, isEn = false): { text: string; tone: 'up' | 'down' | 'flat' } {
+  if (prev.usdPrice == null || cur.usdPrice == null) return { text: isEn ? 'No USD price data' : 'USD価格データなし', tone: 'flat' };
+  const du = cur.usdPrice - prev.usdPrice, dj = rawJpyPt(cur) - rawJpyPt(prev);
+  if (du === 0 && dj > 0) return { text: isEn ? 'USD unchanged / JPY hiked (FX pass-through)' : 'USD据え置き／円建てのみ値上げ（為替の転嫁）', tone: 'up' };
+  if (du > 0 && dj > 0) return { text: isEn ? 'Base USD price increased' : 'ドル建て価格自体が値上げ', tone: 'up' };
+  if (du === 0 && dj < 0) return { text: isEn ? 'USD unchanged / JPY cut' : 'USD据え置き／円建てのみ値下げ', tone: 'down' };
+  if (du < 0 && dj < 0) return { text: isEn ? 'Both USD & JPY reduced (older gen cut)' : 'ドル建て・円建てとも値下げ（型落ち等）', tone: 'down' };
+  if (du < 0 && dj >= 0) return { text: isEn ? 'USD reduced, JPY held/hiked (weak yen absorbed)' : 'ドルは値下げだが円建ては据え置き以上（円安を吸収）', tone: 'up' };
+  if (du > 0 && dj <= 0) return { text: isEn ? 'USD increased, JPY held/cut' : 'ドルは値上げだが円建ては据え置き以下（円高/調整）', tone: 'down' };
+  return { text: isEn ? 'No change' : '変動なし', tone: 'flat' };
 }
 
 export const LaunchFxView = React.memo(function LaunchFxView({ products, toast }: { products: Product[]; toast: (m: string) => void }) {
@@ -64,6 +69,8 @@ export const FxView = LaunchFxView;
 function FxInner({ products, toast }: { products: Product[]; toast: (m: string) => void }) {
   const c = useChartColors();
   const dark = useDark();
+  const { locale, t, catLabel } = useStore();
+  const isEn = locale === 'en';
   const cats = useMemo(() => sortCategories(Array.from(new Set(products.map((x) => x.category)))), [products]);
   const [catSel, setCat] = useState<string>(cats[0]);
   const cat = cats.includes(catSel) ? catSel : cats[0];
@@ -80,7 +87,7 @@ function FxInner({ products, toast }: { products: Product[]; toast: (m: string) 
     const fair = fairJpyVal(curPt);
     return {
       id: pr.id, category: pr.category, name: pr.name, sku: ps.label, date: pt.date,
-      jpy: pt.appleStorePrice, usd: pt.usdPrice, fx: mr, apple: ar, rateDiff: diff,
+      jpy: rawJpyPt(pt), usd: pt.usdPrice, fx: mr, apple: ar, rateDiff: diff,
       currentFairJpy: fair, curPt, pt,
       premium: ar && mr ? (ar / mr - 1) * 100 : undefined,
       premiumRatio: ar && mr ? ar / mr - 1 : undefined,
@@ -133,7 +140,7 @@ function FxInner({ products, toast }: { products: Product[]; toast: (m: string) 
   const idx = tl.points.map(( item ) => {
     const x = item.pt;
     return {
-      t: item.t, JPY: (x.appleStorePrice / b.appleStorePrice) * 100,
+      t: item.t, JPY: (rawJpyPt(x) / rawJpyPt(b)) * 100,
       USD: x.usdPrice && b.usdPrice ? (x.usdPrice / b.usdPrice) * 100 : null,
       市場為替: x.exchangeRate && b.exchangeRate ? (x.exchangeRate / b.exchangeRate) * 100 : null,
       Appleレート: bAr && impliedRate(x) ? (impliedRate(x)! / bAr) * 100 : null,
@@ -168,19 +175,26 @@ function FxInner({ products, toast }: { products: Product[]; toast: (m: string) 
   return (
     <div className="space-y-5 sm:space-y-6">
       <div className={`${card} p-5 sm:p-6`}>
-        <SectionTitle icon={<Coins className="h-5 w-5" />} title="歴代モデル 発売時価格 vs 為替レート" desc="Frankfurter API の実勢為替レート (marketUsdJpy) と、当時の消費税率 (5%/8%/10%) を除いた厳密な Apple独自レート (税抜円価格 ÷ USD価格) を比較します。" />
+        <SectionTitle
+          icon={<Coins className="h-5 w-5" />}
+          title={t('歴代モデル 発売時価格 vs 為替レート', 'Launch Price (US USD vs Japan JPY) & Implied FX Rate')}
+          desc={t(
+            'Frankfurter API の実勢為替レート (marketUsdJpy) と、当時の消費税率 (5%/8%/10%) を除いた厳密な Apple独自レート (税抜円価格 ÷ USD価格) を比較します。',
+            'Compares historical market USD/JPY exchange rates (Frankfurter API) against Apple’s implied JPY/USD pricing rate (tax-adjusted Japan launch price ÷ U.S. USD price).',
+          )}
+        />
         <div className="mb-4 flex flex-wrap items-center gap-2.5">
-          <span className="hidden sm:inline text-sm text-zinc-500">カテゴリ</span>
-          <Segmented value={cat} onChange={setCat} options={cats.map((x) => ({ value: x, label: x }))} />
+          <span className="hidden sm:inline text-sm text-zinc-500">{t('カテゴリ', 'Category')}</span>
+          <Segmented value={cat} onChange={setCat} options={cats.map((x) => ({ value: x, label: catLabel(x) }))} />
           <div className="ml-auto flex flex-wrap items-center gap-2.5">
             {pickedLaunch.length > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-200/80 px-3 py-1 text-xs font-semibold text-zinc-800">
-                {pickedLaunch.length}機種選択中
-                <button onClick={() => setSelectedIds(new Set())} className="underline hover:no-underline">解除</button>
+                {t(`${pickedLaunch.length}機種選択中`, `${pickedLaunch.length} selected`)}
+                <button onClick={() => setSelectedIds(new Set())} className="underline hover:no-underline">{t('解除', 'Clear')}</button>
               </span>
             )}
             <button className={excelBtnCls} disabled={!targetLaunch.length} onClick={exportLaunchExcel}>
-              <FileSpreadsheet className="h-4 w-4" />Excel{pickedLaunch.length > 0 ? ` (${pickedLaunch.length}件)` : ' (.xlsx)'}
+              <FileSpreadsheet className="h-4 w-4" />Excel{pickedLaunch.length > 0 ? ` (${pickedLaunch.length})` : ' (.xlsx)'}
             </button>
           </div>
         </div>
@@ -189,13 +203,13 @@ function FxInner({ products, toast }: { products: Product[]; toast: (m: string) 
             <ComposedChart data={launchRows} margin={{ top: 10, right: 6, left: 0, bottom: 0 }}>
               <CartesianGrid stroke={c.grid} strokeDasharray="3 3" />
               <XAxis dataKey="name" stroke={c.axis} fontSize={12} interval="preserveStartEnd" />
-              <YAxis yAxisId="l" stroke={c.axis} fontSize={12} tickFormatter={yenAxis} width={58} />
-              <YAxis yAxisId="r" orientation="right" stroke={c.axis} fontSize={12} domain={['auto', 'auto']} tickFormatter={(v) => `${v}円`} width={48} />
-              <Tooltip contentStyle={tip} formatter={(v: any, n: any) => (n === '発売時価格(JPY)' ? yen(v) : typeof v === 'number' ? v.toFixed(1) : v)} />
+              <YAxis yAxisId="l" stroke={c.axis} fontSize={12} tickFormatter={jpyAxisFixed} width={58} />
+              <YAxis yAxisId="r" orientation="right" stroke={c.axis} fontSize={12} domain={['auto', 'auto']} tickFormatter={(v) => `¥${v}`} width={48} />
+              <Tooltip contentStyle={tip} formatter={(v: any, n: any) => (String(n).includes('JPY') ? jpyFixed(v) : typeof v === 'number' ? v.toFixed(1) : v)} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar yAxisId="l" dataKey="jpy" name="発売時価格(JPY)" fill={carrierColor('apple', dark)} fillOpacity={0.22} radius={[6, 6, 0, 0]} />
-              <Line yAxisId="r" type="monotone" dataKey="fx" name="市場為替 (円/$)" stroke={carrierColor('softbank', dark)} strokeWidth={2.5} dot />
-              <Line yAxisId="r" type="monotone" dataKey="apple" name="実質Appleレート (円/$)" stroke={carrierColor('docomo', dark)} strokeWidth={2.5} dot />
+              <Bar yAxisId="l" dataKey="jpy" name={t('発売時価格(JPY)', 'Launch Price (JPY)')} fill={carrierColor('apple', dark)} fillOpacity={0.22} radius={[6, 6, 0, 0]} />
+              <Line yAxisId="r" type="monotone" dataKey="fx" name={t('市場為替 (円/$)', 'Market USD/JPY')} stroke={carrierColor('softbank', dark)} strokeWidth={2.5} dot />
+              <Line yAxisId="r" type="monotone" dataKey="apple" name={t('実質Appleレート (円/$)', 'Implied Apple Rate (¥/$)')} stroke={carrierColor('docomo', dark)} strokeWidth={2.5} dot />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -205,7 +219,7 @@ function FxInner({ products, toast }: { products: Product[]; toast: (m: string) 
           {launchRows.length > 0 && (
             <label className="flex cursor-pointer items-center gap-2.5 rounded-2xl bg-[#f5f5f7] px-3.5 py-2.5 text-xs font-semibold text-zinc-600">
               <input type="checkbox" checked={allCatSelected} onChange={toggleLaunchCat} className="h-4 w-4 accent-zinc-900" />
-              表示カテゴリの全モデルを選択 ({launchRows.length}機種)
+              {t(`表示カテゴリの全モデルを選択 (${launchRows.length}機種)`, `Select all in category (${launchRows.length})`)}
             </label>
           )}
           {launchRows.map((r) => {
@@ -223,23 +237,25 @@ function FxInner({ products, toast }: { products: Product[]; toast: (m: string) 
                 </div>
                 <div className="mt-3 grid grid-cols-3 gap-2.5 rounded-2xl bg-white p-3">
                   <div>
-                    <div className="text-xs text-zinc-500">発売時価格</div>
-                    <div className="mt-0.5 text-sm font-bold text-zinc-900">{yen(r.jpy)}</div>
+                    <div className="text-xs text-zinc-500">{t('発売時価格', 'Launch Price')}</div>
+                    <div className="mt-0.5 text-sm font-bold text-zinc-900">{jpyFixed(r.jpy)}</div>
                     <div className="text-xs text-zinc-500">{r.usd != null ? `US $${r.usd}` : '—'}</div>
                   </div>
                   <div>
-                    <div className="text-xs text-zinc-500">市場 vs Appleレート</div>
-                    <div className="mt-0.5 font-semibold text-zinc-800">{r.fx != null ? `1ドル${r.fx.toFixed(1)}円` : '—'} vs {r.apple != null ? `${r.apple.toFixed(1)}円` : '—'}</div>
-                    {r.rateDiff != null && <div className="text-xs text-zinc-500">差: {signedRate(r.rateDiff)}/ドル</div>}
+                    <div className="text-xs text-zinc-500">{t('市場 vs Appleレート', 'Market vs Apple')}</div>
+                    <div className="mt-0.5 font-semibold text-zinc-800">{r.fx != null ? `¥${r.fx.toFixed(1)}` : '—'} vs {r.apple != null ? `¥${r.apple.toFixed(1)}` : '—'}</div>
+                    {r.rateDiff != null && <div className="text-xs text-zinc-500">{signedRate(r.rateDiff)}/$</div>}
                   </div>
                   <div className="text-right">
-                    <div className="text-xs text-zinc-500">為替比プレミアム</div>
+                    <div className="text-xs text-zinc-500">{t('為替比プレミアム', 'FX Premium')}</div>
                     <div className="mt-0.5 text-sm font-bold">{r.premium != null ? <span className={r.premium > 0 ? 'text-zinc-700' : 'text-[#3d6b4e]'}>{signedPct(r.premium)}</span> : '—'}</div>
                   </div>
                 </div>
-                <div className="mt-2.5">
-                  <CurrentFxFairnessBadge pt={r.curPt} compact showFairPrice={true} />
-                </div>
+                {!isEn && (
+                  <div className="mt-2.5">
+                    <CurrentFxFairnessBadge pt={r.curPt} compact showFairPrice={true} />
+                  </div>
+                )}
               </div>
             );
           })}
@@ -251,9 +267,12 @@ function FxInner({ products, toast }: { products: Product[]; toast: (m: string) 
             <thead>
               <tr className="text-left text-xs text-zinc-500">
                 <th className="w-10 px-4 py-3">
-                  <input type="checkbox" aria-label="表示カテゴリの全モデルを選択" checked={allCatSelected} onChange={toggleLaunchCat} className="h-4 w-4 accent-zinc-900" />
+                  <input type="checkbox" aria-label="Select all" checked={allCatSelected} onChange={toggleLaunchCat} className="h-4 w-4 accent-zinc-900" />
                 </th>
-                {['モデル', '発売日', '日本価格', 'USD価格', '当時の市場レート vs Apple適用レート', '為替比プレミアム', '今の為替から見た判定'].map((x) => <th key={x} className="px-4 py-3 font-semibold">{x}</th>)}
+                {(isEn
+                  ? ['Model', 'Launch Date', 'Japan JPY', 'U.S. USD', 'Market vs Implied Apple Rate', 'FX Premium']
+                  : ['モデル', '発売日', '日本価格', 'USD価格', '当時の市場レート vs Apple適用レート', '為替比プレミアム', '今の為替から見た判定']
+                ).map((x) => <th key={x} className="px-4 py-3 font-semibold">{x}</th>)}
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-200/40">
@@ -262,15 +281,19 @@ function FxInner({ products, toast }: { products: Product[]; toast: (m: string) 
                 return (
                   <tr key={r.id} className={`tabular-nums text-zinc-800 transition ${isSel ? 'bg-zinc-200/50' : 'hover:bg-[#f5f5f7]/60'}`}>
                     <td className="px-4 py-3.5">
-                      <input type="checkbox" aria-label={`${r.name} を選択`} checked={isSel} onChange={() => toggleLaunchOne(r.id)} className="h-4 w-4 accent-zinc-900" />
+                      <input type="checkbox" aria-label={`${r.name}`} checked={isSel} onChange={() => toggleLaunchOne(r.id)} className="h-4 w-4 accent-zinc-900" />
                     </td>
                     <td className="px-4 py-3.5 font-semibold text-zinc-900">{r.name} <span className="text-xs font-normal text-zinc-500">{r.sku}</span></td>
                     <td className="px-4 py-3.5 text-zinc-600">{r.date}</td>
-                    <td className="px-4 py-3.5 font-semibold text-zinc-900">{yen(r.jpy)}</td>
+                    <td className="px-4 py-3.5 font-semibold text-zinc-900">{jpyFixed(r.jpy)}</td>
                     <td className="px-4 py-3.5 text-zinc-600">{r.usd != null ? `$${r.usd}` : '—'}</td>
-                    <td className="px-4 py-3.5"><FxRatePairChip pt={r.pt} compact /></td>
+                    <td className="px-4 py-3.5">
+                      {isEn
+                        ? `${r.fx != null ? `Market ¥${r.fx.toFixed(1)}/$` : '—'} vs ${r.apple != null ? `Apple ¥${r.apple.toFixed(1)}/$` : '—'}`
+                        : <FxRatePairChip pt={r.pt} compact />}
+                    </td>
                     <td className="px-4 py-3.5">{r.premium != null ? <span className={r.premium > 0 ? 'font-semibold text-zinc-700' : 'font-semibold text-[#3d6b4e]'}>{signedPct(r.premium)}</span> : '—'}</td>
-                    <td className="px-4 py-3.5"><CurrentFxFairnessBadge pt={r.curPt} compact showFairPrice={true} /></td>
+                    {!isEn && <td className="px-4 py-3.5"><CurrentFxFairnessBadge pt={r.curPt} compact showFairPrice={true} /></td>}
                   </tr>
                 );
               })}

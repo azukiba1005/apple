@@ -35,6 +35,9 @@ Apple製品（iPhone / iPad / Mac / Apple Watch / AirPods / TV & Home / アク�
 - **キャリア実質負担・MNP割引シミュレーション**: Apple Store直販および主要4キャリア（docomo / au / SoftBank / 楽天モバイル）の「一括価格」「2年返却（実質負担額）」「MNP/新規割引」をワンタップで切り替え、最安ルートを自動ハイライト。
 - **差分フィルター ＆ 非該当項目の自動最適化**: 比較中のモデル間で違いがある行だけを抽出する「差分のみ表示」や、比較対象すべてで非該当となる項目（Mac比較時のSIM仕様など）を自動で隠すスマートテーブル機能を搭載。
 - **予算から逆算検索**: 予算上限や条件を指定して、新品・中古・2年返却それぞれの枠内で狙える最適モデルを逆引き。
+- **日英バイリンガル（JPY / 米国USD）・学生・教職員向けストア（学割）URL切替 ＆ イベント自動ハブ**:
+  - Apple公式サイトに倣った URL プレフィックス（`/` 日本語・通常、`/en/` 英語・米国USD基準、`/jp-edu/` 日本語・学割ストア、`/en-edu/` 英語・米国学割USD基準）に全ビューで対応。学割モード時は Mac・iPad・**新規学割対象に追加された Apple Watch（年1台購入制限）**・対象アクセサリ（Apple Pencil / Studio Display 等）の現行31機種へ自動最適化。
+  - `/event/` アクセス時は、セール開催前予告・開催中であれば該当イベントページへ自動リダイレクトし、オフシーズン時は「現在イベント開催中ではありません」と歴代セール・新学期学割アーカイブ導線を表示。
 
 ### 2. 下取り・買い替え追い金シミュレーター
 - 現在使用している機種・容量と売却ルート（フリマ出品 / 中古買取店舗 / Apple公式下取り）を選択するだけで、比較中の各モデルへ乗り換えた際の「実質追い金」と「スペック進化点」をリアルタイムに算出。
@@ -57,8 +60,8 @@ Apple製品（iPhone / iPad / Mac / Apple Watch / AirPods / TV & Home / アク�
 - 比較状態を保持した共有URL発行、X（旧Twitter）への直接ポスト、**Excel / Markdown / CSV** 形式でのデータエクスポートに対応。
 
 ### 7. 公開REST API (v1)・公式リモート MCP ＆ 開発者コンソール
-- **外部連携用 JSON API (`/api/v1/*`)**: 全製品カタログ検索（`/products`）、単一モデルの完全スペック・4キャリア価格・為替分析取得（`/products/:id`）、リアルタイム中古ショップ在庫取得（`/used-price`）、Apple認定整備済品在庫取得（`/refurbished`）、Appleの初売り2027損得比較（`/new-year-sale`）、および歴代セール・新学期学割キャンペーン統合アーカイブ（`/campaigns`：初売り2027・新学期2026・初売り2026）の全6エンドポイントを提供。CORS完全対応（`Access-Control-Allow-Origin: *`）。
-- **公式リモート MCP サーバー (`POST /api/mcp`)**: OAuth 2.1（PKCE `S256` + RFC 7591 動的クライアント登録）および Bearer APIキー認証に対応し、AIクライアントから全8ツール（`search_products`, `get_product_detail`, `get_used_prices`, `get_refurbished_stock`, `compare_products`, `search_by_budget`, `get_new_year_sale`, `get_sale_campaign`）を直接呼び出し可能。
+- **外部連携用 JSON API (`/api/v1/*`)**: 全製品カタログ検索（`/products`）、単一モデルの完全スペック・4キャリア価格・学割価格・為替分析取得（`/products/:id`）、学生・教職員向けストア通年学割の日米価格＆比較取得（`/edu-pricing`）、リアルタイム中古ショップ在庫取得（`/used-price`）、Apple認定整備済品在庫取得（`/refurbished`）、Appleの初売り2027損得比較（`/new-year-sale`）、および歴代セール・新学期学割キャンペーン統合アーカイブ（`/campaigns`：初売り2027・新学期2026・初売り2026）の全7エンドポイントを提供。CORS完全対応（`Access-Control-Allow-Origin: *`）。
+- **公式リモート MCP サーバー (`POST /api/mcp`)**: OAuth 2.1（PKCE `S256` + RFC 7591 動的クライアント登録）および Bearer APIキー認証に対応し、AIクライアントから全9ツール（`search_products`, `get_product_detail`, `get_used_prices`, `get_refurbished_stock`, `compare_products`, `search_by_budget`, `get_new_year_sale`, `get_sale_campaign`, `get_edu_pricing`）を直接呼び出し可能。
 - **高セキュリティAPIキー ＆ 3段階ロール管理**: Web Crypto API による **SHA-256 ハッシュ値のみを Cloudflare D1 に保存**（平文キーは発行時の1回限り表示）。`owner`（無制限）/ `admin`（`300 req/min`）/ `user`（`60 req/min`）の3段階ロール別レート制限を実装。
 - **アフィリエイトURL / 正規化済み直リンクの動的切り替え**: キー単位の `link_mode` またはリクエスト単位の `?affiliate=default|raw` により、運営者アフィリエイトURLと、利用者側で独自アフィリエイト変換にそのまま使えるクリーンな正規化済み直リンク（`raw`）を自在に切り替え可能。
 - **Zero Trust 開発者コンソール**: Cloudflare Turnstile 保護付きの公開利用申請フォーム、Slack（Block Kit / Interactivity・Discord 切り替え/併用可）双方向ワンクリック審査連携、Resend 承認通知メール、Cloudflare Zero Trust（Access）ポリシー自動同期を統合。
@@ -177,11 +180,12 @@ flowchart TB
 │   └── api/
 │       ├── v1/                  # 公開REST API (v1) エンドポイント
 │       │   ├── products/        # GET /api/v1/products & GET /api/v1/products/:id
+│       │   ├── edu-pricing.js   # GET /api/v1/edu-pricing (通年学割31機種 日米価格・比較)
 │       │   ├── new-year-sale.js # GET /api/v1/new-year-sale (初売り2027 損得比較・アーカイブ)
 │       │   ├── campaigns.js     # GET /api/v1/campaigns (初売り2027・新学期2026・初売り2026 統合取得)
 │       │   ├── used-price.js    # GET /api/v1/used-price (10分間Edge Cache + 事前収集補完)
 │       │   └── refurbished.js   # GET /api/v1/refurbished (15分間Edge Cache + STATIC_FALLBACK)
-│       ├── mcp.js               # POST /api/mcp (公式リモート MCP サーバー・全8ツール)
+│       ├── mcp.js               # POST /api/mcp (公式リモート MCP サーバー・全9ツール)
 │       ├── portal/              # Cloudflare Access 保護下の開発者コンソールAPI (keys, users, applications, me, login, sync-access)
 │       ├── slack/               # Slack Interactivity Webhook (HMAC-SHA256署名検証・waitUntil非同期ボタン審査)
 │       ├── discord/             # Discord Interactions Webhook (Ed25519署名検証・ボタン審査)

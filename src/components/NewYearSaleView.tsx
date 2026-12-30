@@ -17,7 +17,6 @@ import {
 } from 'lucide-react';
 import {
   appleStoreUrlForCategory,
-  ApplePrice,
   btnCls,
   card,
   carrierValue,
@@ -30,7 +29,6 @@ import {
   pricedSkus,
   secondaryActionBtnCls,
   selectCls,
-  yen,
   type CarrierId,
   type Product,
   type RefurbishedDataset,
@@ -42,6 +40,30 @@ import {
 import { APPLE_REFURB_CATEGORY_URLS, isItemLiveStock } from './RefurbishedView';
 import { estimateUsedMarketData } from '../usedPrice';
 import { toMoshimoUrl } from '../utils/moshimo';
+import { formatStoreMoney, useStore } from '../utils/storeContext';
+
+// 日本の初売り・新学期学割キャンペーンはすべて日本円（JPY）データのため、英語モード（/en/）でも ¥ 表記に固定
+const yen = (n: number | null | undefined) => formatStoreMoney(n, 'JPY');
+function ApplePrice({
+  value,
+  yenClassName = 'text-[0.65em] font-medium mr-0.5',
+  className = '',
+}: {
+  value: number | null | undefined;
+  yenClassName?: string;
+  className?: string;
+}) {
+  if (value == null || !Number.isFinite(value)) return <span className={`tabular-nums tracking-tight ${className}`}>—</span>;
+  const neg = value < 0;
+  const formatted = Math.abs(Math.round(value)).toLocaleString('ja-JP');
+  return (
+    <span className={`inline-flex items-baseline tabular-nums tracking-tight ${className}`}>
+      {neg && <span>−</span>}
+      <span className={yenClassName}>¥</span>
+      <span>{formatted}</span>
+    </span>
+  );
+}
 import {
   buildSkuNewYearSaleInfo,
   evaluateNewYearSaleBestOption,
@@ -227,6 +249,8 @@ export const NewYearSaleView = React.memo(function NewYearSaleView({
   setTab,
   toast,
 }: NewYearSaleViewProps) {
+  const { locale, buildPath, t } = useStore();
+  const isEn = locale === 'en';
   const [catFilter, setCatFilter] = useState<SaleCategoryFilter>('all');
   const [sortKey, setSortKey] = useState<SaleSortKey>('return-rate-desc');
   const [archiveSortKey, setArchiveSortKey] = useState<ArchiveSortKey>('rate-desc');
@@ -693,17 +717,24 @@ export const NewYearSaleView = React.memo(function NewYearSaleView({
     <div className="space-y-5 sm:space-y-6">
       {/* ===== 上部共通：Liquid Glass キャンペーン切替ピルバー ===== */}
       <nav
-        aria-label="Appleセール・学割キャンペーン切り替え"
+        aria-label={t('Appleセール・学割キャンペーン切り替え', 'Switch Apple Sale & Promo Archives')}
         className={`${glassCls} flex flex-col gap-2 rounded-3xl p-2 sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-3 sm:py-1.5`}
       >
         <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
           {CAMPAIGN_SWITCHER_ITEMS.map((item) => {
             const active = activeCampaignTab === item.tab;
             const isShingakki = item.tab === 'shingakki_2026';
+            const pillLabel = isEn
+              ? item.tab === 'hatsuuri_2027'
+                ? 'New Year Sale 2027'
+                : item.tab === 'shingakki_2026'
+                  ? 'Back to School 2026 (Archive)'
+                  : 'New Year Sale 2026 (Archive)'
+              : item.label;
             return (
               <a
                 key={item.tab}
-                href={item.path}
+                href={buildPath(item.path)}
                 onClick={(e) => handleCampaignPillClick(e, item.tab)}
                 aria-current={active ? 'page' : undefined}
                 className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs sm:text-sm font-semibold tracking-tight transition-all duration-200 ${
@@ -721,13 +752,13 @@ export const NewYearSaleView = React.memo(function NewYearSaleView({
                 ) : (
                   <Archive className="h-3.5 w-3.5 shrink-0" />
                 )}
-                <span>{item.label}</span>
+                <span>{pillLabel}</span>
                 {item.tab === 'hatsuuri_2027' && salePhase === 'active' && (
                   <span
                     className={`h-2 w-2 shrink-0 rounded-full ${
                       active ? 'bg-[#34c759]' : 'bg-[#34c759]'
                     }`}
-                    title="現在開催中"
+                    title={t('現在開催中', 'Active now')}
                   />
                 )}
               </a>
@@ -736,9 +767,11 @@ export const NewYearSaleView = React.memo(function NewYearSaleView({
         </div>
 
         <div className="hidden pr-2 text-[11px] font-medium text-[#6e6e73] xl:block">
-          {activeCampaignTab === 'hatsuuri_2027'
-            ? '現行直販 × 初売り実質 × 整備済品 × 中古 横断比較'
-            : '開催当時の税込最小構成価格・還元実績アーカイブ'}
+          {isEn
+            ? 'Japan Apple Store Promotions & Archives (All values in JPY ¥)'
+            : activeCampaignTab === 'hatsuuri_2027'
+              ? '現行直販 × 初売り実質 × 整備済品 × 中古 横断比較'
+              : '開催当時の税込最小構成価格・還元実績アーカイブ'}
         </div>
       </nav>
 

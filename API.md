@@ -14,13 +14,14 @@
 3. [APIキーの仕様・セキュリティ・認証方法](#3-apiキーの仕様セキュリティ認証方法)
 4. [ロール別の権限・レート制限仕様（3段階）](#4-ロール別の権限レート制限仕様3段階)
 5. [リンク出力モード（アフィリエイトURL vs 正規化済み直リンク）](#5-リンク出力モードアフィリエイトurl-vs-正規化済み直リンク)
-6. [エンドポイント詳細リファレンス（全6エンドポイント）](#6-エンドポイント詳細リファレンス全6エンドポイント)
+6. [エンドポイント詳細リファレンス（全7エンドポイント）](#6-エンドポイント詳細リファレンス全7エンドポイント)
    - [6.1 `GET /api/v1/products` — 全製品カタログ検索・一覧取得](#61-get-apiv1products--全製品カタログ検索一覧取得)
    - [6.2 `GET /api/v1/products/:id` — 単一モデルの完全詳細スペック・4キャリア価格・為替分析取得](#62-get-apiv1productsid--単一モデルの完全詳細スペック4キャリア価格為替分析取得)
    - [6.3 `GET /api/v1/used-price` — リアルタイム中古・未使用品ショップ横断在庫取得](#63-get-apiv1used-price--リアルタイム中古未使用品ショップ横断在庫取得)
    - [6.4 `GET /api/v1/refurbished` — Apple認定整備済品リアルタイム在庫・割引率取得](#64-get-apiv1refurbished--apple認定整備済品リアルタイム在庫割引率取得)
    - [6.5 `GET /api/v1/new-year-sale` — 【期間限定】Appleの初売り2027 損得比較データ取得](#65-get-apiv1new-year-sale--期間限定appleの初売り2027-損得比較データ取得)
    - [6.6 `GET /api/v1/campaigns` — 歴代セール・新学期学割キャンペーン統合一覧・実績アーカイブ取得](#66-get-apiv1campaigns--歴代セール新学期学割キャンペーン統合一覧実績アーカイブ取得)
+   - [6.7 `GET /api/v1/edu-pricing` — Apple学生・教職員向けストア（通年学割）日米価格・比較取得](#67-get-apiv1edu-pricing--apple学生教職員向けストア通年学割日米価格比較取得)
 7. [エラーレスポンス仕様・エラーコード一覧](#7-エラーレスポンス仕様エラーコード一覧)
 8. [実装コードサンプル（curl / TypeScript / Python）](#8-実装コードサンプルcurl--typescript--python)
 9. [公式リモート MCP サーバー（`POST /api/mcp`）連携リファレンス](#9-公式リモート-mcp-サーバーpost-apimcp連携リファレンス)
@@ -204,7 +205,7 @@ X-Affiliate-Mode: default
 
 ---
 
-## 6. エンドポイント詳細リファレンス（全6エンドポイント）
+## 6. エンドポイント詳細リファレンス（全7エンドポイント）
 
 ### 6.1 `GET /api/v1/products` — 全製品カタログ検索・一覧取得
 
@@ -218,6 +219,7 @@ X-Affiliate-Mode: default
 | `q` | `string` | 任意 | `null` | スペース区切りAND横断検索（NFKC正規化・大小文字区別なし）。<br>検索対象：製品ID・製品名・カテゴリ・世代・発売日・SoC（`soc`）・CPU型番（`cpu`）・GPU（`gpu`）・筐体素材（`material`）・前面ガラス（`frontGlass`）・内部識別子（`identifier`）・モデル番号（`modelNumbers` / A番号）・カラー・SKUラベル・ケース素材（`caseMaterial`）。 |
 | `discontinued` | `string` | 任意 | 指定なし（全件） | `"true"`（または `"1"`）で販売終了モデルのみ、`"false"`（または `"0"`）で現行販売中モデルのみを抽出。 |
 | `hatsuuri` | `string` | 任意 | 指定なし（全件） | `"true"`（または `"1"`）で「Appleの初売り 2027」ギフトカード還元対象モデル（全33機種）のみに絞り込み。開催前・開催中（2027年1月5日 23:59 JSTまで、または `includeExpiredSale=1` 指定時）は対象モデルに `newYearSale` オブジェクト（`campaignId`, `phase`, `saleStartAt`, `saleEndAt`, `giftCardJpy`, `minEffectivePriceJpy`, `maxReturnRatePct`, `isCashDiscount: false`, `specialAirTag`, `note`）が付与されます。 |
+| `edu` | `string` | 任意 | 指定なし（全件） | `"true"`（または `"1"`、もしくは `store=edu`）で Apple 学生・教職員向けストア（通年学割）対象の現行31モデル（Mac / iPad / 新規追加 Apple Watch / 対象アクセサリ）のみに絞り込みます。また、すべての現行学割対象モデルには日米の学割価格・割引額サマリー `eduPricing` が自動付与されます。 |
 | `includeExpiredSale` | `string` | 任意 | `"0"` | `"1"`（または `"true"`）指定時は初売り終了後（`phase === "ended"`）も過去アーカイブとして `newYearSale` フィールドを付与します。 |
 | `limit` | `integer` | 任意 | 該当全件 / 最大 `500` | 取得する最大件数（`1` 〜 `500`）。未指定時はフィルタ後の全件を返却。 |
 | `offset` | `integer` | 任意 | `0` | 取得開始位置（`0` 以上の整数）。ページネーション時に `limit` と併用。 |
@@ -794,6 +796,22 @@ Appleの年間主要キャンペーン（`hatsuuri-2027`: Appleの初売り 2027
 
 ---
 
+### 6.7 `GET /api/v1/edu-pricing` — Apple学生・教職員向けストア（通年学割）日米価格・比較取得
+
+Apple 学生・教職員向けストア（`/jp-edu/` および `/en-edu/`）の対象となる現行全31モデル（Mac 17機種・iPad 6機種・新規学割対象に追加された Apple Watch 3機種［年1台購入制限］・対象アクセサリ 5機種）について、日本（`JPY`・税込）および米国（`USD`・税抜）の通常定価・学割価格・割引額・割引率を一括取得します。`currency=JPY`（既定）時は、Apple認定整備済品在庫最安および中古最安との比較判定（`bestOption`）も同時に返却します。
+
+#### クエリパラメータ
+
+| パラメータ名 | 型 | 必須 | デフォルト | 説明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `category` | `string` | 任意 | `"all"` | カテゴリ絞り込み（`mac`, `ipad`, `watch`, `accessories`, `all`）。 |
+| `currency` | `string` | 任意 | `"JPY"` | 基準通貨・市場（`JPY`: 日本の学生・教職員向けストア税込円価格＋整備済品/中古比較 / `USD`: 米国の Apple Education Store 税抜ドル価格。`?lang=en` 指定時も `USD` になります）。 |
+| `sort` | `string` | 任意 | `"discount_rate"` | 並び替え順（`discount_rate`: 割引率が高い順 / `savings`: 割引額が大きい順 / `edu_price`: 学割価格が安い順）。 |
+| `recentlyAdded` | `string` | 任意 | `"false"` | `"true"`（または `"1"`）指定時は、最近新たに学割対象へ追加されたモデル（Apple Watch SE 3 / Series 12 / Ultra 4 等）のみを抽出します。 |
+| `affiliate` | `string` | 任意 | キーの `link_mode` | リンク出力モードの上書き（`default` \| `raw`）。 |
+
+---
+
 ## 7. エラーレスポンス仕様・エラーコード一覧
 
 すべての `/api/v1/*` エンドポイントは、エラー発生時に適切な HTTP ステータスコード、`Cache-Control: no-store`、および以下の共通 JSON 形式で応答します。
@@ -1104,7 +1122,7 @@ OAuth 2.1 動的クライアント登録（RFC 7591）およびメタデータ�
 }
 ```
 
-### 9.4 提供ツール一覧（全8ツール）とパラメータ概要
+### 9.4 提供ツール一覧（全9ツール）とパラメータ概要
 
 すべてのツールは AI のコンテキストウィンドウを圧迫しないよう要点フィールドへ最適化されており、引数不備や対象製品未検出時にはプロトコルエラーではなく自己修正用ヒント付きの `{ isError: true, content: [...] }` を返します。また、Appleの初売り2027開催終了前（`phase !== 'ended'`）は既存の `search_products`・`get_product_detail`・`compare_products`・`search_by_budget` の対象製品レスポンスにも `newYearSale` 還元情報が自動付与されます。
 
@@ -1118,6 +1136,7 @@ OAuth 2.1 動的クライアント登録（RFC 7591）およびメタデータ�
 | **`search_by_budget`** | 上限予算（円）と購入条件から、フロントエンド共通の性能スコア（`computePerformanceScore`）順・同点時は価格の安い順で上位候補と最安購入ルート・URLを返す。 | • `maxBudgetJpy` *(**必須** number)*: 税込上限予算（円、例: `100000`）<br>• `category` *(任意 string)*: 既定 `"all"`<br>• `includeUsed` *(任意 boolean)*: 中古・未使用品を含める（既定 `true`）<br>• `onlyNew` *(任意 boolean)*: Apple直販現行新品のみに限定（既定 `false`）<br>• `includeCarrierProgram` *(任意 boolean)*: キャリア2年返却実質額を含める（既定 `false`）<br>• `mnp` *(任意 boolean)*: キャリア返却の MNP 割引適用（既定 `true`）<br>• `limit` *(任意 int)*: 既定 `12`（最大 `30`） |
 | **`get_new_year_sale`** | 【期間限定】「Appleの初売り 2027」（1/2〜1/5）対象全33モデルの直販価格・ギフトカード還元額・初売り実質目安・認定整備済品在庫最安・中古最安・最安ルート判定（`bestOption`）・カタログ外対象4品目・主な対象外13モデルを一括取得する（終了後もアーカイブ応答）。 | • `category` *(任意 string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `sortBy` *(任意 string)*: `"return_rate"`（還元率順・既定）\| `"gift_card"`（還元額順）\| `"effective_price"`（実質目安安い順） |
 | **`get_sale_campaign`** | 歴代セール・新学期学割キャンペーン（`"hatsuuri-2027"`, `"shingakki-2026"`, `"hatsuuri-2026"`）の一覧またはキャンペーン別の対象モデル・当時定価/学割価格・ギフトカード還元額・実質価格を取得する。年度やセール種別をまたいだ還元額・実質価格比較に最適。 | • `campaignId` *(任意 string)*: `"list"`（全キャンペーン一覧・既定）\| `"hatsuuri-2027"` \| `"shingakki-2026"` \| `"hatsuuri-2026"`（`gakusei-2026` 等のエイリアス可）<br>• `category` *(任意 string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `period` *(任意 string)*: `"all"`（既定）\| `"latest"`（通期＋3月追加最新世代）\| `"early"`（前半旧世代）<br>• `sortBy` *(任意 string)*: `"return_rate"`（既定）\| `"gift_card"` \| `"effective_price"` \| `"total_savings"` |
+| **`get_edu_pricing`** | Apple 学生・教職員向けストア（通年学割）対象の現行全31モデル（Mac 17機種・iPad 6機種・新規追加された Apple Watch 3機種［年1台制限］・対象アクセサリ 5機種）の日米学割価格・割引率、およびJPY時の認定整備済品・中古最安との損得比較（`bestOption`）を一括取得する。 | • `category` *(任意 string)*: `all`, `mac`, `ipad`, `watch`, `accessories`<br>• `currency` *(任意 string)*: `"JPY"`（日本・既定）\| `"USD"`（米国）<br>• `sortBy` *(任意 string)*: `"discount_rate"`（既定）\| `"savings"` \| `"edu_price"`<br>• `recentlyAddedOnly` *(任意 boolean)*: `true`=新規学割追加モデル（Apple Watch等）のみ抽出 |
 
 ---
 

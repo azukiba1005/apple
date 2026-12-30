@@ -163,6 +163,11 @@ export declare function listSaleCampaignSummaries(options?: {
   overridePhase?: string | null;
 }): SaleCampaignSummary[];
 
+export declare function resolveActiveEventCampaign(options?: {
+  nowMs?: number | string | null;
+  overridePhase?: string | null;
+}): SaleCampaignSummary | null;
+
 export declare function normalizeCampaignPeriodFilter(rawPeriod?: string | null): CampaignPeriodFilter;
 export declare function normalizeCampaignSortKey(
   rawSort?: string | null,

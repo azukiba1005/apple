@@ -28,6 +28,9 @@ function usedPriceProxy(envConfig: {
   };
 
   const SPA_INDEX_FALLBACK_PATHS = new Set([
+    '/',
+    '/event',
+    '/events',
     '/hatsuuri_2027',
     '/hatsuuri-2027',
     '/hatsuuri',
@@ -47,6 +50,8 @@ function usedPriceProxy(envConfig: {
     '/portal',
   ]);
 
+  const STORE_PREFIX_RE = /^\/(?:jp-edu|ja-edu|en-edu|us-edu|en|us|jp|ja)(?:\/(.*))?$/i;
+
   const attachMiddleware = (middlewares: any) => {
     middlewares.use(async (req: any, res: any, next: any) => {
       const rawUrl = String(req.url ?? '');
@@ -55,17 +60,32 @@ function usedPriceProxy(envConfig: {
         try {
           const parsedUrl = new URL(rawUrl, `http://${req.headers?.host || 'localhost:5173'}`);
           const cleanPath = parsedUrl.pathname.replace(/\/+$/, '') || '/';
-          if (SPA_INDEX_FALLBACK_PATHS.has(cleanPath)) {
-            req.url = `/index.html${parsedUrl.search}`;
-            return next();
-          }
-          if (cleanPath === '/terms' || cleanPath === '/terms/index.html') {
-            req.url = `/terms/index.html${parsedUrl.search}`;
-            return next();
-          }
-          if (cleanPath === '/privacy' || cleanPath === '/privacy/index.html') {
-            req.url = `/privacy/index.html${parsedUrl.search}`;
-            return next();
+          const prefMatch = cleanPath.match(STORE_PREFIX_RE);
+          if (prefMatch) {
+            const subPath = prefMatch[1] ? `/${prefMatch[1].toLowerCase()}` : '/';
+            if (
+              SPA_INDEX_FALLBACK_PATHS.has(subPath) ||
+              subPath === '/terms' ||
+              subPath === '/terms/index.html' ||
+              subPath === '/privacy' ||
+              subPath === '/privacy/index.html'
+            ) {
+              req.url = `/index.html${parsedUrl.search}`;
+              return next();
+            }
+          } else {
+            if (cleanPath !== '/' && SPA_INDEX_FALLBACK_PATHS.has(cleanPath.toLowerCase())) {
+              req.url = `/index.html${parsedUrl.search}`;
+              return next();
+            }
+            if (cleanPath === '/terms' || cleanPath === '/terms/index.html') {
+              req.url = `/terms/index.html${parsedUrl.search}`;
+              return next();
+            }
+            if (cleanPath === '/privacy' || cleanPath === '/privacy/index.html') {
+              req.url = `/privacy/index.html${parsedUrl.search}`;
+              return next();
+            }
           }
         } catch {
           /* ignore malformed URL */
@@ -182,6 +202,8 @@ function usedPriceProxy(envConfig: {
           mod = await import('./functions/api/v1/new-year-sale.js');
         } else if (pathname === '/api/v1/campaigns') {
           mod = await import('./functions/api/v1/campaigns.js');
+        } else if (pathname === '/api/v1/edu-pricing') {
+          mod = await import('./functions/api/v1/edu-pricing.js');
         } else if (pathname === '/api/mcp') {
           mod = await import('./functions/api/mcp.js');
         } else {

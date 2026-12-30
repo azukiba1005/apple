@@ -17,8 +17,6 @@ import {
   round1,
   secondaryActionBtnCls,
   SectionTitle,
-  signedYen,
-  yen,
   type Product,
   type Sel,
   type Sku,
@@ -26,6 +24,16 @@ import {
 } from '../App';
 import { estimateUsedMarketData } from '../usedPrice';
 import { toMoshimoUrl } from '../utils/moshimo';
+import {
+  EDU_STORE_CATEGORIES,
+  formatSignedStoreMoney,
+  formatStoreMoney,
+  useStore,
+} from '../utils/storeContext';
+
+// Apple公式認定整備済品データは日本ストア（JPY）在庫データのため、英語モード時も円表記を固定
+const yen = (n: number | null | undefined) => formatStoreMoney(n, 'JPY');
+const signedYen = (n: number) => formatSignedStoreMoney(n, 'JPY');
 
 export type RefurbStockStatus = 'Live' | 'Reference';
 export type RefurbCategoryFilter =
@@ -462,22 +470,20 @@ export const RefurbishedView = React.memo(function RefurbishedView({
     }
   };
 
-  const categoryTabs: { id: RefurbCategoryFilter; label: string }[] = [
-    { id: 'all', label: 'すべて' },
-    { id: 'Mac', label: 'Mac' },
-    { id: 'iPad', label: 'iPad' },
-    { id: 'iPhone', label: 'iPhone' },
-    { id: 'Apple Watch', label: 'Watch' },
-    { id: 'Vision', label: 'Vision' },
-    { id: 'AirPods', label: 'AirPods' },
-    { id: 'TV & Home', label: 'TV & Home' },
-    { id: 'アクセサリ', label: 'アクセサリ' },
-  ];
+  const { isEdu, t, catLabel } = useStore();
+  const categoryTabs: { id: RefurbCategoryFilter; label: string }[] = (
+    isEdu
+      ? (['all', 'Mac', 'iPad', 'Apple Watch', 'アクセサリ'] as RefurbCategoryFilter[])
+      : (['all', 'Mac', 'iPad', 'iPhone', 'Apple Watch', 'Vision', 'AirPods', 'TV & Home', 'アクセサリ'] as RefurbCategoryFilter[])
+  ).map((id) => ({
+    id,
+    label: id === 'all' ? t('すべて', 'All') : id === 'Apple Watch' ? 'Watch' : catLabel(id),
+  }));
 
   const sortOptions: { id: RefurbSortKey; label: string }[] = [
-    { id: 'price-asc', label: '価格が安い順' },
-    { id: 'discount-desc', label: '新品からの割引額が大きい順' },
-    { id: 'used-gap-asc', label: '中古相場との差額が小さい順' },
+    { id: 'price-asc', label: t('価格が安い順', 'Lowest Price') },
+    { id: 'discount-desc', label: t('新品からの割引額が大きい順', 'Biggest Discount') },
+    { id: 'used-gap-asc', label: t('中古相場との差額が小さい順', 'Closest to Used Price') },
   ];
 
   return (
@@ -487,8 +493,14 @@ export const RefurbishedView = React.memo(function RefurbishedView({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <SectionTitle
             icon={<Apple className="h-5 w-5" />}
-            title="Apple認定整備済品 × 新品定価 × 中古最安値 完全比較"
-            desc={`Apple公式整備済ページの現在庫（window.REFURB_GRID_BOOTSTRAP）・Refurb TrackerのRSSフィードと、当サイトDB（新品定価・詳細スペック・楽天/Yahoo!中古最安値）を自動名寄せして横断比較します。${liveStatus === 'loading' ? '（最新在庫を取得中…）' : liveStatus === 'live' ? '（リアルタイム取得）' : '（定期更新データを表示中）'}`}
+            title={t(
+              'Apple認定整備済品 × 新品定価 × 中古最安値 完全比較',
+              'Apple Certified Refurbished Stock (Japan Store · JPY ¥)',
+            )}
+            desc={t(
+              `Apple公式整備済ページの現在庫（window.REFURB_GRID_BOOTSTRAP）・Refurb TrackerのRSSフィードと、当サイトDB（新品定価・詳細スペック・楽天/Yahoo!中古最安値）を自動名寄せして横断比較します。${liveStatus === 'loading' ? '（最新在庫を取得中…）' : liveStatus === 'live' ? '（リアルタイム取得）' : '（定期更新データを表示中）'}`,
+              `Live Japan Apple Certified Refurbished inventory matched against official retail prices and domestic used market prices (displayed in Japanese Yen ¥).`,
+            )}
           />
           <div className="flex flex-wrap items-center gap-2.5 ml-auto">
             <a

@@ -21,6 +21,10 @@ import {
   buildSkuNewYearSaleInfo,
   resolveNewYearSalePhase,
 } from '../../../../scripts/lib/new-year-sale.mjs';
+import {
+  buildProductEduPricingSummary,
+  resolveSkuEduPricing,
+} from '../../../../scripts/lib/edu-pricing.mjs';
 
 export function onRequestOptions() {
   return v1OptionsResponse();
@@ -114,6 +118,7 @@ export async function onRequestGet(context) {
       shouldAttachNewYearSale && !discInfo.isDiscontinued
         ? buildSkuNewYearSaleInfo(product, sku, salePhase, false)
         : null;
+    const skuEduInfo = !discInfo.isDiscontinued ? resolveSkuEduPricing(product, sku) : null;
 
     return {
       ...sku,
@@ -121,6 +126,7 @@ export async function onRequestGet(context) {
       specOverrides: sku.specOverrides && typeof sku.specOverrides === 'object' ? sku.specOverrides : {},
       effectiveSpecs: buildSkuEffectiveSpecs(product, sku),
       ...(unitPriceJpy != null ? { unitPriceJpy } : {}),
+      ...(skuEduInfo ? { eduPricing: skuEduInfo } : {}),
       ...(skuSaleInfo
         ? {
             newYearSale: {
@@ -155,10 +161,14 @@ export async function onRequestGet(context) {
   const productSaleInfo = shouldAttachNewYearSale
     ? buildProductNewYearSaleInfo(product, salePhase)
     : null;
+  const productEduSummary = !product.isDiscontinued
+    ? buildProductEduPricingSummary(product)
+    : null;
 
   const enrichedProduct = transformPayloadAffiliateUrls(
     {
       ...product,
+      ...(productEduSummary ? { eduPricing: productEduSummary } : {}),
       ...(productSaleInfo
         ? {
             newYearSale: {

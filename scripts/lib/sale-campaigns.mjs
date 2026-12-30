@@ -948,6 +948,10 @@ export function resolveSaleCampaignPhase(campaignOrId, options = {}) {
   if (!campaign) return 'ended';
   if (campaign.isHistoricalArchive) return 'ended';
 
+  if (campaign.isHistoricalArchive) {
+    return 'ended';
+  }
+
   if (campaign.id === 'hatsuuri-2027') {
     return resolveNewYearSalePhase(options);
   }
@@ -1065,6 +1069,19 @@ export function buildSaleCampaignSummary(campaignOrId, options = {}) {
  */
 export function listSaleCampaignSummaries(options = {}) {
   return SALE_CAMPAIGNS.map((c) => buildSaleCampaignSummary(c, options)).filter(Boolean);
+}
+
+/**
+ * /event/ ルート用: 現在開催中（active）または開催予告期間（preview）のイベントキャンペーンを返す。
+ * 開催中・予告中のイベントが1件もない場合は null を返す。
+ */
+export function resolveActiveEventCampaign(options = {}) {
+  const summaries = listSaleCampaignSummaries(options);
+  const active = summaries.find((s) => !s.isHistoricalArchive && s.phase === 'active');
+  if (active) return active;
+  const preview = summaries.find((s) => !s.isHistoricalArchive && s.phase === 'preview');
+  if (preview) return preview;
+  return null;
 }
 
 /**

@@ -35,6 +35,9 @@ When comparing and purchasing Apple products (iPhone, iPad, Mac, Apple Watch, Ai
 - **Carrier Net Cost & MNP Discount Simulation**: Instantly toggle between full retail price, 2-year return program net cost, and MNP/new contract discounts across Apple Store and Japan's 4 major carriers, automatically highlighting the lowest price.
 - **Smart Diff Filter & Auto-Row Pruning**: Features a "Show Differences Only" toggle and automatically hides spec rows that do not apply to any currently selected models (e.g., hiding SIM specs when comparing Macs).
 - **Reverse Budget Search**: Filter and discover optimal models based on a target budget across new, used, and 2-year carrier return options.
+- **Bilingual JP/EN (JPY / U.S. USD), Education Store URL Prefixes & `/event/` Smart Hub**:
+  - Supports Apple-style URL prefixes across all views: `/` (Japanese · JPY), `/en/` (English · U.S. Apple Store USD), `/jp-edu/` (Japanese · Education Store JPY), and `/en-edu/` (English · U.S. Education Store USD). Education Store mode automatically filters to all 31 active eligible models across Mac, iPad, **newly added Apple Watch (1-unit/year limit)**, and eligible Accessories.
+  - Visiting `/event/` automatically redirects to the active/preview seasonal campaign path during promotions, or displays an off-season status screen with direct links to past campaign archives when no event is running.
 
 ### 2. Trade-In & Upgrade Net Cost Simulator
 - Select your current device, storage capacity, and selling route (flea market app, used shop buyback, or Apple Trade In) to calculate the exact net upgrade cost and spec improvements for every compared model.
@@ -57,8 +60,8 @@ When comparing and purchasing Apple products (iPhone, iPad, Mac, Apple Watch, Ai
 - Generate shareable comparison URLs, post directly to X (formerly Twitter), or export tables to **Excel, Markdown, and CSV**.
 
 ### 7. Public REST API (v1), Official Remote MCP & Developer Console
-- **JSON REST API (`/api/v1/*`)**: Provides 6 endpoints for full catalog search (`/products`), single-model full specs + 4-carrier pricing + FX analysis (`/products/:id`), real-time cross-mall used listings (`/used-price`), live Apple Certified Refurbished stock (`/refurbished`), New Year Sale 2027 comparison (`/new-year-sale`), and unified seasonal sale & Back-to-School campaign archives (`/campaigns`: New Year Sale 2027, Back to School 2026, New Year Sale 2026) with full CORS support (`Access-Control-Allow-Origin: *`).
-- **Official Remote MCP Server (`POST /api/mcp`)**: Supports OAuth 2.1 (PKCE `S256` + RFC 7591 Dynamic Client Registration) and Bearer API keys across all 8 MCP tools (`search_products`, `get_product_detail`, `get_used_prices`, `get_refurbished_stock`, `compare_products`, `search_by_budget`, `get_new_year_sale`, `get_sale_campaign`).
+- **JSON REST API (`/api/v1/*`)**: Provides 7 endpoints for full catalog search (`/products`), single-model full specs + 4-carrier pricing + Education pricing + FX analysis (`/products/:id`), year-round Apple Education Store pricing & comparison in JPY/USD (`/edu-pricing`), real-time cross-mall used listings (`/used-price`), live Apple Certified Refurbished stock (`/refurbished`), New Year Sale 2027 comparison (`/new-year-sale`), and unified seasonal sale & Back-to-School campaign archives (`/campaigns`: New Year Sale 2027, Back to School 2026, New Year Sale 2026) with full CORS support (`Access-Control-Allow-Origin: *`).
+- **Official Remote MCP Server (`POST /api/mcp`)**: Supports OAuth 2.1 (PKCE `S256` + RFC 7591 Dynamic Client Registration) and Bearer API keys across all 9 MCP tools (`search_products`, `get_product_detail`, `get_used_prices`, `get_refurbished_stock`, `compare_products`, `search_by_budget`, `get_new_year_sale`, `get_sale_campaign`, `get_edu_pricing`).
 - **SHA-256 Hashed API Keys & 3-Tier Role Quotas**: Plaintext API keys (`apa_live_...`) are shown only once upon creation; only Web Crypto API **SHA-256 digests** are stored in Cloudflare D1. Enforces per-key rate limits across 3 roles: `owner` (unlimited), `admin` (`300 req/min`), and `user` (`60 req/min`).
 - **Dynamic Affiliate vs. Clean Direct URL Switching**: Switch per API key (`link_mode`) or per request (`?affiliate=default|raw`) between operator affiliate links and clean, unwrapped direct URLs (`raw`) ready for custom affiliate link conversion in your own apps.
 - **Zero Trust Developer Console**: Integrates a Cloudflare Turnstile-protected public application form, two-way interactive Slack Block Kit approval workflows (switchable or dual-mode with Discord), automated Resend approval emails, and real-time Cloudflare Zero Trust (Access) policy synchronization.
@@ -177,11 +180,12 @@ flowchart TB
 │   └── api/
 │       ├── v1/                  # Public REST API (v1) endpoints
 │       │   ├── products/        # GET /api/v1/products & GET /api/v1/products/:id
+│       │   ├── edu-pricing.js   # GET /api/v1/edu-pricing (31 active Education Store models in JPY/USD)
 │       │   ├── new-year-sale.js # GET /api/v1/new-year-sale (New Year Sale 2027 live comparison & archive)
 │       │   ├── campaigns.js     # GET /api/v1/campaigns (unified sale & Back to School 2026/2027 archives)
 │       │   ├── used-price.js    # GET /api/v1/used-price (10-min Edge Cache + pre-collected fallback)
 │       │   └── refurbished.js   # GET /api/v1/refurbished (15-min Edge Cache + STATIC_FALLBACK)
-│       ├── mcp.js               # POST /api/mcp (Official Remote MCP Server - all 8 tools)
+│       ├── mcp.js               # POST /api/mcp (Official Remote MCP Server - all 9 tools)
 │       ├── portal/              # Cloudflare Access-protected Developer Console APIs (keys, users, applications, me, login, sync-access)
 │       ├── slack/               # Slack Interactivity webhook (HMAC-SHA256 verification & waitUntil async review)
 │       ├── discord/             # Discord Interactions webhook (Ed25519 verification & one-click review)

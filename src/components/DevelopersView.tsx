@@ -367,16 +367,23 @@ const API_ENDPOINTS_DOC = [
   {
     method: 'GET',
     path: '/api/v1/products',
-    summary: '全製品カタログ取得（380機種超・初売り対象フィルタ対応）',
-    params: '?category=iphone|ipad|mac|watch|airpods &q=検索語 &hatsuuri=true &limit=50 &offset=0 &affiliate=default|raw',
-    desc: '歴代iPhone・iPad・Mac・Apple Watch・AirPodsの製品一覧、SKU構成、キャリア価格、価格改定履歴、中古相場を一括取得します。初売り期間中（2027/1/5まで）は対象33機種に newYearSale 還元情報が付与されます。',
+    summary: '全製品カタログ取得（380機種超・初売り/学割対象フィルタ対応）',
+    params: '?category=iphone|ipad|mac|watch|airpods &q=検索語 &hatsuuri=true &edu=true &limit=50 &offset=0 &affiliate=default|raw',
+    desc: '歴代iPhone・iPad・Mac・Apple Watch・AirPods等の製品一覧、SKU構成、キャリア価格、価格改定履歴、中古相場を一括取得します。現行学割対象31機種には日米の eduPricing 情報が付与され、初売り期間中（2027/1/5まで）は対象33機種に newYearSale 還元情報も付与されます。',
   },
   {
     method: 'GET',
     path: '/api/v1/products/:id',
-    summary: '指定モデルの32項目詳細スペック・4キャリア価格・為替データ取得',
-    params: '例: /api/v1/products/iphone-16?affiliate=raw',
-    desc: '32項目以上の構造化スペック（specSheet）、docomo/au/SoftBank/楽天モバイルの一括・2年返却・MNP実質負担額、全価格改定履歴、発売時為替＆現在レート理論価格、認定整備済品在庫（＋初売り期間中は現行SKU別の実質目安額）を単一JSONで返します。',
+    summary: '指定モデルの32項目詳細スペック・4キャリア価格・学割価格・為替データ取得',
+    params: '例: /api/v1/products/apple-watch-se-3?affiliate=raw',
+    desc: '32項目以上の構造化スペック（specSheet）、docomo/au/SoftBank/楽天モバイルの一括・2年返却・MNP実質負担額、SKU別の日米学割価格（eduPricing）、全価格改定履歴、発売時為替＆現在レート理論価格、認定整備済品在庫を単一JSONで返します。',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/edu-pricing',
+    summary: 'Apple 学生・教職員向けストア（通年学割）現行31機種の日米価格・整備済品/中古比較データ',
+    params: '?category=mac|ipad|watch|accessories &currency=JPY|USD &sort=discount_rate|savings|edu_price &recentlyAdded=true',
+    desc: '現行 Mac（17機種）・iPad（6機種）・新規学割対象の Apple Watch（3機種・年1台制限）・対象アクセサリ（5機種）の全31モデルについて、日本（JPY）または米国（USD）の通常定価・学割価格・割引額・割引率、およびJPY時は認定整備済品在庫・中古最安との最安ルート判定（bestOption）を一括取得します。',
   },
   {
     method: 'GET',
@@ -390,7 +397,7 @@ const API_ENDPOINTS_DOC = [
     path: '/api/v1/campaigns',
     summary: '歴代セール・新学期学割キャンペーン統合エンドポイント（初売り2027 / 新学期2026 / 初売り2026）',
     params: '?id=hatsuuri-2027|shingakki-2026|hatsuuri-2026 &category=mac|ipad|iphone... &period=all|latest|early &sort=return_rate|gift_card|effective_price|total_savings',
-    desc: 'id 未指定時は収録全キャンペーンのメタ情報一覧を返却。id 指定時は「初売り2027」（リアルタイム比較付き）、「新学期を始めよう2026（学割キャンペーン）」、「初売り2026」（開催当時の定価・学割価格・ギフトカード還元額・実質額アーカイブ）の対象モデル詳細を取得します。',
+    desc: 'id 未指定時は現在開催中イベント（activeEvent）および収録全キャンペーンのメタ情報一覧を返却。id 指定時は「初売り2027」（リアルタイム比較付き）、「新学期を始めよう2026（学割キャンペーン）」、「初売り2026」（開催当時の定価・学割価格・ギフトカード還元額・実質額アーカイブ）の対象モデル詳細を取得します。',
   },
   {
     method: 'GET',
@@ -410,8 +417,8 @@ const API_ENDPOINTS_DOC = [
     method: 'POST',
     path: '/api/mcp',
     summary: '公式リモート MCP（Model Context Protocol）サーバーエンドポイント（OAuth 2.1 / APIキー両対応）',
-    params: 'Streamable HTTP (JSON-RPC 2.0) / OAuth 2.1 (PKCE S256 + RFC 7591) & Bearer APIキー / 全8ツール対応',
-    desc: 'Gemini App・Claude Web・Antigravity・Cursor・Claude Code 等の AI クライアントから OAuth 2.1（URL入力のみ・Client ID/Secret 空欄）または既存の API キーで直接接続し、全8ツール（get_sale_campaign / get_new_year_sale 含む）を呼び出せます（tools/call のみクォータ消費）。',
+    params: 'Streamable HTTP (JSON-RPC 2.0) / OAuth 2.1 (PKCE S256 + RFC 7591) & Bearer APIキー / 全9ツール対応',
+    desc: 'Gemini App・Claude Web・Antigravity・Cursor・Claude Code 等の AI クライアントから OAuth 2.1（URL入力のみ・Client ID/Secret 空欄）または既存の API キーで直接接続し、全9ツール（get_edu_pricing / get_sale_campaign / get_new_year_sale 含む）を呼び出せます（tools/call のみクォータ消費）。',
   },
 ];
 
@@ -2841,6 +2848,7 @@ for (const offer of data.offers) {
                   {[
                     { label: 'iPhone一覧', path: '/api/v1/products?category=iphone&limit=3' },
                     { label: 'iPhone 16 詳細', path: '/api/v1/products/iphone-16' },
+                    { label: '通年学割一覧 (Apple Watch含む)', path: '/api/v1/edu-pricing' },
                     { label: '初売り2027 損得比較', path: '/api/v1/new-year-sale?category=iphone' },
                     { label: '新学期学割2026 実績', path: '/api/v1/campaigns?id=shingakki-2026' },
                     {

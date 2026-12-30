@@ -14,13 +14,14 @@ Retrieve structured JSON data covering 400+ historical and current Apple product
 3. [API Key Format, Security & Authentication](#3-api-key-format-security--authentication)
 4. [Role Tiers, Permissions & Rate Limits](#4-role-tiers-permissions--rate-limits)
 5. [Link Output Modes (Affiliate URLs vs. Clean Direct URLs)](#5-link-output-modes-affiliate-urls-vs-clean-direct-urls)
-6. [Endpoint Reference (All 6 Endpoints)](#6-endpoint-reference-all-6-endpoints)
+6. [Endpoint Reference (All 7 Endpoints)](#6-endpoint-reference-all-7-endpoints)
    - [6.1 `GET /api/v1/products` — List & Search Product Catalog](#61-get-apiv1products--list--search-product-catalog)
    - [6.2 `GET /api/v1/products/:id` — Full Product Specs, 4-Carrier Pricing & FX Analysis](#62-get-apiv1productsid--full-product-specs-4-carrier-pricing--fx-analysis)
    - [6.3 `GET /api/v1/used-price` — Real-Time Cross-Mall Used & Unused Listings](#63-get-apiv1used-price--real-time-cross-mall-used--unused-listings)
    - [6.4 `GET /api/v1/refurbished` — Live Apple Certified Refurbished Stock & Discounts](#64-get-apiv1refurbished--live-apple-certified-refurbished-stock--discounts)
    - [6.5 `GET /api/v1/new-year-sale` — Limited-Time Apple New Year Sale 2027 Comparison](#65-get-apiv1new-year-sale--limited-time-apple-new-year-sale-2027-comparison)
    - [6.6 `GET /api/v1/campaigns` — Unified Sale & Back-to-School Campaign Archive & Comparison](#66-get-apiv1campaigns--unified-sale--back-to-school-campaign-archive--comparison)
+   - [6.7 `GET /api/v1/edu-pricing` — Apple Education Store Pricing (JP JPY & US USD) & Comparison](#67-get-apiv1edu-pricing--apple-education-store-pricing-jp-jpy--us-usd--comparison)
 7. [Error Response Format & Error Codes](#7-error-response-format--error-codes)
 8. [Code Examples (curl / TypeScript / Python)](#8-code-examples-curl--typescript--python)
 9. [Official Remote MCP Server (`POST /api/mcp`)](#9-official-remote-mcp-server-post-apimcp)
@@ -204,7 +205,7 @@ An explicit `?affiliate=` query parameter always overrides the key's saved `link
 
 ---
 
-## 6. Endpoint Reference (All 6 Endpoints)
+## 6. Endpoint Reference (All 7 Endpoints)
 
 ### 6.1 `GET /api/v1/products` — List & Search Product Catalog
 
@@ -218,6 +219,7 @@ Returns the Apple product catalog across all 8 categories with category filterin
 | `q` | `string` | Optional | `null` | Space-separated AND search (NFKC-normalized, case-insensitive).<br>Searches across: product `id`, `name`, `category`, `generation`, `releaseDate`, SoC (`soc`), CPU model (`cpu`), GPU (`gpu`), chassis material (`material`), cover glass (`frontGlass`), internal `identifier` (e.g., `iPhone17,3`), `modelNumbers` (A-numbers), `colors`, SKU labels, and `caseMaterial`. |
 | `discontinued` | `string` | Optional | *(all models)* | `"true"` (or `"1"`) returns discontinued models only; `"false"` (or `"0"`) returns currently sold models only. |
 | `hatsuuri` | `string` | Optional | *(all models)* | `"true"` (or `"1"`) filters to the 33 models eligible for **Apple Japan's New Year Sale 2027** (Jan 2–5, 2027 JST). While `phase !== "ended"` (or when `includeExpiredSale=1` is passed), eligible products include a `newYearSale` object (`campaignId`, `phase`, `saleStartAt`, `saleEndAt`, `giftCardJpy`, `minEffectivePriceJpy`, `maxReturnRatePct`, `isCashDiscount: false`, `specialAirTag`, `note`). |
+| `edu` | `string` | Optional | *(all models)* | `"true"` (or `"1"`, or `store=edu`) filters to the 31 active models eligible for **Apple Education Store** pricing (Mac, iPad, newly added Apple Watch, and eligible Accessories). All active eligible models also automatically include a bilingual `eduPricing` summary (JPY & USD). |
 | `includeExpiredSale` | `string` | Optional | `"0"` | Pass `"1"` (or `"true"`) to still include archived `newYearSale` metadata on eligible models after `2027-01-05T23:59:59.999+09:00`. |
 | `limit` | `integer` | Optional | All matched / Max `500` | Maximum number of products to return (`1`–`500`). Defaults to all matching products if omitted. |
 | `offset` | `integer` | Optional | `0` | Zero-based pagination offset (`>= 0`). Combine with `limit` for pagination. |
@@ -794,6 +796,22 @@ Provides unified access across Apple Japan's seasonal promotions (`hatsuuri-2027
 
 ---
 
+### 6.7 `GET /api/v1/edu-pricing` — Apple Education Store Pricing (JP JPY & US USD) & Comparison
+
+Returns year-round **Apple Education Store** pricing across all 31 active eligible models (17 Mac models, 6 iPad models, 3 newly added Apple Watch models with a 1-unit/year limit, and 5 eligible Accessories) in both **Japan (`JPY`, tax-included)** and **U.S. (`USD`, tax-excluded)**. When `currency=JPY` (default), each model is also compared against live Apple Certified Refurbished inventory and lowest used/unused market prices (`bestOption`).
+
+#### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :---: | :--- | :--- |
+| `category` | `string` | Optional | `"all"` | Filter by Education category (`mac`, `ipad`, `watch`, `accessories`, `all`). |
+| `currency` | `string` | Optional | `"JPY"` | Pricing market & currency (`JPY` for Japan Education Store + live refurbished/used comparison \| `USD` for U.S. Apple Education Store; `?lang=en` also selects `USD`). |
+| `sort` | `string` | Optional | `"discount_rate"` | Sort order (`discount_rate` \| `savings` \| `edu_price`). |
+| `recentlyAdded` | `string` | Optional | `"false"` | `"true"` (or `"1"`) filters to models newly added to Apple's Education Store (Apple Watch SE 3, Series 12, and Ultra 4). |
+| `affiliate` | `string` | Optional | Key's `link_mode` | Override link output mode (`default` \| `raw`). |
+
+---
+
 ## 7. Error Response Format & Error Codes
 
 All `/api/v1/*` error responses return an appropriate HTTP status code, `Cache-Control: no-store`, and a consistent JSON envelope:
@@ -1103,9 +1121,9 @@ For local `stdio`-only MCP clients, bridge over `npx mcp-remote`:
 }
 ```
 
-### 9.4 Available MCP Tools (All 8 Tools)
+### 9.4 Available MCP Tools (All 9 Tools)
 
-All 8 tools return concise, context-window-friendly JSON payloads and report invalid arguments or missing product IDs using actionable `{ isError: true, content: [...] }` tool results so AI agents can self-correct without protocol errors. Before the New Year Sale ends (`phase !== "ended"`), `search_products`, `get_product_detail`, `compare_products`, and `search_by_budget` also automatically attach `newYearSale` metadata to eligible models.
+All 9 tools return concise, context-window-friendly JSON payloads and report invalid arguments or missing product IDs using actionable `{ isError: true, content: [...] }` tool results so AI agents can self-correct without protocol errors. Before the New Year Sale ends (`phase !== "ended"`), `search_products`, `get_product_detail`, `compare_products`, and `search_by_budget` also automatically attach `newYearSale` metadata to eligible models.
 
 | Tool Name | Description | Parameters |
 | :--- | :--- | :--- |
@@ -1117,6 +1135,7 @@ All 8 tools return concise, context-window-friendly JSON payloads and report inv
 | **`search_by_budget`** | Find the highest-performing Apple products within a maximum JPY budget, ranked by `computePerformanceScore` (ties broken by lowest price), with best purchase route and URL. | • `maxBudgetJpy` *(**required** number)*: Max tax-included budget in JPY (e.g., `100000`)<br>• `category` *(optional string)*: Default `"all"`<br>• `includeUsed` *(optional boolean)*: Include used/unused listings (default `true`)<br>• `onlyNew` *(optional boolean)*: Restrict to active Apple Store new models only (default `false`)<br>• `includeCarrierProgram` *(optional boolean)*: Include 4-carrier 2-yr return net costs (default `false`)<br>• `mnp` *(optional boolean)*: Apply MNP discount to carrier programs (default `true`)<br>• `limit` *(optional int)*: Default `12` (max `30`) |
 | **`get_new_year_sale`** | Fetch Apple Japan's New Year Sale 2027 (Jan 2–5) comparison across all 33 eligible models (direct price, Apple Gift Card reward, effective price, live Certified Refurbished low, used low, `bestOption` verdict, 4 uncataloged items, and 13 notable exclusions; returns archive after Jan 5). | • `category` *(optional string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `sortBy` *(optional string)*: `"return_rate"` (default) \| `"gift_card"` \| `"effective_price"` |
 | **`get_sale_campaign`** | List all seasonal Apple Japan promotions or fetch full campaign details across `"hatsuuri-2027"` (New Year Sale 2027), `"shingakki-2026"` (Back to School 2026 Education Campaign), and `"hatsuuri-2026"` (New Year Sale 2026) to compare rewards and effective prices across years. | • `campaignId` *(optional string)*: `"list"` (default) \| `"hatsuuri-2027"` \| `"shingakki-2026"` \| `"hatsuuri-2026"` (aliases like `gakusei-2026` supported)<br>• `category` *(optional string)*: `all`, `iphone`, `mac`, `ipad`, `watch`, `airpods`, `tv-home`, `accessories`<br>• `period` *(optional string)*: `"all"` (default) \| `"latest"` \| `"early"`<br>• `sortBy` *(optional string)*: `"return_rate"` (default) \| `"gift_card"` \| `"effective_price"` \| `"total_savings"` |
+| **`get_edu_pricing`** | Retrieve year-round Apple Education Store pricing across all 31 active eligible models (17 Mac, 6 iPad, 3 newly added Apple Watch [limit 1/yr], and 5 Accessories) in Japan (`JPY`, with live Certified Refurbished & used `bestOption` comparison) or the U.S. (`USD`). | • `category` *(optional string)*: `all`, `mac`, `ipad`, `watch`, `accessories`<br>• `currency` *(optional string)*: `"JPY"` (default) \| `"USD"`<br>• `sortBy` *(optional string)*: `"discount_rate"` (default) \| `"savings"` \| `"edu_price"`<br>• `recentlyAddedOnly` *(optional boolean)*: `true` = newly added Education models (Apple Watch) only |
 
 ---
 

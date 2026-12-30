@@ -17,6 +17,7 @@ import { FxView, LaunchFxView } from './components/LaunchFxView';
 import { DevelopersView } from './components/DevelopersView';
 import { PrivacyView, TermsView } from './components/LegalViews';
 import { NewYearSaleView } from './components/NewYearSaleView';
+import { EventHubView } from './components/EventHubView';
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ComposedChart, Bar,
 } from 'recharts';
@@ -24,7 +25,7 @@ import {
   Smartphone, Tablet, Watch, Laptop, Sun, Moon, TrendingUp, TrendingDown, Minus, Copy, Download,
   Check, Scale, LineChart as LineIcon, Coins, X, Link2, FileSpreadsheet,
   Info, Trophy, Apple, Headphones, Search, ExternalLink, Sparkles, ChevronDown, ChevronUp, ChevronRight, Code2,
-  Tv, Glasses, Cable, Gift,
+  Tv, Glasses, Cable, Gift, GraduationCap, Globe,
 } from 'lucide-react';
 import { toBlob, toPng } from 'html-to-image';
 import {
@@ -37,7 +38,6 @@ import {
   type UsedShopOffer,
 } from './usedPrice';
 import {
-  appleStoreUrlForCategory,
   CARRIER_STORE_URLS as SHARED_CARRIER_STORE_URLS,
   computePerformanceScore as sharedComputePerformanceScore,
   getSkuDiscontinuedInfo as sharedGetSkuDiscontinuedInfo,
@@ -53,6 +53,37 @@ import {
   resolveNewYearSalePhase,
   type NewYearSalePhase,
 } from '../scripts/lib/new-year-sale.mjs';
+import { resolveActiveEventCampaign } from '../scripts/lib/sale-campaigns.mjs';
+import type { SkuEduPricingInfo } from '../scripts/lib/edu-pricing.mjs';
+import {
+  StoreContext,
+  useStore,
+  setActiveStoreRuntime,
+  getActiveStoreRuntime,
+  extractStorePrefixFromPathname,
+  buildStorePath,
+  resolveStorePrefix,
+  formatStoreMoney,
+  formatSignedStoreMoney,
+  formatStoreAxis,
+  buildStorePriceAxis,
+  normalizeBudgetForCurrency,
+  translateCategoryLabel,
+  translateSpecGroupTitle,
+  translateSpecRowLabel,
+  translateSpecValueText,
+  projectCatalogForStore,
+  EDU_ELIGIBILITY_NOTE_EN,
+  EDU_ELIGIBILITY_NOTE_JA,
+  localizedAppleStoreUrlForCategory,
+  type StoreContextValue,
+  type StoreLocale,
+  type StorePrefix,
+  type StoreCurrency,
+} from './utils/storeContext';
+
+const appleStoreUrlForCategory = (cat: string) =>
+  localizedAppleStoreUrlForCategory(cat, getActiveStoreRuntime());
 
 export type { PerformanceScoreBreakdown };
 export { normalizeSpecForCompare };
@@ -70,7 +101,8 @@ export type ConnectivityType = 'Wi-Fi' | 'Wi-Fi + Cellular' | 'Wi-Fi + Ethernet'
 export interface PricePoint {
   date: string;              // YYYY-MM-DD
   event: string;             // 例: "発売時" / "円安に伴う価格改定（値上げ）"
-  appleStorePrice: number;   // 日本 Apple Store 税込価格 (JPY)
+  appleStorePrice: number;   // 日本 Apple Store 税込価格 (JPY) ※英語USDモード時はUSD値
+  jpyStorePrice?: number;    // 英語USDモード投影時に保持する元の日本円税込価格
   usdPrice?: number;         // 米国 Apple Store 税抜価格 (USD)
   exchangeRate?: number;     // その日付近の市場為替 (JPY/USD)
   taxRate?: number;          // 当時の消費税率 (省略時 日付から自動判定: 5%/8%/10%)
@@ -121,6 +153,11 @@ export interface Sku {
   priceHistory: PricePoint[];
   carriers: Partial<Record<CarrierId, CarrierPrice>>;
   usedPricing?: UsedPricing;      // 楽天市場・Yahoo!ショッピング横断中古最安値データ
+  eduPricing?: SkuEduPricingInfo | null;
+  regularApplePrice?: number | null;
+  eduSavingsAmount?: number | null;
+  jpyLaunchPrice?: number | null;
+  jpyCurrentPrice?: number | null;
   isDiscontinued?: boolean;       // 新品販売終了フラグ
   discontinuedDate?: string;      // 販売終了日 (YYYY-MM-DD)
   marketUsdJpy?: number;
@@ -442,7 +479,7 @@ const ThemeCtx = createContext(false);
 const useDark = () => useContext(ThemeCtx);
 const carrierColor = (id: CarrierId, dark: boolean) => (dark ? CARRIER_META[id].dark : CARRIER_META[id].light);
 
-const yen = (n: number | null | undefined) => (n == null ? '—' : `¥${Math.round(n).toLocaleString('ja-JP')}`);
+const yen = (n: number | null | undefined) => formatStoreMoney(n);
 export function ApplePrice({
   value,
   yenClassName = 'text-[0.65em] font-medium mr-0.5',
@@ -452,25 +489,33 @@ export function ApplePrice({
   yenClassName?: string;
   className?: string;
 }) {
+  const { currency } = useStore();
   if (value == null || !Number.isFinite(value)) return <span className={`tabular-nums tracking-tight ${className}`}>—</span>;
   const neg = value < 0;
-  const formatted = Math.abs(Math.round(value)).toLocaleString('ja-JP');
+  const sym = currency === 'USD' ? '$' : '¥';
+  const formatted = Math.abs(Math.round(value)).toLocaleString(currency === 'USD' ? 'en-US' : 'ja-JP');
   return (
     <span className={`inline-flex items-baseline tabular-nums tracking-tight ${className}`}>
       {neg && <span>−</span>}
-      <span className={yenClassName}>¥</span>
+      <span className={yenClassName}>{sym}</span>
       <span>{formatted}</span>
     </span>
   );
 }
-const signedYen = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}¥${Math.abs(Math.round(n)).toLocaleString('ja-JP')}`;
+const signedYen = (n: number) => formatSignedStoreMoney(n);
 const signedPct = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n).toFixed(1)}%`;
 const ts = (d: string) => Date.parse(d + 'T00:00:00Z');
 const ym = (t: number) => { const d = new Date(t); return `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
-const ymJp = (t: number) => { const d = new Date(t); return `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月`; };
+const ymJp = (t: number) => {
+  const d = new Date(t);
+  return getActiveStoreRuntime().locale === 'en'
+    ? `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`
+    : `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月`;
+};
 const lastOf = <T,>(a: T[]) => a[a.length - 1];
+const rawJpyPriceOf = (p: PricePoint) => p.jpyStorePrice ?? p.appleStorePrice;
 const impliedRate = (p: PricePoint) =>
-  p.impliedAppleRate ?? (p.usdPrice ? round1(p.appleStorePrice / (1 + (p.taxRate ?? taxRateAt(p.date))) / p.usdPrice) : undefined);
+  p.impliedAppleRate ?? (p.usdPrice ? round1(rawJpyPriceOf(p) / (1 + (p.taxRate ?? taxRateAt(p.date))) / p.usdPrice) : undefined);
 const marketRate = (p: PricePoint) => p.marketUsdJpy ?? p.exchangeRate;
 const rateDiffVal = (p: PricePoint) => {
   if (p.rateDiff != null) return p.rateDiff;
@@ -479,53 +524,19 @@ const rateDiffVal = (p: PricePoint) => {
 };
 const fairJpyVal = (p: PricePoint, latestUsdJpy = DEFAULT_LATEST_USD_JPY) =>
   p.currentFairJpy ?? (p.usdPrice ? Math.round(p.usdPrice * latestUsdJpy * 1.10) : undefined);
-const signedRate = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n).toFixed(1)}円`;
+const signedRate = (n: number) =>
+  getActiveStoreRuntime().locale === 'en'
+    ? `${n > 0 ? '+' : n < 0 ? '−' : '±'}¥${Math.abs(n).toFixed(1)}`
+    : `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n).toFixed(1)}円`;
 
-/** グラフ縦軸用の日本円フォーマット (例: 12万円 / 12.5万円 / 8,000円) */
+/** グラフ縦軸用の通貨フォーマット */
 function yenAxis(v: number): string {
-  if (v === 0) return '0円';
-  if (Math.abs(v) >= 10000) {
-    const man = v / 10000;
-    const s = Number.isInteger(man) ? String(man) : man.toFixed(man * 10 % 1 === 0 ? 1 : 2).replace(/\.?0+$/, '');
-    return `${s}万円`;
-  }
-  return `${Math.round(v).toLocaleString('ja-JP')}円`;
+  return formatStoreAxis(v);
 }
 
-/** 日本円の価格配列から、日本人に読みやすい「万円 / 0.5万円」刻みの縦軸 domain と ticks を算出する */
+/** 価格配列から通貨に応じた縦軸 domain と ticks を算出する */
 function buildYenAxis(values: number[]): { domain: [number, number]; ticks: number[] } {
-  const valid = values.filter((v) => Number.isFinite(v) && v >= 0);
-  if (!valid.length) return { domain: [0, 100000], ticks: [0, 50000, 100000] };
-  const min = Math.min(...valid);
-  const max = Math.max(...valid);
-  if (min === max) {
-    const step = min >= 80000 ? 10000 : min >= 20000 ? 5000 : 2000;
-    const center = Math.round(min / step) * step;
-    const low = Math.max(0, center - step * 2);
-    const high = low + step * 4;
-    const ticks: number[] = [];
-    for (let v = low; v <= high; v += step) ticks.push(v);
-    return { domain: [low, high], ticks };
-  }
-  const span = max - min;
-  const pad = Math.max(span * 0.15, 2000);
-  const steps = max >= 40000 ? [5000, 10000, 20000, 25000, 50000, 100000, 200000, 500000] : [2000, 5000, 10000, 20000, 50000];
-  let chosen = steps[steps.length - 1];
-  for (const s of steps) {
-    const low = Math.max(0, Math.floor((min - pad) / s) * s);
-    const high = Math.ceil((max + pad) / s) * s;
-    const count = Math.round((high - low) / s);
-    if (count <= 6) { chosen = s; break; }
-  }
-  let low = Math.max(0, Math.floor((min - pad) / chosen) * chosen);
-  let high = Math.ceil((max + pad) / chosen) * chosen;
-  while (Math.round((high - low) / chosen) < 3) {
-    if (low >= chosen) low -= chosen;
-    high += chosen;
-  }
-  const ticks: number[] = [];
-  for (let v = low; v <= high; v += chosen) ticks.push(v);
-  return { domain: [low, high], ticks };
+  return buildStorePriceAxis(values);
 }
 
 interface DeviceTimelinePoint {
@@ -566,12 +577,13 @@ function buildDeviceTimeline(p: Product, sku: Sku) {
   }));
 
   if (isDiscontinued && endDate && endDate > last.date) {
-    const endPt: PricePoint = { ...last, date: endDate, event: 'Apple Store販売終了' };
+    const discLabel = getActiveStoreRuntime().locale === 'en' ? 'Discontinued' : 'Apple Store販売終了';
+    const endPt: PricePoint = { ...last, date: endDate, event: discLabel };
     points.push({
       t: ts(endDate),
       date: endDate,
       price: last.appleStorePrice,
-      event: 'Apple Store販売終了',
+      event: discLabel,
       diff: 0,
       isEnd: true,
       pt: endPt,
@@ -579,13 +591,14 @@ function buildDeviceTimeline(p: Product, sku: Sku) {
   } else if (!isDiscontinued) {
     const endT = Math.max(Date.now(), ts(last.date));
     const endD = new Date(endT).toISOString().slice(0, 10);
+    const curLabel = getActiveStoreRuntime().locale === 'en' ? 'Current (On Sale)' : '現在 (販売中)';
     if (endD > last.date || points.length === 1) {
-      const nowPt: PricePoint = { ...last, date: endD, event: '現在 (販売中)' };
+      const nowPt: PricePoint = { ...last, date: endD, event: curLabel };
       points.push({
         t: endT,
         date: endD,
         price: last.appleStorePrice,
-        event: '現在 (販売中)',
+        event: curLabel,
         diff: 0,
         isOngoing: true,
         pt: nowPt,
@@ -609,11 +622,14 @@ function buildDeviceTimeline(p: Product, sku: Sku) {
   }
 
   const formatXTick = (t: number) => {
+    const isEn = getActiveStoreRuntime().locale === 'en';
     if (maxT > minT && Math.abs(t - maxT) < 1000) {
-      return isDiscontinued ? `${ym(t)} (販売終了)` : `${ym(t)} (現在)`;
+      return isDiscontinued
+        ? `${ym(t)} (${isEn ? 'Disc.' : '販売終了'})`
+        : `${ym(t)} (${isEn ? 'Now' : '現在'})`;
     }
     if (Math.abs(t - minT) < 1000) {
-      return `${ym(t)} (発売)`;
+      return `${ym(t)} (${isEn ? 'Launch' : '発売'})`;
     }
     return ym(t);
   };
@@ -1550,10 +1566,13 @@ function getColSpecDisplayValue(
   row: SpecRowDef,
   hasDiscreteCpuInCompare = false,
 ): string {
+  const isEn = getActiveStoreRuntime().locale === 'en';
   if (row.key === '__conn') {
-    return c.sku.connectivity === '-' ? '共通 (本体仕様参照)' : c.sku.connectivity;
+    const rawConn = c.sku.connectivity === '-' ? '共通 (本体仕様参照)' : c.sku.connectivity;
+    return isEn ? translateSpecValueText(rawConn, 'en') : rawConn;
   }
-  return specText(resolveColDynamicSpecRaw(c, row, hasDiscreteCpuInCompare));
+  const rawTxt = specText(resolveColDynamicSpecRaw(c, row, hasDiscreteCpuInCompare));
+  return isEn ? translateSpecValueText(rawTxt, 'en') : rawTxt;
 }
 
 export interface EvaluatedSpecRow {
@@ -2490,6 +2509,7 @@ function SectionTitle({ icon, title, desc }: { icon: React.ReactNode; title: str
 }
 
 function ProductSkuPicker({ products, sel, onChange }: { products: Product[]; sel: Sel; onChange: (s: Sel) => void }) {
+  const { catLabel } = useStore();
   const sortedProducts = useMemo(() => [...products].sort(compareProducts), [products]);
   const p = sortedProducts.find((x) => x.id === sel.pid) ?? sortedProducts[0];
   const cats = useMemo(() => sortCategories(Array.from(new Set(sortedProducts.map((x) => x.category)))), [sortedProducts]);
@@ -2497,7 +2517,7 @@ function ProductSkuPicker({ products, sel, onChange }: { products: Product[]; se
   return (
     <div className="flex w-full sm:w-auto flex-wrap items-center gap-2.5">
       <select className={`${selectCls} min-w-0 flex-1 sm:flex-initial max-w-full`} value={p.id} onChange={(e) => { const np = sortedProducts.find((x) => x.id === e.target.value)!; const nextSkus = [...(pricedSkus(np).length ? pricedSkus(np) : np.skus)].sort(compareSkus); onChange({ pid: np.id, sid: nextSkus[0].id }); }}>
-        {cats.map((c) => (<optgroup key={c} label={c}>{sortedProducts.filter((x) => x.category === c).map((x) => <option key={x.id} value={x.id}>{x.name}{x.releaseDate ? ` (${x.releaseDate.slice(0, 4)})` : ''}</option>)}</optgroup>))}
+        {cats.map((c) => (<optgroup key={c} label={catLabel(c)}>{sortedProducts.filter((x) => x.category === c).map((x) => <option key={x.id} value={x.id}>{x.name}{x.releaseDate ? ` (${x.releaseDate.slice(0, 4)})` : ''}</option>)}</optgroup>))}
       </select>
       <select className={selectCls} value={sel.sid} onChange={(e) => onChange({ pid: p.id, sid: e.target.value })}>
         {skus.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
@@ -2513,6 +2533,7 @@ const useChartColors = () => { const d = useDark(); return { axis: d ? '#9ca0ab'
 /* ---------- URLパス・クエリパラメータの双方向同期ユーティリティ ---------- */
 export type Tab =
   | 'compare'
+  | 'event'
   | 'hatsuuri_2027'
   | 'shingakki_2026'
   | 'hatsuuri_2026'
@@ -2523,6 +2544,7 @@ export type Tab =
 
 export const TAB_PATH_MAP: Record<Tab, string> = {
   compare: '/',
+  event: '/event/',
   hatsuuri_2027: '/hatsuuri_2027/',
   shingakki_2026: '/shingakki_2026/',
   hatsuuri_2026: '/hatsuuri_2026/',
@@ -2533,6 +2555,11 @@ export const TAB_PATH_MAP: Record<Tab, string> = {
 };
 
 const DEFAULT_COMPARE_IDS = ['iphone-14', 'iphone-15', 'iphone-16'] as const;
+const DEFAULT_EDU_COMPARE_IDS = [
+  'macbook-air-13-inch-m5',
+  'ipad-air-11-inch-m4',
+  'apple-watch-se-3',
+] as const;
 
 const CARRIER_STORE_URLS: Record<CarrierId, string> = SHARED_CARRIER_STORE_URLS;
 
@@ -2651,11 +2678,12 @@ function parseCompareQuery(
   return { sels: out, matchedAll: matchedCount === items.length };
 }
 
-function buildDefaultSels(catalog: Product[]): Sel[] {
-  const matched = DEFAULT_COMPARE_IDS.map((id) => {
+function buildDefaultSels(catalog: Product[], isEdu = false): Sel[] {
+  const targetIds = isEdu ? DEFAULT_EDU_COMPARE_IDS : DEFAULT_COMPARE_IDS;
+  const matched = targetIds.map((id) => {
     const p = findProductByQueryToken(catalog, id);
     if (!p) return null;
-    const sku = findSkuByQueryToken(p, '128GB');
+    const sku = isEdu ? findSkuByQueryToken(p) : findSkuByQueryToken(p, '128GB');
     return { pid: p.id, sid: sku.id };
   }).filter((x): x is Sel => Boolean(x));
   if (matched.length) return matched;
@@ -2842,8 +2870,9 @@ function parsePageViewParam(raw: string | null): PageView {
 export function buildViewPathAndQuery(
   view: Exclude<PageView, 'app'>,
   section?: string | null,
+  prefix: StorePrefix = getActiveStoreRuntime().prefix,
 ): string {
-  const basePath = VIEW_PATH_MAP[view];
+  const basePath = buildStorePath(prefix, VIEW_PATH_MAP[view]);
   if (section && section.trim()) {
     const params = new URLSearchParams();
     params.set('section', section.trim().toLowerCase());
@@ -2869,68 +2898,117 @@ export function getCleanCurrentShareUrl(): string {
 }
 
 /**
- * pathname と search の両方から正規化された画面状態 (view, tab, canonicalPath) を判定する
+ * pathname と search の両方から正規化された画面状態 (locale, currency, isEdu, prefix, view, tab, canonicalPath) を判定する。
+ * /event/ アクセス時は、予告期間（preview）または開催中（active）のイベントがあればそのイベントパスへ自動リダイレクトし、
+ * 非開催時（ended）は /event/ のオフシーズンイベントハブ画面を表示する。
  */
 export function resolveLocationRoute(
   pathname: string,
   search: string,
-): { view: PageView; tab: Tab; canonicalPath: string } {
-  const cleanPath =
-    (pathname || '/')
+): {
+  locale: StoreLocale;
+  currency: StoreCurrency;
+  isEdu: boolean;
+  prefix: StorePrefix;
+  view: PageView;
+  tab: Tab;
+  canonicalPath: string;
+  redirectedFromEvent?: boolean;
+} {
+  const storeInfo = extractStorePrefixFromPathname(pathname || '/');
+  const { locale, currency, isEdu, prefix } = storeInfo;
+  const cleanSubPath =
+    (storeInfo.restPath || '/')
       .replace(/\/index\.html$/i, '/')
       .replace(/\/+$/, '')
       .toLowerCase() || '/';
 
-  if (cleanPath === '/hatsuuri_2027' || cleanPath === '/hatsuuri-2027' || cleanPath === '/hatsuuri') {
-    return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+  const withPref = (subCanonical: string) => buildStorePath(prefix, subCanonical);
+
+  const resolveEventRoute = () => {
+    const phaseOverride = parseSalePhaseOverride(search);
+    const activeEvent = resolveActiveEventCampaign({ overridePhase: phaseOverride });
+    if (activeEvent) {
+      const targetTab = (activeEvent.slug as Tab) || 'hatsuuri_2027';
+      return {
+        locale,
+        currency,
+        isEdu,
+        prefix,
+        view: 'app' as PageView,
+        tab: targetTab,
+        canonicalPath: withPref(activeEvent.path || '/hatsuuri_2027/'),
+        redirectedFromEvent: true,
+      };
+    }
+    return {
+      locale,
+      currency,
+      isEdu,
+      prefix,
+      view: 'app' as PageView,
+      tab: 'event' as Tab,
+      canonicalPath: withPref('/event/'),
+      redirectedFromEvent: false,
+    };
+  };
+
+  if (cleanSubPath === '/event' || cleanSubPath === '/events') {
+    return resolveEventRoute();
+  }
+  if (cleanSubPath === '/hatsuuri_2027' || cleanSubPath === '/hatsuuri-2027' || cleanSubPath === '/hatsuuri') {
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'hatsuuri_2027', canonicalPath: withPref('/hatsuuri_2027/') };
   }
   if (
-    cleanPath === '/shingakki_2026' ||
-    cleanPath === '/shingakki-2026' ||
-    cleanPath === '/gakusei_2026' ||
-    cleanPath === '/gakusei-2026'
+    cleanSubPath === '/shingakki_2026' ||
+    cleanSubPath === '/shingakki-2026' ||
+    cleanSubPath === '/gakusei_2026' ||
+    cleanSubPath === '/gakusei-2026'
   ) {
-    return { view: 'app', tab: 'shingakki_2026', canonicalPath: '/shingakki_2026/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'shingakki_2026', canonicalPath: withPref('/shingakki_2026/') };
   }
-  if (cleanPath === '/hatsuuri_2026' || cleanPath === '/hatsuuri-2026') {
-    return { view: 'app', tab: 'hatsuuri_2026', canonicalPath: '/hatsuuri_2026/' };
+  if (cleanSubPath === '/hatsuuri_2026' || cleanSubPath === '/hatsuuri-2026') {
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'hatsuuri_2026', canonicalPath: withPref('/hatsuuri_2026/') };
   }
-  if (cleanPath === '/budget') {
-    return { view: 'app', tab: 'budget', canonicalPath: '/budget/' };
+  if (cleanSubPath === '/budget') {
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'budget', canonicalPath: withPref('/budget/') };
   }
-  if (cleanPath === '/refurbished' || cleanPath === '/refurb') {
-    return { view: 'app', tab: 'refurbished', canonicalPath: '/refurbished/' };
+  if (cleanSubPath === '/refurbished' || cleanSubPath === '/refurb') {
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'refurbished', canonicalPath: withPref('/refurbished/') };
   }
-  if (cleanPath === '/timeline') {
-    return { view: 'app', tab: 'timeline', canonicalPath: '/timeline/' };
+  if (cleanSubPath === '/timeline') {
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'timeline', canonicalPath: withPref('/timeline/') };
   }
-  if (cleanPath === '/fx') {
-    return { view: 'app', tab: 'fx', canonicalPath: '/fx/' };
+  if (cleanSubPath === '/fx') {
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'fx', canonicalPath: withPref('/fx/') };
   }
-  if (cleanPath === '/developers' || cleanPath === '/developer' || cleanPath === '/portal') {
-    return { view: 'developers', tab: 'compare', canonicalPath: '/developers/' };
+  if (cleanSubPath === '/developers' || cleanSubPath === '/developer' || cleanSubPath === '/portal') {
+    return { locale, currency, isEdu, prefix, view: 'developers', tab: 'compare', canonicalPath: withPref('/developers/') };
   }
-  if (cleanPath === '/terms') {
-    return { view: 'terms', tab: 'compare', canonicalPath: '/terms/' };
+  if (cleanSubPath === '/terms') {
+    return { locale, currency, isEdu, prefix, view: 'terms', tab: 'compare', canonicalPath: withPref('/terms/') };
   }
-  if (cleanPath === '/privacy') {
-    return { view: 'privacy', tab: 'compare', canonicalPath: '/privacy/' };
+  if (cleanSubPath === '/privacy') {
+    return { locale, currency, isEdu, prefix, view: 'privacy', tab: 'compare', canonicalPath: withPref('/privacy/') };
   }
 
   // ルート '/' アクセス時は後方互換の ?view= / ?tab= を解釈してパスベースへ昇格
   const params = new URLSearchParams(search);
   const rawView = (params.get('view') ?? '').trim().toLowerCase();
+  if (rawView === 'event' || rawView === 'events') {
+    return resolveEventRoute();
+  }
   if (rawView === 'developers' || rawView === 'developer' || rawView === 'portal') {
-    return { view: 'developers', tab: 'compare', canonicalPath: '/developers/' };
+    return { locale, currency, isEdu, prefix, view: 'developers', tab: 'compare', canonicalPath: withPref('/developers/') };
   }
   if (rawView === 'terms') {
-    return { view: 'terms', tab: 'compare', canonicalPath: '/terms/' };
+    return { locale, currency, isEdu, prefix, view: 'terms', tab: 'compare', canonicalPath: withPref('/terms/') };
   }
   if (rawView === 'privacy') {
-    return { view: 'privacy', tab: 'compare', canonicalPath: '/privacy/' };
+    return { locale, currency, isEdu, prefix, view: 'privacy', tab: 'compare', canonicalPath: withPref('/privacy/') };
   }
   if (rawView === 'hatsuuri' || rawView === 'hatsuuri_2027' || rawView === 'hatsuuri-2027') {
-    return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'hatsuuri_2027', canonicalPath: withPref('/hatsuuri_2027/') };
   }
   if (
     rawView === 'shingakki_2026' ||
@@ -2939,15 +3017,18 @@ export function resolveLocationRoute(
     rawView === 'gakusei-2026' ||
     rawView === 'back-to-school-2026'
   ) {
-    return { view: 'app', tab: 'shingakki_2026', canonicalPath: '/shingakki_2026/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'shingakki_2026', canonicalPath: withPref('/shingakki_2026/') };
   }
   if (rawView === 'hatsuuri_2026' || rawView === 'hatsuuri-2026') {
-    return { view: 'app', tab: 'hatsuuri_2026', canonicalPath: '/hatsuuri_2026/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'hatsuuri_2026', canonicalPath: withPref('/hatsuuri_2026/') };
   }
 
   const rawTab = (params.get('tab') ?? '').trim().toLowerCase();
+  if (rawTab === 'event' || rawTab === 'events') {
+    return resolveEventRoute();
+  }
   if (rawTab === 'hatsuuri' || rawTab === 'hatsuuri_2027' || rawTab === 'hatsuuri-2027') {
-    return { view: 'app', tab: 'hatsuuri_2027', canonicalPath: '/hatsuuri_2027/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'hatsuuri_2027', canonicalPath: withPref('/hatsuuri_2027/') };
   }
   if (
     rawTab === 'shingakki_2026' ||
@@ -2956,25 +3037,25 @@ export function resolveLocationRoute(
     rawTab === 'gakusei-2026' ||
     rawTab === 'back-to-school-2026'
   ) {
-    return { view: 'app', tab: 'shingakki_2026', canonicalPath: '/shingakki_2026/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'shingakki_2026', canonicalPath: withPref('/shingakki_2026/') };
   }
   if (rawTab === 'hatsuuri_2026' || rawTab === 'hatsuuri-2026') {
-    return { view: 'app', tab: 'hatsuuri_2026', canonicalPath: '/hatsuuri_2026/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'hatsuuri_2026', canonicalPath: withPref('/hatsuuri_2026/') };
   }
   if (rawTab === 'budget') {
-    return { view: 'app', tab: 'budget', canonicalPath: '/budget/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'budget', canonicalPath: withPref('/budget/') };
   }
   if (rawTab === 'refurbished' || rawTab === 'refurb') {
-    return { view: 'app', tab: 'refurbished', canonicalPath: '/refurbished/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'refurbished', canonicalPath: withPref('/refurbished/') };
   }
   if (rawTab === 'timeline') {
-    return { view: 'app', tab: 'timeline', canonicalPath: '/timeline/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'timeline', canonicalPath: withPref('/timeline/') };
   }
   if (rawTab === 'fx') {
-    return { view: 'app', tab: 'fx', canonicalPath: '/fx/' };
+    return { locale, currency, isEdu, prefix, view: 'app', tab: 'fx', canonicalPath: withPref('/fx/') };
   }
 
-  return { view: 'app', tab: 'compare', canonicalPath: '/' };
+  return { locale, currency, isEdu, prefix, view: 'app', tab: 'compare', canonicalPath: withPref('/') };
 }
 
 function normalizeIncomingSearchForRoute(
@@ -3033,8 +3114,7 @@ function withSalePhaseQuery(baseSearch: string, salePhaseOverride: NewYearSalePh
 function parseUrlSearchParams(search: string, pathname = '/') {
   const params = new URLSearchParams(search);
   const route = resolveLocationRoute(pathname, search);
-  const view = route.view;
-  const tab = route.tab;
+  const { locale, currency, isEdu, prefix, view, tab } = route;
   const salePhaseOverride = parseSalePhaseOverride(search);
   const sectionRaw = (params.get('section') ?? '').trim().toLowerCase();
   const section: string | null = sectionRaw || null;
@@ -3044,10 +3124,15 @@ function parseUrlSearchParams(search: string, pathname = '/') {
   const mnpRaw = (params.get('mnp') ?? '').toLowerCase();
   const mnp = mnpRaw === '1' || mnpRaw === 'true';
   const maxPriceNum = parseInt(params.get('maxPrice') ?? '', 10);
+  const defaultBudget = currency === 'USD' ? 1000 : 80000;
   const maxPrice =
-    Number.isFinite(maxPriceNum) && maxPriceNum >= 10000 && maxPriceNum <= 300000
-      ? Math.round(maxPriceNum / 5000) * 5000
-      : 80000;
+    currency === 'USD'
+      ? Number.isFinite(maxPriceNum) && maxPriceNum >= 100 && maxPriceNum <= 5000
+        ? Math.round(maxPriceNum / 50) * 50
+        : defaultBudget
+      : Number.isFinite(maxPriceNum) && maxPriceNum >= 10000 && maxPriceNum <= 300000
+        ? Math.round(maxPriceNum / 5000) * 5000
+        : defaultBudget;
   const budgetCat = parseBudgetCategoryParam(params.get('cat'));
   const myRaw = params.get('my');
   const sellMode = parseSellModeParam(params.get('sellMode'));
@@ -3055,7 +3140,9 @@ function parseUrlSearchParams(search: string, pathname = '/') {
   const sellCustom =
     Number.isFinite(sellCustomNum) && sellCustomNum >= 0 && sellCustomNum <= 500000
       ? sellCustomNum
-      : 42000;
+      : currency === 'USD'
+        ? 300
+        : 42000;
   const showFlags = parseShowFlagsParam(params.get('show'));
   const rawDiffOnly = params.get('diffOnly');
   const diffOnly: boolean | null =
@@ -3068,6 +3155,10 @@ function parseUrlSearchParams(search: string, pathname = '/') {
       ? null
       : rawSpecs.toLowerCase() === 'all' || rawSpecs.toLowerCase() === 'full' || rawSpecs === '1';
   return {
+    locale,
+    currency,
+    isEdu,
+    prefix,
     view,
     section,
     compareRaw,
@@ -3102,14 +3193,15 @@ function buildShareSearchString(
   diffOnly = false,
   specExpanded = false,
 ): string {
+  const defaultBudget = getActiveStoreRuntime().currency === 'USD' ? 1000 : 80000;
   // /budget/ では予算検索条件クエリのみを発行（不要な tab= や compare= は含めない）
   if (tab === 'budget') {
     const bParts: string[] = [];
-    if (budgetMaxPrice !== 80000 || budgetCat !== 'all') {
+    if (budgetMaxPrice !== defaultBudget || budgetCat !== 'all') {
       bParts.push(`maxPrice=${budgetMaxPrice}`);
       bParts.push(`cat=${encodeBudgetCategoryParam(budgetCat)}`);
     }
-    if (mnp) {
+    if (mnp && getActiveStoreRuntime().locale === 'ja') {
       bParts.push('mnp=1');
     }
     return bParts.length ? `?${bParts.join('&')}` : '';
@@ -3331,6 +3423,10 @@ export default function App() {
     typeof window !== 'undefined'
       ? parseUrlSearchParams(window.location.search, window.location.pathname)
       : {
+          locale: 'ja' as StoreLocale,
+          currency: 'JPY' as StoreCurrency,
+          isEdu: false,
+          prefix: '' as StorePrefix,
           view: 'app' as PageView,
           section: null as string | null,
           compareRaw: null as string | null,
@@ -3354,12 +3450,28 @@ export default function App() {
   const pendingMyRef = useRef<string | null>(initQuery.myRaw);
 
   const dark = false;
+  const [locale, setLocaleState] = useState<StoreLocale>(() => initQuery.locale);
+  const [isEdu, setIsEduState] = useState<boolean>(() => initQuery.isEdu);
+
+  // レンダー同期時点でグローバル通貨・プレフィックスを更新（非フック純関数の yen() 等も即時追従させる）
+  const activeRuntime = setActiveStoreRuntime(locale, isEdu);
+  const { currency, prefix } = activeRuntime;
+
   const [products, setProducts] = useState<Product[]>(() => {
     try { const raw = localStorage.getItem(LS_DATA); if (raw) { const r = normalizeDataset(JSON.parse(raw)); if (r.products.length) return r.products; } } catch { /* noop */ }
     return normalizeDataset(BUILTIN_DATASET).products;
   });
   const productsRef = useRef(products);
   productsRef.current = products;
+
+  // 現在の { locale, isEdu } に合わせて投影した商品リスト（学割モード時は対象4カテゴリ現行31モデルに絞り込み＆学割価格適用、英語時はUSD価格適用）
+  const storeProducts = useMemo(
+    () => projectCatalogForStore(products, { locale, isEdu }),
+    [products, locale, isEdu],
+  );
+  const storeProductsRef = useRef(storeProducts);
+  storeProductsRef.current = storeProducts;
+
   const [pageView, setPageView] = useState<PageView>(() => initQuery.view);
   const [viewSection, setViewSection] = useState<string | null>(() => initQuery.section);
   const [tab, setTab] = useState<Tab>(() => initQuery.tab);
@@ -3399,8 +3511,12 @@ export default function App() {
     return null;
   });
   const [sels, setSels] = useState<Sel[]>(() => {
+    const initialCatalog = projectCatalogForStore(products, {
+      locale: initQuery.locale,
+      isEdu: initQuery.isEdu,
+    });
     if (initQuery.compareRaw) {
-      const parsed = parseCompareQuery(initQuery.compareRaw, products);
+      const parsed = parseCompareQuery(initQuery.compareRaw, initialCatalog);
       if (parsed.matchedAll && parsed.sels.length > 0) {
         pendingCompareRef.current = null;
         return parsed.sels;
@@ -3411,7 +3527,7 @@ export default function App() {
     } else {
       pendingCompareRef.current = null;
     }
-    return buildDefaultSels(products);
+    return buildDefaultSels(initialCatalog.length ? initialCatalog : products, initQuery.isEdu);
   });
   const [toastMsg, setToastMsg] = useState('');
   const [refurbDataset, setRefurbDataset] = useState<RefurbishedDataset | null>(null);
@@ -3419,11 +3535,89 @@ export default function App() {
 
   const toast = useCallback((m: string) => { setToastMsg(m); window.clearTimeout(toastTimer.current); toastTimer.current = window.setTimeout(() => setToastMsg(''), 2200); }, []);
 
-  // 旧URL（/?tab=..., /?view=...）および短縮・末尾スラッシュなしパス（/hatsuuri, /refurbished 等）の初期自動正規化
+  const t = useCallback((ja: string, en: string) => (locale === 'en' ? en : ja), [locale]);
+  const catLabel = useCallback(
+    (c: string) => translateCategoryLabel(c, locale),
+    [locale],
+  );
+  const buildPath = useCallback(
+    (subPath: string) => buildStorePath(prefix, subPath),
+    [prefix],
+  );
+
+  // 言語（ja/en）や学割モード（isEdu）を画面上から切り替えるハンドラ（URLのプレフィックス・予算通貨スケールも連動）
+  const applyStoreModeChange = useCallback(
+    (nextLocale: StoreLocale, nextEdu: boolean) => {
+      const nextCurrency: StoreCurrency = nextLocale === 'en' ? 'USD' : 'JPY';
+      setActiveStoreRuntime(nextLocale, nextEdu);
+      setLocaleState(nextLocale);
+      setIsEduState(nextEdu);
+      if (nextLocale === 'en') {
+        setMode('bulk');
+        setMnp(false);
+      }
+      setBudgetMaxPrice((prev) => normalizeBudgetForCurrency(prev, nextCurrency));
+      if (
+        nextEdu &&
+        budgetCat !== 'all' &&
+        budgetCat !== 'Mac' &&
+        budgetCat !== 'iPad' &&
+        budgetCat !== 'Apple Watch' &&
+        budgetCat !== 'アクセサリ'
+      ) {
+        setBudgetCat('all');
+      }
+      if (typeof window !== 'undefined') {
+        const nextPrefix = resolveStorePrefix(nextLocale, nextEdu);
+        const subPath = pageView === 'app' ? TAB_PATH_MAP[tab] : VIEW_PATH_MAP[pageView];
+        const nextPath = buildStorePath(nextPrefix, subPath);
+        window.history.pushState(null, '', `${nextPath}${window.location.search}`);
+      }
+    },
+    [budgetCat, pageView, tab],
+  );
+
+  const setLocale = useCallback(
+    (nextLocale: StoreLocale) => applyStoreModeChange(nextLocale, isEdu),
+    [applyStoreModeChange, isEdu],
+  );
+  const setIsEdu = useCallback(
+    (nextEdu: boolean) => applyStoreModeChange(locale, nextEdu),
+    [applyStoreModeChange, locale],
+  );
+
+  const storeCtxValue = useMemo<StoreContextValue>(
+    () => ({
+      locale,
+      currency,
+      isEdu,
+      prefix,
+      t,
+      catLabel,
+      buildPath,
+      setLocale,
+      setIsEdu,
+      setStoreMode: applyStoreModeChange,
+      eduEligibilityNote: isEdu
+        ? locale === 'en'
+          ? EDU_ELIGIBILITY_NOTE_EN
+          : EDU_ELIGIBILITY_NOTE_JA
+        : locale === 'en'
+          ? EDU_ELIGIBILITY_NOTE_EN
+          : EDU_ELIGIBILITY_NOTE_JA,
+    }),
+    [locale, currency, isEdu, prefix, t, catLabel, buildPath, setLocale, setIsEdu, applyStoreModeChange],
+  );
+
+  // 旧URL（/?tab=..., /?view=...）、/event/ 開催中自動リダイレクト、およびプレフィックス正規化
   useLayoutEffect(() => {
     if (typeof window === 'undefined') return;
     const route = resolveLocationRoute(window.location.pathname, window.location.search);
     const cleanSearch = normalizeIncomingSearchForRoute(route, window.location.search);
+    if (route.tab !== tab) setTab(route.tab);
+    if (route.view !== pageView) setPageView(route.view);
+    if (route.locale !== locale) setLocaleState(route.locale);
+    if (route.isEdu !== isEdu) setIsEduState(route.isEdu);
     if (window.location.pathname !== route.canonicalPath || window.location.search !== cleanSearch) {
       window.history.replaceState(
         null,
@@ -3431,57 +3625,102 @@ export default function App() {
         `${route.canonicalPath}${cleanSearch}${window.location.hash}`,
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ルート切替に応じた document.title の自動設定
+  // html lang 属性と document.title の自動設定（日本語/英語・通常/学割モード対応）
   useEffect(() => {
     if (typeof document === 'undefined') return;
+    document.documentElement.lang = locale === 'en' ? 'en' : 'ja';
+    const eduTag = isEdu
+      ? locale === 'en'
+        ? ' [Apple Education Pricing]'
+        : '【学生・教職員価格】'
+      : '';
     if (pageView === 'developers') {
-      document.title = 'API・開発者コンソール | Apple Price Atlas';
+      document.title =
+        locale === 'en'
+          ? 'REST API & Remote MCP Developer Console | Apple Price Atlas'
+          : 'API・開発者コンソール | Apple Price Atlas';
       return;
     }
     if (pageView === 'terms') {
       document.title =
-        viewSection === 'api'
-          ? 'API利用規約・利用規約 | Apple Price Atlas'
-          : '利用規約 | Apple Price Atlas';
+        locale === 'en'
+          ? 'Terms of Use | Apple Price Atlas'
+          : viewSection === 'api'
+            ? 'API利用規約・利用規約 | Apple Price Atlas'
+            : '利用規約 | Apple Price Atlas';
       return;
     }
     if (pageView === 'privacy') {
-      document.title = 'プライバシーポリシー | Apple Price Atlas';
+      document.title =
+        locale === 'en'
+          ? 'Privacy Policy | Apple Price Atlas'
+          : 'プライバシーポリシー | Apple Price Atlas';
       return;
     }
     switch (tab) {
+      case 'event':
+        document.title =
+          locale === 'en'
+            ? 'Apple Sale & Promotion Hub — Past Archives | Apple Price Atlas'
+            : 'セール・イベント案内＆過去キャンペーンアーカイブ | Apple Price Atlas';
+        break;
       case 'hatsuuri_2027':
         document.title =
-          'Appleの初売り2027 損得比較・実質価格 vs 整備済品・中古早見表 | Apple Price Atlas';
+          locale === 'en'
+            ? 'Apple New Year Sale 2027 (Japan) Comparison & Net Prices | Apple Price Atlas'
+            : 'Appleの初売り2027 損得比較・実質価格 vs 整備済品・中古早見表 | Apple Price Atlas';
         break;
       case 'shingakki_2026':
         document.title =
-          '新学期を始めよう 2026（Apple学割キャンペーン）学割価格・還元額・実質価格アーカイブ | Apple Price Atlas';
+          locale === 'en'
+            ? 'Apple Back to School 2026 (Education Promo) Historical Archive | Apple Price Atlas'
+            : '新学期を始めよう 2026（Apple学割キャンペーン）学割価格・還元額・実質価格アーカイブ | Apple Price Atlas';
         break;
       case 'hatsuuri_2026':
         document.title =
-          'Appleの初売り 2026 開催当時定価・ギフトカード還元額・実質価格アーカイブ | Apple Price Atlas';
+          locale === 'en'
+            ? 'Apple New Year Sale 2026 Historical Price & Gift Card Archive | Apple Price Atlas'
+            : 'Appleの初売り 2026 開催当時定価・ギフトカード還元額・実質価格アーカイブ | Apple Price Atlas';
         break;
       case 'budget':
-        document.title = '予算から探す（最高スペック逆算検索） | Apple Price Atlas';
+        document.title =
+          locale === 'en'
+            ? `Best Apple Devices by Budget (USD${isEdu ? ' Edu' : ''}) | Apple Price Atlas`
+            : `予算から探す（最高スペック逆算検索）${eduTag} | Apple Price Atlas`;
         break;
       case 'refurbished':
-        document.title = 'Apple認定整備済品 在庫・割引率・中古最安値比較 | Apple Price Atlas';
+        document.title =
+          locale === 'en'
+            ? 'Apple Certified Refurbished Stock & Discount Tracker | Apple Price Atlas'
+            : `Apple認定整備済品 在庫・割引率・中古最安値比較${eduTag} | Apple Price Atlas`;
         break;
       case 'timeline':
-        document.title = 'Apple製品 価格改定タイムライン | Apple Price Atlas';
+        document.title =
+          locale === 'en'
+            ? `Apple Price History & Revision Timeline (${currency})${eduTag} | Apple Price Atlas`
+            : `Apple製品 価格改定タイムライン${eduTag} | Apple Price Atlas`;
         break;
       case 'fx':
-        document.title = '発売時価格×為替レート推移分析 | Apple Price Atlas';
+        document.title =
+          locale === 'en'
+            ? 'Apple US USD vs Japan JPY Launch Price & FX Rate Analysis | Apple Price Atlas'
+            : '発売時価格×為替レート推移分析 | Apple Price Atlas';
         break;
       default:
         document.title =
-          'Apple Price Atlas | 歴代Apple製品のスペック・キャリア価格・中古相場・整備済品の完全比較データベース';
+          locale === 'en'
+            ? isEdu
+              ? 'Apple Education Store Pricing Comparison (Mac, iPad, Apple Watch & Accessories in USD) | Apple Price Atlas'
+              : 'Apple Price Atlas | Complete Apple Specs, US Store USD Pricing & Price History Comparison'
+            : isEdu
+              ? 'Apple 学生・教職員価格（学割）比較データベース（Mac・iPad・Apple Watch・アクセサリ） | Apple Price Atlas'
+              : 'Apple Price Atlas | 歴代Apple製品のスペック・キャリア価格・中古相場・整備済品の完全比較データベース';
         break;
     }
-  }, [pageView, viewSection, tab]);
+  }, [pageView, viewSection, tab, locale, isEdu, currency]);
 
   // 比較テーブルの機種名ヘッダー行を、グローバルヘッダーの直下に固定するため高さを CSS 変数へ反映
   const appHeaderRef = useRef<HTMLElement>(null);
@@ -3518,11 +3757,7 @@ export default function App() {
     }
   }, [diffOnly, specExpanded]);
 
-  // 起動時の自動読み込み:
-  //  1) /products.json (同梱の実データ) を generatedAt が変わったとき、または未ロード時にマージ
-  //  2) /refurbished.json (Apple認定整備済品データ) を読み込み
-  //  3) AppleDB が有効なら api.appledb.dev から取得してスペック/販売終了日を補強
-  //  いずれも失敗時は静かに無視 (オフライン・未配置でも動作)
+  // 起動時の自動読み込み
   useEffect(() => {
     const autoDb = (() => { try { return localStorage.getItem(LS_AUTODB) !== 'off'; } catch { return true; } })();
     (async () => {
@@ -3533,7 +3768,7 @@ export default function App() {
           const j = await r.json(); const ver = String(j?.meta?.generatedAt ?? '');
           if (ver && (localStorage.getItem(LS_EXT) !== ver || cur.length <= SAMPLE_PRODUCTS.length)) {
             const { products: ps } = normalizeDataset(j);
-            if (ps.length) { cur = mergeProducts(cur, ps); dirty = true; localStorage.setItem(LS_EXT, ver); notes.push(`products.json ${ps.length}製品`); }
+            if (ps.length) { cur = mergeProducts(cur, ps); dirty = true; localStorage.setItem(LS_EXT, ver); notes.push(locale === 'en' ? `Catalog (${ps.length} models)` : `products.json ${ps.length}製品`); }
           }
         }
       } catch { /* noop */ }
@@ -3552,15 +3787,16 @@ export default function App() {
           if (r.ok) { const res = applyAppleDb(cur, await r.json()); if (JSON.stringify(res.products) !== JSON.stringify(cur)) { cur = res.products; dirty = true; notes.push('AppleDB'); } }
         } catch { /* noop */ }
       }
-      if (dirty) { setProducts(cur); toast(`自動適用: ${notes.join(' + ')}`); }
+      if (dirty) { setProducts(cur); toast(`${locale === 'en' ? 'Loaded: ' : '自動適用: '}${notes.join(' + ')}`); }
+      const projected = projectCatalogForStore(cur, getActiveStoreRuntime());
       if (pendingCompareRef.current) {
         const raw = pendingCompareRef.current;
         pendingCompareRef.current = null;
-        const parsed = parseCompareQuery(raw, cur);
+        const parsed = parseCompareQuery(raw, projected);
         if (parsed.sels.length > 0) {
           setSels(parsed.sels);
         } else {
-          setSels(buildDefaultSels(cur));
+          setSels(buildDefaultSels(projected, getActiveStoreRuntime().isEdu));
         }
       }
       if (pendingMyRef.current) {
@@ -3575,7 +3811,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 製品が変わったとき選択を整合させる
+  // storeProducts（または学割モード切替）が変わったとき選択機種を整合させる
   useEffect(() => {
     if (pendingMyRef.current) {
       const parsedMy = parseMyDeviceQuery(pendingMyRef.current, products);
@@ -3585,7 +3821,7 @@ export default function App() {
       }
     }
     if (pendingCompareRef.current) {
-      const parsed = parseCompareQuery(pendingCompareRef.current, products);
+      const parsed = parseCompareQuery(pendingCompareRef.current, storeProducts);
       if (parsed.matchedAll && parsed.sels.length > 0) {
         pendingCompareRef.current = null;
         setSels(parsed.sels);
@@ -3595,14 +3831,28 @@ export default function App() {
         setSels(parsed.sels);
         return;
       }
-      return;
+      if (products.length > SAMPLE_PRODUCTS.length) {
+        pendingCompareRef.current = null;
+      } else {
+        return;
+      }
     }
+    if (!storeProducts.length) return;
     setSels((cur) => {
-      const valid = cur.filter((s) => products.some((p) => p.id === s.pid)).map((s) => { const p = products.find((x) => x.id === s.pid)!; return p.skus.some((k) => k.id === s.sid) ? s : { pid: p.id, sid: p.skus[0].id }; });
-      if (valid.length) return valid.length === cur.length && valid.every((v, i) => v === cur[i]) ? cur : valid;
-      return buildDefaultSels(products);
+      const valid = cur
+        .filter((s) => storeProducts.some((p) => p.id === s.pid))
+        .map((s) => {
+          const p = storeProducts.find((x) => x.id === s.pid)!;
+          return p.skus.some((k) => k.id === s.sid) ? s : { pid: p.id, sid: p.skus[0].id };
+        });
+      if (valid.length) {
+        return valid.length === cur.length && valid.every((v, i) => v.pid === cur[i].pid && v.sid === cur[i].sid)
+          ? cur
+          : valid;
+      }
+      return buildDefaultSels(storeProducts, isEdu);
     });
-  }, [products]);
+  }, [storeProducts, products, isEdu]);
 
   // ブラウザの戻る・進む操作 (popstate) 時に pathname + search の両方から状態を復元
   useEffect(() => {
@@ -3617,11 +3867,14 @@ export default function App() {
           `${route.canonicalPath}${cleanSearch}${window.location.hash}`,
         );
       }
+      setActiveStoreRuntime(q.locale, q.isEdu);
+      setLocaleState(q.locale);
+      setIsEduState(q.isEdu);
       setPageView(q.view);
       setViewSection(q.section);
       setSalePhaseOverride(q.salePhaseOverride);
-      setMode(q.mode);
-      setMnp(q.mnp);
+      setMode(q.locale === 'en' ? 'bulk' : q.mode);
+      setMnp(q.locale === 'en' ? false : q.mnp);
       setTab(q.tab);
       setBudgetMaxPrice(q.maxPrice);
       setBudgetCat(q.budgetCat);
@@ -3636,9 +3889,13 @@ export default function App() {
       if (q.specExpanded !== null) {
         setSpecExpanded(q.specExpanded);
       }
+      const projected = projectCatalogForStore(productsRef.current, {
+        locale: q.locale,
+        isEdu: q.isEdu,
+      });
       setMySel(parseMyDeviceQuery(q.myRaw, productsRef.current).sel);
       if (q.compareRaw) {
-        const parsed = parseCompareQuery(q.compareRaw, productsRef.current);
+        const parsed = parseCompareQuery(q.compareRaw, projected);
         if (parsed.sels.length > 0) setSels(parsed.sels);
       }
     };
@@ -3651,9 +3908,22 @@ export default function App() {
     if (typeof window === 'undefined' || pageView !== 'app') return;
     if (tab === 'compare' && (pendingCompareRef.current || pendingMyRef.current)) return;
 
-    const targetPath = TAB_PATH_MAP[tab];
+    // /event/ 表示中に開催中イベントがある場合は自動リダイレクト
+    if (tab === 'event') {
+      const activeEv = resolveActiveEventCampaign({ overridePhase: salePhaseOverride });
+      if (activeEv) {
+        const evTab = (activeEv.slug as Tab) || 'hatsuuri_2027';
+        setTab(evTab);
+        const redirectedPath = buildStorePath(prefix, TAB_PATH_MAP[evTab]);
+        const evSearch = withSalePhaseQuery('', salePhaseOverride);
+        window.history.replaceState(null, '', `${redirectedPath}${evSearch}${window.location.hash}`);
+        return;
+      }
+    }
+
+    const targetPath = buildStorePath(prefix, TAB_PATH_MAP[tab]);
     const baseSearch = buildShareSearchString(
-      products,
+      storeProducts,
       sels,
       mode,
       mnp,
@@ -3676,8 +3946,9 @@ export default function App() {
       window.history.replaceState(null, '', nextUrl);
     }
   }, [
+    prefix,
     pageView,
-    products,
+    storeProducts,
     sels,
     mode,
     mnp,
@@ -3693,20 +3964,27 @@ export default function App() {
     salePhaseOverride,
   ]);
 
-  // アプリ内各タブ（/, /hatsuuri_2027/, /budget/, /refurbished/, /timeline/, /fx/）への遷移（pushState 連動）
+  // アプリ内各タブ（/, /event/, /hatsuuri_2027/, /budget/, /refurbished/, /timeline/, /fx/）への遷移（pushState 連動）
   const selectTab = useCallback(
-    (t: Tab) => {
+    (requestedTab: Tab) => {
+      let tNext = requestedTab;
+      if (requestedTab === 'event') {
+        const activeEv = resolveActiveEventCampaign({ overridePhase: salePhaseOverride });
+        if (activeEv) {
+          tNext = (activeEv.slug as Tab) || 'hatsuuri_2027';
+        }
+      }
       setPageView('app');
       setViewSection(null);
-      setTab(t);
+      setTab(tNext);
       if (typeof window !== 'undefined') {
-        const targetPath = TAB_PATH_MAP[t];
+        const targetPath = buildStorePath(prefix, TAB_PATH_MAP[tNext]);
         const baseSearch = buildShareSearchString(
-          productsRef.current,
+          storeProductsRef.current,
           sels,
           mode,
           mnp,
-          t,
+          tNext,
           budgetMaxPrice,
           budgetCat,
           mySel,
@@ -3727,6 +4005,7 @@ export default function App() {
       }
     },
     [
+      prefix,
       sels,
       mode,
       mnp,
@@ -3756,7 +4035,7 @@ export default function App() {
       setViewSection(nextSection);
       if (typeof window === 'undefined') return;
 
-      const targetPath = VIEW_PATH_MAP[nextView];
+      const targetPath = buildStorePath(prefix, VIEW_PATH_MAP[nextView]);
       const baseSearch =
         nextSection && nextSection.trim()
           ? `?section=${encodeURIComponent(nextSection.trim().toLowerCase())}`
@@ -3772,7 +4051,7 @@ export default function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
-    [selectTab, salePhaseOverride],
+    [prefix, selectTab, salePhaseOverride],
   );
 
   // メインナビゲーション（初売り期間中は5タブ、ended フェーズでは自動4タブ）
@@ -3781,24 +4060,48 @@ export default function App() {
   >(() => {
     const iconCls = showSalePromotion ? 'h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0' : 'h-[18px] w-[18px] shrink-0';
     const base: { id: Tab; path: string; label: string; shortLabel: string; icon: React.ReactNode }[] = [
-      { id: 'compare', path: '/', label: 'モデル比較', shortLabel: '比較', icon: <Scale className={iconCls} /> },
+      {
+        id: 'compare',
+        path: buildStorePath(prefix, '/'),
+        label: locale === 'en' ? 'Compare' : 'モデル比較',
+        shortLabel: locale === 'en' ? 'Compare' : '比較',
+        icon: <Scale className={iconCls} />,
+      },
     ];
     if (showSalePromotion) {
       base.push({
         id: 'hatsuuri_2027',
-        path: '/hatsuuri_2027/',
-        label: '初売り2027',
-        shortLabel: '初売り',
+        path: buildStorePath(prefix, '/hatsuuri_2027/'),
+        label: locale === 'en' ? 'New Year 2027' : '初売り2027',
+        shortLabel: locale === 'en' ? 'Sale' : '初売り',
         icon: <Gift className={iconCls} />,
       });
     }
     base.push(
-      { id: 'refurbished', path: '/refurbished/', label: '認定整備済品', shortLabel: '整備済品', icon: <Apple className={iconCls} /> },
-      { id: 'timeline', path: '/timeline/', label: '価格タイムライン', shortLabel: '価格推移', icon: <LineIcon className={iconCls} /> },
-      { id: 'fx', path: '/fx/', label: '発売時×為替', shortLabel: '為替', icon: <Coins className={iconCls} /> },
+      {
+        id: 'refurbished',
+        path: buildStorePath(prefix, '/refurbished/'),
+        label: locale === 'en' ? 'Refurbished' : '認定整備済品',
+        shortLabel: locale === 'en' ? 'Refurb' : '整備済品',
+        icon: <Apple className={iconCls} />,
+      },
+      {
+        id: 'timeline',
+        path: buildStorePath(prefix, '/timeline/'),
+        label: locale === 'en' ? 'Timeline' : '価格タイムライン',
+        shortLabel: locale === 'en' ? 'Timeline' : '価格推移',
+        icon: <LineIcon className={iconCls} />,
+      },
+      {
+        id: 'fx',
+        path: buildStorePath(prefix, '/fx/'),
+        label: locale === 'en' ? 'Launch FX' : '発売時×為替',
+        shortLabel: locale === 'en' ? 'FX' : '為替',
+        icon: <Coins className={iconCls} />,
+      },
     );
     return base;
-  }, [showSalePromotion]);
+  }, [showSalePromotion, prefix, locale]);
 
   const isCampaignTab =
     tab === 'hatsuuri_2027' || tab === 'shingakki_2026' || tab === 'hatsuuri_2026';
@@ -3812,7 +4115,16 @@ export default function App() {
           ? showSalePromotion
             ? 'hatsuuri_2027'
             : null
-          : tab;
+          : tab === 'event'
+            ? null
+            : tab;
+
+  const currentSubPath = pageView === 'app' ? TAB_PATH_MAP[tab] : VIEW_PATH_MAP[pageView];
+  const eduToggleHref = buildStorePath(resolveStorePrefix(locale, !isEdu), currentSubPath);
+  const langToggleHref = buildStorePath(
+    resolveStorePrefix(locale === 'ja' ? 'en' : 'ja', isEdu),
+    currentSubPath,
+  );
 
   const onTabLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetTab: Tab) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -3831,303 +4143,425 @@ export default function App() {
   };
 
   return (
-    <ThemeCtx.Provider value={dark}>
-      <div className="min-h-screen flex flex-col bg-[#f5f5f7] text-[#1d1d1f]">
-        {/* 浮遊カプセル型 Liquid Glass ナビゲーションバー（通常スクロール） */}
-        <header ref={appHeaderRef} className="px-3 pt-3 pb-2 sm:px-6">
-          <div className={`${glassCls} mx-auto flex max-w-7xl items-center gap-2 rounded-full py-1.5 pl-2 pr-2 sm:gap-3`}>
-            <a
-              href="/"
-              onClick={(e) => onSpaLinkClick(e, 'app')}
-              className="group flex min-w-0 items-center gap-2 rounded-full py-0.5 pl-0.5 pr-2"
-            >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#1d1d1f] text-white transition group-hover:opacity-85">
-                <Apple className="h-4 w-4" />
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-sm font-semibold leading-tight tracking-tight text-[#1d1d1f]">Apple Price Atlas</span>
-                <span className="hidden truncate text-[11px] leading-tight text-[#6e6e73] xl:block">スペック・キャリア価格・価格改定の完全比較</span>
-              </span>
-            </a>
-            <nav aria-label="メインナビゲーション" className="mx-auto hidden items-center gap-0.5 rounded-full bg-black/[0.04] p-1 md:flex">
-              {tabs.map((t) => {
-                const active = activeNavTab === t.id;
-                return (
+    <StoreContext.Provider value={storeCtxValue}>
+      <ThemeCtx.Provider value={dark}>
+        <div className="min-h-screen flex flex-col bg-[#f5f5f7] text-[#1d1d1f]">
+          {/* 浮遊カプセル型 Liquid Glass ナビゲーションバー（通常スクロール） */}
+          <header ref={appHeaderRef} className="px-3 pt-3 pb-2 sm:px-6">
+            <div className={`${glassCls} mx-auto flex max-w-7xl items-center gap-1.5 rounded-full py-1.5 pl-2 pr-2 sm:gap-2.5`}>
+              <a
+                href={buildStorePath(prefix, '/')}
+                onClick={(e) => onSpaLinkClick(e, 'app')}
+                className="group flex min-w-0 items-center gap-2 rounded-full py-0.5 pl-0.5 pr-1.5"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#1d1d1f] text-white transition group-hover:opacity-85">
+                  <Apple className="h-4 w-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-1.5 truncate text-sm font-semibold leading-tight tracking-tight text-[#1d1d1f]">
+                    <span className="truncate">Apple Price Atlas</span>
+                    {isEdu && (
+                      <span className="shrink-0 rounded-full bg-[#6D28D9]/12 px-2 py-0.5 text-[10px] font-bold text-[#6D28D9]">
+                        {locale === 'en' ? 'EDU' : '学割'}
+                      </span>
+                    )}
+                  </span>
+                  <span className="hidden truncate text-[11px] leading-tight text-[#6e6e73] xl:block">
+                    {locale === 'en'
+                      ? isEdu
+                        ? 'U.S. Education Pricing (USD) & Spec Comparison'
+                        : 'Specs, U.S. Store USD Pricing & Revision History'
+                      : isEdu
+                        ? '学生・教職員向けストア（学割価格）＆スペック比較'
+                        : 'スペック・キャリア価格・価格改定の完全比較'}
+                  </span>
+                </span>
+              </a>
+              <nav aria-label={t('メインナビゲーション', 'Main navigation')} className="mx-auto hidden items-center gap-0.5 rounded-full bg-black/[0.04] p-1 md:flex">
+                {tabs.map((tItem) => {
+                  const active = activeNavTab === tItem.id;
+                  return (
+                    <a
+                      key={tItem.id}
+                      href={tItem.path}
+                      onClick={(e) => onTabLinkClick(e, tItem.id)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 lg:px-3.5 py-1.5 text-sm font-medium tracking-tight transition-all duration-300 focus:outline-none ${
+                        active
+                          ? 'bg-white text-[#1d1d1f] shadow-sm'
+                          : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                      }`}
+                    >
+                      {tItem.icon}
+                      <span>{tItem.label}</span>
+                    </a>
+                  );
+                })}
+              </nav>
+              <div className="ml-auto md:ml-0 flex shrink-0 items-center gap-1 sm:gap-1.5">
+                {/* 学割（/jp-edu/ ・ /en-edu/）ワンクリック切替ピル */}
+                <a
+                  href={eduToggleHref}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    setIsEdu(!isEdu);
+                  }}
+                  title={t(
+                    isEdu ? '通常のApple Store価格表示に戻す' : '学生・教職員向けストア（学割価格：/jp-edu/）に切り替える',
+                    isEdu ? 'Switch back to standard U.S. Apple Store pricing' : 'Switch to Apple Education Store pricing (/en-edu/)',
+                  )}
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-semibold tracking-tight transition ${
+                    isEdu
+                      ? 'bg-[#6D28D9] text-white shadow-sm'
+                      : 'bg-black/[0.04] text-[#1d1d1f] hover:bg-black/[0.08]'
+                  }`}
+                >
+                  <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                  <span>{locale === 'en' ? 'Edu' : '学割'}</span>
+                </a>
+
+                {/* 言語＆通貨（JP ¥ ⇄ EN $）ワンクリック切替ピル */}
+                <a
+                  href={langToggleHref}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    setLocale(locale === 'ja' ? 'en' : 'ja');
+                  }}
+                  title={t('Switch to English & U.S. Dollar ($ USD) Store', '日本語・日本円（¥ JPY）表示に切り替える')}
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-black/[0.04] px-2.5 sm:px-3 py-1.5 text-xs font-semibold tracking-tight text-[#1d1d1f] transition hover:bg-black/[0.08]"
+                >
+                  <Globe className="h-3.5 w-3.5 shrink-0 text-[#6e6e73]" />
+                  <span>{locale === 'en' ? 'EN ($)' : 'JP (¥)'}</span>
+                </a>
+
+                <a
+                  href={buildStorePath(prefix, '/developers/')}
+                  onClick={(e) => onSpaLinkClick(e, 'developers')}
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-semibold tracking-tight transition ${
+                    pageView === 'developers'
+                      ? 'bg-[#0071e3] text-white shadow-sm'
+                      : 'bg-black/[0.04] text-[#1d1d1f] hover:bg-black/[0.08]'
+                  }`}
+                >
+                  <Code2 className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">API</span>
+                </a>
+              </div>
+            </div>
+          </header>
+
+          {/* 学割ストアモード（/jp-edu/ ・ /en-edu/）アクティブ時の案内バー */}
+          {isEdu && pageView === 'app' && (
+            <div className="px-3 pb-1 sm:px-6">
+              <div className="mx-auto max-w-7xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#6D28D9]/20 bg-white/90 px-3.5 py-2 text-xs text-[#1d1d1f] shadow-sm backdrop-blur-md sm:rounded-full sm:px-4">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6D28D9]/12 text-[#6D28D9]">
+                      <GraduationCap className="h-3 w-3" />
+                    </span>
+                    <span className="font-medium">
+                      {t(
+                        '学生・教職員向けストア（/jp-edu/）：Mac・iPad・対象アクセサリ＋新規追加の Apple Watch（年1台まで）を学割価格で表示中',
+                        'Apple Education Store (/en-edu/ · USD): Showing eligible Mac, iPad, accessories & newly added Apple Watch (limit 1/yr) at education savings',
+                      )}
+                    </span>
+                  </span>
                   <a
-                    key={t.id}
-                    href={t.path}
-                    onClick={(e) => onTabLinkClick(e, t.id)}
-                    aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 lg:px-4 py-1.5 text-sm font-medium tracking-tight transition-all duration-300 focus:outline-none ${
-                      active
-                        ? 'bg-white text-[#1d1d1f] shadow-sm'
-                        : 'text-[#6e6e73] hover:text-[#1d1d1f]'
-                    }`}
+                    href={eduToggleHref}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      setIsEdu(false);
+                    }}
+                    className="shrink-0 font-semibold text-[#6D28D9] hover:underline"
                   >
-                    {t.icon}
-                    <span>{t.label}</span>
+                    {t('通常ストアへ戻る', 'Exit Edu Store')}
                   </a>
-                );
-              })}
-            </nav>
-            <div className="ml-auto md:ml-0 flex shrink-0 items-center">
-              <a
-                href="/developers/"
-                onClick={(e) => onSpaLinkClick(e, 'developers')}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-tight transition ${
-                  pageView === 'developers'
-                    ? 'bg-[#0071e3] text-white shadow-sm'
-                    : 'bg-black/[0.04] text-[#1d1d1f] hover:bg-black/[0.08]'
-                }`}
-              >
-                <Code2 className="h-3.5 w-3.5" />
-                <span>API</span>
-              </a>
+                </div>
+              </div>
             </div>
-          </div>
-        </header>
+          )}
 
-        {/* 期間限定（preview / active 時のみ・セール特設画面以外のアプリ画面で表示）薄型 Liquid Glass 誘導バナー */}
-        {showSalePromotion && pageView === 'app' && !isCampaignTab && (
-          <div className="px-3 pb-1 sm:px-6">
-            <div className="mx-auto max-w-7xl">
-              <a
-                href="/hatsuuri_2027/"
-                onClick={(e) => onTabLinkClick(e, 'hatsuuri_2027')}
-                className={`${glassCls} group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-xs font-medium text-[#1d1d1f] transition hover:bg-white/95 sm:rounded-full sm:px-4`}
-              >
-                <span className="flex min-w-0 items-center gap-2">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0071e3]/10 text-[#0071e3]">
-                    <Gift className="h-3 w-3" />
+          {/* 期間限定（preview / active 時のみ・セール特設画面以外のアプリ画面で表示）薄型 Liquid Glass 誘導バナー */}
+          {showSalePromotion && !isEdu && pageView === 'app' && !isCampaignTab && tab !== 'event' && (
+            <div className="px-3 pb-1 sm:px-6">
+              <div className="mx-auto max-w-7xl">
+                <a
+                  href={buildStorePath(prefix, '/event/')}
+                  onClick={(e) => onTabLinkClick(e, 'event')}
+                  className={`${glassCls} group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-xs font-medium text-[#1d1d1f] transition hover:bg-white/95 sm:rounded-full sm:px-4`}
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0071e3]/10 text-[#0071e3]">
+                      <Gift className="h-3 w-3" />
+                    </span>
+                    <span className="truncate sm:whitespace-normal">
+                      {locale === 'en'
+                        ? salePhase === 'preview'
+                          ? 'Jan 2–5 Apple New Year Sale 2027 (Japan) | Up to ¥48,000 Gift Card vs Refurbished & Used Comparison'
+                          : 'Live through Jan 5 | Apple New Year Sale 2027 Net Price vs Refurbished & Used Comparison'
+                        : salePhase === 'preview'
+                          ? '1/2〜1/5 Appleの初売り2027｜最大48,000円還元 vs 整備済品・中古の損得早見表（リーベイツは1/1事前エントリー必須）'
+                          : '1/5まで開催中｜Appleの初売り2027 実質額 vs 整備済品・中古 損得早見表'}
+                    </span>
                   </span>
-                  <span className="truncate sm:whitespace-normal">
-                    {salePhase === 'preview'
-                      ? '1/2〜1/5 Appleの初売り2027｜最大48,000円還元 vs 整備済品・中古の損得早見表（リーベイツは1/1事前エントリー必須）'
-                      : '1/5まで開催中｜Appleの初売り2027 実質額 vs 整備済品・中古 損得早見表'}
+                  <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-[#0071e3] group-hover:underline">
+                    <span className="hidden sm:inline">{t('早見表を見る', 'View Deals')}</span>
+                    <ChevronRight className="h-3.5 w-3.5" />
                   </span>
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-[#0071e3] group-hover:underline">
-                  <span className="hidden sm:inline">早見表を見る</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </span>
-              </a>
+                </a>
+              </div>
             </div>
-          </div>
-        )}
-
-        {/* スマホ: 画面下部中央に浮かぶ Liquid Glass ボトムドック */}
-        <nav
-          aria-label="メインナビゲーション（モバイル）"
-          className={`${glassCls} fixed left-1/2 z-50 flex w-[calc(100%-1.25rem)] max-w-md -translate-x-1/2 items-stretch rounded-full md:hidden ${
-            showSalePromotion ? 'gap-0.5 p-1' : 'gap-1 p-1.5'
-          }`}
-          style={{ bottom: 'max(16px, calc(env(safe-area-inset-bottom) + 8px))' }}
-        >
-          {tabs.map((t) => {
-            const active = activeNavTab === t.id;
-            return (
-              <a
-                key={t.id}
-                href={t.path}
-                onClick={(e) => onTabLinkClick(e, t.id)}
-                aria-current={active ? 'page' : undefined}
-                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 font-semibold tracking-tight transition-all duration-300 active:scale-95 ${
-                  showSalePromotion ? 'px-0.5 text-[9.5px]' : 'px-1 text-[10px]'
-                } ${
-                  active
-                    ? 'bg-white text-[#0071e3] shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
-                    : 'text-[#6e6e73]'
-                }`}
-              >
-                {t.icon}
-                <span className="truncate leading-none">{t.shortLabel}</span>
-              </a>
-            );
-          })}
-        </nav>
-
-        <main className="mx-auto w-full max-w-7xl flex-1 px-3 pb-28 pt-3 sm:px-6 sm:pt-5 md:pb-10">
-          {pageView === 'developers' && (
-            <DevelopersView onNavigateView={navigateToView} toast={toast} />
           )}
-          {pageView === 'terms' && (
-            <TermsView section={viewSection} onNavigateView={navigateToView} />
-          )}
-          {pageView === 'privacy' && (
-            <PrivacyView section={viewSection} onNavigateView={navigateToView} />
-          )}
-          {pageView === 'app' && (
-            <>
-              {tab === 'compare' && (
-                <CompareView
-                  products={products}
-                  all={products}
-                  sels={sels}
-                  setSels={setSels}
-                  mode={mode}
-                  setMode={setMode}
-                  mnp={mnp}
-                  setMnp={setMnp}
-                  mySel={mySel}
-                  setMySel={setMySel}
-                  sellMode={sellMode}
-                  setSellMode={setSellMode}
-                  sellCustom={sellCustom}
-                  setSellCustom={setSellCustom}
-                  showFlags={showFlags}
-                  setShowFlags={setShowFlags}
-                  diffOnly={diffOnly}
-                  setDiffOnly={setDiffOnly}
-                  specExpanded={specExpanded}
-                  setSpecExpanded={setSpecExpanded}
-                  toast={toast}
-                  onOpenBudgetTab={handleOpenBudgetTab}
-                  salePhase={salePhase}
-                  onOpenNewYearSale={handleOpenNewYearSaleTab}
-                />
-              )}
-              {isCampaignTab && (
-                <NewYearSaleView
-                  activeCampaignTab={tab}
-                  products={products}
-                  refurbDataset={refurbDataset}
-                  salePhase={salePhase}
-                  sels={sels}
-                  setSels={setSels}
-                  setTab={selectTab}
-                  toast={toast}
-                />
-              )}
-              {tab === 'budget' && (
-                <BudgetView
-                  products={products}
-                  sels={sels}
-                  setSels={setSels}
-                  setTab={selectTab}
-                  maxPrice={budgetMaxPrice}
-                  setMaxPrice={setBudgetMaxPrice}
-                  catFilter={budgetCat}
-                  setCatFilter={setBudgetCat}
-                  mnp={mnp}
-                  toast={toast}
-                />
-              )}
-              {tab === 'refurbished' && (
-                <RefurbishedView
-                  products={products}
-                  refurbDataset={refurbDataset}
-                  sels={sels}
-                  setSels={setSels}
-                  setTab={selectTab}
-                  toast={toast}
-                />
-              )}
-              {tab === 'timeline' && <TimelineView products={products} toast={toast} />}
-              {tab === 'fx' && <FxView products={products} toast={toast} />}
-            </>
-          )}
-        </main>
 
-        {/* Apple HIG 風 サイトフッター */}
-        <footer className="mt-auto border-t border-black/[0.08] bg-[#f5f5f7] text-xs text-[#6e6e73]">
-          <div className="mx-auto w-full max-w-7xl space-y-4 px-4 pb-32 pt-6 sm:px-6 md:pb-12">
-            <div className="space-y-1.5 border-b border-black/[0.06] pb-4 text-[11px] leading-relaxed text-[#86868b]">
-              <p>
-                ※ 価格は日本国内の税込表示。為替・USD価格・通信キャリア価格・リアルタイム中古相場・Apple認定整備済品データには概算・モデル推計値を含みます。ご購入や契約の前に必ずApple公式サイト・各通信キャリア・各販売ショップで最新情報をご確認ください。
-              </p>
-              <p>
-                ※ 当サイトはもしもアフィリエイト（楽天市場・Yahoo!ショッピング・Amazon.co.jp）に参加しており、一部ショップリンクに広告（PR）を含みます。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。Apple、iPhone、iPad、Mac、Apple Watch、AirPodsは Apple Inc. の商標です。
-              </p>
-            </div>
+          {/* スマホ: 画面下部中央に浮かぶ Liquid Glass ボトムドック */}
+          <nav
+            aria-label={t('メインナビゲーション（モバイル）', 'Mobile navigation')}
+            className={`${glassCls} fixed left-1/2 z-50 flex w-[calc(100%-1.25rem)] max-w-md -translate-x-1/2 items-stretch rounded-full md:hidden ${
+              showSalePromotion ? 'gap-0.5 p-1' : 'gap-1 p-1.5'
+            }`}
+            style={{ bottom: 'max(16px, calc(env(safe-area-inset-bottom) + 8px))' }}
+          >
+            {tabs.map((tItem) => {
+              const active = activeNavTab === tItem.id;
+              return (
+                <a
+                  key={tItem.id}
+                  href={tItem.path}
+                  onClick={(e) => onTabLinkClick(e, tItem.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 font-semibold tracking-tight transition-all duration-300 active:scale-95 ${
+                    showSalePromotion ? 'px-0.5 text-[9.5px]' : 'px-1 text-[10px]'
+                  } ${
+                    active
+                      ? 'bg-white text-[#0071e3] shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
+                      : 'text-[#6e6e73]'
+                  }`}
+                >
+                  {tItem.icon}
+                  <span className="truncate leading-none">{tItem.shortLabel}</span>
+                </a>
+              );
+            })}
+          </nav>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="text-[11px] font-medium text-[#86868b]">
-                Copyright &copy; {new Date().getFullYear()} Apple Price Atlas (apple.azarin.me)
+          <main className="mx-auto w-full max-w-7xl flex-1 px-3 pb-28 pt-3 sm:px-6 sm:pt-5 md:pb-10">
+            {pageView === 'developers' && (
+              <DevelopersView onNavigateView={navigateToView} toast={toast} />
+            )}
+            {pageView === 'terms' && (
+              <TermsView section={viewSection} onNavigateView={navigateToView} />
+            )}
+            {pageView === 'privacy' && (
+              <PrivacyView section={viewSection} onNavigateView={navigateToView} />
+            )}
+            {pageView === 'app' && (
+              <>
+                {tab === 'compare' && (
+                  <CompareView
+                    products={storeProducts}
+                    all={storeProducts}
+                    sels={sels}
+                    setSels={setSels}
+                    mode={locale === 'en' ? 'bulk' : mode}
+                    setMode={setMode}
+                    mnp={locale === 'en' ? false : mnp}
+                    setMnp={setMnp}
+                    mySel={mySel}
+                    setMySel={setMySel}
+                    sellMode={sellMode}
+                    setSellMode={setSellMode}
+                    sellCustom={sellCustom}
+                    setSellCustom={setSellCustom}
+                    showFlags={showFlags}
+                    setShowFlags={setShowFlags}
+                    diffOnly={diffOnly}
+                    setDiffOnly={setDiffOnly}
+                    specExpanded={specExpanded}
+                    setSpecExpanded={setSpecExpanded}
+                    toast={toast}
+                    onOpenBudgetTab={handleOpenBudgetTab}
+                    salePhase={salePhase}
+                    onOpenNewYearSale={handleOpenNewYearSaleTab}
+                  />
+                )}
+                {tab === 'event' && <EventHubView onSelectTab={selectTab} />}
+                {isCampaignTab && (
+                  <NewYearSaleView
+                    activeCampaignTab={tab}
+                    products={products}
+                    refurbDataset={refurbDataset}
+                    salePhase={salePhase}
+                    sels={sels}
+                    setSels={setSels}
+                    setTab={selectTab}
+                    toast={toast}
+                  />
+                )}
+                {tab === 'budget' && (
+                  <BudgetView
+                    products={storeProducts}
+                    sels={sels}
+                    setSels={setSels}
+                    setTab={selectTab}
+                    maxPrice={budgetMaxPrice}
+                    setMaxPrice={setBudgetMaxPrice}
+                    catFilter={budgetCat}
+                    setCatFilter={setBudgetCat}
+                    mnp={locale === 'en' ? false : mnp}
+                    toast={toast}
+                  />
+                )}
+                {tab === 'refurbished' && (
+                  <RefurbishedView
+                    products={products}
+                    refurbDataset={refurbDataset}
+                    sels={sels}
+                    setSels={setSels}
+                    setTab={selectTab}
+                    toast={toast}
+                  />
+                )}
+                {tab === 'timeline' && <TimelineView products={storeProducts} toast={toast} />}
+                {tab === 'fx' && <FxView products={storeProducts} toast={toast} />}
+              </>
+            )}
+          </main>
+
+          {/* Apple HIG 風 サイトフッター */}
+          <footer className="mt-auto border-t border-black/[0.08] bg-[#f5f5f7] text-xs text-[#6e6e73]">
+            <div className="mx-auto w-full max-w-7xl space-y-4 px-4 pb-32 pt-6 sm:px-6 md:pb-12">
+              <div className="space-y-1.5 border-b border-black/[0.06] pb-4 text-[11px] leading-relaxed text-[#86868b]">
+                {locale === 'en' ? (
+                  <>
+                    <p>
+                      * In English (/en/ and /en-edu/) mode, prices reflect U.S. Apple Store & U.S. Apple Education Store baseline USD pricing (tax excluded). Education pricing requires eligibility verification (e.g. UNiDAYS), and Apple Watch education purchases are limited to 1 unit per year. Always verify final prices on apple.com before purchasing.
+                    </p>
+                    <p>
+                      * Some Japanese marketplace links participate in affiliate programs (Rakuten, Yahoo! Shopping, Amazon.co.jp). Apple, iPhone, iPad, Mac, Apple Watch, and AirPods are trademarks of Apple Inc.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      ※ 価格は日本国内の税込表示（/jp-edu/ 学割モード時は学生・教職員価格、/en/・/en-edu/ 英語モード時は米国Apple Store基準の税抜USD表示）。学割購入にはUNiDAYS等の対象者確認が必要で、Apple Watchの学割購入は年間1台までとなります。ご購入や契約の前に必ずApple公式サイト・各通信キャリア・各販売ショップで最新情報をご確認ください。
+                    </p>
+                    <p>
+                      ※ 当サイトはもしもアフィリエイト（楽天市場・Yahoo!ショッピング・Amazon.co.jp）に参加しており、一部ショップリンクに広告（PR）を含みます。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。Apple、iPhone、iPad、Mac、Apple Watch、AirPodsは Apple Inc. の商標です。
+                    </p>
+                  </>
+                )}
               </div>
 
-              <nav aria-label="フッターナビゲーション" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#424245]">
-                <a
-                  href="/hatsuuri_2027/"
-                  onClick={(e) => onTabLinkClick(e, 'hatsuuri_2027')}
-                  className={`transition hover:text-[#0071e3] hover:underline ${
-                    pageView === 'app' && isCampaignTab ? 'font-semibold text-[#0071e3]' : ''
-                  }`}
-                >
-                  {showSalePromotion ? '初売り2027・過去セール比較' : 'セール・学割アーカイブ'}
-                </a>
-                <span className="hidden text-black/15 sm:inline">|</span>
-                <a
-                  href="/developers/"
-                  onClick={(e) => onSpaLinkClick(e, 'developers')}
-                  className={`transition hover:text-[#0071e3] hover:underline ${
-                    pageView === 'developers' ? 'font-semibold text-[#0071e3]' : ''
-                  }`}
-                >
-                  API・開発者コンソール
-                </a>
-                <span className="hidden text-black/15 sm:inline">|</span>
-                <a
-                  href="/terms/"
-                  onClick={(e) => onSpaLinkClick(e, 'terms')}
-                  className={`transition hover:text-[#0071e3] hover:underline ${
-                    pageView === 'terms' && !viewSection ? 'font-semibold text-[#0071e3]' : ''
-                  }`}
-                >
-                  利用規約
-                </a>
-                <span className="hidden text-black/15 sm:inline">|</span>
-                <a
-                  href="/terms/?section=api"
-                  onClick={(e) => onSpaLinkClick(e, 'terms', 'api')}
-                  className={`transition hover:text-[#0071e3] hover:underline ${
-                    pageView === 'terms' && viewSection === 'api' ? 'font-semibold text-[#0071e3]' : ''
-                  }`}
-                >
-                  API規約
-                </a>
-                <span className="hidden text-black/15 sm:inline">|</span>
-                <a
-                  href="/privacy/"
-                  onClick={(e) => onSpaLinkClick(e, 'privacy')}
-                  className={`transition hover:text-[#0071e3] hover:underline ${
-                    pageView === 'privacy' ? 'font-semibold text-[#0071e3]' : ''
-                  }`}
-                >
-                  プライバシーポリシー
-                </a>
-                <span className="hidden text-black/15 sm:inline">|</span>
-                <button
-                  type="button"
-                  onClick={openCookieSettings}
-                  className="transition hover:text-[#0071e3] hover:underline"
-                >
-                  Cookie 設定
-                </button>
-                <span className="hidden text-black/15 sm:inline">|</span>
-                <a
-                  href="https://azarin.me/inquiry?category=personal&type=bug&message=Apple%20Price%20Atlas%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-[#0071e3] hover:underline"
-                >
-                  お問い合わせ
-                </a>
-              </nav>
-            </div>
-          </div>
-        </footer>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="text-[11px] font-medium text-[#86868b]">
+                  Copyright &copy; {new Date().getFullYear()} Apple Price Atlas (apple.azarin.me)
+                </div>
 
-        {toastMsg && (
-          <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-4 md:bottom-6">
-            <div role="status" className={`${glassCls} animate-glass-in max-w-full rounded-full px-5 py-2.5 text-center text-xs sm:text-sm font-medium text-[#1d1d1f]`}>
-              <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[#34c759]" /><span>{toastMsg}</span></span>
+                <nav aria-label={t('フッターナビゲーション', 'Footer navigation')} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#424245]">
+                  <a
+                    href={buildStorePath(prefix, '/event/')}
+                    onClick={(e) => onTabLinkClick(e, 'event')}
+                    className={`transition hover:text-[#0071e3] hover:underline ${
+                      pageView === 'app' && (isCampaignTab || tab === 'event') ? 'font-semibold text-[#0071e3]' : ''
+                    }`}
+                  >
+                    {showSalePromotion
+                      ? t('開催中セール・過去アーカイブ', 'Active Sale & Archives')
+                      : t('イベント・セールアーカイブ', 'Events & Sale Archives')}
+                  </a>
+                  <span className="hidden text-black/15 sm:inline">|</span>
+                  <a
+                    href={eduToggleHref}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      setIsEdu(!isEdu);
+                    }}
+                    className={`transition hover:text-[#6D28D9] hover:underline ${
+                      isEdu ? 'font-semibold text-[#6D28D9]' : ''
+                    }`}
+                  >
+                    {isEdu
+                      ? t('通常ストア価格へ切替', 'Standard Store Pricing')
+                      : t('学生・教職員ストア（学割）', 'Education Store Pricing')}
+                  </a>
+                  <span className="hidden text-black/15 sm:inline">|</span>
+                  <a
+                    href={buildStorePath(prefix, '/developers/')}
+                    onClick={(e) => onSpaLinkClick(e, 'developers')}
+                    className={`transition hover:text-[#0071e3] hover:underline ${
+                      pageView === 'developers' ? 'font-semibold text-[#0071e3]' : ''
+                    }`}
+                  >
+                    {t('API・開発者コンソール', 'API & Developers')}
+                  </a>
+                  <span className="hidden text-black/15 sm:inline">|</span>
+                  <a
+                    href={buildStorePath(prefix, '/terms/')}
+                    onClick={(e) => onSpaLinkClick(e, 'terms')}
+                    className={`transition hover:text-[#0071e3] hover:underline ${
+                      pageView === 'terms' && !viewSection ? 'font-semibold text-[#0071e3]' : ''
+                    }`}
+                  >
+                    {t('利用規約', 'Terms')}
+                  </a>
+                  <span className="hidden text-black/15 sm:inline">|</span>
+                  <a
+                    href={`${buildStorePath(prefix, '/terms/')}?section=api`}
+                    onClick={(e) => onSpaLinkClick(e, 'terms', 'api')}
+                    className={`transition hover:text-[#0071e3] hover:underline ${
+                      pageView === 'terms' && viewSection === 'api' ? 'font-semibold text-[#0071e3]' : ''
+                    }`}
+                  >
+                    {t('API規約', 'API Terms')}
+                  </a>
+                  <span className="hidden text-black/15 sm:inline">|</span>
+                  <a
+                    href={buildStorePath(prefix, '/privacy/')}
+                    onClick={(e) => onSpaLinkClick(e, 'privacy')}
+                    className={`transition hover:text-[#0071e3] hover:underline ${
+                      pageView === 'privacy' ? 'font-semibold text-[#0071e3]' : ''
+                    }`}
+                  >
+                    {t('プライバシーポリシー', 'Privacy')}
+                  </a>
+                  <span className="hidden text-black/15 sm:inline">|</span>
+                  <button
+                    type="button"
+                    onClick={openCookieSettings}
+                    className="transition hover:text-[#0071e3] hover:underline"
+                  >
+                    {t('Cookie 設定', 'Cookie Settings')}
+                  </button>
+                  <span className="hidden text-black/15 sm:inline">|</span>
+                  <a
+                    href="https://azarin.me/inquiry?category=personal&type=bug&message=Apple%20Price%20Atlas%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-[#0071e3] hover:underline"
+                  >
+                    {t('お問い合わせ', 'Contact')}
+                  </a>
+                </nav>
+              </div>
             </div>
-          </div>
-        )}
+          </footer>
 
-        <CookieConsent />
-      </div>
-    </ThemeCtx.Provider>
+          {toastMsg && (
+            <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-4 md:bottom-6">
+              <div role="status" className={`${glassCls} animate-glass-in max-w-full rounded-full px-5 py-2.5 text-center text-xs sm:text-sm font-medium text-[#1d1d1f]`}>
+                <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[#34c759]" /><span>{toastMsg}</span></span>
+              </div>
+            </div>
+          )}
+
+          <CookieConsent />
+        </div>
+      </ThemeCtx.Provider>
+    </StoreContext.Provider>
   );
 }
 
