@@ -21,6 +21,7 @@
  */
 
 import { tryHandleOAuthWellKnownRequest } from '../scripts/lib/oauth.mjs';
+import { isKnownWebRoutePathname, localizeNotFoundHtml } from '../scripts/lib/routes.mjs';
 
 export const DEFAULT_SITE_STATUS_URL = 'https://azarin.me/api/site-status';
 export const SITE_STATUS_CACHE_TTL_SECONDS = 20;
@@ -661,6 +662,116 @@ export function createMaintenanceResponse(statusData, method = 'GET') {
 }
 
 /**
+ * HTML ドキュメント（または curl / クローラー等の汎用 GET/HEAD）リクエストであり、
+ * 未知 Web ルートの 404 ステータス制御対象になり得るかを判定する。
+ */
+function isWebDocumentNavigationCandidate(request) {
+  const method = String(request.method || 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    return false;
+  }
+
+  let pathname = '/';
+  try {
+    pathname = new URL(request.url).pathname || '/';
+  } catch {
+    return false;
+  }
+
+  if (
+    pathname === '/api' ||
+    pathname.startsWith('/api/') ||
+    pathname === '/assets' ||
+    pathname.startsWith('/assets/') ||
+    pathname.startsWith('/cdn-cgi/') ||
+    pathname === '/.well-known' ||
+    pathname.startsWith('/.well-known/')
+  ) {
+    return false;
+  }
+
+  if (STATIC_ASSET_EXT_RE.test(pathname)) {
+    return false;
+  }
+  const lastSegment = pathname.split('/').pop() || '';
+  if (lastSegment.includes('.') && !/\.html?$/i.test(lastSegment)) {
+    return false;
+  }
+
+  const secFetchDest = (request.headers.get('Sec-Fetch-Dest') || '').trim().toLowerCase();
+  if (secFetchDest && NON_DOCUMENT_DESTINATIONS.has(secFetchDest)) {
+    return false;
+  }
+
+  const accept = (request.headers.get('Accept') || '').trim().toLowerCase();
+  if (accept && !accept.includes('text/html') && !accept.includes('*/*')) {
+    return false;
+  }
+
+  return true;
+}
+
+/**
+ * 未知の Web ルートに対して SPA シェル (/index.html) を HTTP 404 + noindex ヘッダー付きで返す
+ */
+async function createWebNotFoundSpaResponse(context, pathname) {
+  const { request } = context;
+  const methodUpper = String(request.method || 'GET').toUpperCase();
+
+  let shellRes = await context.next();
+  const ct = (shellRes?.headers?.get('Content-Type') || '').toLowerCase();
+  let rawHtml = '';
+  if (methodUpper !== 'HEAD' && shellRes && ct.includes('text/html') && shellRes.status < 300) {
+    rawHtml = await shellRes.text();
+  }
+
+  const needsAssetFallback =
+    !shellRes ||
+    !ct.includes('text/html') ||
+    shellRes.status >= 300 ||
+    (methodUpper !== 'HEAD' && !rawHtml.trim());
+
+  if (needsAssetFallback && typeof context?.env?.ASSETS?.fetch === 'function') {
+    try {
+      let assetRes = await context.env.ASSETS.fetch(new URL('/index.html', request.url));
+      if (assetRes && assetRes.status >= 300 && assetRes.status < 400) {
+        assetRes = await context.env.ASSETS.fetch(new URL('/', request.url));
+      }
+      if (assetRes && (assetRes.ok || (assetRes.headers.get('Content-Type') || '').toLowerCase().includes('text/html'))) {
+        shellRes = assetRes;
+        if (methodUpper !== 'HEAD') {
+          rawHtml = await assetRes.text();
+        }
+      }
+    } catch {
+      /* ASSETS フォールバック失敗時は nextRes を利用 */
+    }
+  } else if (methodUpper !== 'HEAD' && !rawHtml && shellRes) {
+    try {
+      rawHtml = await shellRes.text();
+    } catch {
+      rawHtml = '';
+    }
+  }
+
+  const localizedHtml = methodUpper === 'HEAD' ? null : localizeNotFoundHtml(rawHtml, pathname);
+
+  const headers = new Headers(shellRes?.headers || {});
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  headers.set('Cache-Control', 'no-store');
+  headers.set('X-Robots-Tag', 'noindex, nofollow');
+  headers.delete('Location');
+  headers.delete('ETag');
+  headers.delete('Content-Length');
+
+  return new Response(localizedHtml, {
+    status: 404,
+    statusText: 'Not Found',
+    headers,
+  });
+}
+
+/**
  * Cloudflare Pages Functions エントリポイント
  */
 export async function onRequest(context) {
@@ -672,15 +783,31 @@ export async function onRequest(context) {
     return wellKnownResponse;
   }
 
-  // 静的アセット・API通信・非HTMLリクエストは一切遅延させず即通過
-  if (!shouldCheckMaintenance(request)) {
+  const checkMaint = shouldCheckMaintenance(request);
+  const checkWebDoc = checkMaint || isWebDocumentNavigationCandidate(request);
+
+  // 静的アセット・API通信・非HTMLサブリソースは一切遅延させず即通過
+  if (!checkWebDoc) {
     return context.next();
   }
 
-  const statusData = await fetchSiteStatus(context);
-  if (!isGlobalMaintenanceActive(statusData, Date.now())) {
-    return context.next();
+  if (checkMaint) {
+    const statusData = await fetchSiteStatus(context);
+    if (isGlobalMaintenanceActive(statusData, Date.now())) {
+      return createMaintenanceResponse(statusData, request.method);
+    }
   }
 
-  return createMaintenanceResponse(statusData, request.method);
+  let pathname = '/';
+  try {
+    pathname = new URL(request.url).pathname || '/';
+  } catch {
+    pathname = '/';
+  }
+
+  if (!isKnownWebRoutePathname(pathname)) {
+    return createWebNotFoundSpaResponse(context, pathname);
+  }
+
+  return context.next();
 }

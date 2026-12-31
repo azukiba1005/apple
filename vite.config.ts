@@ -1,8 +1,15 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
+import { defineConfig, loadEnv, type Plugin, type PreviewServer, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
-import { configureRuntimeEnv, searchRakutenUsedPrice } from './scripts/fetch-live-prices.mjs';
+import { configureRuntimeEnv } from './scripts/fetch-live-prices.mjs';
 import { MOSHIMO_DEFAULT_AIDS } from './scripts/lib/moshimo.mjs';
 import { tryHandleOAuthWellKnownRequest } from './scripts/lib/oauth.mjs';
+import {
+  createApiNotFoundResponse,
+  isKnownWebRoutePathname,
+  localizeNotFoundHtml,
+} from './scripts/lib/routes.mjs';
 
 /**
  * 開発/プレビューサーバー用 API ミドルウェア
@@ -27,57 +34,93 @@ function usedPriceProxy(envConfig: {
     return localDbPromise;
   };
 
-  const SPA_INDEX_FALLBACK_PATHS = new Set([
-    '/',
-    '/event',
-    '/events',
-    '/hatsuuri_2027',
-    '/hatsuuri-2027',
-    '/hatsuuri',
-    '/hatsuuri_2026',
-    '/hatsuuri-2026',
-    '/shingakki_2026',
-    '/shingakki-2026',
-    '/gakusei_2026',
-    '/gakusei-2026',
-    '/budget',
-    '/refurbished',
-    '/refurb',
-    '/timeline',
-    '/fx',
-    '/developers',
-    '/developer',
-    '/portal',
+  const STATIC_ASSET_EXT_RE =
+    /\.(?:js|mjs|cjs|ts|tsx|jsx|css|map|json|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|txt|xml|webmanifest|pdf|mp4|webm|mp3|wav|zip)$/i;
+
+  const NON_DOCUMENT_DESTINATIONS = new Set([
+    'script',
+    'style',
+    'image',
+    'font',
+    'manifest',
+    'worker',
+    'sharedworker',
+    'serviceworker',
+    'audio',
+    'video',
+    'track',
+    'object',
+    'embed',
+    'empty',
   ]);
 
-  const STORE_PREFIX_RE = /^\/(?:jp-edu|ja-edu|en-edu|us-edu|en|us|jp|ja)(?:\/(.*))?$/i;
+  const sendWebResponse = async (res: any, webRes: Response, methodUpper: string) => {
+    res.statusCode = webRes.status;
+    webRes.headers.forEach((val, key) => {
+      res.setHeader(key, val);
+    });
+    if (methodUpper === 'HEAD') {
+      res.end();
+      return;
+    }
+    const buf = Buffer.from(await webRes.arrayBuffer());
+    res.end(buf);
+  };
 
-  const attachMiddleware = (middlewares: any) => {
+  const attachMiddleware = (
+    middlewares: any,
+    options: { devServer?: ViteDevServer; previewServer?: PreviewServer } = {},
+  ) => {
     middlewares.use(async (req: any, res: any, next: any) => {
       const rawUrl = String(req.url ?? '');
       const methodUpper = String(req.method || 'GET').toUpperCase();
-      if (methodUpper === 'GET' || methodUpper === 'HEAD') {
-        try {
-          const parsedUrl = new URL(rawUrl, `http://${req.headers?.host || 'localhost:5173'}`);
-          const cleanPath = parsedUrl.pathname.replace(/\/+$/, '') || '/';
-          const prefMatch = cleanPath.match(STORE_PREFIX_RE);
-          if (prefMatch) {
-            const subPath = prefMatch[1] ? `/${prefMatch[1].toLowerCase()}` : '/';
-            if (
-              SPA_INDEX_FALLBACK_PATHS.has(subPath) ||
-              subPath === '/terms' ||
-              subPath === '/terms/index.html' ||
-              subPath === '/privacy' ||
-              subPath === '/privacy/index.html'
-            ) {
-              req.url = `/index.html${parsedUrl.search}`;
-              return next();
-            }
-          } else {
-            if (cleanPath !== '/' && SPA_INDEX_FALLBACK_PATHS.has(cleanPath.toLowerCase())) {
-              req.url = `/index.html${parsedUrl.search}`;
-              return next();
-            }
+
+      let parsedUrl: URL;
+      try {
+        parsedUrl = new URL(rawUrl, `http://${req.headers?.host || 'localhost:5173'}`);
+      } catch {
+        return next();
+      }
+
+      const rawPathname = parsedUrl.pathname || '/';
+      const cleanPath = rawPathname.replace(/\/+$/, '') || '/';
+
+      const isWellKnown =
+        rawPathname === '/.well-known' || rawPathname.startsWith('/.well-known/');
+      const isApiPath = cleanPath === '/api' || cleanPath.startsWith('/api/');
+
+      // /api/used-price は直下の専用ミドルウェアで処理するため素通し
+      if (cleanPath === '/api/used-price') {
+        return next();
+      }
+
+      // 1) Web の GET / HEAD リクエスト（既知ルート 200 SPAフォールバック ＆ 未知ルート HTTP 404 SPA応答）
+      if (!isWellKnown && !isApiPath && (methodUpper === 'GET' || methodUpper === 'HEAD')) {
+        const isViteInternal =
+          rawPathname.startsWith('/@') ||
+          rawPathname.startsWith('/__vite') ||
+          rawPathname.startsWith('/src/') ||
+          rawPathname.startsWith('/node_modules/');
+        const isStaticDir =
+          rawPathname === '/assets' ||
+          rawPathname.startsWith('/assets/') ||
+          rawPathname.startsWith('/cdn-cgi/');
+        const lastSegment = rawPathname.split('/').pop() || '';
+        const isStaticFileExt =
+          STATIC_ASSET_EXT_RE.test(rawPathname) ||
+          (lastSegment.includes('.') && !/\.html?$/i.test(lastSegment));
+        const secFetchDest = String(req.headers?.['sec-fetch-dest'] || '')
+          .trim()
+          .toLowerCase();
+        const isSubresource = Boolean(secFetchDest && NON_DOCUMENT_DESTINATIONS.has(secFetchDest));
+        const acceptHeader = String(req.headers?.['accept'] || '')
+          .trim()
+          .toLowerCase();
+        const acceptsHtmlOrAny =
+          !acceptHeader || acceptHeader.includes('text/html') || acceptHeader.includes('*/*');
+
+        if (!isViteInternal && !isStaticDir && !isStaticFileExt && !isSubresource && acceptsHtmlOrAny) {
+          if (isKnownWebRoutePathname(rawPathname)) {
             if (cleanPath === '/terms' || cleanPath === '/terms/index.html') {
               req.url = `/terms/index.html${parsedUrl.search}`;
               return next();
@@ -86,29 +129,90 @@ function usedPriceProxy(envConfig: {
               req.url = `/privacy/index.html${parsedUrl.search}`;
               return next();
             }
+            if (cleanPath !== '/') {
+              req.url = `/index.html${parsedUrl.search}`;
+              return next();
+            }
+            return next();
           }
-        } catch {
-          /* ignore malformed URL */
+
+          // 未知の Web パス: SPA の /index.html シェルを status 404 + X-Robots-Tag: noindex, nofollow で返却
+          try {
+            if (options.devServer) {
+              const indexFile = path.resolve(options.devServer.config.root, 'index.html');
+              const rawHtml = await fs.promises.readFile(indexFile, 'utf-8');
+              const transformed = await options.devServer.transformIndexHtml(
+                '/index.html',
+                rawHtml,
+                req.originalUrl || rawUrl,
+              );
+              const finalHtml = localizeNotFoundHtml(transformed, rawPathname);
+              res.writeHead(404, 'Not Found', {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Cache-Control': 'no-store',
+                'X-Robots-Tag': 'noindex, nofollow',
+              });
+              res.end(methodUpper === 'HEAD' ? undefined : finalHtml);
+              return;
+            }
+
+            if (options.previewServer) {
+              const outDir = path.resolve(
+                options.previewServer.config.root,
+                options.previewServer.config.build.outDir,
+              );
+              const distIndex = path.resolve(outDir, 'index.html');
+              if (fs.existsSync(distIndex)) {
+                const rawHtml = await fs.promises.readFile(distIndex, 'utf-8');
+                const finalHtml = localizeNotFoundHtml(rawHtml, rawPathname);
+                res.writeHead(404, 'Not Found', {
+                  'Content-Type': 'text/html; charset=utf-8',
+                  'Cache-Control': 'no-store',
+                  'X-Robots-Tag': 'noindex, nofollow',
+                });
+                res.end(methodUpper === 'HEAD' ? undefined : finalHtml);
+                return;
+              }
+            }
+          } catch {
+            /* ファイル直読み失敗時は下の writeHead フック経由フォールバックへ */
+          }
+
+          delete req.headers['if-none-match'];
+          delete req.headers['if-modified-since'];
+          req.url = `/index.html${parsedUrl.search}`;
+          res.statusCode = 404;
+          res.setHeader('Cache-Control', 'no-store');
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+          const origWriteHead = res.writeHead.bind(res);
+          res.writeHead = function (_code: number, arg2?: any, arg3?: any) {
+            const hdrs = typeof arg2 === 'object' && arg2 !== null ? arg2 : arg3;
+            if (hdrs && typeof hdrs === 'object' && !Array.isArray(hdrs)) {
+              delete hdrs['etag'];
+              delete hdrs['ETag'];
+              hdrs['Cache-Control'] = 'no-store';
+              hdrs['X-Robots-Tag'] = 'noindex, nofollow';
+            }
+            res.removeHeader('ETag');
+            res.setHeader('Cache-Control', 'no-store');
+            res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+            if (typeof arg2 === 'string') {
+              return origWriteHead(404, 'Not Found', arg3);
+            }
+            return origWriteHead(404, arg2);
+          };
+          return next();
         }
       }
 
-      if (
-        !rawUrl.startsWith('/.well-known') &&
-        !rawUrl.startsWith('/api/oauth') &&
-        !rawUrl.startsWith('/api/portal') &&
-        !rawUrl.startsWith('/api/v1') &&
-        !rawUrl.startsWith('/api/mcp') &&
-        !rawUrl.startsWith('/api/apply') &&
-        !rawUrl.startsWith('/api/application-status') &&
-        !rawUrl.startsWith('/api/discord/interactions') &&
-        !rawUrl.startsWith('/api/slack/interactions')
-      ) {
+      if (!isWellKnown && !isApiPath) {
         return next();
       }
+
       try {
-        const fullUrl = new URL(rawUrl, `http://${req.headers.host || 'localhost:5173'}`);
-        const pathname = fullUrl.pathname.replace(/\/+$/, '') || '/';
-        const method = String(req.method || 'GET').toUpperCase();
+        const fullUrl = parsedUrl;
+        const pathname = cleanPath;
+        const method = methodUpper;
 
         const chunks: Buffer[] = [];
         if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
@@ -130,25 +234,12 @@ function usedPriceProxy(envConfig: {
         // OAuth 2.1 / OIDC / Protected Resource Well-Known メタデータを本番 _middleware.js と同様に最優先返却
         const wellKnownRes = tryHandleOAuthWellKnownRequest(webReq);
         if (wellKnownRes) {
-          res.statusCode = wellKnownRes.status;
-          wellKnownRes.headers.forEach((val, key) => {
-            res.setHeader(key, val);
-          });
-          const wkBuf = Buffer.from(await wellKnownRes.arrayBuffer());
-          res.end(wkBuf);
+          await sendWebResponse(res, wellKnownRes, method);
           return;
         }
-
-        const db = await getLocalDb();
-
-        const runtimeEnv = {
-          ...envConfig.fullEnv,
-          YAHOO_CLIENT_ID: envConfig.yahooClientId || envConfig.fullEnv.YAHOO_CLIENT_ID || '',
-          RAKUTEN_PROXY_URL: envConfig.rakutenProxyUrl || envConfig.fullEnv.RAKUTEN_PROXY_URL || '',
-          OWNER_EMAIL: envConfig.fullEnv.OWNER_EMAIL || 'owner@example.com',
-          DEV_USER_EMAIL: envConfig.fullEnv.DEV_USER_EMAIL || envConfig.fullEnv.OWNER_EMAIL || 'owner@example.com',
-          DB: db,
-        };
+        if (isWellKnown) {
+          return next();
+        }
 
         let mod: any = null;
         let params: Record<string, string> = {};
@@ -182,18 +273,29 @@ function usedPriceProxy(envConfig: {
         } else if (pathname === '/api/portal/keys') {
           mod = await import('./functions/api/portal/keys/index.js');
         } else if (pathname.startsWith('/api/portal/keys/')) {
-          params = { id: pathname.slice('/api/portal/keys/'.length) };
-          mod = await import('./functions/api/portal/keys/[id].js');
+          const rest = pathname.slice('/api/portal/keys/'.length);
+          if (rest && !rest.includes('/')) {
+            params = { id: rest };
+            mod = await import('./functions/api/portal/keys/[id].js');
+          }
         } else if (pathname === '/api/portal/users') {
           mod = await import('./functions/api/portal/users/index.js');
         } else if (pathname.startsWith('/api/portal/users/')) {
-          params = { email: pathname.slice('/api/portal/users/'.length) };
-          mod = await import('./functions/api/portal/users/[email].js');
+          const rest = pathname.slice('/api/portal/users/'.length);
+          if (rest && !rest.includes('/')) {
+            params = { email: rest };
+            mod = await import('./functions/api/portal/users/[email].js');
+          }
+        } else if (pathname === '/api/refurbished') {
+          mod = await import('./functions/api/refurbished.js');
         } else if (pathname === '/api/v1/products') {
           mod = await import('./functions/api/v1/products/index.js');
         } else if (pathname.startsWith('/api/v1/products/')) {
-          params = { id: pathname.slice('/api/v1/products/'.length) };
-          mod = await import('./functions/api/v1/products/[id].js');
+          const rest = pathname.slice('/api/v1/products/'.length);
+          if (rest && !rest.includes('/')) {
+            params = { id: rest };
+            mod = await import('./functions/api/v1/products/[id].js');
+          }
         } else if (pathname === '/api/v1/used-price') {
           mod = await import('./functions/api/v1/used-price.js');
         } else if (pathname === '/api/v1/refurbished') {
@@ -206,9 +308,24 @@ function usedPriceProxy(envConfig: {
           mod = await import('./functions/api/v1/edu-pricing.js');
         } else if (pathname === '/api/mcp') {
           mod = await import('./functions/api/mcp.js');
-        } else {
-          return next();
         }
+
+        // どのハンドラにも一致しない /api または /api/* は HTML フォールバックさせず JSON 404 を返却
+        if (!mod) {
+          const notFoundRes = createApiNotFoundResponse(webReq);
+          await sendWebResponse(res, notFoundRes, method);
+          return;
+        }
+
+        const db = await getLocalDb();
+        const runtimeEnv = {
+          ...envConfig.fullEnv,
+          YAHOO_CLIENT_ID: envConfig.yahooClientId || envConfig.fullEnv.YAHOO_CLIENT_ID || '',
+          RAKUTEN_PROXY_URL: envConfig.rakutenProxyUrl || envConfig.fullEnv.RAKUTEN_PROXY_URL || '',
+          OWNER_EMAIL: envConfig.fullEnv.OWNER_EMAIL || 'owner@example.com',
+          DEV_USER_EMAIL: envConfig.fullEnv.DEV_USER_EMAIL || envConfig.fullEnv.OWNER_EMAIL || 'owner@example.com',
+          DB: db,
+        };
 
         const handlerName = `onRequest${method[0]}${method.slice(1).toLowerCase()}`;
         const handler = mod[handlerName] || mod.onRequest;
@@ -228,12 +345,7 @@ function usedPriceProxy(envConfig: {
           },
         });
 
-        res.statusCode = webRes.status;
-        webRes.headers.forEach((val, key) => {
-          res.setHeader(key, val);
-        });
-        const buf = Buffer.from(await webRes.arrayBuffer());
-        res.end(buf);
+        await sendWebResponse(res, webRes, method);
       } catch (err: any) {
         res.statusCode = 500;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -277,10 +389,10 @@ function usedPriceProxy(envConfig: {
   return {
     name: 'used-price-proxy',
     configureServer(server) {
-      attachMiddleware(server.middlewares);
+      attachMiddleware(server.middlewares, { devServer: server });
     },
     configurePreviewServer(server) {
-      attachMiddleware(server.middlewares);
+      attachMiddleware(server.middlewares, { previewServer: server });
     },
   };
 }

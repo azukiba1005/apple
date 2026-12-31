@@ -1,5 +1,14 @@
 import { createContext, useContext } from 'react';
 import {
+  buildStorePath,
+  buildStoreRuntime,
+  extractStorePrefixFromPathname,
+  resolveStorePrefix,
+  type StoreCurrency,
+  type StoreLocale,
+  type StorePrefix,
+} from '../../scripts/lib/routes.mjs';
+import {
   EDU_ELIGIBILITY_NOTE_EN,
   EDU_ELIGIBILITY_NOTE_JA,
   EDU_STORE_CATEGORIES,
@@ -24,9 +33,7 @@ import {
   translateSpecValueEn,
 } from './enTranslator';
 
-export type StoreLocale = 'ja' | 'en';
-export type StoreCurrency = 'JPY' | 'USD';
-export type StorePrefix = '' | '/en' | '/jp-edu' | '/en-edu';
+export type { StoreLocale, StoreCurrency, StorePrefix };
 
 export interface StoreRuntimeConfig {
   locale: StoreLocale;
@@ -52,21 +59,7 @@ let activeStoreRuntime: StoreRuntimeConfig = {
   prefix: '',
 };
 
-export function resolveStorePrefix(locale: StoreLocale, isEdu: boolean): StorePrefix {
-  if (locale === 'en') {
-    return isEdu ? '/en-edu' : '/en';
-  }
-  return isEdu ? '/jp-edu' : '';
-}
-
-export function buildStoreRuntime(locale: StoreLocale, isEdu: boolean): StoreRuntimeConfig {
-  return {
-    locale,
-    currency: locale === 'en' ? 'USD' : 'JPY',
-    isEdu,
-    prefix: resolveStorePrefix(locale, isEdu),
-  };
-}
+export { resolveStorePrefix, buildStoreRuntime, extractStorePrefixFromPathname, buildStorePath };
 
 export function setActiveStoreRuntime(locale: StoreLocale, isEdu: boolean): StoreRuntimeConfig {
   activeStoreRuntime = buildStoreRuntime(locale, isEdu);
@@ -75,52 +68,6 @@ export function setActiveStoreRuntime(locale: StoreLocale, isEdu: boolean): Stor
 
 export function getActiveStoreRuntime(): StoreRuntimeConfig {
   return activeStoreRuntime;
-}
-
-/**
- * pathname から先頭のストアプレフィックス（/jp-edu, /en-edu, /en, /jp, /us, /us-edu 等）を抽出し、
- * 正規化されたストアコンテキストと残りのサブパス（先頭 '/' 付き）を返す
- */
-export function extractStorePrefixFromPathname(pathname: string): {
-  locale: StoreLocale;
-  currency: StoreCurrency;
-  isEdu: boolean;
-  prefix: StorePrefix;
-  restPath: string;
-} {
-  const cleaned = (pathname || '/').replace(/\/index\.html$/i, '/') || '/';
-  const match = cleaned.match(/^\/(jp-edu|ja-edu|en-edu|us-edu|en|us|jp|ja)(?:\/(.*))?$/i);
-  if (!match) {
-    return {
-      ...buildStoreRuntime('ja', false),
-      restPath: cleaned.startsWith('/') ? cleaned : `/${cleaned}`,
-    };
-  }
-
-  const token = match[1].toLowerCase();
-  const tail = match[2] ? `/${match[2]}` : '/';
-
-  if (token === 'jp-edu' || token === 'ja-edu') {
-    return { ...buildStoreRuntime('ja', true), restPath: tail };
-  }
-  if (token === 'en-edu' || token === 'us-edu') {
-    return { ...buildStoreRuntime('en', true), restPath: tail };
-  }
-  if (token === 'en' || token === 'us') {
-    return { ...buildStoreRuntime('en', false), restPath: tail };
-  }
-  // /jp または /ja は日本語通常版（プレフィックスなし '/'）へ正規化
-  return { ...buildStoreRuntime('ja', false), restPath: tail };
-}
-
-/**
- * ストアプレフィックスとサブパス（'/', '/budget/', '/event/' 等）を結合した正規パスを返す
- */
-export function buildStorePath(prefix: StorePrefix, subPath: string): string {
-  const normSub = !subPath || subPath === '/' ? '/' : subPath.startsWith('/') ? subPath : `/${subPath}`;
-  if (!prefix) return normSub;
-  if (normSub === '/') return `${prefix}/`;
-  return `${prefix}${normSub}`;
 }
 
 export const DEFAULT_STORE_CONTEXT: StoreContextValue = {

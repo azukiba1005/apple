@@ -18,6 +18,7 @@ import { DevelopersView } from './components/DevelopersView';
 import { PrivacyView, TermsView } from './components/LegalViews';
 import { NewYearSaleView } from './components/NewYearSaleView';
 import { EventHubView } from './components/EventHubView';
+import { NotFoundView } from './components/NotFoundView';
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ComposedChart, Bar,
 } from 'recharts';
@@ -54,6 +55,7 @@ import {
   type NewYearSalePhase,
 } from '../scripts/lib/new-year-sale.mjs';
 import { resolveActiveEventCampaign } from '../scripts/lib/sale-campaigns.mjs';
+import { isKnownWebRoutePathname } from '../scripts/lib/routes.mjs';
 import type { SkuEduPricingInfo } from '../scripts/lib/edu-pricing.mjs';
 import {
   StoreContext,
@@ -3051,15 +3053,16 @@ function loadInitialSpecPrefs(
   };
 }
 
-export type PageView = 'app' | 'developers' | 'terms' | 'privacy';
+export type PageView = 'app' | 'developers' | 'terms' | 'privacy' | 'notfound';
+export type StaticPageView = Exclude<PageView, 'app' | 'notfound'>;
 
-export const VIEW_PATH_MAP: Record<Exclude<PageView, 'app'>, string> = {
+export const VIEW_PATH_MAP: Record<StaticPageView, string> = {
   developers: '/developers/',
   terms: '/terms/',
   privacy: '/privacy/',
 };
 
-function parsePageViewParam(raw: string | null): PageView {
+function parsePageViewParam(raw: string | null): Exclude<PageView, 'notfound'> {
   const v = (raw ?? '').trim().toLowerCase();
   if (v === 'developers' || v === 'developer' || v === 'portal') return 'developers';
   if (v === 'terms') return 'terms';
@@ -3068,7 +3071,7 @@ function parsePageViewParam(raw: string | null): PageView {
 }
 
 export function buildViewPathAndQuery(
-  view: Exclude<PageView, 'app'>,
+  view: StaticPageView,
   section?: string | null,
   prefix: StorePrefix = getActiveStoreRuntime().prefix,
 ): string {
@@ -3081,7 +3084,7 @@ export function buildViewPathAndQuery(
   return basePath;
 }
 
-export function buildViewQueryString(view: Exclude<PageView, 'app'>, section?: string | null): string {
+export function buildViewQueryString(view: StaticPageView, section?: string | null): string {
   return buildViewPathAndQuery(view, section);
 }
 
@@ -3192,6 +3195,19 @@ export function resolveLocationRoute(
     return { locale, currency, isEdu, prefix, view: 'privacy', tab: 'compare', canonicalPath: withPref('/privacy/') };
   }
 
+  // 既知のどのルートにも一致しない未知サブパスは URL を '/' に潰さず 404 NotFoundView として保持
+  if (cleanSubPath !== '/' || !isKnownWebRoutePathname(pathname || '/')) {
+    return {
+      locale,
+      currency,
+      isEdu,
+      prefix,
+      view: 'notfound',
+      tab: 'compare',
+      canonicalPath: buildStorePath(prefix, storeInfo.restPath || '/'),
+    };
+  }
+
   // ルート '/' アクセス時は後方互換の ?view= / ?tab= を解釈してパスベースへ昇格
   const params = new URLSearchParams(search);
   const rawView = (params.get('view') ?? '').trim().toLowerCase();
@@ -3262,6 +3278,11 @@ function normalizeIncomingSearchForRoute(
   route: { view: PageView; tab: Tab },
   search: string,
 ): string {
+  if (route.view === 'notfound') {
+    if (!search || search === '?') return '';
+    return search.startsWith('?') ? search : `?${search}`;
+  }
+
   const incoming = new URLSearchParams(search);
   const out = new URLSearchParams();
 
@@ -3674,6 +3695,9 @@ export default function App() {
   storeProductsRef.current = storeProducts;
 
   const [pageView, setPageView] = useState<PageView>(() => initQuery.view);
+  const [locationPathname, setLocationPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : initQuery.canonicalPath,
+  );
   const [viewSection, setViewSection] = useState<string | null>(() => initQuery.section);
   const [tab, setTab] = useState<Tab>(() => initQuery.tab);
   const [salePhaseOverride, setSalePhaseOverride] = useState<NewYearSalePhase | null>(
@@ -3730,6 +3754,16 @@ export default function App() {
     }
     return buildDefaultSels(initialCatalog.length ? initialCatalog : products, initQuery.isEdu);
   });
+  const cleanSingleCompareRef = useRef<{
+    pid: string;
+    sid: string;
+    mode: Mode;
+    mnp: boolean;
+  } | null>(null);
+  const initialRobotsContentRef = useRef<{ captured: boolean; content: string | null }>({
+    captured: false,
+    content: null,
+  });
   const [toastMsg, setToastMsg] = useState('');
   const [refurbDataset, setRefurbDataset] = useState<RefurbishedDataset | null>(null);
   const toastTimer = useRef<number>();
@@ -3770,9 +3804,15 @@ export default function App() {
       }
       if (typeof window !== 'undefined') {
         const nextPrefix = resolveStorePrefix(nextLocale, nextEdu);
-        const subPath = pageView === 'app' ? TAB_PATH_MAP[tab] : VIEW_PATH_MAP[pageView];
+        const subPath =
+          pageView === 'notfound'
+            ? extractStorePrefixFromPathname(window.location.pathname).restPath
+            : pageView === 'app'
+              ? TAB_PATH_MAP[tab]
+              : VIEW_PATH_MAP[pageView];
         const nextPath = buildStorePath(nextPrefix, subPath);
         window.history.pushState(null, '', `${nextPath}${window.location.search}`);
+        setLocationPathname(nextPath);
       }
     },
     [budgetCat, pageView, tab],
@@ -3826,118 +3866,163 @@ export default function App() {
         `${route.canonicalPath}${cleanSearch}${window.location.hash}`,
       );
     }
+    setLocationPathname(route.canonicalPath);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // html lang 属性と document.title / meta description の自動設定（日本語/英語・通常/学割モード対応）
+  // html lang 属性と document.title / meta description / robots の自動設定（日本語/英語・通常/学割・404対応）
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.documentElement.lang = locale === 'en' ? 'en' : 'ja';
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        locale === 'en'
-          ? isEdu
-            ? 'Apple Price Atlas (Education Store Mode) | Compare U.S. Apple Education pricing (USD) and 61 hardware specs across eligible Mac, iPad, newly added Apple Watch, and accessories.'
-            : 'Apple Price Atlas | Comprehensive comparison database & Public REST API / Remote MCP for Apple specs, U.S. Apple Store USD pricing, price revision timelines, and exchange rate analysis.'
-          : isEdu
-            ? 'Apple Price Atlas（学生・教職員向け学割モード）| 現行Mac・iPad・新規追加のApple Watch・対象アクセサリの学割価格と61項目詳細スペック・中古・整備済品を一括比較。'
-            : 'Apple Price Atlas | 歴代Apple製品のスペック・キャリア価格・中古相場・整備済品の完全比較データベース。',
-      );
+
+    // 初回実行時に元の <meta name="robots"> の状態を記録
+    if (!initialRobotsContentRef.current.captured) {
+      const existingRobots = document.querySelector('meta[name="robots"]');
+      initialRobotsContentRef.current = {
+        captured: true,
+        content: existingRobots ? existingRobots.getAttribute('content') : null,
+      };
     }
+
+    // 404 表示中は noindex, nofollow を付与し、通常画面へ SPA 遷移した際は除去または初期状態へ復帰
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (pageView === 'notfound') {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+    } else if (robotsMeta) {
+      if (initialRobotsContentRef.current.content !== null) {
+        robotsMeta.setAttribute('content', initialRobotsContentRef.current.content);
+      } else {
+        robotsMeta.remove();
+      }
+    }
+
+    const defaultDesc =
+      locale === 'en'
+        ? isEdu
+          ? 'Apple Price Atlas (Education Store Mode) | Compare U.S. Apple Education pricing (USD) and 61 hardware specs across eligible Mac, iPad, newly added Apple Watch, and accessories.'
+          : 'Apple Price Atlas | Comprehensive comparison database & Public REST API / Remote MCP for Apple specs, U.S. Apple Store USD pricing, price revision timelines, and exchange rate analysis.'
+        : isEdu
+          ? 'Apple Price Atlas（学生・教職員向け学割モード）| 現行Mac・iPad・新規追加のApple Watch・対象アクセサリの学割価格と61項目詳細スペック・中古・整備済品を一括比較。'
+          : 'Apple Price Atlas | 歴代Apple製品のスペック・キャリア価格・中古相場・整備済品の完全比較データベース。';
+    const nextDesc =
+      pageView === 'notfound'
+        ? locale === 'en'
+          ? 'The requested page could not be found on Apple Price Atlas. Search Apple device specs, U.S. Store USD pricing, Certified Refurbished stock, and price revision timelines.'
+          : 'お探しのページは見つかりませんでした。Apple製品のスペック比較・価格改定履歴・認定整備済品・予算検索からお探しいただけます。'
+        : defaultDesc;
+
     const ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) {
       ogLocale.setAttribute('content', locale === 'en' ? 'en_US' : 'ja_JP');
     }
+
     const eduTag = isEdu
       ? locale === 'en'
         ? ' [Apple Education Pricing]'
         : '【学生・教職員価格】'
       : '';
-    if (pageView === 'developers') {
-      document.title =
+
+    let nextTitle: string;
+    if (pageView === 'notfound') {
+      nextTitle =
+        locale === 'en'
+          ? '404 Page Not Found | Apple Price Atlas'
+          : '404 ページが見つかりません | Apple Price Atlas';
+    } else if (pageView === 'developers') {
+      nextTitle =
         locale === 'en'
           ? 'REST API & Remote MCP Developer Console | Apple Price Atlas'
           : 'API・開発者コンソール | Apple Price Atlas';
-      return;
-    }
-    if (pageView === 'terms') {
-      document.title =
+    } else if (pageView === 'terms') {
+      nextTitle =
         locale === 'en'
           ? 'Terms of Use | Apple Price Atlas'
           : viewSection === 'api'
             ? 'API利用規約・利用規約 | Apple Price Atlas'
             : '利用規約 | Apple Price Atlas';
-      return;
-    }
-    if (pageView === 'privacy') {
-      document.title =
+    } else if (pageView === 'privacy') {
+      nextTitle =
         locale === 'en'
           ? 'Privacy Policy | Apple Price Atlas'
           : 'プライバシーポリシー | Apple Price Atlas';
-      return;
+    } else {
+      switch (tab) {
+        case 'event':
+          nextTitle =
+            locale === 'en'
+              ? 'Apple Sale & Promotion Hub — Past Archives | Apple Price Atlas'
+              : 'セール・イベント案内＆過去キャンペーンアーカイブ | Apple Price Atlas';
+          break;
+        case 'hatsuuri_2027':
+          nextTitle =
+            locale === 'en'
+              ? 'Apple New Year Sale 2027 (Japan) Comparison & Net Prices | Apple Price Atlas'
+              : 'Appleの初売り2027 損得比較・実質価格 vs 整備済品・中古早見表 | Apple Price Atlas';
+          break;
+        case 'shingakki_2026':
+          nextTitle =
+            locale === 'en'
+              ? 'Apple Back to School 2026 (Education Promo) Historical Archive | Apple Price Atlas'
+              : '新学期を始めよう 2026（Apple学割キャンペーン）学割価格・還元額・実質価格アーカイブ | Apple Price Atlas';
+          break;
+        case 'hatsuuri_2026':
+          nextTitle =
+            locale === 'en'
+              ? 'Apple New Year Sale 2026 Historical Price & Gift Card Archive | Apple Price Atlas'
+              : 'Appleの初売り 2026 開催当時定価・ギフトカード還元額・実質価格アーカイブ | Apple Price Atlas';
+          break;
+        case 'budget':
+          nextTitle =
+            locale === 'en'
+              ? `Best Apple Devices by Budget (USD${isEdu ? ' Edu' : ''}) | Apple Price Atlas`
+              : `予算から探す（最高スペック逆算検索）${eduTag} | Apple Price Atlas`;
+          break;
+        case 'refurbished':
+          nextTitle =
+            locale === 'en'
+              ? 'Apple Certified Refurbished Stock & Discount Tracker | Apple Price Atlas'
+              : `Apple認定整備済品 在庫・割引率・中古最安値比較${eduTag} | Apple Price Atlas`;
+          break;
+        case 'timeline':
+          nextTitle =
+            locale === 'en'
+              ? `Apple Price History & Revision Timeline (${currency})${eduTag} | Apple Price Atlas`
+              : `Apple製品 価格改定タイムライン${eduTag} | Apple Price Atlas`;
+          break;
+        case 'fx':
+          nextTitle =
+            locale === 'en'
+              ? 'Apple US USD vs Japan JPY Launch Price & FX Rate Analysis | Apple Price Atlas'
+              : '発売時価格×為替レート推移分析 | Apple Price Atlas';
+          break;
+        default:
+          nextTitle =
+            locale === 'en'
+              ? isEdu
+                ? 'Apple Education Store Pricing Comparison (Mac, iPad, Apple Watch & Accessories in USD) | Apple Price Atlas'
+                : 'Apple Price Atlas | Complete Apple Specs, US Store USD Pricing & Price History Comparison'
+              : isEdu
+                ? 'Apple 学生・教職員価格（学割）比較データベース（Mac・iPad・Apple Watch・アクセサリ） | Apple Price Atlas'
+                : 'Apple Price Atlas | 歴代Apple製品のスペック・キャリア価格・中古相場・整備済品の完全比較データベース';
+          break;
+      }
     }
-    switch (tab) {
-      case 'event':
-        document.title =
-          locale === 'en'
-            ? 'Apple Sale & Promotion Hub — Past Archives | Apple Price Atlas'
-            : 'セール・イベント案内＆過去キャンペーンアーカイブ | Apple Price Atlas';
-        break;
-      case 'hatsuuri_2027':
-        document.title =
-          locale === 'en'
-            ? 'Apple New Year Sale 2027 (Japan) Comparison & Net Prices | Apple Price Atlas'
-            : 'Appleの初売り2027 損得比較・実質価格 vs 整備済品・中古早見表 | Apple Price Atlas';
-        break;
-      case 'shingakki_2026':
-        document.title =
-          locale === 'en'
-            ? 'Apple Back to School 2026 (Education Promo) Historical Archive | Apple Price Atlas'
-            : '新学期を始めよう 2026（Apple学割キャンペーン）学割価格・還元額・実質価格アーカイブ | Apple Price Atlas';
-        break;
-      case 'hatsuuri_2026':
-        document.title =
-          locale === 'en'
-            ? 'Apple New Year Sale 2026 Historical Price & Gift Card Archive | Apple Price Atlas'
-            : 'Appleの初売り 2026 開催当時定価・ギフトカード還元額・実質価格アーカイブ | Apple Price Atlas';
-        break;
-      case 'budget':
-        document.title =
-          locale === 'en'
-            ? `Best Apple Devices by Budget (USD${isEdu ? ' Edu' : ''}) | Apple Price Atlas`
-            : `予算から探す（最高スペック逆算検索）${eduTag} | Apple Price Atlas`;
-        break;
-      case 'refurbished':
-        document.title =
-          locale === 'en'
-            ? 'Apple Certified Refurbished Stock & Discount Tracker | Apple Price Atlas'
-            : `Apple認定整備済品 在庫・割引率・中古最安値比較${eduTag} | Apple Price Atlas`;
-        break;
-      case 'timeline':
-        document.title =
-          locale === 'en'
-            ? `Apple Price History & Revision Timeline (${currency})${eduTag} | Apple Price Atlas`
-            : `Apple製品 価格改定タイムライン${eduTag} | Apple Price Atlas`;
-        break;
-      case 'fx':
-        document.title =
-          locale === 'en'
-            ? 'Apple US USD vs Japan JPY Launch Price & FX Rate Analysis | Apple Price Atlas'
-            : '発売時価格×為替レート推移分析 | Apple Price Atlas';
-        break;
-      default:
-        document.title =
-          locale === 'en'
-            ? isEdu
-              ? 'Apple Education Store Pricing Comparison (Mac, iPad, Apple Watch & Accessories in USD) | Apple Price Atlas'
-              : 'Apple Price Atlas | Complete Apple Specs, US Store USD Pricing & Price History Comparison'
-            : isEdu
-              ? 'Apple 学生・教職員価格（学割）比較データベース（Mac・iPad・Apple Watch・アクセサリ） | Apple Price Atlas'
-              : 'Apple Price Atlas | 歴代Apple製品のスペック・キャリア価格・中古相場・整備済品の完全比較データベース';
-        break;
-    }
+
+    document.title = nextTitle;
+    const setMetaContent = (selector: string, val: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', val);
+    };
+    setMetaContent('meta[name="description"]', nextDesc);
+    setMetaContent('meta[property="og:title"]', nextTitle);
+    setMetaContent('meta[property="og:description"]', nextDesc);
+    setMetaContent('meta[name="twitter:title"]', nextTitle);
+    setMetaContent('meta[name="twitter:description"]', nextDesc);
   }, [pageView, viewSection, tab, locale, isEdu, currency]);
 
   // 比較テーブルの機種名ヘッダー行を、グローバルヘッダーの直下に固定するため高さを CSS 変数へ反映
@@ -4085,6 +4170,8 @@ export default function App() {
           `${route.canonicalPath}${cleanSearch}${window.location.hash}`,
         );
       }
+      cleanSingleCompareRef.current = null;
+      setLocationPathname(route.canonicalPath);
       setActiveStoreRuntime(q.locale, q.isEdu);
       setLocaleState(q.locale);
       setIsEduState(q.isEdu);
@@ -4140,21 +4227,38 @@ export default function App() {
     }
 
     const targetPath = buildStorePath(prefix, TAB_PATH_MAP[tab]);
-    const baseSearch = buildShareSearchString(
-      storeProducts,
-      sels,
-      mode,
-      mnp,
-      tab,
-      budgetMaxPrice,
-      budgetCat,
-      mySel,
-      sellMode,
-      sellCustom,
-      showFlags,
-      diffOnly,
-      specExpanded,
-    );
+    const cleanSingle = cleanSingleCompareRef.current;
+    const isUnmodifiedCleanSingle =
+      tab === 'compare' &&
+      cleanSingle !== null &&
+      sels.length === 1 &&
+      sels[0].pid === cleanSingle.pid &&
+      sels[0].sid === cleanSingle.sid &&
+      mode === cleanSingle.mode &&
+      mnp === cleanSingle.mnp &&
+      mySel === null;
+
+    if (!isUnmodifiedCleanSingle && cleanSingle !== null) {
+      cleanSingleCompareRef.current = null;
+    }
+
+    const baseSearch = isUnmodifiedCleanSingle
+      ? `?compare=${encodeURIComponent(cleanSingle.pid)}`
+      : buildShareSearchString(
+          storeProducts,
+          sels,
+          mode,
+          mnp,
+          tab,
+          budgetMaxPrice,
+          budgetCat,
+          mySel,
+          sellMode,
+          sellCustom,
+          showFlags,
+          diffOnly,
+          specExpanded,
+        );
     const effectiveSearch = withSalePhaseQuery(baseSearch, salePhaseOverride);
     if (
       window.location.pathname !== targetPath ||
@@ -4162,6 +4266,7 @@ export default function App() {
     ) {
       const nextUrl = `${targetPath}${effectiveSearch}${window.location.hash}`;
       window.history.replaceState(null, '', nextUrl);
+      setLocationPathname(targetPath);
     }
   }, [
     prefix,
@@ -4192,6 +4297,7 @@ export default function App() {
           tNext = (activeEv.slug as Tab) || 'hatsuuri_2027';
         }
       }
+      cleanSingleCompareRef.current = null;
       setPageView('app');
       setViewSection(null);
       setTab(tNext);
@@ -4219,6 +4325,7 @@ export default function App() {
         ) {
           window.history.pushState(null, '', `${targetPath}${effectiveSearch}`);
         }
+        setLocationPathname(targetPath);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
@@ -4242,6 +4349,53 @@ export default function App() {
   const handleOpenBudgetTab = useCallback(() => selectTab('budget'), [selectTab]);
   const handleOpenNewYearSaleTab = useCallback(() => selectTab('hatsuuri_2027'), [selectTab]);
 
+  // 404 画面等からの1機種単体比較遷移（他機種を横に自動追加せず ?compare=<id> で単体表示）
+  const handleOpenSingleProductCompare = useCallback(
+    (productId: string, options?: { exitEdu?: boolean }) => {
+      const nextEdu = options?.exitEdu ? false : isEdu;
+      const nextPrefix = resolveStorePrefix(locale, nextEdu);
+      const nextMode: Mode = locale === 'en' ? 'bulk' : mode;
+      const nextMnp: boolean = locale === 'en' ? false : mnp;
+      if (nextEdu !== isEdu) {
+        setActiveStoreRuntime(locale, nextEdu);
+        setIsEduState(nextEdu);
+      }
+      const targetCatalog = projectCatalogForStore(productsRef.current, {
+        locale,
+        isEdu: nextEdu,
+      });
+      const targetProd =
+        targetCatalog.find((p) => p.id === productId) ??
+        productsRef.current.find((p) => p.id === productId);
+      const defaultSku = targetProd ? findSkuByQueryToken(targetProd) : undefined;
+      if (targetProd && defaultSku) {
+        cleanSingleCompareRef.current = {
+          pid: targetProd.id,
+          sid: defaultSku.id,
+          mode: nextMode,
+          mnp: nextMnp,
+        };
+        setSels([{ pid: targetProd.id, sid: defaultSku.id }]);
+      } else {
+        cleanSingleCompareRef.current = null;
+      }
+      setMySel(null);
+      pendingCompareRef.current = null;
+      setPageView('app');
+      setViewSection(null);
+      setTab('compare');
+      if (typeof window !== 'undefined') {
+        const targetPath = buildStorePath(nextPrefix, '/');
+        const baseSearch = `?compare=${encodeURIComponent(targetProd?.id ?? productId)}`;
+        const effectiveSearch = withSalePhaseQuery(baseSearch, salePhaseOverride);
+        window.history.pushState(null, '', `${targetPath}${effectiveSearch}`);
+        setLocationPathname(targetPath);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [isEdu, locale, mode, mnp, salePhaseOverride],
+  );
+
   // /developers/ ・ /terms/ ・ /privacy/ ・ / への画面遷移（pushState 履歴連動）
   const navigateToView = useCallback(
     (nextView: PageView, nextSection: string | null = null) => {
@@ -4249,6 +4403,12 @@ export default function App() {
         selectTab('compare');
         return;
       }
+      if (nextView === 'notfound') {
+        setPageView('notfound');
+        setViewSection(null);
+        return;
+      }
+      cleanSingleCompareRef.current = null;
       setPageView(nextView);
       setViewSection(nextSection);
       if (typeof window === 'undefined') return;
@@ -4265,6 +4425,7 @@ export default function App() {
       ) {
         window.history.pushState(null, '', `${targetPath}${effectiveSearch}`);
       }
+      setLocationPathname(targetPath);
       if (!nextSection) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -4337,12 +4498,22 @@ export default function App() {
             ? null
             : tab;
 
-  const currentSubPath = pageView === 'app' ? TAB_PATH_MAP[tab] : VIEW_PATH_MAP[pageView];
-  const eduToggleHref = buildStorePath(resolveStorePrefix(locale, !isEdu), currentSubPath);
-  const langToggleHref = buildStorePath(
+  const currentSubPath =
+    pageView === 'notfound'
+      ? extractStorePrefixFromPathname(locationPathname).restPath
+      : pageView === 'app'
+        ? TAB_PATH_MAP[tab]
+        : VIEW_PATH_MAP[pageView];
+  const currentSearchForToggle =
+    pageView === 'notfound' && typeof window !== 'undefined' ? window.location.search : '';
+  const eduToggleHref = `${buildStorePath(
+    resolveStorePrefix(locale, !isEdu),
+    currentSubPath,
+  )}${currentSearchForToggle}`;
+  const langToggleHref = `${buildStorePath(
     resolveStorePrefix(locale === 'ja' ? 'en' : 'ja', isEdu),
     currentSubPath,
-  );
+  )}${currentSearchForToggle}`;
 
   const onTabLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetTab: Tab) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -4569,6 +4740,17 @@ export default function App() {
           </nav>
 
           <main className="mx-auto w-full max-w-7xl flex-1 px-3 pb-28 pt-3 sm:px-6 sm:pt-5 md:pb-10">
+            {pageView === 'notfound' && (
+              <NotFoundView
+                rawProducts={products}
+                storeProducts={storeProducts}
+                pathname={locationPathname}
+                salePhase={salePhase}
+                onSelectTab={selectTab}
+                onNavigateView={navigateToView}
+                onOpenSingleProductCompare={handleOpenSingleProductCompare}
+              />
+            )}
             {pageView === 'developers' && (
               <DevelopersView onNavigateView={navigateToView} toast={toast} />
             )}
